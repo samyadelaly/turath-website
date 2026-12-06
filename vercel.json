@@ -1,5 +1,17 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/collections",
+      "destination": "/#gallery",
+      "permanent": false
+    },
+    {
+      "source": "/collections/",
+      "destination": "/#gallery",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!assets/|video/|data/|products/|sitemap\\.xml|robots\\.txt|feed\\.xml|.*\\.(?:html|xml|txt|ico|png|jpg|jpeg|webp|avif|svg|mp4|webm|js|css|json)$).*)",
