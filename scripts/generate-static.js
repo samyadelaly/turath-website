@@ -218,7 +218,7 @@ for (const cat of CATEGORIES) {
 
     // 6. Inject Product + Manufacturer JSON-LD Schema (No fabricated prices, valid Made-to-Order craftsmanship)
     const productJsonLd = `
-  <!-- Product & Manufacturer JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
+  <!-- Breadcrumb JSON-LD only. TURATH products are quotation-based; no fixed public Offer price or verified review data exists. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -226,64 +226,17 @@ for (const cat of CATEGORIES) {
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "TURATH Home",
-            "item": "${BASE_URL}/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": ${JSON.stringify(cat.title)},
-            "item": "${BASE_URL}/${cat.file}"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": ${JSON.stringify(item.title)},
-            "item": "${fullProductUrl}"
-          }
+          { "@type": "ListItem", "position": 1, "name": "TURATH Home", "item": "${BASE_URL}/" },
+          { "@type": "ListItem", "position": 2, "name": ${JSON.stringify(cat.title)}, "item": "${BASE_URL}/${cat.file}" },
+          { "@type": "ListItem", "position": 3, "name": ${JSON.stringify(item.title)}, "item": "${fullProductUrl}" }
         ]
-      },
-      {
-        "@type": "Product",
-        "@id": ${JSON.stringify(canonicalTargetUrl)},
-        "name": ${JSON.stringify(item.title)},
-        "alternateName": ${JSON.stringify(item.titleAr)},
-        "description": ${JSON.stringify(bilingualDesc)},
-        "image": ${JSON.stringify(fullImageUrl)},
-        "url": ${JSON.stringify(canonicalTargetUrl)},
-        "category": ${JSON.stringify(cat.title)},
-        "material": "Solid Brass & Copper (نحاس أصفر وأحمر خالص عالي النقاء)",
-        "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
-        "brand": {
-          "@type": "Brand",
-          "name": "TURATH EGYPT"
-        },
-        "manufacturer": {
-          "@type": "Organization",
-          "logo": "${BASE_URL}/turath-brand-logo.jpg",
-          "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
-          "url": "${BASE_URL}/",
-          "foundingDate": "2012",
-          "areaServed": [
-            { "@type": "Country", "name": "Egypt" },
-            { "@type": "Country", "name": "Saudi Arabia" },
-            { "@type": "Country", "name": "United Arab Emirates" },
-            { "@type": "Country", "name": "Kuwait" },
-            { "@type": "Country", "name": "Qatar" },
-            { "@type": "Country", "name": "United States" },
-            { "@type": "Country", "name": "United Kingdom" }
-          ]
-        }
       }
     ]
   }
   </script>
 `;
 
-    // Replace category CollectionPage schema with Product schema
+    // Replace category CollectionPage schema with BreadcrumbList-only markup
     if (/<!-- CollectionPage[\s\S]*?<\/script>/i.test(pageHtml)) {
       pageHtml = pageHtml.replace(/<!-- CollectionPage[\s\S]*?<\/script>/i, productJsonLd.trim());
     } else {
@@ -614,6 +567,6 @@ console.log(`Successfully generated ${totalGenerated} full-screen product SSG pa
 console.log(`- Exact minimalist full-screen luxury UI preserved.`);
 console.log(`- Self-referencing canonical tags, unique titles, and descriptions.`);
 console.log(`- Semantic <a href> anchor arrows with descriptive aria-label.`);
-console.log(`- Product + Manufacturer multi-market JSON-LD schema injected.`);
+console.log(`- BreadcrumbList-only JSON-LD; quotation-based products have no fabricated Offer data.`);
 console.log(`- Semantic fallback text inside <noscript>.`);
 console.log(`======================================================\n`);
