@@ -236,7 +236,7 @@ for (const cat of CATEGORIES) {
   </script>
 `;
 
-    // Replace category CollectionPage schema with Product schema
+    // Replace category CollectionPage schema with BreadcrumbList-only markup
     if (/<!-- CollectionPage[\s\S]*?<\/script>/i.test(pageHtml)) {
       pageHtml = pageHtml.replace(/<!-- CollectionPage[\s\S]*?<\/script>/i, productJsonLd.trim());
     } else {
@@ -567,6 +567,6 @@ console.log(`Successfully generated ${totalGenerated} full-screen product SSG pa
 console.log(`- Exact minimalist full-screen luxury UI preserved.`);
 console.log(`- Self-referencing canonical tags, unique titles, and descriptions.`);
 console.log(`- Semantic <a href> anchor arrows with descriptive aria-label.`);
-console.log(`- Product + Manufacturer multi-market JSON-LD schema injected.`);
+console.log(`- BreadcrumbList-only JSON-LD; quotation-based products have no fabricated Offer data.`);
 console.log(`- Semantic fallback text inside <noscript>.`);
 console.log(`======================================================\n`);
