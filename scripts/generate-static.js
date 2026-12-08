@@ -229,7 +229,7 @@ for (const cat of CATEGORIES) {
       "@type": "Product",
       "@id": `${fullProductUrl}#product`,
       "name": item.title,
-      "description": bilingualDesc || itemDesc,
+      "description": bilingualDesc || item.description || item.descriptionAr || "",
       "image": [fullImageUrl],
       "sku": productId,
       "category": cat.title,
