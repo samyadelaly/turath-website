@@ -237,7 +237,7 @@ for (const cat of CATEGORIES) {
       "manufacturer": { "@id": `${BASE_URL}/#organization` },
       "url": fullProductUrl
     };
-    if (item.titleAr && /[\\u0600-\\u06FF]/.test(item.titleAr)) {
+    if (item.titleAr && /[؀-ۿ]/.test(item.titleAr)) {
       productSchema.alternateName = item.titleAr;
     }
 
