@@ -254,6 +254,9 @@ ${JSON.stringify({
   </script>
 `;
 
+    // Inject the generated breadcrumb and (for canonical pages) Product schema into the page head.
+    pageHtml = pageHtml.replace('</head>', `${productJsonLd}</head>`);
+
     // 6. Pre-render initial Product Content in the DOM:
     // Back button in Top Navbar points to category collection
     pageHtml = pageHtml.replace(
