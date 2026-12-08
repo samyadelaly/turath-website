@@ -35,7 +35,7 @@ function getSchemas(html, fileLabel) {
 const englishHtml = readDist('index.html');
 const arabicHtml = readDist('ar.html');
 const sitemapXml = readDist('sitemap.xml');
-const productsJson = readDist('data/products.json');
+const productsJson = fs.readFileSync(path.resolve(__dirname, '..', 'data', 'products.json'), 'utf8');
 
 for (const [label, html] of [['English homepage', englishHtml], ['Arabic homepage', arabicHtml]]) {
   assert(/<title>[^<]+<\/title>/i.test(html), `${label} has a title`);
@@ -85,7 +85,24 @@ for (const item of canonicalProducts) {
   }
 }
 
+const categoryFiles = [
+  'lighting.html', 'lighting-ar.html',
+  'mirrors.html', 'mirrors-ar.html',
+  'tables.html', 'tables-ar.html',
+  'handles.html', 'handles-ar.html',
+  'handrails.html', 'handrails-ar.html',
+  'decor.html', 'decor-ar.html',
+  'wall-art.html', 'wall-art-ar.html',
+  'partitions.html', 'partitions-ar.html',
+  'tableware.html', 'tableware-ar.html',
+  'masterpieces.html', 'masterpieces-ar.html',
+  'action.html', 'action-ar.html'
+];
+for (const file of categoryFiles) readDist(file);
+readDist('products/index.html');
+
 const sitemapUrls = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+assert(sitemapUrls.length === 2 + 1 + categoryFiles.length + canonicalProducts.length, 'Sitemap contains both homepages, the catalog hub, all category pages, and all canonical products');
 const uniqueSitemapUrls = new Set(sitemapUrls);
 const sitemapProductUrls = sitemapUrls.filter(url => url.startsWith(`${baseUrl}/products/`) && url !== `${baseUrl}/products/`);
 const expectedProductUrls = canonicalProducts.map(item => `${baseUrl}/products/${item.id}/`);
