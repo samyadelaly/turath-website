@@ -21,7 +21,7 @@ function readDist(relativePath) {
 }
 
 function getSchemas(html, fileLabel) {
-  const blocks = [...html.matchAll(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/gi)];
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
   return blocks.map((match, index) => {
     try {
       return JSON.parse(match[1].trim());
@@ -38,7 +38,7 @@ const sitemapXml = readDist('sitemap.xml');
 const productsJson = readDist('data/products.json');
 
 for (const [label, html] of [['English homepage', englishHtml], ['Arabic homepage', arabicHtml]]) {
-  assert(/<title>[^<]+<\\/title>/i.test(html), `${label} has a title`);
+  assert(/<title>[^<]+<\/title>/i.test(html), `${label} has a title`);
   assert(/<meta name="description" content="[^"]+"/i.test(html), `${label} has a meta description`);
   const schemas = getSchemas(html, label);
   const businesses = schemas.filter(schema =>
@@ -85,7 +85,7 @@ for (const item of canonicalProducts) {
   }
 }
 
-const sitemapUrls = [...sitemapXml.matchAll(/<loc>([^<]+)<\\/loc>/g)].map(match => match[1]);
+const sitemapUrls = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 const uniqueSitemapUrls = new Set(sitemapUrls);
 const sitemapProductUrls = sitemapUrls.filter(url => url.startsWith(`${baseUrl}/products/`) && url !== `${baseUrl}/products/`);
 const expectedProductUrls = canonicalProducts.map(item => `${baseUrl}/products/${item.id}/`);
