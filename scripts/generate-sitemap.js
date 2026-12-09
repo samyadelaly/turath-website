@@ -69,7 +69,8 @@ for (const catFile of categoryFiles) {
 }
 
 // 3. Individual Product Pages (gathered from data/products.json)
-let productCount = 0;
+let physicalProductCount = 0;
+let workshopVideoCount = 0;
 for (const [categoryKey, categoryData] of Object.entries(data.categories)) {
   const items = categoryData.items || [];
   for (const item of items) {
@@ -86,7 +87,8 @@ for (const [categoryKey, categoryData] of Object.entries(data.categories)) {
       changefreq: 'weekly',
       priority: '0.8'
     });
-    productCount++;
+    if (categoryKey === 'action') workshopVideoCount++;
+    else physicalProductCount++;
   }
 }
 
@@ -189,6 +191,6 @@ if (fs.existsSync(distDir)) {
 console.log(`\n======================================================`);
 console.log(`Sitemap generated successfully!`);
 console.log(`Saved to: ${sitemapPublicPath}${fs.existsSync(distDir) ? ' and ' + sitemapDistPath : ''}`);
-console.log(`Total URLs: ${urls.length} (2 homepages, ${categoryFiles.length} categories, ${productCount} products)`);
+console.log(`Total URLs: ${urls.length} (2 homepages, 1 catalog hub, ${categoryFiles.length} category pages, ${physicalProductCount} physical product pages, ${workshopVideoCount} workshop video pages, ${physicalProductCount + workshopVideoCount} canonical product/video pages)`);
 console.log(`Robots.txt generated with the configured search crawler permissions.`);
 console.log(`======================================================\n`);
