@@ -155,6 +155,8 @@ for (const item of showcaseRecords) {
 }
 for (const item of showcaseRecords) {
   const html = readDist('products/' + item.id + '/index.html');
+  const flatHtml = readDist('products/' + item.id + '.html');
+  assert(flatHtml.trim() === html.trim(), 'Product page flat alias matches its canonical nested page output');
   const expectedCanonical = item.isShowcaseOf || `${baseUrl}${item.canonicalUrl}`;
   const pageCanonical = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1];
   const pageOgUrl = html.match(/<meta\s+property="og:url"\s+content="([^"]+)"/i)?.[1];
@@ -181,6 +183,8 @@ let productSchemaCount = 0;
 let videoSchemaCount = 0;
 for (const item of canonicalProducts) {
   const html = readDist('products/' + item.id + '/index.html');
+  const flatHtml = readDist('products/' + item.id + '.html');
+  assert(flatHtml.trim() === html.trim(), 'Product page flat alias matches its canonical nested page output');
   const schemas = getSchemas(html, 'products/' + item.id + '/index.html');
   const schemaNodes = schemas.flatMap(schema => schema['@graph'] || [schema]).filter(Boolean);
   const productNodes = schemaNodes.filter(node => node['@type'] === 'Product');
