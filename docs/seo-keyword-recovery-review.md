@@ -151,3 +151,8 @@ The product catalog now avoids repeating category-wide synonyms where they do no
 - The partitions collection distinguishes screens/room dividers, bookcases, and shelving. Gulf-facing “فواصل مجالس” is used only for divider/screen items.
 
 The product title, bilingual description, and documented material remain the source of truth; category vocabulary is not allowed to override them.
+
+
+## Category schema keyword cleanup — 10 December 2026
+
+The bilingual CollectionPage keyword fields have been normalized to each category's actual product vocabulary. Removed unsupported blanket finish claims ("unlacquered brass", "antique brass finish") and the generic "GCC" tag from those fields. Added relevant Arabic workshop umbrella terms including "نحاسيات" and corresponding brassware/copperware vocabulary without implying that every individual product contains both metals. Product-level material remains authoritative; category schema does not replace the documented material of an individual item. These are descriptive relevance terms, not verified search-volume claims.
