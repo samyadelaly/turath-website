@@ -372,6 +372,27 @@ for (const file of categoryFiles) {
   if (catalogMatch) {
     try {
       const catalog = JSON.parse(catalogMatch[1]);
+      const sourceCategorySchemas = getSchemas(sourceHtml, file);
+      const builtCategorySchemas = getSchemas(builtHtml, file + ' build');
+      const sourceCollection = sourceCategorySchemas.flatMap(schema => schema['@graph'] || [schema]).find(node => node && node['@type'] === 'CollectionPage');
+      const builtCollection = builtCategorySchemas.flatMap(schema => schema['@graph'] || [schema]).find(node => node && node['@type'] === 'CollectionPage');
+      assert(Boolean(sourceCollection), `${file} source has a CollectionPage schema`);
+      assert(Boolean(builtCollection), `${file} build has a CollectionPage schema`);
+      for (const [label, collection] of [['source', sourceCollection], ['build', builtCollection]]) {
+        const entries = collection?.mainEntity?.itemListElement || [];
+        assert(collection?.mainEntity?.numberOfItems === catalog.length, `${file} ${label} CollectionPage count matches its catalog`);
+        assert(entries.length === catalog.length, `${file} ${label} ItemList contains every catalog item`);
+        for (let index = 0; index < catalog.length; index++) {
+          const item = catalog[index];
+          const entry = entries[index] || {};
+          const expectedName = file.endsWith('-ar.html') ? item.titleAr : item.title;
+          const expectedImage = item.videoPoster || item.image;
+          assert(entry['@type'] === 'ListItem' && entry.position === index + 1, `${file} ${label}: ${item.id} has the correct ItemList position`);
+          assert(entry.name === expectedName, `${file} ${label}: ${item.id} ItemList name matches the visible-language catalog title`);
+          assert(entry.url === `${baseUrl}/products/${item.id}/`, `${file} ${label}: ${item.id} ItemList URL matches its product or video page`);
+          assert(entry.image === `${baseUrl}${expectedImage}`, `${file} ${label}: ${item.id} ItemList image matches its catalog image or video poster`);
+        }
+      }
       for (const item of catalog) {
         assert(/[\u0600-\u06FF]/.test(item.titleAr || ''), `${file}: ${item.id} has an Arabic catalog title`);
         assert(/[\u0600-\u06FF]/.test(item.descriptionAr || ''), `${file}: ${item.id} has an Arabic catalog description`);
