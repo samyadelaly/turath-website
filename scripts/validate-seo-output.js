@@ -63,6 +63,15 @@ const llmsFullText = fs.readFileSync(path.resolve(__dirname, '..', 'public', 'll
 for (const [label, html] of [['English homepage', englishHtml], ['Arabic homepage', arabicHtml]]) {
   assert(/<title>[^<]+<\/title>/i.test(html), `${label} has a title`);
   assert(/<meta name="description" content="[^"]+"/i.test(html), `${label} has a meta description`);
+  const homeLanguage = label === 'English homepage' ? 'en' : 'ar';
+  const alternateLanguage = homeLanguage === 'en' ? 'ar' : 'en';
+  const alternateFile = alternateLanguage === 'en' ? 'index.html' : 'ar.html';
+  const expectedHomeUrl = homeLanguage === 'en' ? `${baseUrl}/` : `${baseUrl}/ar.html`;
+  assert(new RegExp(`<html[^>]*lang=["']${homeLanguage}["']`, 'i').test(html), `${label} declares its correct language`);
+  assert(html.includes(`<link rel="canonical" href="${expectedHomeUrl}"`), `${label} has the correct self-referencing canonical`);
+  assert(html.includes(`hreflang="${homeLanguage}" href="${expectedHomeUrl}"`), `${label} declares its own language alternate`);
+  assert(html.includes(`hreflang="${alternateLanguage}" href="${baseUrl}/${alternateFile}"`), `${label} links to the paired homepage language`);
+  assert(html.includes(`hreflang="x-default" href="${baseUrl}/`), `${label} points x-default to the English homepage`);
   const schemas = getSchemas(html, label);
   const homepageNodes = schemas.flatMap(schema => schema['@graph'] || [schema]).filter(Boolean);
   assert(!homepageNodes.some(node => node['@type'] === 'FAQPage'), `${label} does not publish FAQPage markup without visible FAQ content`);
@@ -253,6 +262,8 @@ for (const item of canonicalProducts) {
     assert(!/TURATH works with both yellow brass and red copper|تعمل تراث بخامتي النحاس الأصفر والنحاس الأحمر/i.test(schemaDescription), 'Page ' + item.id + ' schema describes the item, not generic workshop material capability');
     assert(!/(?:\bsolid\b|\bpure\b|100\s*%|مصمت(?:ة)?|خالص)/i.test(schemaDescription), 'Page ' + item.id + ' schema avoids unsupported solid or purity claims');
     if (isActionVideo) {
+      assert(contentNode.name === item.title, `Video ${item.id} schema name matches the catalog title`);
+      assert(contentNode.url === `${baseUrl}/products/${item.id}/`, `Video ${item.id} schema URL matches its canonical page`);
       const expectedVideoUrl = new URL(item.videoUrl, baseUrl).href;
       const expectedPosterUrl = new URL(item.videoPoster, baseUrl).href;
       const pageOgType = html.match(/<meta\s+property="og:type"\s+content="([^"]+)"/i)?.[1];
@@ -274,6 +285,10 @@ for (const item of canonicalProducts) {
       assert(html.includes('<meta property="og:video" content="' + expectedVideoUrl + '">'), 'Action item ' + item.id + ' exposes its shareable video URL');
       videoSchemaCount++;
     } else {
+      assert(contentNode.name === item.title, 'Product ' + item.id + ' schema name matches its catalog title');
+      assert(contentNode.url === baseUrl + '/products/' + item.id + '/', 'Product ' + item.id + ' schema URL matches its canonical page');
+      assert(Array.isArray(contentNode.image) && contentNode.image.includes(new URL(item.image, baseUrl).href), 'Product ' + item.id + ' schema image matches its catalog image');
+      assert(contentNode.brand?.name === 'TURATH', 'Product ' + item.id + ' schema identifies the TURATH brand');
       assert(contentNode['@id'] === baseUrl + '/products/' + item.id + '/#product', 'Product ' + item.id + ' has its canonical @id');
       assert(contentNode.alternateName === item.titleAr, 'Product ' + item.id + ' preserves its Arabic alternate name in structured data');
       assert(contentNode.manufacturer?.['@id'] === baseUrl + '/#organization', 'Product ' + item.id + ' points to the canonical TURATH entity');
