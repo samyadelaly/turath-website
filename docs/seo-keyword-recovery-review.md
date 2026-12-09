@@ -140,3 +140,14 @@ Lighting product keywords are assigned by the actual fixture type rather than co
 - Floor lamps: مصباح أرضي نحاسي، أباجورات أرضية نحاس; brass floor lamps.
 
 The singular/plural Arabic forms and Gulf-facing chandelier terms are relevance candidates, not measured-volume claims. Product-specific material terms remain separate and the material field remains authoritative.
+
+
+### Product-level keyword precision — category cleanup
+The product catalog now avoids repeating category-wide synonyms where they do not describe the individual item:
+- Tables and consoles distinguish consoles, side tables, coffee tables, nesting tables, benches, and accent tables.
+- Decorative objects distinguish wall chargers/plates, shields, wall sculptures, decorative disks, botanical pieces, vessels, platters, bowls, wall niches, and shelves. “Copper trays” is not a generic tag for every decor item.
+- Tableware distinguishes tea sets, red-copper cups, braziers, serving casseroles, food warmers, serving dishes, and vessels. “Brass serving trays” is not attached to unrelated products.
+- Signature pieces use their specific product type (console, mirror, door pull, wall sconce, or bookends) alongside broad bespoke-artisan terms.
+- The partitions collection distinguishes screens/room dividers, bookcases, and shelving. Gulf-facing “فواصل مجالس” is used only for divider/screen items.
+
+The product title, bilingual description, and documented material remain the source of truth; category vocabulary is not allowed to override them.
