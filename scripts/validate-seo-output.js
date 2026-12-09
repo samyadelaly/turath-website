@@ -129,7 +129,7 @@ assert(builtLlmsText.includes('Established: 2012') && builtLlmsFullText.includes
 assert(builtLlmsText.trim() === llmsText.trim() && builtLlmsFullText.trim() === llmsFullText.trim(), 'Build output preserves the current AI reference files exactly');
 assert(builtRobotsTxt.trim() === sourceRobotsTxt.trim(), 'Build output preserves the current robots.txt crawler policy');
 for (const bot of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'GPTBot', 'Google-Extended', 'ClaudeBot', 'PerplexityBot']) {
-  assert(new RegExp('User-agent: ' + bot + '\\\\s+Allow: /').test(sourceRobotsTxt), 'robots.txt permits ' + bot + ' to crawl the public website');
+  assert(new RegExp('User-agent: ' + bot + '\\s+Allow: /').test(sourceRobotsTxt), 'robots.txt permits ' + bot + ' to crawl the public website');
 }
 assert(llmsText.includes('yellow brass') && llmsText.includes('red copper'), 'LLM summary identifies the verified primary materials');
 assert(llmsFullText.includes('brass manufacturer Egypt') && llmsFullText.includes('ورشة نحاس في مصر'), 'LLM reference includes relevant English and Arabic search vocabulary');
