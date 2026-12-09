@@ -93,7 +93,7 @@ const CATEGORIES = [
     slug: 'partitions',
     file: 'partitions.html',
     title: 'Partitions & Bookcases',
-    titleAr: 'قواطع وفواصل ديكور نحاسية',
+    titleAr: 'قواطع وفواصل ومكتبات نحاسية',
   },
   {
     slug: 'tableware',
