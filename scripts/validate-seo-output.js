@@ -153,6 +153,19 @@ for (const item of showcaseRecords) {
   assert(item.canonicalUrl === expectedPath, `Showcase ${item.id} canonical path matches its canonicalId`);
   assert(item.isShowcaseOf === expectedUrl, `Showcase ${item.id} canonical URL matches its canonicalId`);
 }
+for (const item of showcaseRecords) {
+  const html = readDist('products/' + item.id + '/index.html');
+  const expectedCanonical = item.isShowcaseOf || `${baseUrl}${item.canonicalUrl}`;
+  const pageCanonical = html.match(/<link\\s+rel="canonical"\\s+href="([^"]+)"/i)?.[1];
+  const pageOgUrl = html.match(/<meta\\s+property="og:url"\\s+content="([^"]+)"/i)?.[1];
+  const schemas = getSchemas(html, 'products/' + item.id + '/index.html');
+  const schemaNodes = schemas.flatMap(schema => schema['@graph'] || [schema]).filter(Boolean);
+  assert(pageCanonical === expectedCanonical, 'Showcase ' + item.id + ' canonical points to its canonical product page');
+  assert(pageOgUrl === expectedCanonical, 'Showcase ' + item.id + ' Open Graph URL matches its canonical product page');
+  assert(schemaNodes.filter(node => node['@type'] === 'BreadcrumbList').length === 1, 'Showcase ' + item.id + ' has exactly one BreadcrumbList');
+  assert(!schemaNodes.some(node => ['Product', 'VideoObject', 'CollectionPage', 'FAQPage'].includes(node['@type'])), 'Showcase ' + item.id + ' does not publish duplicate or inherited page schema');
+}
+
 const canonicalPhysicalProducts = canonicalProducts.filter(item => item.categorySlug !== 'action');
 const canonicalWorkshopVideos = canonicalProducts.filter(item => item.categorySlug === 'action');
 assert(canonicalPhysicalProducts.length === 106, 'Canonical physical product page count is 106, excluding three non-canonical showcase records');
