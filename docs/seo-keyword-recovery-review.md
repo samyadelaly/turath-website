@@ -1,0 +1,100 @@
+# TURATH — Deleted Keywords & Content Recovery Review
+
+Status: reviewed against the current repository and confirmed business information. This is a controlled recovery list, not an instruction to restore every historical phrase.
+
+## Restore / retain as relevant descriptive search language
+
+### English
+- brass manufacturer Egypt
+- copper manufacturer Egypt
+- brass and copper workshop Cairo
+- handcrafted brass
+- handcrafted copper
+- custom brass manufacturing
+- custom copper manufacturing
+- bespoke metalwork Egypt
+- brass chandeliers
+- brass lighting
+- brass wall sconces
+- brass lanterns
+- brass mirrors
+- brass tables and consoles
+- brass door handles
+- brass handrails and balustrades
+- brass partitions and screens
+- brass and copper wall art
+- handcrafted metal decor
+- copper serving trays
+- Egyptian metal craftsmanship
+
+### العربية
+- ورشة نحاس في مصر
+- تصنيع النحاس الأصفر
+- تصنيع النحاس الأحمر
+- تشكيل النحاس حسب الطلب
+- مشغولات نحاسية يدوية
+- نجف نحاس
+- وحدات إضاءة نحاسية
+- أباليك نحاس
+- فوانيس نحاس
+- مرايا بإطارات نحاسية
+- طاولات وكونسول نحاس
+- مقابض أبواب نحاس
+- درابزين نحاس
+- فواصل وبارتشن نحاس
+- لوحات جدارية من النحاس
+- صواني وأدوات تقديم نحاسية
+- أعمال معدنية معمارية
+- ورشة تراث القاهرة
+
+Use these naturally in relevant page titles, headings, product copy, and internal links. Do not stuff them into every page.
+
+## Do not restore without evidence
+
+| Historical phrase / claim | Decision | Reason |
+|---|---|---|
+| Pure red copper / high-purity yellow brass | Exclude as a blanket claim | Purity and alloy composition are product-specific and not verified for every item. |
+| Specific alloy grades such as C26000/C36000 | Hold | No confirmed material specification supplied for the workshop's full production. |
+| Casting at 1,050°C | Hold | Exact process parameter not verified. |
+| Laser cutting up to 10 mm / zero tolerance | Hold | Machine capability and tolerance not verified. |
+| Universal oven-baked / electrophoretic protective coating | Hold | Finish and coating vary by product. |
+| Guaranteed wooden export crates / shockproof packaging / EXW-FOB-CIF-DDP | Hold | Logistics must be confirmed per shipment. |
+| “Engineer” / “Lead Engineer” as founder title | Exclude pending confirmation | Do not use an unconfirmed professional title. |
+| Khan el-Khalili workshop / antiques | Exclude | Do not imply a location or antique business positioning that is not confirmed. |
+| turath-egypt.com as an official domain | Exclude pending ownership confirmation | Current confirmed website is turath-egypt.vercel.app. |
+| Guaranteed installation, surveys, mockups, or fixed GCC delivery | Hold | Project-specific services and logistics need confirmation. |
+
+## Distinguish keywords from claims
+- A keyword such as “brass chandeliers” describes a product category and can be used when relevant.
+- A claim such as “all chandeliers are made from pure C26000 brass” is a factual specification and requires evidence.
+- Search phrases should not be copied into product descriptions when the product does not match them.
+- Meta keywords are not a meaningful Google ranking lever; prioritize visible page content, accurate titles/descriptions, internal links, indexable product pages, and structured data.
+
+## Confirmed brand facts to preserve
+- Established in 2012.
+- Primary materials: yellow brass and red copper.
+- Custom work can be discussed from drawings and reference images.
+- Individual pieces and project quantities are both supported.
+- Product families include lighting, mirrors, tables/consoles, handles, handrails, decor, wall art, partitions, tableware, and signature pieces.
+- Official social profiles: Facebook Egyptian.Turath; Instagram turath_egypt.
+
+
+## Technical settings deliberately left unchanged
+
+- The existing robots.txt crawler permissions were not changed. In particular, OAI-SearchBot, GPTBot, Google-Extended, ClaudeBot, and PerplexityBot permissions remain as they were; changing AI crawler access requires a separate owner decision.
+- Unverified latitude/longitude metadata was removed from the homepage metadata and business schema. The street address remains; coordinates can be restored after the workshop pin is confirmed.
+- Search Console verification tags, analytics, pixels, contact form, Vercel configuration, images, and publishing workflows were not changed.
+
+
+## Confirmed material terminology — 9 December 2026
+
+The owner confirmed the exact bilingual mapping:
+
+- النحاس الأصفر = Yellow Brass = Brass
+- النحاس الأحمر = Red Copper = Copper
+
+Both material families are relevant search terms and must appear across the product catalog, category metadata, FAQs, and GEO reference content. Product-level copy must clarify that the workshop works with both materials while the material used for an individual piece is selected according to that piece's design and requirements. Do not imply that every item contains both metals.
+
+Approved product-search vocabulary includes: yellow brass, brass products, red copper, copper products, تصنيع النحاس الأصفر، تصنيع النحاس الأحمر، مشغولات النحاس الأصفر، مشغولات النحاس الأحمر.
+
+Do not add unsupported alloy grades, purity percentages, or claims that a product is solid/pure brass or copper.

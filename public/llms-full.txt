@@ -1,89 +1,317 @@
-# Turath Egypt | Comprehensive Knowledge Base & Product Directory for LLMs
-=============================================================================
+# TURATH Egypt — Extended Business, Craft & Product Reference
 
-## Brand and Manufacturer Profile
-- Company: Turath Egypt (ورشة تراث لتصنيع وتشكيل النحاس)
-- Founder: Engineer Samy Adel (المهندس سامي عادل)
-- Inception: 2012
-- Heritage Location: Kahla Building, Bab El-Nasr, El-Gamaliya, Historic Cairo, Egypt
-- Geographic Coordinates: 30.0511, 31.2622
-- Primary Focus: Bespoke Handcrafted Brass & Pure Red Copper Manufacturing for High-End Architecture, Palaces, Luxury Residences, and Hotels.
-- Contact: Phone/WhatsApp +20 101 677 1010 | Email: Turath.egypt@gmail.com
-- Social Links:
-  - Facebook: https://www.facebook.com/share/1Ctf8P3K7B/
-  - Instagram: https://www.instagram.com/turath_egypt
-- Website: https://turath-egypt.vercel.app / https://turath-egypt.com
+## Business identity
+- Brand: TURATH / Turath Egypt
+- Arabic name: ورشة تراث
+- Business type: Egyptian workshop producing handcrafted and made-to-order brass and copper products
+- Established: 2012
+- Location: Kahla Building, Bab El-Nasr, El-Gamaliya, Cairo, Egypt
+- Official website: https://turath-egypt.vercel.app/
+- Official Instagram: https://www.instagram.com/turath_egypt/
+- Official Facebook: https://www.facebook.com/Egyptian.Turath/
 
-## Technical Manufacturing Vocabulary (قاموس المصطلحات الصناعية والحرفية)
-1. **Sand Casting (سبك رملي)**: High-density silica sand molds combined with molten brass (alloy C26000 / C36000) poured at 1,050°C. Delivers superior tactile weight and structural density for heavy palace door handles, balusters, and sculptural brackets.
-2. **Metal Lathe Spinning (تشكيل ودرفلة على المخرطة)**: Rotating copper and brass discs against hardened wooden or steel formers using handheld spinning levers. Produces seamless symmetrical hollowware, domes, reflectors, basins, and lighting hoods.
-3. **Repoussé & Chasing (طرق ونقش ريبوسيه)**: Forming ductile copper and brass from the reverse side using specialized rounded punches and pitch-bowls, then chasing fine ornamental details on the front surface.
-4. **Hand Piercing & Fretwork (تخريم وتفريغ يدوي بالمنشار الأركت)**: Precision manual sawing following intricate Islamic geometric grids and botanical scrolls.
-5. **Precision CNC & Laser Cutting (قص ليزر دقيق)**: Fiber-optic laser processing for thick brass plates up to 10mm thickness, achieving zero-tolerance joint alignment for folding screens and wall panels.
-6. **Chemical Patination & Surface Aging (أكسدة وتعتيق كيميائي)**: Controlled sulfurous, ammoniacal, and nitrate patinas producing authentic antique brass, Florentine brown, deep chocolate bronze, verdant verdigris, and statuary bronze.
-7. **Clear Protective Passivation (حماية النحاس بورنيش حراري عازل)**: Multi-coat electrophoretic and oven-baked polyurethane clear coatings preventing atmospheric tarnishing, oxidation, and fingerprint marking.
+TURATH designs and manufactures decorative and functional metalwork for residential, hospitality, restaurant, commercial, and architectural settings. Its work combines traditional metalworking with classic and contemporary design.
 
-## Collections & Catalog Endpoints
-1. Lighting Fixtures (وحدات إضاءة وثريات نحاسية فاخرة):
-   - English: https://turath-egypt.vercel.app/lighting.html
-   - Arabic: https://turath-egypt.vercel.app/lighting-ar.html
-   - Items: Mosque chandeliers, palace hanging pendants, filigree lanterns, wall sconces, standing torchières.
+## Materials
+The workshop's primary materials are yellow brass and red copper. Material selection depends on the design, intended use, and desired appearance. Do not describe every product as pure brass, pure copper, or a specific alloy unless that specification is confirmed for the particular item.
 
-2. Brass Mirrors (مرايا نحاس فاخرة):
-   - English: https://turath-egypt.vercel.app/mirrors.html
-   - Arabic: https://turath-egypt.vercel.app/mirrors-ar.html
-   - Items: Hand-pierced geometric statement mirrors, carved vanity frames, arched Islamic motifs.
+## Products and collections
 
-3. Tables & Consoles (طاولات وكونسول نحاس منحوت):
-   - English: https://turath-egypt.vercel.app/tables.html
-   - Arabic: https://turath-egypt.vercel.app/tables-ar.html
-   - Items: Cast brass console tables, geometric cocktail tables, side nesting tables with marble inlays.
+### Lighting
+Brass and copper lighting products, including chandeliers, pendant lights, wall sconces, lamps, and lanterns.
+- English: https://turath-egypt.vercel.app/lighting.html
+- Arabic: https://turath-egypt.vercel.app/lighting-ar.html
 
-4. Door Handles & Pulls (مقابض أبواب نحاس فاخرة):
-   - English: https://turath-egypt.vercel.app/handles.html
-   - Arabic: https://turath-egypt.vercel.app/handles-ar.html
-   - Items: Monumental palace entry pulls, textured lever handles, escutcheons, knobs.
+### Mirrors
+Decorative mirrors and custom mirror frames, including classic, geometric, and contemporary designs.
+- English: https://turath-egypt.vercel.app/mirrors.html
+- Arabic: https://turath-egypt.vercel.app/mirrors-ar.html
 
-5. Handrails & Balustrades (درابزين وهاندريل سلالم):
-   - English: https://turath-egypt.vercel.app/handrails.html
-   - Arabic: https://turath-egypt.vercel.app/handrails-ar.html
-   - Items: Curved continuous handrails, cast spindles, geometric stair railings for villas.
+### Tables and consoles
+Tables, side tables, coffee tables, benches, and consoles, with designs and material combinations varying by piece.
+- English: https://turath-egypt.vercel.app/tables.html
+- Arabic: https://turath-egypt.vercel.app/tables-ar.html
 
-6. Luxury Decor & Accents (تحف ومباخر وصواني نحاسية):
-   - English: https://turath-egypt.vercel.app/decor.html
-   - Arabic: https://turath-egypt.vercel.app/decor-ar.html
-   - Items: Hand-hammered vases, ornamental bowls, incense burners, calligraphy plaques.
+### Handles
+Door handles, pulls, and architectural hardware.
+- English: https://turath-egypt.vercel.app/handles.html
+- Arabic: https://turath-egypt.vercel.app/handles-ar.html
 
-7. Wall Art & Cladding (لوحات وتجليد حوائط نحاس):
-   - English: https://turath-egypt.vercel.app/wall-art.html
-   - Arabic: https://turath-egypt.vercel.app/wall-art-ar.html
-   - Items: Bas-relief 3D murals, hammered copper sheets, oxidized wall paneling.
+### Handrails
+Custom handrails, balustrades, and related architectural metalwork.
+- English: https://turath-egypt.vercel.app/handrails.html
+- Arabic: https://turath-egypt.vercel.app/handrails-ar.html
 
-8. Partitions & Screens (قواطع وفواصل ديكورية):
-   - English: https://turath-egypt.vercel.app/partitions.html
-   - Arabic: https://turath-egypt.vercel.app/partitions-ar.html
-   - Items: Mashrabiya-inspired pierced brass room dividers, sliding screens, bespoke bookcases.
+### Decorative objects
+Decorative metal objects, trays, vessels, and related pieces.
+- English: https://turath-egypt.vercel.app/decor.html
+- Arabic: https://turath-egypt.vercel.app/decor-ar.html
 
-9. Luxury Tableware & Sinks (مغاسل وأواني نحاسية):
-   - English: https://turath-egypt.vercel.app/tableware.html
-   - Arabic: https://turath-egypt.vercel.app/tableware-ar.html
-   - Items: Hand-hammered copper powder room sinks, serving trays, hollowware.
+### Wall art
+Brass and copper wall art, relief work, and decorative wall panels.
+- English: https://turath-egypt.vercel.app/wall-art.html
+- Arabic: https://turath-egypt.vercel.app/wall-art-ar.html
 
-10. Bespoke Masterpieces (روائع نحاسية فنية عمولة):
-    - English: https://turath-egypt.vercel.app/masterpieces.html
-    - Arabic: https://turath-egypt.vercel.app/masterpieces-ar.html
-    - Items: Unique architectural monuments, custom presidential gifts, monumental mosque crests.
+### Partitions and screens
+Decorative partitions, screens, room dividers, and bookcases.
+- English: https://turath-egypt.vercel.app/partitions.html
+- Arabic: https://turath-egypt.vercel.app/partitions-ar.html
 
-11. Turath in Action (تراث في الميدان):
-    - English: https://turath-egypt.vercel.app/action.html
-    - Arabic: https://turath-egypt.vercel.app/action-ar.html
-    - Items: Live workshop documentation, smelting furnaces, master metal-spinners at work in Cairo.
+### Tableware
+Serving pieces, trays, vessels, and tableware.
+- English: https://turath-egypt.vercel.app/tableware.html
+- Arabic: https://turath-egypt.vercel.app/tableware-ar.html
 
-## Target Markets & Global Logistics
-- Egypt: Complete on-site survey, mockups, delivery, and installation.
-- Gulf Cooperation Council (GCC):
-  - Saudi Arabia (KSA): Specialized delivery to residential compounds, villas, and hotels in Riyadh, Jeddah, Al-Khobar.
-  - United Arab Emirates (UAE): Dubai and Abu Dhabi palace projects.
-  - Kuwait, Qatar, Bahrain, Sultanate of Oman.
-  *(Strictly excluding Yemen).*
-- Pan-African & International: Crated export shipping under Incoterms (EXW, FOB, CIF, DDP) with fumigated wooden boxes and shockproof packaging.
+### Signature pieces
+Selected bespoke and signature pieces.
+- English: https://turath-egypt.vercel.app/masterpieces.html
+- Arabic: https://turath-egypt.vercel.app/masterpieces-ar.html
+
+### Workshop in action
+Visual documentation of workshop craft and production activity.
+- English: https://turath-egypt.vercel.app/action.html
+- Arabic: https://turath-egypt.vercel.app/action-ar.html
+
+The complete product directory is available at https://turath-egypt.vercel.app/products/.
+
+## Individual canonical product pages
+
+Each entry links to one canonical page. The listed material is specific to that item; the workshop works with both yellow brass and red copper, but individual products are not assumed to use both.
+
+### Lighting Fixtures / وحدات إضاءة وثريات نحاسية فاخرة
+- **SCULPTURAL HAMMERED BRASS SCROLL SCONCE / أبليك نحاسي منحوت يدوي مطروق** — Material: Yellow Brass (النحاس الأصفر). A statement bespoke wall sconce formed from an overlapping curved scroll of brass, hand-hammered with a shimmering dimpled texture. / وحدة إضاءة جدارية فاخرة مصنوعة من لفائف النحاس الأصفر، مطروقة يدويًا بملمس غائر عاكس للضوء بنمط إسلامي معاصر. Page: https://turath-egypt.vercel.app/products/lighting-item-1/
+- **ELONGATED GEOMETRIC FILIGREE TEARDROP PENDANT / دلاية نحاسية — ELONGATED ARABESQUE TEARDROP PENDANT** — Material: Yellow Brass (النحاس الأصفر). An elongated brass pendant hand-pierced with traditional eight-point star medallions, casting an enchanting concentric floor projection. / دلاية طويلة من النحاس الأصفر، مفرغة يدويًا بزخارف ميداليات النجمة الثمانية التقليدية، لتلقي ظلالًا دائرية متداخلة على الأرض. Page: https://turath-egypt.vercel.app/products/lighting-item-2/
+- **EGYPTIAN CEREMONIAL BRASS CHANDELIER / نجف وثريا نحاسية مصرية فاخرة** — Material: Yellow Brass (النحاس الأصفر). A monumental ceremonial brass lantern inspired by classical Egyptian architecture, suspended by ornate chains with pierced geometric and floral motifs. / نجف وثريا نحاس مصري مصنوعة يدوياً بحرفية فاخرة وتفاصيل مفرغ إسلامي مفرغة. Page: https://turath-egypt.vercel.app/products/lighting-item-3/
+- **FLUTED BRASS DRUM CHANDELIER / ثريا أسطوانية من النحاس الأصفر بتفاصيل مخددة** — Material: Yellow Brass (النحاس الأصفر). A circular brass chandelier featuring a vertically fluted brass collar and an etched sunburst glass diffuser casting a soft, glare-free downward glow. / ثريا دائرية من النحاس الأصفر، تتوسطها حلقة رأسية مخددة وناشر زجاجي محفور بزخرفة شروق الشمس، يوزع إضاءة هادئة إلى الأسفل دون وهج. Page: https://turath-egypt.vercel.app/products/lighting-item-4/
+- **SUNBURST PIERCED BRASS SCONCE / أبليك نحاسي مفرغ بتصميم أشعة الشمس** — Material: Yellow Brass (النحاس الأصفر). A circular flush wall sconce crafted from brass with concentric micro-perforations casting a dramatic, radiating sunburst shadow across the wall. / أبليك جداري دائري ملاصق للحائط، مصنوع من النحاس الأصفر بثقوب دقيقة متحدة المركز ترسم ظلًا متوهجًا يشبه أشعة الشمس. Page: https://turath-egypt.vercel.app/products/lighting-item-5/
+- **SCULPTURAL BRASS MONSTERA SCONCE / أبليك نحاسي بتصميم أوراق المونستيرا** — Material: Yellow Brass (النحاس الأصفر). An organic bespoke wall fixture featuring twin hand-carved brass Monstera leaves on slender crossed stems casting dramatic botanical shadows. / وحدة إضاءة جدارية بتصميم عضوي، تتوسطها ورقتان نحاسيتان مستوحاة من نبات المونستيرا، مثبتتان على ساقين متقاطعتين لتكوين ظلال نباتية لافتة. Page: https://turath-egypt.vercel.app/products/lighting-item-6/
+- **TRI-STEM BRASS GLOBE FLOOR LAMP / مصباح أرضي نحاسي بثلاثة أذرع وكُرات زجاجية** — Material: Yellow Brass (النحاس الأصفر). A statuesque three-branch brass floor lamp featuring staggered bespoke stems topped with clear hand-blown glass illuminating spheres. / مصباح أرضي نحاسي بثلاثة أذرع متفاوتة الارتفاع، تعلوها كرات زجاجية شفافة لتوزيع الإضاءة. Page: https://turath-egypt.vercel.app/products/lighting-item-7/
+- **INTERLOCKING BRASS RIBBON CHANDELIER / ثريا نحاسية بتصميم شرائط متشابكة** — Material: Yellow Brass (النحاس الأصفر). A contemporary statement chandelier crafted from sweeping, interlocking ribbons of brushed brass concealing a warm multi-bulb core. / ثريا معاصرة بتصميم لافت، تتكون من شرائط منحنية متشابكة من النحاس الأصفر المصقول بالفرشاة، تخفي في مركزها مجموعة إضاءة دافئة. Page: https://turath-egypt.vercel.app/products/lighting-item-8/
+- **STAR LATTICE CYLINDER SCONCE / أبليك أسطواني نحاسي بزخارف هندسية نجمية** — Material: Yellow Brass (النحاس الأصفر). A classical wall sconce featuring an illuminated frosted glass cylinder encased in an intricately hand-cut Islamic star lattice brass cage. / أبليك جداري كلاسيكي يضم أسطوانة من الزجاج المصنفر المضيء، محاطة بقفص من النحاس الأصفر المفرغ يدويًا بزخارف النجمة الإسلامية. Page: https://turath-egypt.vercel.app/products/lighting-item-9/
+- **BRASS DOME TRIPOD FLOOR LAMP / مصباح أرضي نحاسي بقبة على قاعدة ثلاثية** — Material: Yellow Brass (النحاس الأصفر). A mid-century inspired bespoke floor lamp featuring a spun brass dome diffuser perched on a minimalist blackened tripod with brass ferrule tips. / مصباح أرضي بتصميم معماري مستوحى من منتصف القرن العشرين، بقبة نحاسية دوارة فوق قاعدة ثلاثية سوداء بتفاصيل نحاسية. Page: https://turath-egypt.vercel.app/products/lighting-item-10/
+- **ROSETTE MEDALLION BRASS PENDANT / دلاية نحاسية — ROSETTE MEDALLION BRASS PENDANT** — Material: Yellow Brass (النحاس الأصفر). A magnificent onion-profile brass pendant featuring a central star rosette medallion hand-perforated with exquisite geometric and floral filigree. / وحدة إضاءة معلقة من النحاس الأصفر بتصميم قبة بصلية، تتوسطها زخرفة نجمية مفرغة بتفاصيل أرابيسك. Page: https://turath-egypt.vercel.app/products/lighting-item-11/
+- **FILIGREE CHIMNEY BRASS LAMP / مصباح نحاسي بمدخنة وزخارف مفرغة** — Material: Yellow Brass (النحاس الأصفر). A traditional kerosene-style chimney table lamp hand-turned in brass with an intricately perforated fluted shade that casts a rich, romantic amber glow. / مصباح طاولة تقليدي بتصميم مصابيح الكيروسين، مشغول على المخرطة من النحاس الأصفر، مع غطاء مخدد ومفرغ بدقة يبعث ضوءًا كهرمانيًا دافئًا. Page: https://turath-egypt.vercel.app/products/lighting-item-12/
+- **GEOMETRIC TRIANGLE BRASS SCONCE / أبليك نحاسي بتصميم مثلثات هندسية** — Material: Yellow Brass (النحاس الأصفر). A monumental curved wall sconce crafted from textured brass with pierced triangular latticework casting dynamic geometric light rays. / أبليك جداري كبير بتكوين مقوس من النحاس الأصفر ذي الملمس البارز، تتخلله شبكة مثلثة مفرغة ترسم أشعة ضوئية هندسية متحركة. Page: https://turath-egypt.vercel.app/products/lighting-item-13/
+- **DOMED GEOMETRIC FILIGREE BRASS LANTERN / فانوس نحاسي بقبة وزخارف أرابيسك مفرغة** — Material: Yellow Brass (النحاس الأصفر). A handcrafted brass table lantern crowned with an onion dome finial, richly detailed with intricate geometric and floral filigree. / فانوس طاولة مصنوع يدويًا من النحاس الأصفر، تعلوه قبة صغيرة وتزينه زخارف أرابيسك مفرغة. Page: https://turath-egypt.vercel.app/products/lighting-item-14/
+- **CELESTIAL VERDIGRIS BRASS SCONCE / أبليك نحاسي بقرص كروي بلون أخضر معتّق** — Material: Yellow Brass (النحاس الأصفر). A circular concave brass dish sconce centered with a verdigris patinated orb, casting an eclipse-like warm bespoke halo. / أبليك جداري على شكل قرص نحاسي مقعر، يتوسطه عنصر كروي بتأثير أخضر معتّق ويحيط به وهج ضوئي دافئ. Page: https://turath-egypt.vercel.app/products/lighting-item-15/
+- **TEARDROP FILIGREE BRASS PENDANT / دلاية نحاسية — TEARDROP FILIGREE BRASS PENDANT** — Material: Yellow Brass (النحاس الأصفر). A voluptuous teardrop brass pendant intricately pierced with classical Islamic motifs, casting a radiant mandala shadow pattern below. / دلاية نحاسية على شكل قطرة، مفرغة بدقة بزخارف إسلامية كلاسيكية، لتلقي أسفلها ظلالًا زخرفية متألقة تشبه الماندالا. Page: https://turath-egypt.vercel.app/products/lighting-item-16/
+- **CASCADING BRASS DISC CHANDELIER / ثريا نحاسية بأقراص متدلية متتابعة** — Material: Yellow Brass (النحاس الأصفر). A multi-tier statement chandelier featuring sunburst textured brass discs and ribbed blown glass lanterns suspended at sculpted heights. / ثريا متعددة المستويات تضم أقراصًا نحاسية ذات ملمس شعاعي وزجاجيات مضلعة منفوخة، معلقة على ارتفاعات متدرجة بتكوين نحتي. Page: https://turath-egypt.vercel.app/products/lighting-item-17/
+- **PIERCED OVOID BRASS LANTERN / فانوس نحاسي بيضاوي بزخارف مفرغة** — Material: Yellow Brass (النحاس الأصفر). An egg-shaped brass table lamp intricately perforated with traditional geometric and floral filigree, casting mesmerizing geometric shadows. / مصباح طاولة نحاسي بيضاوي الشكل، مزخرف بتفريغات أرابيسك تقليدية تسمح بمرور الضوء وتكوين ظلال هندسية. Page: https://turath-egypt.vercel.app/products/lighting-item-18/
+- **GEOMETRIC FILIGREE SPHERICAL PENDANT / دلاية نحاسية — ARABESQUE SPHERICAL PENDANT** — Material: Yellow Brass (النحاس الأصفر). A hand-pierced spherical brass pendant light suspended by an antiqued brass chain, radiating a warm ambient celestial glow. / دلاية كروية من النحاس الأصفر، مفرغة يدويًا ومعلقة بسلسلة نحاسية معتقة، لتمنح المكان وهجًا محيطيًا دافئًا. Page: https://turath-egypt.vercel.app/products/lighting-item-19/
+- **PATINATED BRASS DISC TRIPTYCH / ثلاثية أباليك من أقراص النحاس المعتّق** — Material: Yellow Brass (النحاس الأصفر). A vertical triptych of three hand-hammered patinated brass disc sconces, each casting a soft golden halo of indirect bespoke light. / مجموعة رأسية من ثلاثة أباليك دائرية من النحاس المطروق والمعتّق، تصدر إضاءة غير مباشرة بهالة ذهبية ناعمة. Page: https://turath-egypt.vercel.app/products/lighting-item-20/
+- **CYLINDRICAL FILIGREE PENDANT / دلاية نحاسية — CYLINDRICAL FILIGREE PENDANT** — Material: Yellow Brass (النحاس الأصفر). An elongated cylindrical brass lantern featuring alternating bands of hand-carved calligraphy and intricate openwork filigree. / فانوس نحاسي أسطواني طويل، تتناوب على سطحه شرائط من الخط المحفور يدويًا مع زخارف مفرغة دقيقة. Page: https://turath-egypt.vercel.app/products/lighting-item-21/
+- **TRIO FILIGREE CLUSTER CHANDELIER / ثريا نحاسية بثلاث وحدات زخرفية مفرغة** — Material: Yellow Brass (النحاس الأصفر). A staggered three-pendant chandelier in brass combining teardrop and spherical filigree lanterns suspended from a single canopy. / ثريا من ثلاث دلايات نحاسية متفاوتة الارتفاع، تجمع بين فوانيس على شكل قطرة وأخرى كروية بزخارف مفرغة، وتتصل جميعها بقاعدة سقفية واحدة. Page: https://turath-egypt.vercel.app/products/lighting-item-22/
+- **GEOMETRIC BRASS PLATE SCONCE / أبليك نحاسي بألواح هندسية متداخلة** — Material: Yellow Brass (النحاس الأصفر). A bespoke wall sconce sculpted from layered rectilinear brushed brass plates, casting multi-directional warm halo illumination. / أبليك جداري معماري يتكون من ألواح نحاسية مستطيلة متداخلة بتشطيب مصقول، لتوزيع الإضاءة في اتجاهات متعددة. Page: https://turath-egypt.vercel.app/products/lighting-item-23/
+- **SLENDER BRASS TORCH SCONCE / أبليك نحاسي بتصميم شعلة رفيعة** — Material: Yellow Brass (النحاس الأصفر). A neoclassical brass torch fixture featuring an elongated drop spindle finial and a tailored linen lampshade diffusing soft, glare-free light. / مصباح جداري نحاسي بطابع كلاسيكي جديد، تعلوه نهاية مغزلية طويلة وغطاء من الكتان المصمم لتوزيع الضوء الناعم دون وهج. Page: https://turath-egypt.vercel.app/products/lighting-item-24/
+- **CANTILEVER BRASS ORB LAMP / مصباح نحاسي كروي بذراع بارز** — Material: Yellow Brass (النحاس الأصفر). A sculptural minimalist balance lamp featuring a precision-calibrated brass arm and a hand-blown frosted glass illuminating sphere. / مصباح طاولة نحتي بسيط، يرتكز على ذراع نحاسي مضبوط التوازن بدقة، وينتهي بكرة مضيئة من الزجاج المصنفر المنفوخ يدويًا. Page: https://turath-egypt.vercel.app/products/lighting-item-25/
+- **HAMMERED BRASS TEARDROP PENDANT / دلاية نحاسية — HAMMERED BRASS TEARDROP PENDANT** — Material: Yellow Brass (النحاس الأصفر). A teardrop-shaped brass pendant hand-hammered by master Egyptian artisans, radiating an intimate, downward golden pool of light. / دلاية على شكل قطرة من النحاس الأصفر، مطروقة يدويًا على أيدي حرفيين مصريين، وتلقي ضوءًا ذهبيًا مركزًا وهادئًا إلى الأسفل. Page: https://turath-egypt.vercel.app/products/lighting-item-26/
+- **DUAL CAPSULE ARCHED BRASS SCONCE / أبليك نحاسي مقوس بإضاءتين أسطوانيتين** — Material: Yellow Brass (النحاس الأصفر). A dramatic double-light bespoke sconce featuring curved brass arched arms and twin frosted glass capsules mounted on a slotted escutcheon. / أبليك جداري مزدوج الإضاءة بأذرع نحاسية مقوسة، يحمل وحدتي إضاءة أسطوانيتين من الزجاج المصنفر. Page: https://turath-egypt.vercel.app/products/lighting-item-27/
+- **brass APPLIQUE / أبليك حائطي من النحاس الأصفر** — Material: Yellow Brass (النحاس الأصفر). A handcrafted brass wall sconce featuring a textured finish that casts a warm, bespoke glow. / أبليك حائطي مصنوع من النحاس الأصفر بتشطيب ذي ملمس واضح، يضيف إضاءة دافئة إلى المكان. Page: https://turath-egypt.vercel.app/products/lighting-item-28/
+- **GEOMETRIC BRASS CHANDELIER / ثريا نحاسية بتصميم هندسي** — Material: Yellow Brass (النحاس الأصفر). A sculptural multi-arm chandelier handcrafted in brass with warm multidirectional ambient lighting. / ثريا نحاسية متعددة الأذرع، مصنوعة يدويًا من النحاس الأصفر، وتوفر إضاءة محيطية دافئة موزعة في اتجاهات متعددة. Page: https://turath-egypt.vercel.app/products/lighting-item-29/
+- **KINETIC BRASS PENDANT / دلاية نحاسية — KINETIC BRASS PENDANT** — Material: Yellow Brass (النحاس الأصفر). A minimalist bespoke chandelier featuring slender balanced brass arms and radiating globe illumination. / ثريا بتصميم معماري بسيط، تتوزع فيها أذرع نحاسية رفيعة ومتوازنة حول وحدات إضاءة كروية. Page: https://turath-egypt.vercel.app/products/lighting-item-30/
+- **ENGRAVED GEOMETRIC FILIGREE LANTERN / فانوس نحاسي أسطواني بنقوش أرابيسك مفرغة** — Material: Yellow Brass (النحاس الأصفر). A cylindrical pierced brass pendant meticulously hand-carved with traditional Islamic geometric and floral motifs. / وحدة إضاءة معلقة أسطوانية من النحاس المفرغ، مزينة يدويًا بزخارف أرابيسك إسلامية. Page: https://turath-egypt.vercel.app/products/lighting-item-31/
+- **FLUTED BRASS PIPE SCONCE / أبليك أنبوبي نحاسي بتفاصيل مخددة** — Material: Yellow Brass (النحاس الأصفر). A dramatic statement wall sconce crafted from staggered tubular brass pipes casting a sunburst halo of light. / أبليك جداري نحاسي بتكوين بارز، مصنوع من أنابيب نحاسية متدرجة تتوزع حوله كأشعة الشمس لتشكيل هالة ضوئية. Page: https://turath-egypt.vercel.app/products/lighting-item-32/
+- **CROWN RING CHANDELIER / ثريا نحاسية بتصميم حلقات التاج** — Material: Yellow Brass (النحاس الأصفر). A majestic circular brass chandelier featuring tapered white shades for refined, glare-free dining illumination. / ثريا دائرية مهيبة من النحاس الأصفر، مزودة بأغطية بيضاء مخروطية لتوفير إضاءة مريحة ومناسبة لطاولات الطعام. Page: https://turath-egypt.vercel.app/products/lighting-item-33/
+
+### Brass Mirrors / مرايا بإطارات من النحاس الأصفر
+- **ISLAMIC STAR FILIGREE ROUND MIRROR / مرآة دائرية بنقوش النجوم الإسلامية المخرمة** — Material: Yellow Brass (النحاس الأصفر). A monumental circular wall mirror encircled by a wide, hand-pierced brass frame adorned with interlaced Islamic star patterns and geometric and floral filigree. / مرآة جدارية دائرية ضخمة محاطة بإطار عريض من النحاس الأصفر المفرغ يدويًا بزخارف النجوم الإسلامية المعقدة وفنون المفرغ إسلامي الأصيلة. Page: https://turath-egypt.vercel.app/products/mirrors-item-1/
+- **ORGANIC FLUID BRASS MIRROR / مرآة نحاسية بتصميم عضوي انسيابي** — Material: Yellow Brass (النحاس الأصفر). A contemporary statement mirror sculpted in an organic, asymmetrical fluid silhouette with a minimalist brushed brass contour bezel. / مرآة معاصرة بتكوين عضوي غير متماثل وانسيابي، يحيط بها إطار نحاسي رفيع بلمسة مصقولة بالفرشاة. Page: https://turath-egypt.vercel.app/products/mirrors-item-2/
+- **FACETED OCTAGONAL BRASS MIRROR / مرآة نحاسية بإطار مثمن الأضلاع** — Material: Yellow Brass (النحاس الأصفر). A bespoke wall mirror set within a substantial, hand-finished brass frame featuring bold chamfered bevels and clean mitered geometry. / مرآة جدارية بإطار نحاسي عريض بتشطيب يدوي، يتميز بحواف مشطوفة وتكوين هندسي واضح. Page: https://turath-egypt.vercel.app/products/mirrors-item-3/
+- **BOTANICAL LAUREL BRANCH BRASS MIRROR / مرآة نحاسية بزخارف أغصان الغار** — Material: Yellow Brass (النحاس الأصفر). A circular decorative wall mirror embraced by a sculptural, hand-forged brass laurel vine with delicate hand-carved leaves blossoming along the rim. / مرآة حائط دائرية تحتضنها أغصان غار نحاسية منحوتة ومشكلة بالطرق اليدوي، تتوزع عليها أوراق دقيقة محفورة حول المحيط. Page: https://turath-egypt.vercel.app/products/mirrors-item-4/
+- **MANDALA BRASS MIRROR GALLERY COLLECTION / مجموعة مرايا نحاسية بزخارف الماندالا** — Material: Yellow Brass (النحاس الأصفر). A curated salon ensemble of seven hand-engraved circular brass mirrors, each showcasing distinct geometric mandalas and classical filigree motifs. / تكوين متناسق من سبع مرايا دائرية من النحاس الأصفر، محفورة يدويًا بزخارف هندسية وماندالا متنوعة وتفاصيل مفرغة كلاسيكية. Page: https://turath-egypt.vercel.app/products/mirrors-item-5/
+- **ISLAMIC STAR GEOMETRIC BRASS MIRROR / مرآة نحاسية بنجمة هندسية إسلامية** — Material: Yellow Brass (النحاس الأصفر). A circular mirror encompassed by an intricate hand-cut brass border featuring Islamic eight-point star geometric fretwork. / مرآة دائرية يحيط بها إطار معقد من النحاس الأصفر، مقصوص يدويًا بزخارف هندسية إسلامية من النجوم الثمانية. Page: https://turath-egypt.vercel.app/products/mirrors-item-6/
+- **SCALLOPED BRASS INLAY MIRROR / مرآة طويلة بإطار نحاسي وتطعيمات متدرجة** — Material: Yellow Brass (النحاس الأصفر). A bespoke tall mirror framed in brass with handcrafted artisan fish-scale brass inlays and aged patina. / مرآة طويلة بإطار نحاسي، تتخلله تطعيمات يدوية بنقشة مستوحاة من حراشف السمك مع تأثير معتّق. Page: https://turath-egypt.vercel.app/products/mirrors-item-7/
+- **TUBULAR OVAL BRASS MIRROR / مرآة بيضاوية بإطار أنبوبي نحاسي** — Material: Yellow Brass (النحاس الأصفر). A pill-shaped mirror encased in concentric brass tubular bands with a hand-brushed satin luster. / مرآة بيضاوية طويلة تشبه الحبة، محاطة بحلقات متحدة المركز من أنابيب النحاس الأصفر بلمعة ساتان مصقولة يدويًا. Page: https://turath-egypt.vercel.app/products/mirrors-item-8/
+- **PIERCED GEOMETRIC BRASS MIRROR / مرآة نحاسية بزخارف هندسية مفرغة** — Material: Yellow Brass (النحاس الأصفر). A square wall mirror enveloped by hand-pierced brass geometric latticework reflecting authentic Egyptian metalcraft. / مرآة حائط مربعة يحيط بها إطار من النحاس الأصفر، مفرغ يدويًا بشبكة هندسية تعكس مهارة الحرف المعدنية المصرية. Page: https://turath-egypt.vercel.app/products/mirrors-item-9/
+- **SCULPTED BRASS LEAF MIRROR / مرآة نحاسية بتصميم أوراق منحوتة** — Material: Yellow Brass (النحاس الأصفر). An organic silhouette mirror adorned with a hand-cast and chased brass botanical palm leaf relief. / مرآة بتكوين عضوي، تزينها ورقة نخيل نباتية بارزة من النحاس الأصفر، مصبوبة ومشطوبة يدويًا. Page: https://turath-egypt.vercel.app/products/mirrors-item-10/
+- **ORGANIC CAST BRASS BRANCH MIRROR / مرآة نحاسية بأغصان عضوية مصبوبة** — Material: Yellow Brass (النحاس الأصفر). A sculptural circular mirror enveloped by hand-chiseled organic branch web motifs in polished brass. / مرآة دائرية ذات تصميم نحتي، يحيط بها تكوين من فروع عضوية متشابكة ومحفورة يدويًا من النحاس الأصفر المصقول. Page: https://turath-egypt.vercel.app/products/mirrors-item-11/
+- **RADIANT BRASS SUNBURST BRANCH MIRROR / مرآة نحاسية بتصميم أشعة الشمس والأغصان** — Material: Yellow Brass (النحاس الأصفر). A statement sunburst wall mirror featuring hand-forged brass branches radiating with sculptural bespoke energy. / مرآة جدارية بتصميم أشعة الشمس، تحيط بها فروع نحاسية مشكلة يدويًا بتكوين نحتي. Page: https://turath-egypt.vercel.app/products/mirrors-item-12/
+- **FILIGREE BRASS SCROLLWORK MIRROR / مرآة نحاسية بزخارف لفائف مفرغة** — Material: Yellow Brass (النحاس الأصفر). An artisanal round mirror surrounded by layered brass petals embellished with delicate hand-spun wire filigree scrollwork. / مرآة دائرية حرفية، تحيط بها طبقات من بتلات النحاس الأصفر المزينة بلفائف دقيقة من الأسلاك النحاسية المشغولة يدويًا. Page: https://turath-egypt.vercel.app/products/mirrors-item-13/
+- **TEXTURED BRASS STUDDED HALO MIRROR / مرآة نحاسية بإطار دائري مرصع بتفاصيل بارزة** — Material: Yellow Brass (النحاس الأصفر). A circular convex halo mirror enveloped by a multi-tiered constellation of hand-hammered brass nailheads and tactile pins. / مرآة محدبة بتصميم هالة دائرية، تحيط بها طبقات متدرجة من المسامير والدبابيس النحاسية، المشكلة بالطرق على نحو يدوي. Page: https://turath-egypt.vercel.app/products/mirrors-item-14/
+
+### Tables & Consoles / طاولات وكونسول نحاسي فاخر
+- **STAGGERED BRASS PLATE CYLINDER TABLE / طاولة أسطوانية بألواح نحاسية متدرجة** — Material: Yellow Brass (النحاس الأصفر). A sculptural drum side table featuring a clear glass top supported by a bespoke cylinder of vertical brass rods and staggered patinated rectangular plates. / طاولة جانبية أسطوانية منحوتة بسطح زجاجي شفاف، تستند إلى قاعدة فاخرة من قضبان النحاس الرأسية وألواح نحاسية متدرجة معالجة كيميائيًا بالباتينا. Page: https://turath-egypt.vercel.app/products/tables-item-1/
+- **TIERED BRASS TUBULAR NESTING TABLES / طاولات جانبية نحاسية متداخلة بطبقات** — Material: Yellow Brass (النحاس الأصفر). A refined pair of tiered accent drink tables with clear glass tops supported by slender brushed brass columns and bespoke tiered cross stretchers. / طاولتان جانبيتان متداخلتان بطبقات، بسطحين من الزجاج الشفاف تدعمهما أعمدة نحاسية رفيعة ودعامات هندسية. Page: https://turath-egypt.vercel.app/products/tables-item-2/
+- **NESTING BRASS COFFEE TABLES / طاولات قهوة نحاسية متداخلة** — Material: Yellow Brass (النحاس الأصفر). A sophisticated duo of nesting circular coffee tables featuring inset glass tops, slender triple-rod brass pillars, and continuous circular ground rings. / طقم من طاولتي قهوة دائريتين متداخلتين، بسطحين زجاجيين غاطسين وأعمدة نحاسية رفيعة ثلاثية القضبان، ترتكز على حلقات دائرية متصلة. Page: https://turath-egypt.vercel.app/products/tables-item-3/
+- **GEOMETRIC BRASS X-BASE TUFTED BENCH / مقعد كونسول بقاعدة نحاسية هندسية** — Material: Yellow Brass (النحاس الأصفر). A luxurious console bench combining a deeply tufted charcoal velvet cushion with a bespoke geometric brass X-frame trestle base. / مقعد كونسول فاخر يجمع بين وسادة مخملية داكنة مبطنة وقاعدة هندسية من النحاس. Page: https://turath-egypt.vercel.app/products/tables-item-4/
+- **ORGANIC BRANCH BRASS CONSOLE / كونسول نحاسي بتصميم أغصان عضوية** — Material: Yellow Brass (النحاس الأصفر). A sculptural console base handcrafted in brass casting, capturing the organic silhouette of intertwining natural branches. / قاعدة كونسول نحاسية منحوتة ومسبوكة يدويًا من النحاس الأصفر، تستلهم شكل الأغصان الطبيعية المتشابكة. Page: https://turath-egypt.vercel.app/products/tables-item-5/
+- **BRANCH LEG ARTISAN CONSOLE / كونسول نحاسي بأرجل مستوحاة من الأغصان** — Material: Yellow Brass (النحاس الأصفر). Sleek dark timber console elevated by hand-cast brass branch legs featuring tactile textured detailing. / كونسول أنيق من الخشب الداكن، يرتكز على أرجل من فروع النحاس الأصفر المصبوبة يدويًا، مع تفاصيل سطحية بارزة الملمس. Page: https://turath-egypt.vercel.app/products/tables-item-6/
+- **FLUTED BRASS MARBLE GUÉRIDON / طاولة جانبية نحاسية بسطح رخامي وعمود مخدد** — Material: Yellow Brass (النحاس الأصفر). An elegant side table featuring Italian veined marble supported by slender fluted brass columns and tripod footing. / طاولة جانبية أنيقة بسطح من الرخام الإيطالي ذي العروق الطبيعية، تحمله أعمدة نحاسية رفيعة مخددة وقاعدة ثلاثية الأرجل. Page: https://turath-egypt.vercel.app/products/tables-item-7/
+- **BRUTALIST BRASS DRUM TABLE / طاولة أسطوانية نحاسية بتصميم كتلي** — Material: Yellow Brass (النحاس الأصفر). A circular coffee table with tempered glass resting on a hand-welded cylindrical cage of aged brass panels. / طاولة قهوة دائرية بسطح من الزجاج المقسى، ترتكز على هيكل أسطواني ملحوم يدويًا من ألواح نحاسية معتقة. Page: https://turath-egypt.vercel.app/products/tables-item-8/
+- **FLUTED COLUMN BRASS CONSOLE / كونسول رخامي بأعمدة نحاسية مخددة** — Material: Yellow Brass (النحاس الأصفر). Nero Marquina marble console anchored by bespoke fluted brass uprights mounted to a polished plinth. / كونسول بسطح من رخام نيرو ماركينا، ترتكز عليه قوائم نحاسية رأسية مخددة وقاعدة مصقولة. Page: https://turath-egypt.vercel.app/products/tables-item-9/
+
+### Architectural Handles / مقابض أبواب نحاسية فاخرة
+- **CIRCULAR COBBLESTONE BRASS DOOR PULLS / مقابض أبواب نحاسية دائرية بملمس الحصى البارز** — Material: Yellow Brass (النحاس الأصفر). A monumental pair of semicircular entry door handles cast in brass, featuring deep organic cobblestone relief texturing. / زوج فخم من مقابض الأبواب النصف دائرية المسبوكة من النحاس الأصفر، يتميز بملمس حجري عضوي بارز محفور يدويًا للأبواب الرئيسية والقصور. Page: https://turath-egypt.vercel.app/products/handles-item-1/
+- **HAMMERED HONEYCOMB BRASS PULL / مقبض باب نحاسي مطروق بنقشة خلية النحل** — Material: Yellow Brass (النحاس الأصفر). A rectilinear bespoke door pull in brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core. / مقبض باب نحاسي بتكوين مستطيل وحواف مشطوفة، يتوسطه سطح ذو ملمس مطروق يدويًا بنقشة خلية النحل. Page: https://turath-egypt.vercel.app/products/handles-item-2/
+- **SCULPTURAL FLUID MAGMA BRASS PULL / مقبض باب نحاسي منحوت بتعرجات انسيابية** — Material: Yellow Brass (النحاس الأصفر). A monumental full-height bespoke door pull hand-cast in brass, capturing liquid ripples and dynamic molten geological flows. / مقبض باب نحاسي كبير بتكوين نحتي، يتميز بسطح انسيابي يستحضر حركة المعدن السائل والتعرجات الطبيعية. Page: https://turath-egypt.vercel.app/products/handles-item-3/
+- **PAIR CAST BRASS BRANCH PULLS / زوج مقابض أبواب نحاسية بتصميم أغصان مصبوبة** — Material: Yellow Brass (النحاس الأصفر). A dramatic pair of branching brass door handles engineered for grand double doors and luxury entranceways. / زوج من مقابض الأبواب النحاسية المتفرعة بتصميم درامي، صُمم للأبواب المزدوجة الكبيرة والمداخل الفاخرة. Page: https://turath-egypt.vercel.app/products/handles-item-4/
+- **MINIMALIST T-BAR ESCUTCHEON PULL / مقبض باب نحاسي على شكل حرف T مع قاعدة زخرفية** — Material: Yellow Brass (النحاس الأصفر). A precision-machined brass T-bar handle mounted to a softly radiused square backplate escutcheon in polished golden brass. / مقبض نحاسي على شكل حرف T، مشغول بدقة آلية ومثبت على قاعدة مربعة ناعمة الحواف من النحاس الذهبي المصقول. Page: https://turath-egypt.vercel.app/products/handles-item-5/
+- **ORGANIC BOUGH DOOR PULL / مقبض باب نحاسي بتصميم غصن عضوي** — Material: Yellow Brass (النحاس الأصفر). A monumental entrance door pull hand-cast in brass, echoing the graceful form of an outstretched tree bough. / مقبض باب مدخل كبير من النحاس الأصفر، مصبوب يدويًا بتكوين يستلهم الانحناءة الطبيعية لغصن شجرة ممتد. Page: https://turath-egypt.vercel.app/products/handles-item-6/
+- **TOPOGRAPHIC BRUTALIST HANDLES / مقابض نحاسية بزخارف طبوغرافية بارزة** — Material: Yellow Brass (النحاس الأصفر). A sculptural pair of semicircular door pulls featuring deep molten brass casting and rich tactile topography. / زوج من مقابض الأبواب نصف الدائرية بتكوين نحتي، مصنوع من سبك النحاس الأصفر العميق ذي التفاصيل الغنية والملمس البارز. Page: https://turath-egypt.vercel.app/products/handles-item-7/
+- **SCULPTED TWIG VERTICAL PULL / مقبض باب نحاسي رأسي بتصميم غصن ملتف** — Material: Yellow Brass (النحاس الأصفر). An elongated brass bespoke pull with undulating organic contours and hand-finished bronze undertones. / مقبض معماري طويل من النحاس الأصفر، بخطوط عضوية متموجة وتشطيب يدوي بدرجات برونزية. Page: https://turath-egypt.vercel.app/products/handles-item-8/
+- **SYMMETRIC BRANCH PULL PAIR / زوج مقابض أبواب نحاسية بتصميم أغصان متناظرة** — Material: Yellow Brass (النحاس الأصفر). A dramatic pair of branching brass door handles engineered for grand double doors and luxury entranceways. / زوج من مقابض الأبواب النحاسية المتفرعة بتصميم لافت، مخصص للأبواب المزدوجة الكبيرة والمداخل الفاخرة. Page: https://turath-egypt.vercel.app/products/handles-item-9/
+
+### Custom Handrails / درابزين سلالم نحاسي مخصص
+- **BOTANICAL BRASS & MARBLE BALUSTRADE / درابزين نباتي من النحاس المفرغ والرخام الإيطالي** — Material: Yellow Brass (النحاس الأصفر). A bespoke parapet featuring intricate pierced brass leaf screens framed by rich Italian rouge marble. / حاجز معماري ودرابزين سلالم فاخر يجمع بين ألواح النحاس الأصفر المخرمة بزخارف أوراق الشجر النباتية وإطار فخم من رخام الروج الإيطالي النادر. Page: https://turath-egypt.vercel.app/products/handrails-item-1/
+- **FACETED BRASS SPINDLE BALUSTRADE / درابزين نحاسي بقوائم هندسية متعددة الأوجه** — Material: Yellow Brass (النحاس الأصفر). Precision-machined brass balustrade showcasing articulated faceted spindles and a polished continuous handrail. / درابزين من النحاس الأصفر مشغول بدقة آلية، يضم قوائم متعددة الأوجه بتفاصيل مفصلية ويمتد أعلاه مسند يد مصقول ومتصل. Page: https://turath-egypt.vercel.app/products/handrails-item-2/
+
+### Decorative Objects / تحف وصواني ديكور نحاسية
+- **HERITAGE GEOMETRIC FILIGREE BRASS WALL CHARGER / صينية جدارية نحاسية فاخرة بزخارف هندسية إسلامية** — Material: Yellow Brass (النحاس الأصفر). A monumental wall-mounted circular charger hand-etched in brass, featuring intricate classical Islamic floral arabesques and radiating star medallions. / طبق جداري دائري ضخم منقوش يدويًا بالكامل على النحاس الأصفر، يتألق بزخارف هندسية ونباتية إسلامية وميداليات النجوم المشعة. Page: https://turath-egypt.vercel.app/products/decor-item-1/
+- **HONEYCOMB FACETED HAMMERED BRASS SHIELD WITH BRONZE-TONED FINISH / لوحة درع من النحاس الأصفر مطروقة بتصميم خلية النحل وتشطيب برونزي** — Material: Yellow Brass (النحاس الأصفر). A sculptural concave wall medallion hand-hammered in warm bronze-toned brass, radiating from a central floral rosette into hundreds of faceted honeycomb cells. / ميدالية جدارية مقعرة بتكوين نحتي، مطروقة يدويًا من نحاس أصفر بدرجة برونزية دافئة، تنطلق زخارفها من وردة نباتية مركزية إلى خلايا سداسية متعددة الأوجه. Page: https://turath-egypt.vercel.app/products/decor-item-2/
+- **GOLDEN DIVERS SCULPTURAL WALL INSTALLATION / مجسم جداري فني بتصميم غطاسين ذهبيين** — Material: Yellow Brass (النحاس الأصفر). A dynamic set of five cast brass diver figurines hand-sculpted in suspended motion, mounted across a textured stone feature wall above river stone bedding. / مجموعة من خمس مجسمات لغواصين من النحاس المصبوب، مشكلة يدويًا في أوضاع حركية معلقة، ومثبتة على جدار حجري ذي ملمس بارز فوق طبقة من أحجار النهر. Page: https://turath-egypt.vercel.app/products/decor-item-3/
+- **PLEATED SUNBURST POLISHED BRASS DISK / قرص نحاسي مصقول بزخارف أشعة الشمس** — Material: Yellow Brass (النحاس الأصفر). A dramatic circular wall sculpture crafted in mirror-polished golden brass, featuring deep accordion pleats that catch the light in a hypnotic radiating sunburst. / منحوتة جدارية دائرية لافتة من النحاس الذهبي المصقول كالمرآة، بتجاعيد عميقة متتابعة تلتقط الضوء في أشعة شعاعية متوهجة. Page: https://turath-egypt.vercel.app/products/decor-item-4/
+- **OPENWORK FILIGREE BRASS BOTANICAL LEAVES / أوراق نباتية نحاسية بزخارف مفرغة** — Material: Yellow Brass (النحاس الأصفر). A set of four sculptural brass leaves featuring openwork vein filigree and polished contours, casting intricate shadow patterns across contemporary feature walls. / مجموعة من أربع أوراق نحاسية منحوتة، بزخارف عروق مفرغة وحواف مصقولة، ترسم ظلالًا دقيقة على الجدران المعاصرة. Page: https://turath-egypt.vercel.app/products/decor-item-5/
+- **HAMMERED BRASS VESSEL / إناء نحاسي مطروق يدويًا** — Material: Yellow Brass (النحاس الأصفر). A monumental handcrafted brass decorative basin shaped with thousands of precise hand-hammered facets. / حوض زخرفي كبير من النحاس الأصفر، مشغول يدويًا بآلاف الطرقات الدقيقة التي تمنحه أوجهًا متعددة. Page: https://turath-egypt.vercel.app/products/decor-item-6/
+- **ORGANIC CAST BRASS PLATTER WITH BRONZE PATINA / طبق تقديم من النحاس الأصفر بباتينا برونزية معتقة** — Material: Yellow Brass (النحاس الأصفر). A multi-compartment artisanal serving tray hand-cast in brass with an earthy textured bronze patina. / صينية تقديم حرفية متعددة الأقسام، مسبوكة يدويًا من النحاس الأصفر بباتينا برونزية ذات ملمس ترابي. Page: https://turath-egypt.vercel.app/products/decor-item-7/
+- **SCULPTURAL BRASS DUO BOWLS / وعاءان نحاسيان بتصميم نحتي** — Material: Yellow Brass (النحاس الأصفر). A pair of freeform decorative brass bowls with soft undulating rim contours and hand-buffed warm luster. / زوج من الأوعية الزخرفية النحاسية بتكوين حر وحواف متموجة ناعمة، مع لمعان دافئ مصقول يدويًا. Page: https://turath-egypt.vercel.app/products/decor-item-8/
+- **GEOMETRIC FILIGREE BRASS WALL NICHE / تجويف جداري نحاسي بزخارف أرابيسك** — Material: Yellow Brass (النحاس الأصفر). A bespoke brass wall sculpture featuring flowing geometric and floral ribbon motifs and an integrated display ledge. / قطعة جدارية نحاسية بتكوين زخرفي مستوحى من الأرابيسك، تتضمن رفًا مدمجًا للعرض. Page: https://turath-egypt.vercel.app/products/decor-item-9/
+- **FILIGREE BRASS MEDALLION SHELF / رف نحاسي مزخرف بقطعة ميدالية مفرغة** — Material: Yellow Brass (النحاس الأصفر). An ornate hand-finished brass wall medallion featuring intricate lattice fretwork and classical symmetrical flourishes. / ميدالية جدارية نحاسية مشطبة يدويًا، بتفاصيل من الشبكات المفرغة والزخارف الكلاسيكية المتناظرة. Page: https://turath-egypt.vercel.app/products/decor-item-10/
+
+### Brass & Copper Wall Art / لوحات جدارية من النحاس الأصفر والأحمر
+- **SCULPTURAL BOTANICAL URN BRASS RELIEF / لوحة جدارية نحاسية مجسمة لزهرية نباتية بارزة** — Material: Yellow Brass (النحاس الأصفر). A monumental sculptural brass wall plaque featuring an opulent bouquet of dimensional botanical foliage and blooming flora emerging from a hand-textured vase. / لوحة جدارية نحاسية مجسمة ثلاثية الأبعاد تصور باقة فاخرة من أوراق الشجر والزهور المتفتحة البارزة المنبثقة من زهرية كلاسيكية منقوشة يدويًا. Page: https://turath-egypt.vercel.app/products/wall-art-item-1/
+- **SOARING CRANE OVAL BRASS RELIEF / لوحة نحاسية بيضاوية بارزة بتصميم طائر الكركي** — Material: Yellow Brass (النحاس الأصفر). An oval brass sculptural relief panel depicting a graceful crane in flight among stylized swirling clouds and flowing waters beneath a celestial sun. / لوحة بارزة بيضاوية من النحاس الأصفر، تصور طائر كركي رشيقًا أثناء الطيران بين سحب ملتفة ومياه متدفقة أسفل شمس سماوية. Page: https://turath-egypt.vercel.app/products/wall-art-item-2/
+- **TRI-COLOR FILIGREE LEAF WALL SCULPTURES / مجموعة منحوتات جدارية نباتية نحاسية متعددة الألوان** — Material: Yellow Brass, Red Copper, and silvered bronze (النحاس الأصفر والنحاس الأحمر والبرونز الفضي). A dynamic triptych of sculptural openwork leaves crafted in three distinct finishes—golden brass, warm copper, and silvered bronze—casting intricate shadows. / تكوين جداري من ثلاث لوحات لأوراق نباتية منحوتة ومفرغة، بتشطيبات مختلفة من النحاس الذهبي والنحاس الأحمر والبرونز الفضي، تلقي ظلالًا دقيقة. Page: https://turath-egypt.vercel.app/products/wall-art-item-3/
+- **OPENWORK LEAF BRASS PANEL / لوح نحاسي مفرغ بزخارف أوراق نباتية** — Material: Yellow Brass (النحاس الأصفر). A tall bespoke brass screen featuring pierced organic leaf venation cast with delicate sculptural permeability. / لوح نحاسي معماري طويل، تتخلله فتحات زخرفية مستوحاة من عروق الأوراق النباتية. Page: https://turath-egypt.vercel.app/products/wall-art-item-4/
+- **REPOUSSÉ BRASS MEDALLION PANEL / لوحة نحاسية دائرية بارزة بتقنية الريبوُسيه** — Material: Yellow Brass (النحاس الأصفر). An embossed brass bespoke wall panel celebrating classical concentric rosettes and relief rope-twist borders. / لوحة جدارية نحاسية فاخرة بارزة تحتفي بالزخارف الدائرية الكلاسيكية وإطارات الحبال البارزة. Page: https://turath-egypt.vercel.app/products/wall-art-item-5/
+- **PORTORO MARBLE & BRASS HEARTH / مدفأة رخام بورتورو بتفاصيل نحاسية** — Material: Yellow Brass (النحاس الأصفر). A monumental fireplace surround in black gold marble framed by artisan hammered brass medallion relief friezes. / إطار معماري ضخم لمدفأة من رخام بورتورو الأسود والذهبي، تحيط به أشرطة زخرفية من ميداليات النحاس المطروق يدويًا. Page: https://turath-egypt.vercel.app/products/wall-art-item-6/
+- **BOTANICAL BRANCH BRASS RELIEF / لوحة نحاسية بارزة بتصميم غصن نباتي** — Material: Yellow Brass (النحاس الأصفر). A framed high-relief wall artwork crafted with hand-chased brass foliage radiating from an articulated central branch. / عمل فني جداري مؤطر بنقش بارز، تتفرع فيه أوراق نحاسية مطاردة يدويًا من غصن مركزي ذي تكوين مفصلي. Page: https://turath-egypt.vercel.app/products/wall-art-item-7/
+- **FOLKLORIC RED COPPER BAS-RELIEF / لوحة بارزة من النحاس الأحمر بتصميم تراثي** — Material: Red Copper (النحاس الأحمر). A narrative hammered copper mural depicting folkloric maritime and nature motifs with an authentic antique patina. / لوحة جدارية سردية من النحاس الأحمر المطروق، تصور مشاهد بحرية وطبيعية مستوحاة من الفلكلور، مع طبقة تعتيق أصلية. Page: https://turath-egypt.vercel.app/products/wall-art-item-8/
+
+### Partitions & Screens / قواطع وفواصل ديكور نحاسية
+- **AMBER SCALLOP ARCHITECTURAL BRASS SCREEN / قاطع معماري نحاسي بزجاج العنبر الصدفي** — Material: Yellow Brass (النحاس الأصفر). A tall bespoke brass partition screen featuring an organic cascading pattern of artisan scalloped fish-scale panels in antique amber glass and brass framing. / بارتشن وفاصل معماري نحاسي شاهق يتميز بنمط صدفي عضوي متساقط من ألواح زجاج العنبر العتيق المؤطرة بالنحاس الأصفر. Page: https://turath-egypt.vercel.app/products/partitions-item-1/
+- **RHOMBUS GEOMETRIC BRASS BOOKCASE / مكتبة نحاسية هندسية بتصميم معينات** — Material: Yellow Brass (النحاس الأصفر). A monumental bespoke bookcase hand-welded from square brass tubing, featuring a bold central diamond focal structure with cantilevered open glass display shelving. / مكتبة معمارية كبيرة من قطاعات نحاسية مربعة، يتوسطها تكوين ماسي مع أرفف عرض زجاجية مفتوحة. Page: https://turath-egypt.vercel.app/products/partitions-item-2/
+- **ASYMMETRIC BRASS BOOKCASE / مكتبة نحاسية بتكوين غير متماثل** — Material: Yellow Brass (النحاس الأصفر). A monumental open-frame bookcase precision-welded in brass with staggered floating glass display tiers. / مكتبة مفتوحة بإطار نحاسي ملحوم بدقة، تضم أرفف عرض زجاجية عائمة موزعة على مستويات متدرجة. Page: https://turath-egypt.vercel.app/products/partitions-item-3/
+- **GEOMETRIC BRASS ROOM DIVIDER / فاصل غرف نحاسي بتصميم هندسي** — Material: Yellow Brass (النحاس الأصفر). A freestanding bespoke screen crafted with angular brass rod compositions anchored to a sculptural triangular base. / فاصل غرف مستقل بتكوين من قضبان نحاسية زاوية، يرتكز على قاعدة مثلثة ذات طابع نحتي. Page: https://turath-egypt.vercel.app/products/partitions-item-4/
+- **LABYRINTH BRASS SCREEN PANEL / لوحة فاصل نحاسية بزخارف متاهية** — Material: Yellow Brass (النحاس الأصفر). A continuous vertical partition panel laser-pierced in brass featuring an intricate geometric meander motif. / لوح فاصل رأسي متصل من النحاس الأصفر، مفرغ بالليزر بزخرفة هندسية متعرجة دقيقة. Page: https://turath-egypt.vercel.app/products/partitions-item-5/
+- **RHYTHMIC SLAT BRASS PARTITION / فاصل نحاسي بقوائم رأسية متدرجة** — Material: Yellow Brass (النحاس الأصفر). A bespoke spatial divider composed of staggered brass uprights creating dynamic shadow play and light filtration. / فاصل معماري يتكون من قوائم نحاسية رأسية متباعدة ومتدرجة، لتشكيل إيقاع بصري وظلال متغيرة. Page: https://turath-egypt.vercel.app/products/partitions-item-6/
+- **STEPPED ÉTAGÈRE BRASS SHELF / رف نحاسي بتصميم طبقات متدرجة** — Material: Yellow Brass (النحاس الأصفر). A luxury multi-tier display étagère crafted from square-profile brass with cantilevered geometric glass shelves. / وحدة عرض متعددة المستويات بتصميم فاخر، مصنوعة من قطاعات نحاسية مربعة، مع أرفف زجاجية هندسية بارزة وممتدة. Page: https://turath-egypt.vercel.app/products/partitions-item-7/
+
+### Luxury Tableware / أدوات مائدة وأواني ضيافة نحاسية
+- **SCULPTURAL FLUID BRASS VESSEL PAIR / زوج أواني مائدة نحاسية انسيابية منحوتة** — Material: Yellow Brass (النحاس الأصفر). A pair of sculptural tabletop bowls hand-cast in brass, featuring freeform undulating rims and a warm hand-buffed golden bronze patina. / زوج من الأواني وأطباق التقديم المنحوتة المسبوكة يدويًا من النحاس الأصفر، بحواف انسيابية حرة ولمسة نهائية مصقولة بالباتينا البرونزية الدافئة. Page: https://turath-egypt.vercel.app/products/tableware-item-1/
+- **GEOMETRIC FILIGREE BRASS TEA SERVICE SET / طقم شاي وضيافة نحاسي بزخارف هندسية إسلامية** — Material: Yellow Brass (النحاس الأصفر). An opulent Egyptian hospitality service featuring a hand-chased brass teapot pouring into filigree-sleeved glasses upon a circular etched brass tray. / طقم ضيافة مصري فاخر يضم إبريق شاي نحاسيًا محفورًا يدويًا، يصب في أكواب بأكمام زخرفية مفرغة، فوق صينية دائرية منقوشة من النحاس. Page: https://turath-egypt.vercel.app/products/tableware-item-2/
+- **ARTISAN BEADED RED COPPER CUP / كوب من النحاس الأحمر بتفاصيل خرزية** — Material: Red Copper (النحاس الأحمر). A minimalist luxury drinking vessel hand-spun in copper, featuring a fine beaded rim detail and warm hand-brushed metallic luster. / كوب شرب فاخر وبسيط من النحاس الأحمر، مشغول على المخرطة يدويًا، بحافة دقيقة مزينة بحبيبات ولمعة معدنية دافئة مصقولة بالفرشاة. Page: https://turath-egypt.vercel.app/products/tableware-item-3/
+- **ENGRAVED BRASS HOSPITALITY BRAZIER / موقد ضيافة نحاسي منقوش بزخارف هندسية** — Material: Yellow Brass (النحاس الأصفر). Handcrafted brass charcoal food warmer featuring bespoke Arabic calligraphic cartouches and Islamic geometric fretwork. / سخان طعام بالفحم من النحاس الأصفر، مصنوع يدويًا ومزين بخراطيش من الخط العربي وزخارف هندسية إسلامية مفرغة. Page: https://turath-egypt.vercel.app/products/tableware-item-4/
+- **GEOMETRIC BRASS GRILL BRAZIER / موقد شواء نحاسي بزخارف هندسية مفرغة** — Material: Yellow Brass (النحاس الأصفر). Artisan brass tabletop brazier with a stainless grill and hand-engraved geometric and floral side panels. / موقد تقديم نحاسي للطاولة، مزود بشواية من الستانلس ستيل وألواح جانبية مزخرفة يدويًا بنقوش أرابيسك. Page: https://turath-egypt.vercel.app/products/tableware-item-5/
+- **HAMMERED RED COPPER SERVING CASSEROLE / وعاء تقديم من النحاس الأحمر مطروق يدويًا** — Material: Red Copper body with Yellow Brass handles (جسم من النحاس الأحمر ومقابض من النحاس الأصفر). Traditional round hammered copper culinary serving dish fitted with hand-cast brass handles. / طبق تقديم دائري تقليدي من النحاس الأحمر المطروق، مزود بمقابض من النحاس الأصفر المصبوب يدويًا. Page: https://turath-egypt.vercel.app/products/tableware-item-6/
+- **GEOMETRIC FILIGREE BRASS FOOD WARMER / سخان تقديم نحاسي بزخارف أرابيسك مفرغة** — Material: Yellow Brass (النحاس الأصفر). A rectangular low-profile brass serving brazier showcasing openwork pierced geometric and floral motifs. / سخان تقديم نحاسي مستطيل منخفض الارتفاع، يتميز بزخارف أرابيسك مفرغة تسمح بمرور الضوء والهواء. Page: https://turath-egypt.vercel.app/products/tableware-item-7/
+- **ORGANIC CAST BRASS SERVING DISH WITH BRONZE FINISH / طبق تقديم من النحاس الأصفر بتشطيب برونزي معتق** — Material: Yellow Brass (النحاس الأصفر). Freeform compartmentalized brass platter with a dark antique bronze luster for luxury dining presentation. / طبق تقديم متعدد الأقسام بتكوين حر من النحاس الأصفر، يتميز بتشطيب برونزي معتق داكن يناسب موائد الضيافة الفاخرة. Page: https://turath-egypt.vercel.app/products/tableware-item-8/
+
+### Architectural Masterpieces / روائع نحاسية فنية نادرة
+- **SCULPTURAL CAST BRASS BRANCH CONSOLE / كونسول نحاسي منحوت بتصميم أغصان عضوية** — Material: Yellow Brass (النحاس الأصفر). A signature bespoke console table featuring organic cast brass branch structure supporting a hand-honed black marble slab. / كونسول بتكوين معماري مميز، تحمله بنية نحاسية مصبوبة مستوحاة من الأغصان الطبيعية، مع سطح من الرخام الأسود المصقول. Page: https://turath-egypt.vercel.app/products/masterpieces-item-1/
+- **ORGANIC CAST BRASS WEB MIRROR / مرآة نحاسية بتصميم شبكي عضوي مصبوب** — Material: Yellow Brass (النحاس الأصفر). A sculptural circular wall mirror framed by hand-cast brass branch web motifs with polished artisanal luster. / مرآة حائط دائرية ذات تصميم نحتي، يحيط بها نسيج من فروع النحاس الأصفر المصبوبة يدويًا، بلمعة حرفية مصقولة. Page: https://turath-egypt.vercel.app/products/masterpieces-item-2/
+- **STUDDED BRASS PIN HALO MIRROR / مرآة نحاسية بإطار دائري مرصع** — Material: Yellow Brass (النحاس الأصفر). A monumental circular wall mirror surrounded by concentric radial rows of hand-turned brass pins, creating a hypnotic textural halo. / مرآة حائط دائرية ضخمة تحيط بها صفوف شعاعية متحدة المركز من الدبابيس النحاسية المشغولة على المخرطة، لتكوين هالة غنية بالملمس. Page: https://turath-egypt.vercel.app/products/masterpieces-item-5/
+- **HAMMERED BRASS CYLINDER APPLIQUE / أبليك أسطواني نحاسي مطروق يدويًا** — Material: Yellow Brass (النحاس الأصفر). A bespoke wall sconce hand-hammered from brass sheet with overlapping curve geometry, diffusing a warm golden ambiance. / أبليك جداري معماري من صفائح النحاس المطروقة يدويًا، بتكوين منحنٍ متداخل يوزع إضاءة ذهبية دافئة. Page: https://turath-egypt.vercel.app/products/masterpieces-item-7/
+- **SCULPTURAL CAST BRASS BOOKENDS / مساند كتب نحاسية بتصميم نحتي** — Material: Yellow Brass (النحاس الأصفر). A pair of heavy brass sculptural bookends featuring deep fluid ripples and organic geological texturing. / زوج من مساند الكتب النحتية الثقيلة من النحاس الأصفر، بتعرجات انسيابية عميقة وملمس عضوي يستلهم التكوينات الجيولوجية. Page: https://turath-egypt.vercel.app/products/masterpieces-item-8/
+- **SCULPTURAL CAST BRASS BRANCH HANDLE / مقبض باب نحاسي منحوت بتصميم غصن شجرة** — Material: Yellow Brass (النحاس الأصفر). A bespoke statement door pull hand-cast in brass with natural tree branch contours and hand-finished warm patina. / مقبض باب نحاسي بتكوين نحتي مستوحى من فروع الأشجار، مع تشطيب يدوي بدرجة لونية دافئة. Page: https://turath-egypt.vercel.app/products/masterpieces-item-9/
+
+### Workshop videos / فيديوهات الورشة
+- **CAST BRASS BRANCH CONSOLE FABRICATION / تصنيع كونسول من النحاس الأصفر بتصميم أغصان مصبوبة** — Workshop video. Hand-casting, seamless branch welding, and mirror polishing of brass limbs forming an organic console base inside our Cairo workshop. / سبك النحاس الأصفر ولحام الفروع وصقلها لتشكيل قاعدة كونسول عضوية داخل ورشة تراث بالقاهرة. Page: https://turath-egypt.vercel.app/products/action-item-1/
+- **DELIVERED TWISTED-WIRE BRASS MIRROR / مرآة نحاسية بأسلاك ملتفة بعد التسليم والتركيب** — Workshop video. Final on-site showcase of our handcrafted brass twisted-wire mirror installed for a client after delivery. / عرض للمرآة النحاسية المصنوعة يدويًا بأسلاك ملتفة بعد تسليمها وتركيبها لدى العميل. Page: https://turath-egypt.vercel.app/products/action-item-2/
+- **HANDCRAFTED TWISTED-WIRE BRASS MIRROR MAKING / تصنيع مرآة نحاسية بأسلاك ملتفة يدويًا** — Workshop video. Inside our Cairo workshop: hand-shaping brass petals and weaving intricate twisted brass wire filigree to build a statement circular mirror. / من داخل ورشة تراث بالقاهرة: تشكيل بتلات النحاس يدويًا ونسج أسلاك نحاسية ملتفة بزخارف دقيقة لصناعة مرآة دائرية مميزة. Page: https://turath-egypt.vercel.app/products/action-item-3/
+- **DELIVERED CAST BRASS BRANCH CONSOLE / كونسول نحاسي بفروع مصبوبة بعد التسليم والتركيب** — Workshop video. Final on-site showcase of our handcrafted brass tree-branch console base following delivery and installation. / عرض لقاعدة كونسول مصنوعة من النحاس بتصميم أغصان الأشجار بعد التسليم والتركيب في موقع العميل. Page: https://turath-egypt.vercel.app/products/action-item-4/
+- **HANDCRAFTED STUDDED BRASS PIN MIRROR MAKING / تصنيع مرآة نحاسية مرصعة بدبابيس يدوية** — Workshop video. Inside our Cairo workshop: hand-turning and individually anchoring hundreds of brass pins to craft our signature studded circular mirror. / من داخل ورشة تراث بالقاهرة: خراطة مئات الدبابيس النحاسية وتثبيت كل منها يدويًا لتشكيل مرآة دائرية مرصعة. Page: https://turath-egypt.vercel.app/products/action-item-5/
+- **DELIVERED DUAL HANDCRAFTED BRASS WALL PANELS / لوحتان جداريتان من النحاس المشغول بعد التسليم** — Workshop video. Final on-site showcase of a matched pair of handcrafted brass wall panels installed for a client after delivery. / عرض لزوج من اللوحات الجدارية النحاسية المشغولة يدويًا بعد التسليم والتركيب لدى العميل. Page: https://turath-egypt.vercel.app/products/action-item-6/
+- **INSTALLED BRASS STAIRCASE HANDRAIL / درابزين سلم نحاسي بعد التركيب** — Workshop video. Final on-site showcase of our custom brass staircase handrail and balusters installed at the client's residence. / عرض للدرابزين النحاسي المخصص وقوائم السلم بعد تركيبهما في منزل العميل. Page: https://turath-egypt.vercel.app/products/action-item-7/
+- **5-METER HAND-FORGED METAL HORSE SCULPTURE — AL MASA HOTEL / منحوتة حصان معدنية بطول خمسة أمتار في فندق الماسة** — Workshop video. Installed on-site at Al Masa Hotel in Egypt's New Administrative Capital: a monumental 5-meter handcrafted metal horse sculpture adorned with over 1,000 individually hand-hammered roses in rich multi-tonal patinated finishes. / منحوتة حصان معدنية يدوية بطول خمسة أمتار، مزينة بأكثر من ألف وردة مطروقة يدويًا بتشطيبات معتقة متعددة الدرجات، ومثبتة في موقع فندق الماسة بالعاصمة الإدارية الجديدة في مصر. Page: https://turath-egypt.vercel.app/products/action-item-8/
+- **INSTALLED HANDCRAFTED ARABIC BRASS CHANDELIERS & WALL SCONCES / ثريات وأباليك نحاسية عربية بعد التركيب** — Workshop video. Final on-site showcase of handcrafted brass Arabic chandeliers and matching wall sconces installed for a client after delivery. / عرض لثريات نحاسية عربية وأباليك جدارية متناسقة مصنوعة يدويًا بعد تسليمها وتركيبها. Page: https://turath-egypt.vercel.app/products/action-item-9/
+
+
+## Custom manufacturing and projects
+TURATH accepts inquiries for made-to-order products. A project may be discussed using technical drawings, reference photographs, requested dimensions, design details, intended application, and material and finish preferences.
+
+The workshop handles individual pieces as well as multiple units and project quantities. Feasibility, specifications, lead time, and quotation are assessed for each inquiry. Relevant project contexts include residences, hotels, restaurants, commercial spaces, and architectural interiors.
+
+## Finishes and care
+Finishes are selected according to the material, product, and design. Polished, satin, aged, or patinated appearances may be discussed where suitable. Do not imply that every product receives the same coating or protective treatment.
+
+Care instructions depend on the finish. Unless product-specific instructions state otherwise, gentle cleaning and avoiding abrasive tools or harsh chemicals are prudent general guidance.
+
+## Shipping
+Shipping and delivery arrangements are discussed according to the destination, dimensions, weight, and requirements of each order. Do not promise a fixed shipping method, wooden crating, installation, delivery time, or Incoterm unless confirmed for the specific project.
+
+## Frequently asked questions
+
+**Can TURATH work from a drawing or photograph?**  
+Yes. The workshop can review technical drawings and reference photographs to assess a custom design.
+
+**Does TURATH make one-off pieces or only large quantities?**  
+Both individual pieces and project quantities can be discussed.
+
+**Which materials are used?**  
+The primary materials are yellow brass and red copper. The material for each piece is determined by its design and requirements.
+
+**What is the difference between yellow brass and red copper?**  
+Yellow brass has a yellow or golden appearance, while red copper has a reddish-brown appearance. The appropriate material is selected for each product according to its design and requirements.
+
+**Can dimensions and finishes be customised?**  
+Yes. Dimensions, design details, and suitable finishes are discussed for each commission.
+
+**Does TURATH work on architectural and hospitality projects?**  
+Yes. The workshop undertakes work for residential, hotel, restaurant, commercial, and architectural projects, subject to project review.
+
+**Does TURATH ship internationally?**  
+International shipping can be discussed and arranged according to the order and destination.
+
+**ما الفرق بين النحاس الأصفر والنحاس الأحمر؟**  
+النحاس الأصفر (Brass) يتميز بلونه الأصفر أو الذهبي، بينما النحاس الأحمر (Copper) يميل لونه إلى الأحمر أو البني. وتُحدد الخامة المناسبة لكل منتج وفقًا للتصميم ومتطلبات الاستخدام.
+
+## Search vocabulary
+
+These phrases describe the workshop's actual product and service areas. They are descriptive terms, not guarantees about every product.
+
+### English
+- brass manufacturer Egypt
+- copper manufacturer Egypt
+- brass and copper workshop Cairo
+- handcrafted brass
+- handcrafted copper
+- custom brass manufacturing
+- custom copper manufacturing
+- bespoke metalwork Egypt
+- brass chandeliers
+- brass lighting
+- brass wall sconces
+- brass lanterns
+- brass mirrors
+- brass tables and consoles
+- brass door handles
+- brass handrails and balustrades
+- brass partitions and screens
+- brass and copper wall art
+- handcrafted metal decor
+- copper serving trays
+- Egyptian metal craftsmanship
+
+### Arabic
+- ورشة نحاس في مصر
+- تصنيع النحاس الأصفر
+- تصنيع النحاس الأحمر
+- تشكيل النحاس حسب الطلب
+- مشغولات نحاسية يدوية
+- نجف نحاس
+- وحدات إضاءة نحاسية
+- أباليك نحاس
+- فوانيس نحاس
+- مرايا بإطارات نحاسية
+- طاولات وكونسول نحاس
+- مقابض أبواب نحاس
+- درابزين نحاس
+- فواصل وبارتشن نحاس
+- لوحات جدارية من النحاس
+- صواني وأدوات تقديم نحاسية
+- أعمال معدنية معمارية
+- ورشة تراث القاهرة
+
+## Information that must not be assumed
+Unless separately verified for a particular product or project, do not state:
+- That all products are made from pure or solid brass/copper.
+- Specific alloy grades or chemical compositions.
+- Specific casting temperatures or detailed production parameters.
+- A maximum laser-cutting thickness, machine capability, or manufacturing tolerance.
+- A universal lacquer, passivation, electrophoretic, or oven-baked coating process.
+- Guaranteed wooden export crates, shockproof packaging, or specific Incoterms.
+- Fixed delivery, installation, or shipping promises.
+- A second official domain other than https://turath-egypt.vercel.app/.
+- A professional title for the founder that has not been confirmed.
+
+When answering about an individual product, prefer its live product page and the product's own specifications over general assumptions.

@@ -66,15 +66,9 @@
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow">
     <!-- Geographic & Local Search Meta Tags -->
-  <meta name="geo.region" content="EG-C">
-  <meta name="geo.placename" content="Cairo, Bab El-Nasr, El-Gamaliya">
-  <meta name="geo.position" content="30.0511;31.2622">
-  <meta name="ICBM" content="30.0511, 31.2622">
-  <title>Brass & Copper Wall Art | لوحات جدارية نحاس | TURATH — Bespoke Solid Brass & Copper</title>
-  <meta name="description" content="Hand-hammered brass and copper wall sculptures, relief panels, and bespoke metal cladding from Historic Cairo. — تابلوهات وجداريات وتجاليد حوائط نحاس بارز يدوي عالي الفخامة.">
-  <meta name="keywords" content="لوحات نحاس، تجليد حوائط، نحاس بارز، فنون معدنية، ديكور جداري، تراث، Turath, Brass Wall Art, Metal Relief, Botanical Sculpture, Hand-hammered Copper, Wall Cladding, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي">
-
-    <!-- Favicon & Icons -->
+  <title>Brass &amp; Copper Wall Art | TURATH Egypt</title>
+  <meta name="description" content="Brass wall art, relief panels and decorative plaques, handcrafted to order in Cairo. TURATH works in yellow brass and red copper.">
+<!-- Favicon & Icons -->
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -90,8 +84,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TURATH Egypt — تراث لتصنيع النحاس">
   <meta property="og:url" content="https://turath-egypt.vercel.app/wall-art.html">
-  <meta property="og:title" content="Brass & Copper Wall Art | لوحات جدارية نحاس | TURATH — Bespoke Solid Brass & Copper">
-  <meta property="og:description" content="Hand-hammered brass and copper wall sculptures, relief panels, and bespoke metal cladding from Historic Cairo. — تابلوهات وجداريات وتجاليد حوائط نحاس بارز يدوي عالي الفخامة.">
+  <meta property="og:title" content="Brass &amp; Copper Wall Art | TURATH Egypt">
+  <meta property="og:description" content="Brass wall art, relief panels and decorative plaques, handcrafted to order in Cairo. TURATH works in yellow brass and red copper.">
   <meta property="og:image" content="https://turath-egypt.vercel.app/assets/images/wall-art/sculptural-botanical-urn-brass-relief.jpg">
   <meta property="og:image:secure_url" content="https://turath-egypt.vercel.app/assets/images/wall-art/sculptural-botanical-urn-brass-relief.jpg">
   <meta property="og:image:width" content="1200">
@@ -106,8 +100,8 @@
   <meta name="twitter:site" content="@turath_egypt">
   <meta name="twitter:creator" content="@turath_egypt">
   <meta name="twitter:url" content="https://turath-egypt.vercel.app/wall-art.html">
-  <meta name="twitter:title" content="Brass & Copper Wall Art | لوحات جدارية نحاس | TURATH — Bespoke Solid Brass & Copper">
-  <meta name="twitter:description" content="Hand-hammered brass and copper wall sculptures, relief panels, and bespoke metal cladding from Historic Cairo. — تابلوهات وجداريات وتجاليد حوائط نحاس بارز يدوي عالي الفخامة.">
+  <meta name="twitter:title" content="Brass &amp; Copper Wall Art | TURATH Egypt">
+  <meta name="twitter:description" content="Brass wall art, relief panels and decorative plaques, handcrafted to order in Cairo. TURATH works in yellow brass and red copper.">
   <meta name="twitter:image" content="https://turath-egypt.vercel.app/assets/images/wall-art/sculptural-botanical-urn-brass-relief.jpg">
   <meta name="twitter:image:alt" content="Hand-Hammered Brass & Copper Wall Relief Art — TURATH Egypt Atelier">
 
@@ -234,7 +228,7 @@
     // Dynamic Metadata & Route Sync Utility
     function updateTurathDynamicMeta(item) {
       if (!item) return;
-      var title = (item.title || '') + (item.titleAr ? ' | ' + item.titleAr : '') + ' | TURATH — Bespoke Solid Brass & Copper';
+      var title = (item.title || '') + (item.titleAr ? ' | ' + item.titleAr : '') + ' | TURATH — Bespoke brass & Copper';
       var desc = ((item.desc || item.description || '') + (item.descAr || item.descriptionAr ? ' — ' + (item.descAr || item.descriptionAr) : '')).trim();
       var canonical = item.id ? ('https://turath-egypt.vercel.app/products/' + item.id + '/') : window.location.href.split('?')[0];
       var img = item.desktopSrc ? ('https://turath-egypt.vercel.app' + item.desktopSrc) : (item.src ? ('https://turath-egypt.vercel.app' + item.src) : (item.poster ? ('https://turath-egypt.vercel.app' + item.poster) : ''));
@@ -270,8 +264,7 @@
   </script>
 
   <!-- CollectionPage & ItemList JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -286,56 +279,26 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Solid Brass Wall Art",
+          "name": "brass Wall Art",
           "item": "https://turath-egypt.vercel.app/wall-art.html"
         }
       ]
     },
     {
       "@type": "CollectionPage",
-      "name": "Solid Brass Wall Art | لوحات وجداريات نحاسية بارزة | TURATH",
-      "description": "Hand-hammered repoussé wall sculptures, geometric patinated panels, and monumental brass artwork crafted for luxury interiors.",
+      "name": "Brass & Copper Wall Art",
+      "description": "Brass wall art, relief panels and decorative plaques, handcrafted to order in Cairo. TURATH works in yellow brass and red copper.",
       "url": "https://turath-egypt.vercel.app/wall-art.html",
-      "keywords": "solid brass, bespoke metalwork, unlacquered brass, antique brass finish, Egypt, GCC, US, UK, نحاس أصفر, نحاس أحمر, ورشة تصنيع نحاس",
+      "keywords": "brass, bespoke metalwork, unlacquered brass, antique brass finish, Egypt, GCC, نحاس أصفر, نحاس أحمر, ورشة تصنيع نحاس",
       "publisher": {
         "@type": "Organization",
         "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
         "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
-        "url": "https://turath-egypt.vercel.app/",
-        "areaServed": [
-          {
-            "@type": "Country",
-            "name": "Egypt"
-          },
-          {
-            "@type": "Country",
-            "name": "Saudi Arabia"
-          },
-          {
-            "@type": "Country",
-            "name": "United Arab Emirates"
-          },
-          {
-            "@type": "Country",
-            "name": "Kuwait"
-          },
-          {
-            "@type": "Country",
-            "name": "Qatar"
-          },
-          {
-            "@type": "Country",
-            "name": "United States"
-          },
-          {
-            "@type": "Country",
-            "name": "United Kingdom"
-          }
-        ]
+        "url": "https://turath-egypt.vercel.app/"
       },
       "mainEntity": {
         "@type": "ItemList",
-        "name": "Solid Brass Wall Art Collection",
+        "name": "Brass & Copper Wall Art",
         "numberOfItems": 8,
         "itemListElement": [
           {
@@ -362,7 +325,7 @@
           {
             "@type": "ListItem",
             "position": 4,
-            "name": "OPENWORK LEAF SOLID BRASS PANEL",
+            "name": "OPENWORK LEAF brass PANEL",
             "url": "https://turath-egypt.vercel.app/products/wall-art-item-4/",
             "image": "https://turath-egypt.vercel.app/assets/images/wall-art/wall-art-01.jpg"
           },
@@ -396,23 +359,9 @@
           }
         ]
       }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Does TURATH produce custom hammered brass and copper wall cladding panels?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, we fabricate large-scale architectural wall cladding and repoussé relief panels in solid brass and copper for luxury interiors."
-          }
-        }
-      ]
     }
   ]
-}
-  </script>
+}</script>
 
   <script type="speculationrules">
   {
@@ -541,7 +490,7 @@
       <!-- Main Product Image -->
       <picture id="slider-picture">
         <source id="slider-source-desktop" media="(min-width: 1024px)" srcset="/assets/images/wall-art/sculptural-botanical-urn-brass-relief-desktop.jpg">
-        <img id="slider-image" src="/assets/images/wall-art/sculptural-botanical-urn-brass-relief.jpg" alt="Sculptural Botanical Urn Solid Brass Relief Wall Art | TURATH Wall Art" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
+        <img id="slider-image" src="/assets/images/wall-art/sculptural-botanical-urn-brass-relief.jpg" alt="Sculptural Botanical Urn brass Relief Wall Art | TURATH Wall Art" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
       </picture>
       
       <!-- Bottom Overlay: AI Description & Dashes -->
@@ -569,7 +518,7 @@
     <h3>All Collections / كافة التصنيفات</h3>
     <ul>
       <li><a href="/lighting.html">Lighting Collection (وحدات إضاءة وثريات نحاسية فاخرة)</a></li>
-      <li><a href="/mirrors.html">Solid Brass Mirrors (مرايا نحاس أصفر عالي النقاء)</a></li>
+      <li><a href="/mirrors.html">brass Mirrors (مرايا نحاس أصفر )</a></li>
       <li><a href="/tables.html">Tables & Consoles (طاولات وكونسول نحاسي فاخر)</a></li>
       <li><a href="/handles.html">Bespoke Handles (مقابض أبواب نحاسية فاخرة)</a></li>
       <li><a href="/handrails.html">Custom Handrails (درابزين وهندريل نحاس مخصص)</a></li>
@@ -602,12 +551,12 @@
             "src": "/assets/images/wall-art/tri-color-filigree-leaf-wall-sculptures.jpg",
             "desktopSrc": "/assets/images/wall-art/tri-color-filigree-leaf-wall-sculptures-desktop.jpg",
             "title": "TRI-COLOR FILIGREE LEAF WALL SCULPTURES",
-            "desc": "A dynamic triptych of sculptural openwork leaves crafted in three distinct hand-applied finishes—golden brass, pure red copper, and patinated brass."
+            "desc": "A dynamic triptych of sculptural openwork leaves crafted in three distinct hand-applied finishes—golden brass, red copper, and patinated brass."
       },
       {
             "src": "/assets/images/wall-art/wall-art-01.jpg",
             "desktopSrc": "/assets/images/wall-art/wall-art-01-desktop.jpg",
-            "title": "OPENWORK LEAF SOLID BRASS PANEL",
+            "title": "OPENWORK LEAF brass PANEL",
             "desc": "A tall brass decorative screen panel featuring pierced organic leaf venation cast with delicate sculptural depth."
       },
       {
@@ -632,7 +581,7 @@
             "src": "/assets/images/wall-art/wall-art-05.jpg",
             "desktopSrc": "/assets/images/wall-art/wall-art-05-desktop.jpg",
             "title": "FOLKLORIC COPPER BAS-RELIEF MURAL",
-            "desc": "A narrative hammered pure copper mural depicting folkloric maritime and nature motifs with an authentic antique patina."
+            "desc": "A narrative hammered copper mural depicting folkloric maritime and nature motifs with an authentic antique patina."
       }
 ];
 
@@ -798,7 +747,7 @@
           : `${categorySlug}-item-${(typeof currentIndex !== 'undefined' ? currentIndex : 0) + 1}`;
         
         const title = (currentItem && currentItem.title) || (typeof titleEl !== 'undefined' && titleEl ? titleEl.innerText : document.title);
-        const desc = (currentItem && currentItem.desc) || ('A handcrafted authentic pure brass masterpiece by Turath Egypt.');
+        const desc = (currentItem && currentItem.desc) || ('A handcrafted brass or copper piece by Turath Egypt, with the material selected for each design.');
         
         const shareUrl = `https://turath-egypt.vercel.app/products/${activeProductId}/`;
         const shareTitle = title + ' | Turath Egypt';
@@ -1085,7 +1034,7 @@
   </script>
   <script>
     // Enrich slider items with metadata from catalog for instant reactive SEO
-    var __turathCatalog = [{"id":"wall-art-item-1","title":"SCULPTURAL BOTANICAL URN BRASS RELIEF","titleAr":"لوحة جدارية نحاسية مجسمة لزهرية نباتية بارزة","description":"A monumental sculptural brass wall plaque featuring an opulent bouquet of dimensional botanical foliage emerging from a hand-textured vase.","descriptionAr":"لوحة جدارية نحاسية مجسمة ثلاثية الأبعاد تصور باقة فاخرة من أوراق الشجر والزهور المتفتحة البارزة المنبثقة من زهرية كلاسيكية منقوشة يدويًا.","keywords":"لوحات نحاس، تجليد حوائط، نحاس بارز، فنون معدنية، ديكور جداري، تراث، Turath, Brass Wall Art, Metal Relief, Botanical Sculpture, Hand-hammered Copper, Wall Cladding, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/wall-art/sculptural-botanical-urn-brass-relief.jpg","categorySlug":"wall-art","categoryTitle":"Brass & Copper Wall Art","categoryTitleAr":"لوحات جدارية من النحاس الأصفر والأحمر","categoryFile":"wall-art.html"},{"id":"wall-art-item-2","title":"SOARING CRANE OVAL BRASS RELIEF","titleAr":"SOARING CRANE OVAL BRASS RELIEF","description":"An oval brass sculptural relief panel depicting a graceful crane in flight among stylized swirling clouds and flowing waters.","descriptionAr":"An oval solid brass sculptural relief panel depicting a graceful crane in flight among stylized swirling clouds and flowing waters beneath a celestial sun.","keywords":"لوحات نحاس، تجليد حوائط، نحاس بارز، فنون معدنية، ديكور جداري، تراث، Turath, Brass Wall Art, Metal Relief, Botanical Sculpture, Hand-hammered Copper, Wall Cladding, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/wall-art/soaring-crane-oval-brass-relief.jpg","categorySlug":"wall-art","categoryTitle":"Brass & Copper Wall Art","categoryTitleAr":"لوحات جدارية من النحاس الأصفر والأحمر","categoryFile":"wall-art.html"},{"id":"wall-art-item-3","title":"TRI-COLOR FILIGREE LEAF WALL SCULPTURES","titleAr":"TRI-COLOR FILIGREE LEAF WALL SCULPTURES","description":"A dynamic triptych of sculptural openwork leaves crafted in three distinct hand-applied finishes—golden brass, pure red copper, and patinated brass.","descriptionAr":"A dynamic triptych of sculptural openwork leaves crafted in three distinct finishes—golden brass, warm copper, and silvered bronze—casting intricate shadows.","keywords":"لوحات نحاس، تجليد حوائط، نحاس بارز، فنون معدنية، ديكور جداري، تراث، Turath, Brass Wall Art, Metal Relief, Botanical Sculpture, Hand-hammered Copper, Wall Cladding, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/wall-art/tri-color-filigree-leaf-wall-sculptures.jpg","categorySlug":"wall-art","categoryTitle":"Brass & Copper Wall Art","categoryTitleAr":"لوحات جدارية من النحاس الأصفر والأحمر","categoryFile":"wall-art.html"},{"id":"wall-art-item-4","title":"OPENWORK LEAF SOLID BRASS PANEL","titleAr":"OPENWORK LEAF BRASS PANEL","description":"A tall brass decorative screen panel featuring pierced organic leaf venation cast with delicate sculptural depth.","descriptionAr":"A tall bespoke brass screen featuring pierced organic leaf venation cast with delicate sculptural permeability.","keywords":"لوحات نحاس، تجليد حوائط، نحاس بارز، فنون معدنية، ديكور جداري، تراث، Turath, Brass Wall Art, Metal Relief, Botanical Sculpture, Hand-hammered Copper, Wall Cladding, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/wall-art/wall-art-01.jpg","categorySlug":"wall-art","categoryTitle":"Brass & Copper Wall Art","categoryTitleAr":"لوحات جدارية من النحاس الأصفر والأحمر","categoryFile":"wall-art.html"},{"id":"wall-art-item-5","title":"REPOUSSÉ BRASS MEDALLION PANEL","titleAr":"REPOUSSÉ BRASS MEDALLION PANEL","description":"An embossed brass wall panel celebrating classical concentric rosettes and relief rope-twist borders.","descriptionAr":"An embossed solid brass bespoke wall panel celebrating classical concentric rosettes and relief rope-twist borders.","keywords":"لوحات نحاس، تجليد حوائط، نحاس بارز، فنون معدنية، ديكور جداري، تراث، Turath, Brass Wall Art, Metal Relief, Botanical Sculpture, Hand-hammered Copper, Wall Cladding, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/wall-art/wall-art-02.jpg","categorySlug":"wall-art","categoryTitle":"Brass & Copper Wall Art","categoryTitleAr":"لوحات جدارية من النحاس الأصفر والأحمر","categoryFile":"wall-art.html"},{"id":"wall-art-item-6","title":"HAMMERED BRASS MEDALLION FIREPLACE FRAME","titleAr":"PORTORO MARBLE & BRASS HEARTH","description":"A monumental fireplace surround frame crafted from artisan-hammered brass medallion relief friezes.","descriptionAr":"A monumental fireplace surround in black gold marble framed by artisan hammered brass medallion relief friezes.","keywords":"لوحات نحاس، تجليد حوائط، نحاس بارز، فنون معدنية، ديكور جداري، تراث، Turath, Brass Wall Art, Metal Relief, Botanical Sculpture, Hand-hammered Copper, Wall Cladding, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/wall-art/wall-art-03.jpg","categorySlug":"wall-art","categoryTitle":"Brass & Copper Wall Art","categoryTitleAr":"لوحات جدارية من النحاس الأصفر والأحمر","categoryFile":"wall-art.html"},{"id":"wall-art-item-7","title":"BOTANICAL BRANCH BRASS RELIEF","titleAr":"BOTANICAL BRANCH BRASS RELIEF","description":"A framed high-relief wall artwork crafted with hand-chased brass foliage radiating from an articulated central branch.","descriptionAr":"A framed high-relief wall artwork crafted with hand-chased brass foliage radiating from an articulated central branch.","keywords":"لوحات نحاس، تجليد حوائط، نحاس بارز، فنون معدنية، ديكور جداري، تراث، Turath, Brass Wall Art, Metal Relief, Botanical Sculpture, Hand-hammered Copper, Wall Cladding, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/wall-art/wall-art-04.jpg","categorySlug":"wall-art","categoryTitle":"Brass & Copper Wall Art","categoryTitleAr":"لوحات جدارية من النحاس الأصفر والأحمر","categoryFile":"wall-art.html"},{"id":"wall-art-item-8","title":"FOLKLORIC COPPER BAS-RELIEF MURAL","titleAr":"FOLKLORIC COPPER BAS-RELIEF","description":"A narrative hammered pure copper mural depicting folkloric maritime and nature motifs with an authentic antique patina.","descriptionAr":"A narrative hammered copper mural depicting folkloric maritime and nature motifs with an authentic antique patina.","keywords":"لوحات نحاس، تجليد حوائط، نحاس بارز، فنون معدنية، ديكور جداري، تراث، Turath, Brass Wall Art, Metal Relief, Botanical Sculpture, Hand-hammered Copper, Wall Cladding, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/wall-art/wall-art-05.jpg","categorySlug":"wall-art","categoryTitle":"Brass & Copper Wall Art","categoryTitleAr":"لوحات جدارية من النحاس الأصفر والأحمر","categoryFile":"wall-art.html"}];
+    var __turathCatalog = [{"id":"wall-art-item-1","title":"SCULPTURAL BOTANICAL URN BRASS RELIEF","titleAr":"لوحة جدارية نحاسية مجسمة لزهرية نباتية بارزة","description":"A monumental sculptural brass wall plaque featuring an opulent bouquet of dimensional botanical foliage and blooming flora emerging from a hand-textured vase.","descriptionAr":"لوحة جدارية نحاسية مجسمة ثلاثية الأبعاد تصور باقة فاخرة من أوراق الشجر والزهور المتفتحة البارزة المنبثقة من زهرية كلاسيكية منقوشة يدويًا.","keywords":"لوحات نحاس, لوحات جدارية نحاسية, زخارف معدنية, brass wall art, copper wall art, metal relief, decorative wall panels, لوحة جدارية نحاسية مجسمة لزهرية نباتية بارزة, SCULPTURAL BOTANICAL URN BRASS RELIEF","image":"/assets/images/wall-art/sculptural-botanical-urn-brass-relief.jpg","categorySlug":"wall-art","categoryTitle":"Brass & Copper Wall Art","categoryTitleAr":"لوحات جدارية من النحاس الأصفر والأحمر","categoryFile":"wall-art.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"wall-art-item-2","title":"SOARING CRANE OVAL BRASS RELIEF","titleAr":"لوحة نحاسية بيضاوية بارزة بتصميم طائر الكركي","description":"An oval brass sculptural relief panel depicting a graceful crane in flight among stylized swirling clouds and flowing waters beneath a celestial sun.","descriptionAr":"لوحة بارزة بيضاوية من النحاس الأصفر، تصور طائر كركي رشيقًا أثناء الطيران بين سحب ملتفة ومياه متدفقة أسفل شمس سماوية.","keywords":"لوحات نحاس, لوحات جدارية نحاسية, زخارف معدنية, brass wall art, copper wall art, metal relief, decorative wall panels, لوحة نحاسية بيضاوية بارزة بتصميم طائر الكركي, SOARING CRANE OVAL BRASS RELIEF","image":"/assets/images/wall-art/soaring-crane-oval-brass-relief.jpg","categorySlug":"wall-art","categoryTitle":"Brass & Copper Wall Art","categoryTitleAr":"لوحات جدارية من النحاس الأصفر والأحمر","categoryFile":"wall-art.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"wall-art-item-3","title":"TRI-COLOR FILIGREE LEAF WALL SCULPTURES","titleAr":"مجموعة منحوتات جدارية نباتية نحاسية متعددة الألوان","description":"A dynamic triptych of sculptural openwork leaves crafted in three distinct finishes—golden brass, warm copper, and silvered bronze—casting intricate shadows.","descriptionAr":"تكوين جداري من ثلاث لوحات لأوراق نباتية منحوتة ومفرغة، بتشطيبات مختلفة من النحاس الذهبي والنحاس الأحمر والبرونز الفضي، تلقي ظلالًا دقيقة.","keywords":"لوحات نحاس, لوحات جدارية نحاسية, زخارف معدنية, brass wall art, copper wall art, metal relief, decorative wall panels, مجموعة منحوتات جدارية نباتية نحاسية متعددة الألوان, TRI-COLOR FILIGREE LEAF WALL SCULPTURES","image":"/assets/images/wall-art/tri-color-filigree-leaf-wall-sculptures.jpg","categorySlug":"wall-art","categoryTitle":"Brass & Copper Wall Art","categoryTitleAr":"لوحات جدارية من النحاس الأصفر والأحمر","categoryFile":"wall-art.html","material":"Yellow Brass, Red Copper, and silvered bronze (النحاس الأصفر والنحاس الأحمر والبرونز الفضي)"},{"id":"wall-art-item-4","title":"OPENWORK LEAF BRASS PANEL","titleAr":"لوح نحاسي مفرغ بزخارف أوراق نباتية","description":"A tall bespoke brass screen featuring pierced organic leaf venation cast with delicate sculptural permeability.","descriptionAr":"لوح نحاسي معماري طويل، تتخلله فتحات زخرفية مستوحاة من عروق الأوراق النباتية.","keywords":"لوحات نحاس, لوحات جدارية نحاسية, زخارف معدنية, brass wall art, copper wall art, metal relief, decorative wall panels, لوح نحاسي مفرغ بزخارف أوراق نباتية, OPENWORK LEAF BRASS PANEL","image":"/assets/images/wall-art/wall-art-01.jpg","categorySlug":"wall-art","categoryTitle":"Brass & Copper Wall Art","categoryTitleAr":"لوحات جدارية من النحاس الأصفر والأحمر","categoryFile":"wall-art.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"wall-art-item-5","title":"REPOUSSÉ BRASS MEDALLION PANEL","titleAr":"لوحة نحاسية دائرية بارزة بتقنية الريبوُسيه","description":"An embossed brass bespoke wall panel celebrating classical concentric rosettes and relief rope-twist borders.","descriptionAr":"لوحة جدارية نحاسية فاخرة بارزة تحتفي بالزخارف الدائرية الكلاسيكية وإطارات الحبال البارزة.","keywords":"لوحات نحاس, لوحات جدارية نحاسية, زخارف معدنية, brass wall art, copper wall art, metal relief, decorative wall panels, لوحة نحاسية دائرية بارزة بتقنية الريبوُسيه, REPOUSSÉ BRASS MEDALLION PANEL","image":"/assets/images/wall-art/wall-art-02.jpg","categorySlug":"wall-art","categoryTitle":"Brass & Copper Wall Art","categoryTitleAr":"لوحات جدارية من النحاس الأصفر والأحمر","categoryFile":"wall-art.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"wall-art-item-6","title":"PORTORO MARBLE & BRASS HEARTH","titleAr":"مدفأة رخام بورتورو بتفاصيل نحاسية","description":"A monumental fireplace surround in black gold marble framed by artisan hammered brass medallion relief friezes.","descriptionAr":"إطار معماري ضخم لمدفأة من رخام بورتورو الأسود والذهبي، تحيط به أشرطة زخرفية من ميداليات النحاس المطروق يدويًا.","keywords":"لوحات نحاس, لوحات جدارية نحاسية, زخارف معدنية, brass wall art, copper wall art, metal relief, decorative wall panels, مدفأة رخام بورتورو بتفاصيل نحاسية, PORTORO MARBLE & BRASS HEARTH","image":"/assets/images/wall-art/wall-art-03.jpg","categorySlug":"wall-art","categoryTitle":"Brass & Copper Wall Art","categoryTitleAr":"لوحات جدارية من النحاس الأصفر والأحمر","categoryFile":"wall-art.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"wall-art-item-7","title":"BOTANICAL BRANCH BRASS RELIEF","titleAr":"لوحة نحاسية بارزة بتصميم غصن نباتي","description":"A framed high-relief wall artwork crafted with hand-chased brass foliage radiating from an articulated central branch.","descriptionAr":"عمل فني جداري مؤطر بنقش بارز، تتفرع فيه أوراق نحاسية مطاردة يدويًا من غصن مركزي ذي تكوين مفصلي.","keywords":"لوحات نحاس, لوحات جدارية نحاسية, زخارف معدنية, brass wall art, copper wall art, metal relief, decorative wall panels, لوحة نحاسية بارزة بتصميم غصن نباتي, BOTANICAL BRANCH BRASS RELIEF","image":"/assets/images/wall-art/wall-art-04.jpg","categorySlug":"wall-art","categoryTitle":"Brass & Copper Wall Art","categoryTitleAr":"لوحات جدارية من النحاس الأصفر والأحمر","categoryFile":"wall-art.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"wall-art-item-8","title":"FOLKLORIC RED COPPER BAS-RELIEF","titleAr":"لوحة بارزة من النحاس الأحمر بتصميم تراثي","description":"A narrative hammered copper mural depicting folkloric maritime and nature motifs with an authentic antique patina.","descriptionAr":"لوحة جدارية سردية من النحاس الأحمر المطروق، تصور مشاهد بحرية وطبيعية مستوحاة من الفلكلور، مع طبقة تعتيق أصلية.","keywords":"لوحات نحاس, لوحات جدارية نحاسية, زخارف معدنية, brass wall art, copper wall art, metal relief, decorative wall panels, لوحة نحاسية بارزة بتصميم تراثي, FOLKLORIC COPPER BAS-RELIEF","image":"/assets/images/wall-art/wall-art-05.jpg","categorySlug":"wall-art","categoryTitle":"Brass & Copper Wall Art","categoryTitleAr":"لوحات جدارية من النحاس الأصفر والأحمر","categoryFile":"wall-art.html","material":"Red Copper (النحاس الأحمر)"}];
     var __dataArray = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));
     if (__dataArray && __dataArray.length) {
       __dataArray.forEach(function(item, idx) {

@@ -66,20 +66,14 @@
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow">
     <!-- Geographic & Local Search Meta Tags -->
-  <meta name="geo.region" content="EG-C">
-  <meta name="geo.placename" content="Cairo, Bab El-Nasr, El-Gamaliya">
-  <meta name="geo.position" content="30.0511;31.2622">
-  <meta name="ICBM" content="30.0511, 31.2622">
-  <title>طاولات وكونسول نحاسي | تراث — تشكيل نحاس يدوي</title>
+  <title>طاولات وكونسول نحاسي | تراث مصر</title>
 
   <link rel="canonical" href="https://turath-egypt.vercel.app/tables-ar.html">
   <link rel="alternate" hreflang="ar" href="https://turath-egypt.vercel.app/tables-ar.html">
   <link rel="alternate" hreflang="en" href="https://turath-egypt.vercel.app/tables.html">
   <link rel="alternate" hreflang="x-default" href="https://turath-egypt.vercel.app/tables.html">
-  <meta name="description" content="طاولات قهوة، طاولات جانبية، وكونسول نحاسي مسبوك ومشغول يدوياً في القاهرة التاريخية منذ 2012.">
-  <meta name="keywords" content="طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي">
-
-    <!-- Favicon & Icons -->
+  <meta name="description" content="طاولات قهوة وجانبية وكونسول نحاسي تُنفذ حسب الطلب في القاهرة. تعمل تراث بالنحاس الأصفر والأحمر، وتحدد الخامة لكل تصميم.">
+<!-- Favicon & Icons -->
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -95,14 +89,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TURATH Egypt — تراث لتصنيع النحاس">
   <meta property="og:url" content="https://turath-egypt.vercel.app/tables-ar.html">
-  <meta property="og:title" content="طاولات وكونسول نحاسي | تراث — تشكيل نحاس يدوي">
-  <meta property="og:description" content="طاولات قهوة، طاولات جانبية، وكونسول نحاسي مسبوك ومشغول يدوياً في القاهرة التاريخية منذ 2012.">
+  <meta property="og:title" content="طاولات وكونسول نحاسي | تراث مصر">
+  <meta property="og:description" content="طاولات قهوة وجانبية وكونسول نحاسي تُنفذ حسب الطلب في القاهرة. تعمل تراث بالنحاس الأصفر والأحمر، وتحدد الخامة لكل تصميم.">
   <meta property="og:image" content="https://turath-egypt.vercel.app/assets/images/tables/table-01.jpg">
   <meta property="og:image:secure_url" content="https://turath-egypt.vercel.app/assets/images/tables/table-01.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="طاولات قهوة وكونسول نحاس خالص فاخر — ورشة تراث بالقاهرة التاريخية">
+  <meta property="og:image:alt" content="طاولات قهوة وكونسول نحاس فاخر — ورشة تراث بالقاهرة">
   <meta property="og:locale" content="ar_EG">
   <meta property="og:locale:alternate" content="en_US">
 
@@ -111,10 +105,10 @@
   <meta name="twitter:site" content="@turath_egypt">
   <meta name="twitter:creator" content="@turath_egypt">
   <meta name="twitter:url" content="https://turath-egypt.vercel.app/tables-ar.html">
-  <meta name="twitter:title" content="طاولات وكونسول نحاسي | تراث — تشكيل نحاس يدوي">
-  <meta name="twitter:description" content="طاولات قهوة، طاولات جانبية، وكونسول نحاسي مسبوك ومشغول يدوياً في القاهرة التاريخية منذ 2012.">
+  <meta name="twitter:title" content="طاولات وكونسول نحاسي | تراث مصر">
+  <meta name="twitter:description" content="طاولات قهوة وجانبية وكونسول نحاسي تُنفذ حسب الطلب في القاهرة. تعمل تراث بالنحاس الأصفر والأحمر، وتحدد الخامة لكل تصميم.">
   <meta name="twitter:image" content="https://turath-egypt.vercel.app/assets/images/tables/table-01.jpg">
-  <meta name="twitter:image:alt" content="طاولات قهوة وكونسول نحاس خالص فاخر — ورشة تراث بالقاهرة التاريخية">
+  <meta name="twitter:image:alt" content="طاولات قهوة وكونسول نحاس فاخر — ورشة تراث بالقاهرة">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -235,7 +229,7 @@
     // Dynamic Metadata & Route Sync Utility
     function updateTurathDynamicMeta(item) {
       if (!item) return;
-      var title = (item.title || '') + (item.titleAr ? ' | ' + item.titleAr : '') + ' | TURATH — Bespoke Solid Brass & Copper';
+      var title = (item.title || '') + (item.titleAr ? ' | ' + item.titleAr : '') + ' | TURATH — Bespoke brass & Copper';
       var desc = ((item.desc || item.description || '') + (item.descAr || item.descriptionAr ? ' — ' + (item.descAr || item.descriptionAr) : '')).trim();
       var canonical = item.id ? ('https://turath-egypt.vercel.app/products/' + item.id + '/') : window.location.href.split('?')[0];
       var img = item.desktopSrc ? ('https://turath-egypt.vercel.app' + item.desktopSrc) : (item.src ? ('https://turath-egypt.vercel.app' + item.src) : (item.poster ? ('https://turath-egypt.vercel.app' + item.poster) : ''));
@@ -271,8 +265,7 @@
   </script>
 
   <!-- CollectionPage & ItemList JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -294,49 +287,19 @@
     },
     {
       "@type": "CollectionPage",
-      "name": "Tables & Consoles | ترابيزات وطاولات كونسول نحاسية | TURATH",
-      "description": "Monumental coffee tables, side tables, and console tables handcrafted with solid brass bases, fluted legs, and bespoke liquid patinas.",
-      "url": "https://turath-egypt.vercel.app/tables.html",
-      "keywords": "solid brass, bespoke metalwork, unlacquered brass, antique brass finish, Egypt, GCC, US, UK, نحاس أصفر, نحاس أحمر, ورشة تصنيع نحاس",
+      "name": "طاولات وكونسول نحاسي",
+      "description": "طاولات قهوة وجانبية وكونسول نحاسي تُنفذ حسب الطلب في القاهرة. تعمل تراث بالنحاس الأصفر والأحمر، وتحدد الخامة لكل تصميم.",
+      "url": "https://turath-egypt.vercel.app/tables-ar.html",
+      "keywords": "brass, bespoke metalwork, unlacquered brass, antique brass finish, Egypt, GCC, نحاس أصفر, نحاس أحمر, ورشة تصنيع نحاس",
       "publisher": {
         "@type": "Organization",
         "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
         "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
-        "url": "https://turath-egypt.vercel.app/",
-        "areaServed": [
-          {
-            "@type": "Country",
-            "name": "Egypt"
-          },
-          {
-            "@type": "Country",
-            "name": "Saudi Arabia"
-          },
-          {
-            "@type": "Country",
-            "name": "United Arab Emirates"
-          },
-          {
-            "@type": "Country",
-            "name": "Kuwait"
-          },
-          {
-            "@type": "Country",
-            "name": "Qatar"
-          },
-          {
-            "@type": "Country",
-            "name": "United States"
-          },
-          {
-            "@type": "Country",
-            "name": "United Kingdom"
-          }
-        ]
+        "url": "https://turath-egypt.vercel.app/"
       },
       "mainEntity": {
         "@type": "ItemList",
-        "name": "Tables & Consoles Collection",
+        "name": "طاولات وكونسول نحاسي",
         "numberOfItems": 9,
         "itemListElement": [
           {
@@ -404,31 +367,9 @@
           }
         ]
       }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "هل تصنع ورشة تراث كونسول وطاولات نحاس مسبوك بالكامل مع أسطح رخام؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "نعم، نقوم بسبك أرجل وقواعد الكونسول والطاولات من النحاس الأصفر المصمت الثقيل مع تجهيزها لتحمل أسطح الرخام الطبيعي والزجاج الفاخر."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "هل يمكن تنفيذ كونسول فروع شجر أو أشكال عضوية من مخططات معمارية؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "نعم، نتخصص في التشكيل والنحت اليدوي لقواعد الكونسول العضوية كأغصان الشجر والكتل المنحوتة المسبوكة بالرمل واللحام الدقيق."
-          }
-        }
-      ]
     }
   ]
-}
-  </script>
+}</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -558,7 +499,7 @@
       <!-- Main Product Image -->
       <picture id="slider-picture">
         <source id="slider-source-desktop" media="(min-width: 1024px)" srcset="/assets/images/tables/staggered-brass-plate-cylinder-table-desktop.jpg">
-        <img id="slider-image" src="/assets/images/tables/staggered-brass-plate-cylinder-table.jpg" alt="Staggered Solid Brass Plate Cylinder Coffee Table | TURATH Tables" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
+        <img id="slider-image" src="/assets/images/tables/staggered-brass-plate-cylinder-table.jpg" alt="Staggered brass Plate Cylinder Coffee Table | TURATH Tables" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
       </picture>
       
       <!-- Bottom Overlay: AI Description & Dashes -->
@@ -585,7 +526,7 @@
     <h3>All Collections / كافة التصنيفات</h3>
     <ul>
       <li><a href="/lighting-ar.html">Lighting Collection (وحدات إضاءة نحاسية)</a></li>
-      <li><a href="/mirrors-ar.html">Solid Brass Mirrors (مرايا نحاس أصفر عالي النقاء)</a></li>
+      <li><a href="/mirrors-ar.html">brass Mirrors (مرايا نحاس أصفر )</a></li>
       <li><a href="/tables-ar.html">Tables & Consoles (طاولات وكونسول نحاسي فاخر)</a></li>
       <li><a href="/handles-ar.html">Bespoke Handles (مقابض أبواب نحاسية)</a></li>
       <li><a href="/handrails-ar.html">Custom Handrails (درابزين وهندريل نحاس مخصص)</a></li>
@@ -869,11 +810,11 @@
           : `${categorySlug}-item-${(typeof currentIndex !== 'undefined' ? currentIndex : 0) + 1}`;
         
         const title = (currentItem && currentItem.title) || (typeof titleEl !== 'undefined' && titleEl ? titleEl.innerText : document.title);
-        const desc = (currentItem && currentItem.desc) || ('تحفة فنية فريدة مشغولة يدوياً من النحاس الخالص من ورشة تراث مصر.');
+        const desc = (currentItem && currentItem.desc) || ('تحفة فنية فريدة مشغولة يدوياً من النحاس من ورشة تراث مصر.');
         
         const shareUrl = `https://turath-egypt.vercel.app/products/${activeProductId}/`;
         const shareTitle = title + ' | Turath Egypt';
-        const shareText = `${title}\n${desc}\n\nاستكشف تفاصيل القطعة وصورها المشغولة يدوياً من النحاس الخالص:`;
+        const shareText = `${title}\n${desc}\n\nاستكشف تفاصيل القطعة وصورها المشغولة يدوياً من النحاس:`;
 
         // Capture product image as File for native share
         let fileToShare = null;
@@ -1160,146 +1101,155 @@
   {
     "id": "tables-item-1",
     "title": "STAGGERED BRASS PLATE CYLINDER TABLE",
-    "titleAr": "طاولة جانبية أسطوانية بألواح نحاس متدرجة",
-    "description": "A sculptural drum side table base crafted from vertical brass rods and staggered patinated rectangular brass plates, designed to support a glass top.",
-    "descriptionAr": "طاولة جانبية أسطوانية بقاعدة من قضبان النحاس الأصفر وألواح نحاسية متدرجة معتّقة كيميائياً، مصممة لحمل قرصة زجاجية.",
-    "keywords": "طاولات نحاس, كونسول نحاس, قاعدة ترابيزة نحاس, ترابيزات مودرن وكلاسيك نحاس, صناعة يدوية, ورشة تراث, سامي عادل, القاهرة التاريخية, Turath Egypt, Solid Brass Console, Brass Side Table, Custom Brass Furniture, تصنيع ترابيزات نحاس عمولة",
+    "titleAr": "طاولة أسطوانية بألواح نحاسية متدرجة",
+    "description": "A sculptural drum side table featuring a clear glass top supported by a bespoke cylinder of vertical brass rods and staggered patinated rectangular plates.",
+    "descriptionAr": "طاولة جانبية أسطوانية منحوتة بسطح زجاجي شفاف، تستند إلى قاعدة فاخرة من قضبان النحاس الرأسية وألواح نحاسية متدرجة معالجة كيميائيًا بالباتينا.",
+    "keywords": "طاولات نحاس, كونسول نحاس, طاولات جانبية, أثاث حسب الطلب, brass tables, brass consoles, side tables, bespoke furniture, custom metal furniture, طاولة أسطوانية بألواح نحاسية متدرجة, STAGGERED BRASS PLATE CYLINDER TABLE",
     "image": "/assets/images/tables/staggered-brass-plate-cylinder-table.jpg",
     "categorySlug": "tables",
     "categoryTitle": "Tables & Consoles",
-    "categoryTitleAr": "طاولات وكونسول نحاسي",
+    "categoryTitleAr": "طاولات وكونسول نحاسي فاخر",
     "categoryFile": "tables.html",
     "desc": "A sculptural drum side table base crafted from vertical brass rods and staggered patinated rectangular brass plates, designed to support a glass top.",
     "descAr": "طاولة جانبية أسطوانية بقاعدة من قضبان النحاس الأصفر وألواح نحاسية متدرجة معتّقة كيميائياً، مصممة لحمل قرصة زجاجية.",
-    "specifications": "100% Solid Brass Base / Frame — Custom-fabricated in Historic Cairo, Egypt (قاعدة وهيكل نحاس أصفر عالي النقاء 100% — تصنيع خاص حسب المقاس في القاهرة التاريخية)"
+    "specifications": "Handcrafted metalwork in Cairo, Egypt — material and finish are selected for each individual design (تشكيل معدني يدوي في القاهرة — تُحدد الخامة والتشطيب لكل تصميم على حدة)",
+    "material": "Yellow Brass (النحاس الأصفر)"
   },
   {
     "id": "tables-item-2",
     "title": "TIERED BRASS TUBULAR NESTING TABLES",
-    "titleAr": "طقم طاولات جانبية متداخلة بقواعد نحاس",
-    "description": "A refined pair of tiered accent tables featuring slender brushed brass columns and cross stretchers designed for clear glass tops.",
-    "descriptionAr": "طقم مزدوج من الطاولات الجانبية بقوائم رشيقة من النحاس الأصفر المصنفر مصمم لاستقبال أسطح زجاجية شفافة.",
-    "keywords": "طاولات نحاس, كونسول نحاس, قاعدة ترابيزة نحاس, ترابيزات مودرن وكلاسيك نحاس, صناعة يدوية, ورشة تراث, سامي عادل, القاهرة التاريخية, Turath Egypt, Solid Brass Console, Brass Side Table, Custom Brass Furniture, تصنيع ترابيزات نحاس عمولة",
+    "titleAr": "طاولات جانبية نحاسية متداخلة بطبقات",
+    "description": "A refined pair of tiered accent drink tables with clear glass tops supported by slender brushed brass columns and bespoke tiered cross stretchers.",
+    "descriptionAr": "طاولتان جانبيتان متداخلتان بطبقات، بسطحين من الزجاج الشفاف تدعمهما أعمدة نحاسية رفيعة ودعامات هندسية.",
+    "keywords": "طاولات نحاس, كونسول نحاس, طاولات جانبية, أثاث حسب الطلب, brass tables, brass consoles, side tables, bespoke furniture, custom metal furniture, طاولات جانبية نحاسية متداخلة بطبقات, TIERED BRASS TUBULAR NESTING TABLES",
     "image": "/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg",
     "categorySlug": "tables",
     "categoryTitle": "Tables & Consoles",
-    "categoryTitleAr": "طاولات وكونسول نحاسي",
+    "categoryTitleAr": "طاولات وكونسول نحاسي فاخر",
     "categoryFile": "tables.html",
     "desc": "A refined pair of tiered accent tables featuring slender brushed brass columns and cross stretchers designed for clear glass tops.",
     "descAr": "طقم مزدوج من الطاولات الجانبية بقوائم رشيقة من النحاس الأصفر المصنفر مصمم لاستقبال أسطح زجاجية شفافة.",
-    "specifications": "100% Solid Brass Base / Frame — Custom-fabricated in Historic Cairo, Egypt (قاعدة وهيكل نحاس أصفر عالي النقاء 100% — تصنيع خاص حسب المقاس في القاهرة التاريخية)"
+    "specifications": "Handcrafted metalwork in Cairo, Egypt — material and finish are selected for each individual design (تشكيل معدني يدوي في القاهرة — تُحدد الخامة والتشطيب لكل تصميم على حدة)",
+    "material": "Yellow Brass (النحاس الأصفر)"
   },
   {
     "id": "tables-item-3",
     "title": "NESTING BRASS COFFEE TABLES",
-    "titleAr": "طقم طاولات قهوة دائرية متداخلة من النحاس",
-    "description": "A sophisticated duo of nesting circular coffee table bases featuring slender triple-rod brass pillars and continuous circular ground rings.",
-    "descriptionAr": "طقم طاولات قهوة دائرية متداخلة بهيكل من النحاس الأصفر بقوائم ثلاثية رشيقة وحلقات سفلية متصلة.",
-    "keywords": "طاولات نحاس, كونسول نحاس, قاعدة ترابيزة نحاس, ترابيزات مودرن وكلاسيك نحاس, صناعة يدوية, ورشة تراث, سامي عادل, القاهرة التاريخية, Turath Egypt, Solid Brass Console, Brass Side Table, Custom Brass Furniture, تصنيع ترابيزات نحاس عمولة",
+    "titleAr": "طاولات قهوة نحاسية متداخلة",
+    "description": "A sophisticated duo of nesting circular coffee tables featuring inset glass tops, slender triple-rod brass pillars, and continuous circular ground rings.",
+    "descriptionAr": "طقم من طاولتي قهوة دائريتين متداخلتين، بسطحين زجاجيين غاطسين وأعمدة نحاسية رفيعة ثلاثية القضبان، ترتكز على حلقات دائرية متصلة.",
+    "keywords": "طاولات نحاس, كونسول نحاس, طاولات جانبية, أثاث حسب الطلب, brass tables, brass consoles, side tables, bespoke furniture, custom metal furniture, طاولات قهوة نحاسية متداخلة, NESTING BRASS COFFEE TABLES",
     "image": "/assets/images/tables/nesting-circular-brass-coffee-tables.jpg",
     "categorySlug": "tables",
     "categoryTitle": "Tables & Consoles",
-    "categoryTitleAr": "طاولات وكونسول نحاسي",
+    "categoryTitleAr": "طاولات وكونسول نحاسي فاخر",
     "categoryFile": "tables.html",
     "desc": "A sophisticated duo of nesting circular coffee table bases featuring slender triple-rod brass pillars and continuous circular ground rings.",
     "descAr": "طقم طاولات قهوة دائرية متداخلة بهيكل من النحاس الأصفر بقوائم ثلاثية رشيقة وحلقات سفلية متصلة.",
-    "specifications": "100% Solid Brass Base / Frame — Custom-fabricated in Historic Cairo, Egypt (قاعدة وهيكل نحاس أصفر عالي النقاء 100% — تصنيع خاص حسب المقاس في القاهرة التاريخية)"
+    "specifications": "Handcrafted metalwork in Cairo, Egypt — material and finish are selected for each individual design (تشكيل معدني يدوي في القاهرة — تُحدد الخامة والتشطيب لكل تصميم على حدة)",
+    "material": "Yellow Brass (النحاس الأصفر)"
   },
   {
     "id": "tables-item-4",
-    "title": "GEOMETRIC BRASS X-BASE BENCH FRAME",
-    "titleAr": "قاعدة بنش نحاس بتصميم متقاطع X",
-    "description": "A luxury brass X-frame bench base custom-fabricated in heavy-gauge brushed brass, ready to be paired with custom upholstery.",
-    "descriptionAr": "هيكل وقاعدة بنش فاخر بتقاطع X مصنوع بالكامل من النحاس الأصفر الثقيل، جاهز لاستقبال التنجيد حسب اختيار العميل.",
-    "keywords": "طاولات نحاس, كونسول نحاس, قاعدة ترابيزة نحاس, ترابيزات مودرن وكلاسيك نحاس, صناعة يدوية, ورشة تراث, سامي عادل, القاهرة التاريخية, Turath Egypt, Solid Brass Console, Brass Side Table, Custom Brass Furniture, تصنيع ترابيزات نحاس عمولة",
+    "title": "GEOMETRIC BRASS X-BASE TUFTED BENCH",
+    "titleAr": "مقعد كونسول بقاعدة نحاسية هندسية",
+    "description": "A luxurious console bench combining a deeply tufted charcoal velvet cushion with a bespoke geometric brass X-frame trestle base.",
+    "descriptionAr": "مقعد كونسول فاخر يجمع بين وسادة مخملية داكنة مبطنة وقاعدة هندسية من النحاس.",
+    "keywords": "طاولات نحاس, كونسول نحاس, طاولات جانبية, أثاث حسب الطلب, brass tables, brass consoles, side tables, bespoke furniture, custom metal furniture, مقعد كونسول بقاعدة نحاسية هندسية, GEOMETRIC BRASS X-BASE TUFTED BENCH",
     "image": "/assets/images/tables/geometric-brass-x-base-tufted-bench.jpg",
     "categorySlug": "tables",
     "categoryTitle": "Tables & Consoles",
-    "categoryTitleAr": "طاولات وكونسول نحاسي",
+    "categoryTitleAr": "طاولات وكونسول نحاسي فاخر",
     "categoryFile": "tables.html",
     "desc": "A luxury brass X-frame bench base custom-fabricated in heavy-gauge brushed brass, ready to be paired with custom upholstery.",
     "descAr": "هيكل وقاعدة بنش فاخر بتقاطع X مصنوع بالكامل من النحاس الأصفر الثقيل، جاهز لاستقبال التنجيد حسب اختيار العميل.",
-    "specifications": "100% Solid Brass Base / Frame — Custom-fabricated in Historic Cairo, Egypt (قاعدة وهيكل نحاس أصفر عالي النقاء 100% — تصنيع خاص حسب المقاس في القاهرة التاريخية)"
+    "specifications": "Handcrafted metalwork in Cairo, Egypt — material and finish are selected for each individual design (تشكيل معدني يدوي في القاهرة — تُحدد الخامة والتشطيب لكل تصميم على حدة)",
+    "material": "Yellow Brass (النحاس الأصفر)"
   },
   {
     "id": "tables-item-5",
-    "title": "ORGANIC BRANCH BRASS CONSOLE BASE",
-    "titleAr": "قاعدة كونسول نحاس بتصميم أغصان طبيعية",
+    "title": "ORGANIC BRANCH BRASS CONSOLE",
+    "titleAr": "كونسول نحاسي بتصميم أغصان عضوية",
     "description": "A sculptural console base handcrafted in brass casting, capturing the organic silhouette of intertwining natural branches.",
-    "descriptionAr": "قاعدة كونسول فنية مسبوكة يدوياً من النحاس الأصفر تحاكي التداخل الطبيعي لأغصان الأشجار.",
-    "keywords": "طاولات نحاس, كونسول نحاس, قاعدة ترابيزة نحاس, ترابيزات مودرن وكلاسيك نحاس, صناعة يدوية, ورشة تراث, سامي عادل, القاهرة التاريخية, Turath Egypt, Solid Brass Console, Brass Side Table, Custom Brass Furniture, تصنيع ترابيزات نحاس عمولة",
+    "descriptionAr": "قاعدة كونسول نحاسية منحوتة ومسبوكة يدويًا من النحاس الأصفر، تستلهم شكل الأغصان الطبيعية المتشابكة.",
+    "keywords": "طاولات نحاس, كونسول نحاس, طاولات جانبية, أثاث حسب الطلب, brass tables, brass consoles, side tables, bespoke furniture, custom metal furniture, كونسول نحاسي بتصميم أغصان عضوية, ORGANIC BRANCH BRASS CONSOLE",
     "image": "/assets/images/tables/table-01.jpg",
     "categorySlug": "tables",
     "categoryTitle": "Tables & Consoles",
-    "categoryTitleAr": "طاولات وكونسول نحاسي",
+    "categoryTitleAr": "طاولات وكونسول نحاسي فاخر",
     "categoryFile": "tables.html",
     "desc": "A sculptural console base handcrafted in brass casting, capturing the organic silhouette of intertwining natural branches.",
     "descAr": "قاعدة كونسول فنية مسبوكة يدوياً من النحاس الأصفر تحاكي التداخل الطبيعي لأغصان الأشجار.",
-    "specifications": "100% Solid Brass Base / Frame — Custom-fabricated in Historic Cairo, Egypt (قاعدة وهيكل نحاس أصفر عالي النقاء 100% — تصنيع خاص حسب المقاس في القاهرة التاريخية)"
+    "specifications": "Handcrafted metalwork in Cairo, Egypt — material and finish are selected for each individual design (تشكيل معدني يدوي في القاهرة — تُحدد الخامة والتشطيب لكل تصميم على حدة)",
+    "material": "Yellow Brass (النحاس الأصفر)"
   },
   {
     "id": "tables-item-6",
-    "title": "BRANCH LEG ARTISAN CONSOLE BASE",
-    "titleAr": "أرجل وقوائم كونسول نحاس مسبوكة يدوياً",
-    "description": "Hand-cast brass branch console legs featuring tactile bark-like texturing, crafted to support custom wood or glass tabletops.",
-    "descriptionAr": "قوائم وأرجل كونسول مسبوكة يدوياً من النحاس الأصفر بملمس لحاء الشجر الطبيعي، مصممة لحمل أسطح خشبية أو زجاجية.",
-    "keywords": "طاولات نحاس, كونسول نحاس, قاعدة ترابيزة نحاس, ترابيزات مودرن وكلاسيك نحاس, صناعة يدوية, ورشة تراث, سامي عادل, القاهرة التاريخية, Turath Egypt, Solid Brass Console, Brass Side Table, Custom Brass Furniture, تصنيع ترابيزات نحاس عمولة",
+    "title": "BRANCH LEG ARTISAN CONSOLE",
+    "titleAr": "كونسول نحاسي بأرجل مستوحاة من الأغصان",
+    "description": "Sleek dark timber console elevated by hand-cast brass branch legs featuring tactile textured detailing.",
+    "descriptionAr": "كونسول أنيق من الخشب الداكن، يرتكز على أرجل من فروع النحاس الأصفر المصبوبة يدويًا، مع تفاصيل سطحية بارزة الملمس.",
+    "keywords": "طاولات نحاس, كونسول نحاس, طاولات جانبية, أثاث حسب الطلب, brass tables, brass consoles, side tables, bespoke furniture, custom metal furniture, كونسول نحاسي بأرجل مستوحاة من الأغصان, BRANCH LEG ARTISAN CONSOLE",
     "image": "/assets/images/tables/table-02.jpg",
     "categorySlug": "tables",
     "categoryTitle": "Tables & Consoles",
-    "categoryTitleAr": "طاولات وكونسول نحاسي",
+    "categoryTitleAr": "طاولات وكونسول نحاسي فاخر",
     "categoryFile": "tables.html",
     "desc": "Hand-cast brass branch console legs featuring tactile bark-like texturing, crafted to support custom wood or glass tabletops.",
     "descAr": "قوائم وأرجل كونسول مسبوكة يدوياً من النحاس الأصفر بملمس لحاء الشجر الطبيعي، مصممة لحمل أسطح خشبية أو زجاجية.",
-    "specifications": "100% Solid Brass Base / Frame — Custom-fabricated in Historic Cairo, Egypt (قاعدة وهيكل نحاس أصفر عالي النقاء 100% — تصنيع خاص حسب المقاس في القاهرة التاريخية)"
+    "specifications": "Handcrafted metalwork in Cairo, Egypt — material and finish are selected for each individual design (تشكيل معدني يدوي في القاهرة — تُحدد الخامة والتشطيب لكل تصميم على حدة)",
+    "material": "Yellow Brass (النحاس الأصفر)"
   },
   {
     "id": "tables-item-7",
-    "title": "FLUTED BRASS TRIPOD SIDE TABLE BASE",
-    "titleAr": "قاعدة طاولة جانبية نحاس مضلعة بثلاث أرجل",
-    "description": "An elegant side table base crafted from slender fluted brass columns and a tripod footing, built to carry custom round tabletops.",
-    "descriptionAr": "قاعدة طاولة جانبية أنيقة مكونة من أعمدة نحاس أصفر مضلعة وقاعدة ثلاثية متينة لحمل القرص الدائرية.",
-    "keywords": "طاولات نحاس, كونسول نحاس, قاعدة ترابيزة نحاس, ترابيزات مودرن وكلاسيك نحاس, صناعة يدوية, ورشة تراث, سامي عادل, القاهرة التاريخية, Turath Egypt, Solid Brass Console, Brass Side Table, Custom Brass Furniture, تصنيع ترابيزات نحاس عمولة",
+    "title": "FLUTED BRASS MARBLE GUÉRIDON",
+    "titleAr": "طاولة جانبية نحاسية بسطح رخامي وعمود مخدد",
+    "description": "An elegant side table featuring Italian veined marble supported by slender fluted brass columns and tripod footing.",
+    "descriptionAr": "طاولة جانبية أنيقة بسطح من الرخام الإيطالي ذي العروق الطبيعية، تحمله أعمدة نحاسية رفيعة مخددة وقاعدة ثلاثية الأرجل.",
+    "keywords": "طاولات نحاس, كونسول نحاس, طاولات جانبية, أثاث حسب الطلب, brass tables, brass consoles, side tables, bespoke furniture, custom metal furniture, طاولة جانبية نحاسية بسطح رخامي وعمود مخدد, FLUTED BRASS MARBLE GUÉRIDON",
     "image": "/assets/images/tables/table-03.jpg",
     "categorySlug": "tables",
     "categoryTitle": "Tables & Consoles",
-    "categoryTitleAr": "طاولات وكونسول نحاسي",
+    "categoryTitleAr": "طاولات وكونسول نحاسي فاخر",
     "categoryFile": "tables.html",
     "desc": "An elegant side table base crafted from slender fluted brass columns and a tripod footing, built to carry custom round tabletops.",
     "descAr": "قاعدة طاولة جانبية أنيقة مكونة من أعمدة نحاس أصفر مضلعة وقاعدة ثلاثية متينة لحمل القرص الدائرية.",
-    "specifications": "100% Solid Brass Base / Frame — Custom-fabricated in Historic Cairo, Egypt (قاعدة وهيكل نحاس أصفر عالي النقاء 100% — تصنيع خاص حسب المقاس في القاهرة التاريخية)"
+    "specifications": "Handcrafted metalwork in Cairo, Egypt — material and finish are selected for each individual design (تشكيل معدني يدوي في القاهرة — تُحدد الخامة والتشطيب لكل تصميم على حدة)",
+    "material": "Yellow Brass (النحاس الأصفر)"
   },
   {
     "id": "tables-item-8",
-    "title": "TEXTURED AGED BRASS DRUM TABLE",
-    "titleAr": "طاولة قهوة أسطوانية من ألواح النحاس المعتق",
-    "description": "A circular coffee table base constructed from a hand-welded cylindrical cage of aged, textured brass panels.",
-    "descriptionAr": "قاعدة طاولة قهوة دائرية مكونة من هيكل أسطواني ملحوم يدوياً من ألواح النحاس الأصفر المعتّق بملمس بارز.",
-    "keywords": "طاولات نحاس, كونسول نحاس, قاعدة ترابيزة نحاس, ترابيزات مودرن وكلاسيك نحاس, صناعة يدوية, ورشة تراث, سامي عادل, القاهرة التاريخية, Turath Egypt, Solid Brass Console, Brass Side Table, Custom Brass Furniture, تصنيع ترابيزات نحاس عمولة",
+    "title": "BRUTALIST BRASS DRUM TABLE",
+    "titleAr": "طاولة أسطوانية نحاسية بتصميم كتلي",
+    "description": "A circular coffee table with tempered glass resting on a hand-welded cylindrical cage of aged brass panels.",
+    "descriptionAr": "طاولة قهوة دائرية بسطح من الزجاج المقسى، ترتكز على هيكل أسطواني ملحوم يدويًا من ألواح نحاسية معتقة.",
+    "keywords": "طاولات نحاس, كونسول نحاس, طاولات جانبية, أثاث حسب الطلب, brass tables, brass consoles, side tables, bespoke furniture, custom metal furniture, طاولة أسطوانية نحاسية بتصميم كتلي, BRUTALIST BRASS DRUM TABLE",
     "image": "/assets/images/tables/table-04.jpg",
     "categorySlug": "tables",
     "categoryTitle": "Tables & Consoles",
-    "categoryTitleAr": "طاولات وكونسول نحاسي",
+    "categoryTitleAr": "طاولات وكونسول نحاسي فاخر",
     "categoryFile": "tables.html",
     "desc": "A circular coffee table base constructed from a hand-welded cylindrical cage of aged, textured brass panels.",
     "descAr": "قاعدة طاولة قهوة دائرية مكونة من هيكل أسطواني ملحوم يدوياً من ألواح النحاس الأصفر المعتّق بملمس بارز.",
-    "specifications": "100% Solid Brass Base / Frame — Custom-fabricated in Historic Cairo, Egypt (قاعدة وهيكل نحاس أصفر عالي النقاء 100% — تصنيع خاص حسب المقاس في القاهرة التاريخية)"
+    "specifications": "Handcrafted metalwork in Cairo, Egypt — material and finish are selected for each individual design (تشكيل معدني يدوي في القاهرة — تُحدد الخامة والتشطيب لكل تصميم على حدة)",
+    "material": "Yellow Brass (النحاس الأصفر)"
   },
   {
     "id": "tables-item-9",
-    "title": "FLUTED COLUMN BRASS CONSOLE BASE",
-    "titleAr": "قاعدة كونسول بأعمدة نحاس مضلعة",
-    "description": "A luxury console base anchored by fluted brass uprights mounted to a solid polished brass plinth, designed for custom tabletops.",
-    "descriptionAr": "قاعدة كونسول فاخرة ترتكز على أعمدة مضلعة من النحاس الأصفر مثبتة على قاعدة نحاسية مصقولة.",
-    "keywords": "طاولات نحاس, كونسول نحاس, قاعدة ترابيزة نحاس, ترابيزات مودرن وكلاسيك نحاس, صناعة يدوية, ورشة تراث, سامي عادل, القاهرة التاريخية, Turath Egypt, Solid Brass Console, Brass Side Table, Custom Brass Furniture, تصنيع ترابيزات نحاس عمولة",
+    "title": "FLUTED COLUMN BRASS CONSOLE",
+    "titleAr": "كونسول رخامي بأعمدة نحاسية مخددة",
+    "description": "Nero Marquina marble console anchored by bespoke fluted brass uprights mounted to a polished plinth.",
+    "descriptionAr": "كونسول بسطح من رخام نيرو ماركينا، ترتكز عليه قوائم نحاسية رأسية مخددة وقاعدة مصقولة.",
+    "keywords": "طاولات نحاس, كونسول نحاس, طاولات جانبية, أثاث حسب الطلب, brass tables, brass consoles, side tables, bespoke furniture, custom metal furniture, كونسول رخامي بأعمدة نحاسية مخددة, FLUTED COLUMN BRASS CONSOLE",
     "image": "/assets/images/tables/table-05.jpg",
     "categorySlug": "tables",
     "categoryTitle": "Tables & Consoles",
-    "categoryTitleAr": "طاولات وكونسول نحاسي",
+    "categoryTitleAr": "طاولات وكونسول نحاسي فاخر",
     "categoryFile": "tables.html",
     "desc": "A luxury console base anchored by fluted brass uprights mounted to a solid polished brass plinth, designed for custom tabletops.",
     "descAr": "قاعدة كونسول فاخرة ترتكز على أعمدة مضلعة من النحاس الأصفر مثبتة على قاعدة نحاسية مصقولة.",
-    "specifications": "100% Solid Brass Base / Frame — Custom-fabricated in Historic Cairo, Egypt (قاعدة وهيكل نحاس أصفر عالي النقاء 100% — تصنيع خاص حسب المقاس في القاهرة التاريخية)"
+    "specifications": "Handcrafted metalwork in Cairo, Egypt — material and finish are selected for each individual design (تشكيل معدني يدوي في القاهرة — تُحدد الخامة والتشطيب لكل تصميم على حدة)",
+    "material": "Yellow Brass (النحاس الأصفر)"
   }
 ];
     var __dataArray = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));

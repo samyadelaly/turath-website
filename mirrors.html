@@ -66,15 +66,9 @@
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow">
     <!-- Geographic & Local Search Meta Tags -->
-  <meta name="geo.region" content="EG-C">
-  <meta name="geo.placename" content="Cairo, Bab El-Nasr, El-Gamaliya">
-  <meta name="geo.position" content="30.0511;31.2622">
-  <meta name="ICBM" content="30.0511, 31.2622">
-  <title>Solid Brass Mirrors | مرايا نحاس أصفر عالي النقاء | TURATH — Bespoke Solid Brass & Copper</title>
-  <meta name="description" content="Handcrafted solid brass framed and etched wall mirrors, geometric and floral filigree designs forged in Historic Cairo. — مرايا ومرايات مداخل نحاس أصفر محفور ومفرغ يدوي بتصميمات إسلامية وعصرية.">
-  <meta name="keywords" content="مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي">
-
-    <!-- Favicon & Icons -->
+  <title>Bespoke Brass &amp; Copper Mirrors | TURATH Egypt</title>
+  <meta name="description" content="Bespoke mirrors with handcrafted brass frames, custom sizes and finishes, made in Cairo. TURATH works in yellow brass and red copper.">
+<!-- Favicon & Icons -->
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -90,14 +84,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TURATH Egypt — تراث لتصنيع النحاس">
   <meta property="og:url" content="https://turath-egypt.vercel.app/mirrors.html">
-  <meta property="og:title" content="Solid Brass Mirrors | مرايا نحاس أصفر عالي النقاء | TURATH — Bespoke Solid Brass & Copper">
-  <meta property="og:description" content="Handcrafted solid brass framed and etched wall mirrors, geometric and floral filigree designs forged in Historic Cairo. — مرايا ومرايات مداخل نحاس أصفر محفور ومفرغ يدوي بتصميمات إسلامية وعصرية.">
+  <meta property="og:title" content="Bespoke Brass &amp; Copper Mirrors | TURATH Egypt">
+  <meta property="og:description" content="Bespoke mirrors with handcrafted brass frames, custom sizes and finishes, made in Cairo. TURATH works in yellow brass and red copper.">
   <meta property="og:image" content="https://turath-egypt.vercel.app/assets/images/mirrors/mirror-01.jpg">
   <meta property="og:image:secure_url" content="https://turath-egypt.vercel.app/assets/images/mirrors/mirror-01.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="Solid Brass Luxury Filigree & Pierced Mirrors — TURATH Egypt Atelier">
+  <meta property="og:image:alt" content="brass Luxury Filigree & Pierced Mirrors — TURATH Egypt Atelier">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ar_EG">
 
@@ -106,10 +100,10 @@
   <meta name="twitter:site" content="@turath_egypt">
   <meta name="twitter:creator" content="@turath_egypt">
   <meta name="twitter:url" content="https://turath-egypt.vercel.app/mirrors.html">
-  <meta name="twitter:title" content="Solid Brass Mirrors | مرايا نحاس أصفر عالي النقاء | TURATH — Bespoke Solid Brass & Copper">
-  <meta name="twitter:description" content="Handcrafted solid brass framed and etched wall mirrors, geometric and floral filigree designs forged in Historic Cairo. — مرايا ومرايات مداخل نحاس أصفر محفور ومفرغ يدوي بتصميمات إسلامية وعصرية.">
+  <meta name="twitter:title" content="Bespoke Brass &amp; Copper Mirrors | TURATH Egypt">
+  <meta name="twitter:description" content="Bespoke mirrors with handcrafted brass frames, custom sizes and finishes, made in Cairo. TURATH works in yellow brass and red copper.">
   <meta name="twitter:image" content="https://turath-egypt.vercel.app/assets/images/mirrors/mirror-01.jpg">
-  <meta name="twitter:image:alt" content="Solid Brass Luxury Filigree & Pierced Mirrors — TURATH Egypt Atelier">
+  <meta name="twitter:image:alt" content="brass Luxury Filigree & Pierced Mirrors — TURATH Egypt Atelier">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -234,7 +228,7 @@
     // Dynamic Metadata & Route Sync Utility
     function updateTurathDynamicMeta(item) {
       if (!item) return;
-      var title = (item.title || '') + (item.titleAr ? ' | ' + item.titleAr : '') + ' | TURATH — Bespoke Solid Brass & Copper';
+      var title = (item.title || '') + (item.titleAr ? ' | ' + item.titleAr : '') + ' | TURATH — Bespoke brass & Copper';
       var desc = ((item.desc || item.description || '') + (item.descAr || item.descriptionAr ? ' — ' + (item.descAr || item.descriptionAr) : '')).trim();
       var canonical = item.id ? ('https://turath-egypt.vercel.app/products/' + item.id + '/') : window.location.href.split('?')[0];
       var img = item.desktopSrc ? ('https://turath-egypt.vercel.app' + item.desktopSrc) : (item.src ? ('https://turath-egypt.vercel.app' + item.src) : (item.poster ? ('https://turath-egypt.vercel.app' + item.poster) : ''));
@@ -270,8 +264,7 @@
   </script>
 
   <!-- CollectionPage & ItemList JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -293,49 +286,19 @@
     },
     {
       "@type": "CollectionPage",
-      "name": "Bespoke Mirrors | مرايات نحاسية فاخرة | TURATH",
-      "description": "Luxury handcrafted solid brass and copper framed mirrors, featuring fluted profiles, acid-etched patinas, and monumental custom dimensions.",
+      "name": "Brass Mirrors",
+      "description": "Bespoke mirrors with handcrafted brass frames, custom sizes and finishes, made in Cairo. TURATH works in yellow brass and red copper.",
       "url": "https://turath-egypt.vercel.app/mirrors.html",
-      "keywords": "solid brass, bespoke metalwork, unlacquered brass, antique brass finish, Egypt, GCC, US, UK, نحاس أصفر, نحاس أحمر, ورشة تصنيع نحاس",
+      "keywords": "brass, bespoke metalwork, unlacquered brass, antique brass finish, Egypt, GCC, نحاس أصفر, نحاس أحمر, ورشة تصنيع نحاس",
       "publisher": {
         "@type": "Organization",
         "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
         "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
-        "url": "https://turath-egypt.vercel.app/",
-        "areaServed": [
-          {
-            "@type": "Country",
-            "name": "Egypt"
-          },
-          {
-            "@type": "Country",
-            "name": "Saudi Arabia"
-          },
-          {
-            "@type": "Country",
-            "name": "United Arab Emirates"
-          },
-          {
-            "@type": "Country",
-            "name": "Kuwait"
-          },
-          {
-            "@type": "Country",
-            "name": "Qatar"
-          },
-          {
-            "@type": "Country",
-            "name": "United States"
-          },
-          {
-            "@type": "Country",
-            "name": "United Kingdom"
-          }
-        ]
+        "url": "https://turath-egypt.vercel.app/"
       },
       "mainEntity": {
         "@type": "ItemList",
-        "name": "Bespoke Mirrors Collection",
+        "name": "Brass Mirrors",
         "numberOfItems": 14,
         "itemListElement": [
           {
@@ -438,39 +401,9 @@
           }
         ]
       }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Does TURATH manufacture custom-dimension filigree and pierced brass mirrors?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, all brass mirror frames are hand-chiseled, pierced, and cast to exact project specifications for luxury vanity areas, guest powder rooms, and royal majlis."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How are brass mirrors protected against bathroom humidity and oxidation?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "All frames receive protective moisture-resistant sealant coats or specialized patina stabilization, ensuring long-lasting durability in humid spaces."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can TURATH craft modern and Islamic brass mirror designs to order?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, we execute intricate Islamic geometric star latticework, botanical reliefs, and sleek contemporary silhouettes."
-          }
-        }
-      ]
     }
   ]
-}
-  </script>
+}</script>
 
   <script type="speculationrules">
   {
@@ -599,21 +532,21 @@
       <!-- Main Product Image -->
       <picture class="w-full h-full block">
         <source id="slider-source-desktop" media="(min-width: 1024px)" srcset="/assets/images/mirrors/islamic-star-filigree-round-mirror-desktop.jpg">
-        <img id="slider-image" src="/assets/images/mirrors/islamic-star-filigree-round-mirror.jpg" alt="Islamic Star Filigree Solid Brass Round Mirror | TURATH Mirrors" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
+        <img id="slider-image" src="/assets/images/mirrors/islamic-star-filigree-round-mirror.jpg" alt="Islamic Star Filigree brass Round Mirror | TURATH Mirrors" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
       </picture>
       
       <!-- Bottom Overlay: AI Description & Dashes -->
       <div class="absolute bottom-0 left-0 w-full p-6 pb-10 bg-gradient-to-t from-black/95 via-black/60 to-transparent z-50 flex flex-col items-center gap-6">
         <p id="slider-desc" class="text-white/90 text-sm md:text-base lg:text-lg font-light tracking-wide text-center max-w-md lg:max-w-2xl drop-shadow-md leading-relaxed min-h-[3rem]">
-          A monumental circular wall mirror encircled by a wide, hand-pierced solid brass frame adorned with interlaced Islamic star patterns and geometric and floral filigree.
+          A monumental circular wall mirror encircled by a wide, hand-pierced brass frame adorned with interlaced Islamic star patterns and geometric and floral filigree.
         </p>
         <div id="dashes-container" class="flex justify-center items-center gap-1.5 sm:gap-2 w-full max-w-sm sm:max-w-md px-4 overflow-hidden"></div>
       </div>
     </div>
   
   <!-- Semantic Crawlable Catalog Index (Discovered by Googlebot & AI Crawlers) -->
-  <nav aria-label="Solid Brass Mirrors Products Index" class="sr-only" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
-    <h2>Solid Brass Mirrors — مرايا نحاس أصفر عالي النقاء</h2>
+  <nav aria-label="brass Mirrors Products Index" class="sr-only" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
+    <h2>brass Mirrors — مرايا نحاس أصفر </h2>
     <ul>
       <li><a href="/products/mirrors-item-1/">ISLAMIC STAR FILIGREE ROUND MIRROR — مرآة دائرية بنقوش النجوم الإسلامية المخرمة</a></li>
       <li><a href="/products/mirrors-item-2/">ORGANIC FLUID BRASS MIRROR — ORGANIC FLUID BRASS MIRROR</a></li>
@@ -633,7 +566,7 @@
     <h3>All Collections / كافة التصنيفات</h3>
     <ul>
       <li><a href="/lighting.html">Lighting Collection (وحدات إضاءة وثريات نحاسية فاخرة)</a></li>
-      <li><a href="/mirrors.html">Solid Brass Mirrors (مرايا نحاس أصفر عالي النقاء)</a></li>
+      <li><a href="/mirrors.html">brass Mirrors (مرايا نحاس أصفر )</a></li>
       <li><a href="/tables.html">Tables & Consoles (طاولات وكونسول نحاسي فاخر)</a></li>
       <li><a href="/handles.html">Bespoke Handles (مقابض أبواب نحاسية فاخرة)</a></li>
       <li><a href="/handrails.html">Custom Handrails (درابزين وهندريل نحاس مخصص)</a></li>
@@ -912,7 +845,7 @@
           : `${categorySlug}-item-${(typeof currentIndex !== 'undefined' ? currentIndex : 0) + 1}`;
         
         const title = (currentItem && currentItem.title) || (typeof titleEl !== 'undefined' && titleEl ? titleEl.innerText : document.title);
-        const desc = (currentItem && currentItem.desc) || ('A handcrafted authentic pure brass masterpiece by Turath Egypt.');
+        const desc = (currentItem && currentItem.desc) || ('A handcrafted brass or copper piece by Turath Egypt, with the material selected for each design.');
         
         const shareUrl = `https://turath-egypt.vercel.app/products/${activeProductId}/`;
         const shareTitle = title + ' | Turath Egypt';
@@ -1199,7 +1132,7 @@
   </script>
   <script>
     // Enrich slider items with metadata from catalog for instant reactive SEO
-    var __turathCatalog = [{"id":"mirrors-item-1","title":"EGYPTIAN STAR FILIGREE ROUND MIRROR","titleAr":"مرآة دائرية بنقوش النجوم الإسلامية المخرمة","description":"A circular wall mirror encircled by a wide, hand-pierced brass frame adorned with interlaced Egyptian star patterns and filigree.","descriptionAr":"مرآة جدارية دائرية ضخمة محاطة بإطار عريض من النحاس الأصفر الخالص المفرغ يدويًا بزخارف النجوم الإسلامية المعقدة وفنون الزخارف الهندسية الإسلامية الأصيلة.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/islamic-star-filigree-round-mirror.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-2","title":"ORGANIC FLUID BRASS MIRROR","titleAr":"ORGANIC FLUID BRASS MIRROR","description":"A contemporary statement mirror sculpted in an organic, asymmetrical fluid silhouette with a minimalist brushed brass contour frame.","descriptionAr":"A contemporary statement mirror sculpted in an organic, asymmetrical fluid silhouette with a minimalist brushed solid brass contour bezel.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/organic-fluid-brass-mirror.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-3","title":"FACETED OCTAGONAL BRASS MIRROR","titleAr":"FACETED OCTAGONAL BRASS MIRROR","description":"A wall mirror set within a substantial, hand-finished brass frame featuring bold chamfered bevels and clean mitered geometry.","descriptionAr":"An bespoke wall mirror set within a substantial, hand-finished solid brass frame featuring bold chamfered bevels and clean mitered geometry.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/faceted-octagonal-brass-mirror.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-4","title":"BOTANICAL TREE BRANCH BRASS MIRROR","titleAr":"BOTANICAL LAUREL BRANCH BRASS MIRROR","description":"A circular decorative wall mirror embraced by a sculptural, hand-forged brass tree branch with delicate hand-carved leaves blossoming along the rim.","descriptionAr":"A circular decorative wall mirror embraced by a sculptural, hand-forged solid brass laurel vine with delicate hand-carved leaves blossoming along the rim.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/botanical-laurel-branch-brass-mirror.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-5","title":"HAND-ENGRAVED BRASS MIRROR GALLERY SET","titleAr":"MANDALA BRASS MIRROR GALLERY COLLECTION","description":"A curated salon ensemble of seven hand-engraved circular brass mirrors, each showcasing distinct geometric mandalas and classical filigree motifs.","descriptionAr":"A curated salon ensemble of seven hand-engraved circular solid brass mirrors, each showcasing distinct geometric mandalas and classical filigree motifs.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mandala-brass-mirror-gallery-collection.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-6","title":"EGYPTIAN STAR GEOMETRIC BRASS MIRROR","titleAr":"ISLAMIC STAR GEOMETRIC BRASS MIRROR","description":"A circular mirror encompassed by an intricate hand-cut brass border featuring traditional eight-point star geometric fretwork.","descriptionAr":"A circular mirror encompassed by an intricate hand-cut solid brass border featuring Islamic eight-point star geometric fretwork.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-01.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-7","title":"SCALLOPED BRASS INLAY MIRROR","titleAr":"SCALLOPED BRASS INLAY MIRROR","description":"A tall statement mirror framed in brass with handcrafted artisan fish-scale brass inlays and aged patina.","descriptionAr":"An bespoke tall mirror framed in solid brass with handcrafted artisan fish-scale brass inlays and aged patina.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-02.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-8","title":"TUBULAR OVAL BRASS MIRROR","titleAr":"TUBULAR OVAL BRASS MIRROR","description":"An oval pill-shaped mirror encased in concentric brass tubular bands with a hand-brushed satin luster.","descriptionAr":"A pill-shaped mirror encased in concentric solid brass tubular bands with a hand-brushed satin luster.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-03.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-9","title":"PIERCED GEOMETRIC BRASS MIRROR","titleAr":"PIERCED GEOMETRIC BRASS MIRROR","description":"A square wall mirror enveloped by hand-pierced brass geometric latticework reflecting authentic Egyptian metalcraft.","descriptionAr":"A square wall mirror enveloped by hand-pierced solid brass geometric latticework reflecting authentic Egyptian metalcraft.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-04.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-10","title":"SCULPTED BRASS PALM LEAF MIRROR","titleAr":"SCULPTED BRASS LEAF MIRROR","description":"An organic silhouette mirror adorned with a hand-cast and chased brass botanical palm leaf relief.","descriptionAr":"An organic silhouette mirror adorned with a hand-cast and chased solid brass botanical palm leaf relief.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-05.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-11","title":"ORGANIC CAST BRASS BRANCH MIRROR","titleAr":"ORGANIC CAST BRASS BRANCH MIRROR","description":"A sculptural circular mirror enveloped by hand-chiseled organic branch web motifs in polished brass.","descriptionAr":"A sculptural circular mirror enveloped by hand-chiseled organic branch web motifs in polished solid brass.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-06.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-12","title":"RADIANT BRASS SUNBURST BRANCH MIRROR","titleAr":"RADIANT BRASS SUNBURST BRANCH MIRROR","description":"A statement sunburst wall mirror featuring hand-forged brass branches radiating outward with dynamic energy.","descriptionAr":"A statement sunburst wall mirror featuring hand-forged solid brass branches radiating with sculptural bespoke energy.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-07.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-13","title":"FILIGREE BRASS FLORAL SCROLLWORK MIRROR","titleAr":"FILIGREE BRASS SCROLLWORK MIRROR","description":"An artisanal round mirror surrounded by layered brass petals embellished with delicate hand-spun wire filigree scrollwork.","descriptionAr":"An artisanal round mirror surrounded by layered solid brass petals embellished with delicate hand-spun wire filigree scrollwork.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-08.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-14","title":"TEXTURED BRASS STUDDED MIRROR","titleAr":"TEXTURED BRASS STUDDED HALO MIRROR","description":"A circular convex mirror framed by a multi-tiered constellation of hand-hammered brass nailheads and tactile pins.","descriptionAr":"A circular convex halo mirror enveloped by a multi-tiered constellation of hand-hammered solid brass nailheads and tactile pins.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-09.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"}];
+    var __turathCatalog = [{"id":"mirrors-item-1","title":"ISLAMIC STAR FILIGREE ROUND MIRROR","titleAr":"مرآة دائرية بنقوش النجوم الإسلامية المخرمة","description":"A monumental circular wall mirror encircled by a wide, hand-pierced brass frame adorned with interlaced Islamic star patterns and geometric and floral filigree.","descriptionAr":"مرآة جدارية دائرية ضخمة محاطة بإطار عريض من النحاس الأصفر المفرغ يدويًا بزخارف النجوم الإسلامية المعقدة وفنون المفرغ إسلامي الأصيلة.","keywords":"مرايا نحاس, إطارات مرايا نحاسية, مرايا حسب الطلب, brass mirrors, custom mirror frames, handcrafted mirrors, decorative mirrors, Egyptian metalwork, مرآة دائرية بنقوش النجوم الإسلامية المخرمة, ISLAMIC STAR FILIGREE ROUND MIRROR","image":"/assets/images/mirrors/islamic-star-filigree-round-mirror.jpg","categorySlug":"mirrors","categoryTitle":"Brass Mirrors","categoryTitleAr":"مرايا بإطارات من النحاس الأصفر","categoryFile":"mirrors.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"mirrors-item-2","title":"ORGANIC FLUID BRASS MIRROR","titleAr":"مرآة نحاسية بتصميم عضوي انسيابي","description":"A contemporary statement mirror sculpted in an organic, asymmetrical fluid silhouette with a minimalist brushed brass contour bezel.","descriptionAr":"مرآة معاصرة بتكوين عضوي غير متماثل وانسيابي، يحيط بها إطار نحاسي رفيع بلمسة مصقولة بالفرشاة.","keywords":"مرايا نحاس, إطارات مرايا نحاسية, مرايا حسب الطلب, brass mirrors, custom mirror frames, handcrafted mirrors, decorative mirrors, Egyptian metalwork, مرآة نحاسية بتصميم عضوي انسيابي, ORGANIC FLUID BRASS MIRROR","image":"/assets/images/mirrors/organic-fluid-brass-mirror.jpg","categorySlug":"mirrors","categoryTitle":"Brass Mirrors","categoryTitleAr":"مرايا بإطارات من النحاس الأصفر","categoryFile":"mirrors.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"mirrors-item-3","title":"FACETED OCTAGONAL BRASS MIRROR","titleAr":"مرآة نحاسية بإطار مثمن الأضلاع","description":"A bespoke wall mirror set within a substantial, hand-finished brass frame featuring bold chamfered bevels and clean mitered geometry.","descriptionAr":"مرآة جدارية بإطار نحاسي عريض بتشطيب يدوي، يتميز بحواف مشطوفة وتكوين هندسي واضح.","keywords":"مرايا نحاس, إطارات مرايا نحاسية, مرايا حسب الطلب, brass mirrors, custom mirror frames, handcrafted mirrors, decorative mirrors, Egyptian metalwork, مرآة نحاسية بإطار مثمن الأضلاع, FACETED OCTAGONAL BRASS MIRROR","image":"/assets/images/mirrors/faceted-octagonal-brass-mirror.jpg","categorySlug":"mirrors","categoryTitle":"Brass Mirrors","categoryTitleAr":"مرايا بإطارات من النحاس الأصفر","categoryFile":"mirrors.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"mirrors-item-4","title":"BOTANICAL LAUREL BRANCH BRASS MIRROR","titleAr":"مرآة نحاسية بزخارف أغصان الغار","description":"A circular decorative wall mirror embraced by a sculptural, hand-forged brass laurel vine with delicate hand-carved leaves blossoming along the rim.","descriptionAr":"مرآة حائط دائرية تحتضنها أغصان غار نحاسية منحوتة ومشكلة بالطرق اليدوي، تتوزع عليها أوراق دقيقة محفورة حول المحيط.","keywords":"مرايا نحاس, إطارات مرايا نحاسية, مرايا حسب الطلب, brass mirrors, custom mirror frames, handcrafted mirrors, decorative mirrors, Egyptian metalwork, مرآة نحاسية بزخارف أغصان الغار, BOTANICAL LAUREL BRANCH BRASS MIRROR","image":"/assets/images/mirrors/botanical-laurel-branch-brass-mirror.jpg","categorySlug":"mirrors","categoryTitle":"Brass Mirrors","categoryTitleAr":"مرايا بإطارات من النحاس الأصفر","categoryFile":"mirrors.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"mirrors-item-5","title":"MANDALA BRASS MIRROR GALLERY COLLECTION","titleAr":"مجموعة مرايا نحاسية بزخارف الماندالا","description":"A curated salon ensemble of seven hand-engraved circular brass mirrors, each showcasing distinct geometric mandalas and classical filigree motifs.","descriptionAr":"تكوين متناسق من سبع مرايا دائرية من النحاس الأصفر، محفورة يدويًا بزخارف هندسية وماندالا متنوعة وتفاصيل مفرغة كلاسيكية.","keywords":"مرايا نحاس, إطارات مرايا نحاسية, مرايا حسب الطلب, brass mirrors, custom mirror frames, handcrafted mirrors, decorative mirrors, Egyptian metalwork, مجموعة مرايا نحاسية بزخارف الماندالا, MANDALA BRASS MIRROR GALLERY COLLECTION","image":"/assets/images/mirrors/mandala-brass-mirror-gallery-collection.jpg","categorySlug":"mirrors","categoryTitle":"Brass Mirrors","categoryTitleAr":"مرايا بإطارات من النحاس الأصفر","categoryFile":"mirrors.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"mirrors-item-6","title":"ISLAMIC STAR GEOMETRIC BRASS MIRROR","titleAr":"مرآة نحاسية بنجمة هندسية إسلامية","description":"A circular mirror encompassed by an intricate hand-cut brass border featuring Islamic eight-point star geometric fretwork.","descriptionAr":"مرآة دائرية يحيط بها إطار معقد من النحاس الأصفر، مقصوص يدويًا بزخارف هندسية إسلامية من النجوم الثمانية.","keywords":"مرايا نحاس, إطارات مرايا نحاسية, مرايا حسب الطلب, brass mirrors, custom mirror frames, handcrafted mirrors, decorative mirrors, Egyptian metalwork, مرآة نحاسية بنجمة هندسية إسلامية, ISLAMIC STAR GEOMETRIC BRASS MIRROR","image":"/assets/images/mirrors/mirror-01.jpg","categorySlug":"mirrors","categoryTitle":"Brass Mirrors","categoryTitleAr":"مرايا بإطارات من النحاس الأصفر","categoryFile":"mirrors.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"mirrors-item-7","title":"SCALLOPED BRASS INLAY MIRROR","titleAr":"مرآة طويلة بإطار نحاسي وتطعيمات متدرجة","description":"A bespoke tall mirror framed in brass with handcrafted artisan fish-scale brass inlays and aged patina.","descriptionAr":"مرآة طويلة بإطار نحاسي، تتخلله تطعيمات يدوية بنقشة مستوحاة من حراشف السمك مع تأثير معتّق.","keywords":"مرايا نحاس, إطارات مرايا نحاسية, مرايا حسب الطلب, brass mirrors, custom mirror frames, handcrafted mirrors, decorative mirrors, Egyptian metalwork, مرآة طويلة بإطار نحاسي وتطعيمات متدرجة, SCALLOPED BRASS INLAY MIRROR","image":"/assets/images/mirrors/mirror-02.jpg","categorySlug":"mirrors","categoryTitle":"Brass Mirrors","categoryTitleAr":"مرايا بإطارات من النحاس الأصفر","categoryFile":"mirrors.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"mirrors-item-8","title":"TUBULAR OVAL BRASS MIRROR","titleAr":"مرآة بيضاوية بإطار أنبوبي نحاسي","description":"A pill-shaped mirror encased in concentric brass tubular bands with a hand-brushed satin luster.","descriptionAr":"مرآة بيضاوية طويلة تشبه الحبة، محاطة بحلقات متحدة المركز من أنابيب النحاس الأصفر بلمعة ساتان مصقولة يدويًا.","keywords":"مرايا نحاس, إطارات مرايا نحاسية, مرايا حسب الطلب, brass mirrors, custom mirror frames, handcrafted mirrors, decorative mirrors, Egyptian metalwork, مرآة بيضاوية بإطار أنبوبي نحاسي, TUBULAR OVAL BRASS MIRROR","image":"/assets/images/mirrors/mirror-03.jpg","categorySlug":"mirrors","categoryTitle":"Brass Mirrors","categoryTitleAr":"مرايا بإطارات من النحاس الأصفر","categoryFile":"mirrors.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"mirrors-item-9","title":"PIERCED GEOMETRIC BRASS MIRROR","titleAr":"مرآة نحاسية بزخارف هندسية مفرغة","description":"A square wall mirror enveloped by hand-pierced brass geometric latticework reflecting authentic Egyptian metalcraft.","descriptionAr":"مرآة حائط مربعة يحيط بها إطار من النحاس الأصفر، مفرغ يدويًا بشبكة هندسية تعكس مهارة الحرف المعدنية المصرية.","keywords":"مرايا نحاس, إطارات مرايا نحاسية, مرايا حسب الطلب, brass mirrors, custom mirror frames, handcrafted mirrors, decorative mirrors, Egyptian metalwork, مرآة نحاسية بزخارف هندسية مفرغة, PIERCED GEOMETRIC BRASS MIRROR","image":"/assets/images/mirrors/mirror-04.jpg","categorySlug":"mirrors","categoryTitle":"Brass Mirrors","categoryTitleAr":"مرايا بإطارات من النحاس الأصفر","categoryFile":"mirrors.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"mirrors-item-10","title":"SCULPTED BRASS LEAF MIRROR","titleAr":"مرآة نحاسية بتصميم أوراق منحوتة","description":"An organic silhouette mirror adorned with a hand-cast and chased brass botanical palm leaf relief.","descriptionAr":"مرآة بتكوين عضوي، تزينها ورقة نخيل نباتية بارزة من النحاس الأصفر، مصبوبة ومشطوبة يدويًا.","keywords":"مرايا نحاس, إطارات مرايا نحاسية, مرايا حسب الطلب, brass mirrors, custom mirror frames, handcrafted mirrors, decorative mirrors, Egyptian metalwork, مرآة نحاسية بتصميم أوراق منحوتة, SCULPTED BRASS LEAF MIRROR","image":"/assets/images/mirrors/mirror-05.jpg","categorySlug":"mirrors","categoryTitle":"Brass Mirrors","categoryTitleAr":"مرايا بإطارات من النحاس الأصفر","categoryFile":"mirrors.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"mirrors-item-11","title":"ORGANIC CAST BRASS BRANCH MIRROR","titleAr":"مرآة نحاسية بأغصان عضوية مصبوبة","description":"A sculptural circular mirror enveloped by hand-chiseled organic branch web motifs in polished brass.","descriptionAr":"مرآة دائرية ذات تصميم نحتي، يحيط بها تكوين من فروع عضوية متشابكة ومحفورة يدويًا من النحاس الأصفر المصقول.","keywords":"مرايا نحاس, إطارات مرايا نحاسية, مرايا حسب الطلب, brass mirrors, custom mirror frames, handcrafted mirrors, decorative mirrors, Egyptian metalwork, مرآة نحاسية بأغصان عضوية مصبوبة, ORGANIC CAST BRASS BRANCH MIRROR","image":"/assets/images/mirrors/mirror-06.jpg","categorySlug":"mirrors","categoryTitle":"Brass Mirrors","categoryTitleAr":"مرايا بإطارات من النحاس الأصفر","categoryFile":"mirrors.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"mirrors-item-12","title":"RADIANT BRASS SUNBURST BRANCH MIRROR","titleAr":"مرآة نحاسية بتصميم أشعة الشمس والأغصان","description":"A statement sunburst wall mirror featuring hand-forged brass branches radiating with sculptural bespoke energy.","descriptionAr":"مرآة جدارية بتصميم أشعة الشمس، تحيط بها فروع نحاسية مشكلة يدويًا بتكوين نحتي.","keywords":"مرايا نحاس, إطارات مرايا نحاسية, مرايا حسب الطلب, brass mirrors, custom mirror frames, handcrafted mirrors, decorative mirrors, Egyptian metalwork, مرآة نحاسية بتصميم أشعة الشمس والأغصان, RADIANT BRASS SUNBURST BRANCH MIRROR","image":"/assets/images/mirrors/mirror-07.jpg","categorySlug":"mirrors","categoryTitle":"Brass Mirrors","categoryTitleAr":"مرايا بإطارات من النحاس الأصفر","categoryFile":"mirrors.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"mirrors-item-13","title":"FILIGREE BRASS SCROLLWORK MIRROR","titleAr":"مرآة نحاسية بزخارف لفائف مفرغة","description":"An artisanal round mirror surrounded by layered brass petals embellished with delicate hand-spun wire filigree scrollwork.","descriptionAr":"مرآة دائرية حرفية، تحيط بها طبقات من بتلات النحاس الأصفر المزينة بلفائف دقيقة من الأسلاك النحاسية المشغولة يدويًا.","keywords":"مرايا نحاس, إطارات مرايا نحاسية, مرايا حسب الطلب, brass mirrors, custom mirror frames, handcrafted mirrors, decorative mirrors, Egyptian metalwork, مرآة نحاسية بزخارف لفائف مفرغة, FILIGREE BRASS SCROLLWORK MIRROR","image":"/assets/images/mirrors/mirror-08.jpg","categorySlug":"mirrors","categoryTitle":"Brass Mirrors","categoryTitleAr":"مرايا بإطارات من النحاس الأصفر","categoryFile":"mirrors.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"mirrors-item-14","title":"TEXTURED BRASS STUDDED HALO MIRROR","titleAr":"مرآة نحاسية بإطار دائري مرصع بتفاصيل بارزة","description":"A circular convex halo mirror enveloped by a multi-tiered constellation of hand-hammered brass nailheads and tactile pins.","descriptionAr":"مرآة محدبة بتصميم هالة دائرية، تحيط بها طبقات متدرجة من المسامير والدبابيس النحاسية، المشكلة بالطرق على نحو يدوي.","keywords":"مرايا نحاس, إطارات مرايا نحاسية, مرايا حسب الطلب, brass mirrors, custom mirror frames, handcrafted mirrors, decorative mirrors, Egyptian metalwork, مرآة نحاسية بإطار دائري مرصع بتفاصيل بارزة, TEXTURED BRASS STUDDED HALO MIRROR","image":"/assets/images/mirrors/mirror-09.jpg","categorySlug":"mirrors","categoryTitle":"Brass Mirrors","categoryTitleAr":"مرايا بإطارات من النحاس الأصفر","categoryFile":"mirrors.html","material":"Yellow Brass (النحاس الأصفر)"}];
     var __dataArray = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));
     if (__dataArray && __dataArray.length) {
       __dataArray.forEach(function(item, idx) {

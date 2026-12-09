@@ -66,20 +66,14 @@
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow">
     <!-- Geographic & Local Search Meta Tags -->
-  <meta name="geo.region" content="EG-C">
-  <meta name="geo.placename" content="Cairo, Bab El-Nasr, El-Gamaliya">
-  <meta name="geo.position" content="30.0511;31.2622">
-  <meta name="ICBM" content="30.0511, 31.2622">
-  <title>مقابض أبواب نحاسية | تراث — تشكيل نحاس يدوي</title>
+  <title>مقابض أبواب نحاسية | تراث مصر</title>
 
   <link rel="canonical" href="https://turath-egypt.vercel.app/handles-ar.html">
   <link rel="alternate" hreflang="ar" href="https://turath-egypt.vercel.app/handles-ar.html">
   <link rel="alternate" hreflang="en" href="https://turath-egypt.vercel.app/handles.html">
   <link rel="alternate" hreflang="x-default" href="https://turath-egypt.vercel.app/handles.html">
-  <meta name="description" content="مقابض أبواب رئيسية وداخلية مسبوكة ومطروقة يدوياً من النحاس الأصفر في القاهرة التاريخية منذ 2012.">
-  <meta name="keywords" content="مقابض أبواب، مقابض نحاس، سبك نحاس، إكسسوارات فاخرة، نحاس خالص، تراث، Turath, Door Pulls, Brass Handles, Bespoke Hardware, Sand Casting, Luxury Villas, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي">
-
-    <!-- Favicon & Icons -->
+  <meta name="description" content="مقابض أبواب نحاسية تُصمم وتُنفذ حسب المقاس والتشطيب في القاهرة. تعمل تراث بالنحاس الأصفر والأحمر، وتحدد الخامة لكل تصميم.">
+<!-- Favicon & Icons -->
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -95,14 +89,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TURATH Egypt — تراث لتصنيع النحاس">
   <meta property="og:url" content="https://turath-egypt.vercel.app/handles-ar.html">
-  <meta property="og:title" content="مقابض أبواب نحاسية | تراث — تشكيل نحاس يدوي">
-  <meta property="og:description" content="مقابض أبواب رئيسية وداخلية مسبوكة ومطروقة يدوياً من النحاس الأصفر في القاهرة التاريخية منذ 2012.">
+  <meta property="og:title" content="مقابض أبواب نحاسية | تراث مصر">
+  <meta property="og:description" content="مقابض أبواب نحاسية تُصمم وتُنفذ حسب المقاس والتشطيب في القاهرة. تعمل تراث بالنحاس الأصفر والأحمر، وتحدد الخامة لكل تصميم.">
   <meta property="og:image" content="https://turath-egypt.vercel.app/assets/images/handles/handle-01.jpg">
   <meta property="og:image:secure_url" content="https://turath-egypt.vercel.app/assets/images/handles/handle-01.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="مقابض أبواب قصور وفلل نحاس مسبوك — ورشة تراث بالقاهرة التاريخية">
+  <meta property="og:image:alt" content="مقابض أبواب قصور وفلل نحاس مسبوك — ورشة تراث بالقاهرة">
   <meta property="og:locale" content="ar_EG">
   <meta property="og:locale:alternate" content="en_US">
 
@@ -111,10 +105,10 @@
   <meta name="twitter:site" content="@turath_egypt">
   <meta name="twitter:creator" content="@turath_egypt">
   <meta name="twitter:url" content="https://turath-egypt.vercel.app/handles-ar.html">
-  <meta name="twitter:title" content="مقابض أبواب نحاسية | تراث — تشكيل نحاس يدوي">
-  <meta name="twitter:description" content="مقابض أبواب رئيسية وداخلية مسبوكة ومطروقة يدوياً من النحاس الأصفر في القاهرة التاريخية منذ 2012.">
+  <meta name="twitter:title" content="مقابض أبواب نحاسية | تراث مصر">
+  <meta name="twitter:description" content="مقابض أبواب نحاسية تُصمم وتُنفذ حسب المقاس والتشطيب في القاهرة. تعمل تراث بالنحاس الأصفر والأحمر، وتحدد الخامة لكل تصميم.">
   <meta name="twitter:image" content="https://turath-egypt.vercel.app/assets/images/handles/handle-01.jpg">
-  <meta name="twitter:image:alt" content="مقابض أبواب قصور وفلل نحاس مسبوك — ورشة تراث بالقاهرة التاريخية">
+  <meta name="twitter:image:alt" content="مقابض أبواب قصور وفلل نحاس مسبوك — ورشة تراث بالقاهرة">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -235,7 +229,7 @@
     // Dynamic Metadata & Route Sync Utility
     function updateTurathDynamicMeta(item) {
       if (!item) return;
-      var title = (item.title || '') + (item.titleAr ? ' | ' + item.titleAr : '') + ' | TURATH — Bespoke Solid Brass & Copper';
+      var title = (item.title || '') + (item.titleAr ? ' | ' + item.titleAr : '') + ' | TURATH — Bespoke brass & Copper';
       var desc = ((item.desc || item.description || '') + (item.descAr || item.descriptionAr ? ' — ' + (item.descAr || item.descriptionAr) : '')).trim();
       var canonical = item.id ? ('https://turath-egypt.vercel.app/products/' + item.id + '/') : window.location.href.split('?')[0];
       var img = item.desktopSrc ? ('https://turath-egypt.vercel.app' + item.desktopSrc) : (item.src ? ('https://turath-egypt.vercel.app' + item.src) : (item.poster ? ('https://turath-egypt.vercel.app' + item.poster) : ''));
@@ -271,8 +265,7 @@
   </script>
 
   <!-- CollectionPage & ItemList JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -294,49 +287,19 @@
     },
     {
       "@type": "CollectionPage",
-      "name": "Bespoke Handles & Pulls | مقابض وأكر أبواب نحاس خالص | TURATH",
-      "description": "Heavy-gauge solid brass entry pulls, cabinet handles, and hardware hand-cast and forged with bespoke antique finishes.",
-      "url": "https://turath-egypt.vercel.app/handles.html",
-      "keywords": "solid brass, bespoke metalwork, unlacquered brass, antique brass finish, Egypt, GCC, US, UK, نحاس أصفر, نحاس أحمر, ورشة تصنيع نحاس",
+      "name": "مقابض أبواب نحاسية",
+      "description": "مقابض أبواب نحاسية تُصمم وتُنفذ حسب المقاس والتشطيب في القاهرة. تعمل تراث بالنحاس الأصفر والأحمر، وتحدد الخامة لكل تصميم.",
+      "url": "https://turath-egypt.vercel.app/handles-ar.html",
+      "keywords": "brass, bespoke metalwork, unlacquered brass, antique brass finish, Egypt, GCC, نحاس أصفر, نحاس أحمر, ورشة تصنيع نحاس",
       "publisher": {
         "@type": "Organization",
         "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
         "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
-        "url": "https://turath-egypt.vercel.app/",
-        "areaServed": [
-          {
-            "@type": "Country",
-            "name": "Egypt"
-          },
-          {
-            "@type": "Country",
-            "name": "Saudi Arabia"
-          },
-          {
-            "@type": "Country",
-            "name": "United Arab Emirates"
-          },
-          {
-            "@type": "Country",
-            "name": "Kuwait"
-          },
-          {
-            "@type": "Country",
-            "name": "Qatar"
-          },
-          {
-            "@type": "Country",
-            "name": "United States"
-          },
-          {
-            "@type": "Country",
-            "name": "United Kingdom"
-          }
-        ]
+        "url": "https://turath-egypt.vercel.app/"
       },
       "mainEntity": {
         "@type": "ItemList",
-        "name": "Bespoke Handles & Pulls Collection",
+        "name": "مقابض أبواب نحاسية",
         "numberOfItems": 9,
         "itemListElement": [
           {
@@ -404,31 +367,9 @@
           }
         ]
       }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "هل تصنع ورشة تراث مقابض أبواب قصور وفلل من النحاس المصمت المسبوك؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "نعم، نصنع مقابض أبواب رئيسية وداخلية بطول يصل إلى مترين وأكثر بأسلوب السباكة الرملية والنقش اليدوي البارز."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "هل تتوافق مقابض النحاس مع الأبواب الخشبية والزجاجية والمصفحة؟",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "نعم، نزود كافة المقابض بأنظمة تثبيت ميكانيكية متوافقة مع الأبواب الخشبية الضخمة، والواجهات الزجاجية، والأبواب المصفحة."
-          }
-        }
-      ]
     }
   ]
-}
-  </script>
+}</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -558,12 +499,12 @@
       <!-- Main Product Image -->
       <picture id="slider-picture">
         <source id="slider-source-desktop" media="(min-width: 1024px)" srcset="/assets/images/handles/circular-cobblestone-brass-door-pulls-desktop.jpg">
-        <img id="slider-image" src="/assets/images/handles/circular-cobblestone-brass-door-pulls.jpg" alt="Circular Cobblestone Solid Brass Door Pulls &amp; Hardware | TURATH Handles" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
+        <img id="slider-image" src="/assets/images/handles/circular-cobblestone-brass-door-pulls.jpg" alt="Circular Cobblestone brass Door Pulls &amp; Hardware | TURATH Handles" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
       </picture>
       
       <!-- Bottom Overlay: AI Description & Dashes -->
       <div class="absolute bottom-0 left-0 w-full p-6 pb-10 bg-gradient-to-t from-black/95 via-black/60 to-transparent z-50 flex flex-col items-center gap-6">
-        <p id="slider-desc" class="text-white/90 text-sm md:text-base lg:text-lg font-light tracking-wide text-right max-w-md lg:max-w-2xl drop-shadow-md leading-relaxed min-h-[3rem]" style="font-family: 'Cairo', sans-serif !important;">زوج فخم من مقابض الأبواب النصف دائرية المسبوكة من النحاس الأصفر الخالص، بملمس يدوي بارز للأبواب الرئيسية.</p>
+        <p id="slider-desc" class="text-white/90 text-sm md:text-base lg:text-lg font-light tracking-wide text-right max-w-md lg:max-w-2xl drop-shadow-md leading-relaxed min-h-[3rem]" style="font-family: 'Cairo', sans-serif !important;">زوج فخم من مقابض الأبواب النصف دائرية المسبوكة من النحاس الأصفر، بملمس يدوي بارز للأبواب الرئيسية.</p>
         <div id="dashes-container" class="flex justify-center items-center gap-2 sm:gap-2.5 w-full max-w-xs sm:max-w-sm px-4 overflow-hidden"></div>
       </div>
     </div>
@@ -585,7 +526,7 @@
     <h3>All Collections / كافة التصنيفات</h3>
     <ul>
       <li><a href="/lighting-ar.html">Lighting Collection (وحدات إضاءة نحاسية)</a></li>
-      <li><a href="/mirrors-ar.html">Solid Brass Mirrors (مرايا نحاس أصفر عالي النقاء)</a></li>
+      <li><a href="/mirrors-ar.html">brass Mirrors (مرايا نحاس أصفر )</a></li>
       <li><a href="/tables-ar.html">Tables & Consoles (طاولات وكونسول نحاسي فاخر)</a></li>
       <li><a href="/handles-ar.html">Bespoke Handles (مقابض أبواب نحاسية)</a></li>
       <li><a href="/handrails-ar.html">Custom Handrails (درابزين وهندريل نحاس مخصص)</a></li>
@@ -607,99 +548,99 @@
     "src": "/assets/images/handles/circular-cobblestone-brass-door-pulls.jpg",
     "desktopSrc": "/assets/images/handles/circular-cobblestone-brass-door-pulls-desktop.jpg",
     "title": "مقابض أبواب نحاس دائرية بملمس بارز",
-    "desc": "زوج فخم من مقابض الأبواب النصف دائرية المسبوكة من النحاس الأصفر الخالص، بملمس يدوي بارز للأبواب الرئيسية.",
+    "desc": "زوج فخم من مقابض الأبواب النصف دائرية المسبوكة من النحاس الأصفر، بملمس يدوي بارز للأبواب الرئيسية.",
     "titleEn": "CIRCULAR RELIEF TEXTURED BRASS DOOR PULLS",
-    "descEn": "A monumental pair of semicircular entry door handles cast in solid brass, featuring deep organic relief texturing.",
+    "descEn": "A monumental pair of semicircular entry door handles cast in brass, featuring deep organic relief texturing.",
     "titleAr": "مقابض أبواب نحاس دائرية بملمس بارز",
-    "descAr": "زوج فخم من مقابض الأبواب النصف دائرية المسبوكة من النحاس الأصفر الخالص، بملمس يدوي بارز للأبواب الرئيسية."
+    "descAr": "زوج فخم من مقابض الأبواب النصف دائرية المسبوكة من النحاس الأصفر، بملمس يدوي بارز للأبواب الرئيسية."
   },
   {
     "id": "handles-item-2",
     "src": "/assets/images/handles/hammered-honeycomb-brass-pull.jpg",
     "desktopSrc": "/assets/images/handles/hammered-honeycomb-brass-pull-desktop.jpg",
     "title": "مقبض باب نحاس مطروق بنقش خلية النحل",
-    "desc": "مقبض باب طولي من النحاس الأصفر الخالص بإطار مشطوف يحصر بداخله ملمس خلية النحل المطروق يدوياً بكثافة.",
+    "desc": "مقبض باب طولي من النحاس الأصفر بإطار مشطوف يحصر بداخله ملمس خلية النحل المطروق يدوياً بكثافة.",
     "titleEn": "HAMMERED HONEYCOMB BRASS PULL",
-    "descEn": "A rectilinear door pull in solid brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core.",
+    "descEn": "A rectilinear door pull in brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core.",
     "titleAr": "مقبض باب نحاس مطروق بنقش خلية النحل",
-    "descAr": "مقبض باب طولي من النحاس الأصفر الخالص بإطار مشطوف يحصر بداخله ملمس خلية النحل المطروق يدوياً بكثافة."
+    "descAr": "مقبض باب طولي من النحاس الأصفر بإطار مشطوف يحصر بداخله ملمس خلية النحل المطروق يدوياً بكثافة."
   },
   {
     "id": "handles-item-3",
     "src": "/assets/images/handles/sculptural-fluid-magma-brass-pull.jpg",
     "desktopSrc": "/assets/images/handles/sculptural-fluid-magma-brass-pull-desktop.jpg",
     "title": "مقبض باب نحاس مسبوك بتموجات انسيابية",
-    "desc": "مقبض باب رئيسي طويل مسبوك يدوياً من النحاس الأصفر الخالص يجسد التموجات الانسيابية للمعدن المصهور.",
+    "desc": "مقبض باب رئيسي طويل مسبوك يدوياً من النحاس الأصفر يجسد التموجات الانسيابية للمعدن المصهور.",
     "titleEn": "SCULPTURAL MOLTEN CAST BRASS PULL",
-    "descEn": "A full-height entry door pull hand-cast in solid brass, capturing fluid metallic ripples and rich organic textures.",
+    "descEn": "A full-height entry door pull hand-cast in brass, capturing fluid metallic ripples and rich organic textures.",
     "titleAr": "مقبض باب نحاس مسبوك بتموجات انسيابية",
-    "descAr": "مقبض باب رئيسي طويل مسبوك يدوياً من النحاس الأصفر الخالص يجسد التموجات الانسيابية للمعدن المصهور."
+    "descAr": "مقبض باب رئيسي طويل مسبوك يدوياً من النحاس الأصفر يجسد التموجات الانسيابية للمعدن المصهور."
   },
   {
     "id": "handles-item-4",
     "src": "/assets/images/handles/pair-cast-brass-branch-pulls.jpg",
     "desktopSrc": "/assets/images/handles/pair-cast-brass-branch-pulls-desktop.jpg",
     "title": "زوج مقابض أبواب نحاس بتصميم أغصان شجر",
-    "desc": "زوج مميز من مقابض الأبواب بتصميم أغصان الشجر مسبوك يدوياً من النحاس الأصفر الخالص للأبواب المزدوجة الفاخرة.",
+    "desc": "زوج مميز من مقابض الأبواب بتصميم أغصان الشجر مسبوك يدوياً من النحاس الأصفر للأبواب المزدوجة الفاخرة.",
     "titleEn": "PAIR CAST BRASS BRANCH PULLS",
-    "descEn": "A dramatic pair of branching solid brass door handles crafted for grand double doors and luxury entranceways.",
+    "descEn": "A dramatic pair of branching brass door handles crafted for grand double doors and luxury entranceways.",
     "titleAr": "زوج مقابض أبواب نحاس بتصميم أغصان شجر",
-    "descAr": "زوج مميز من مقابض الأبواب بتصميم أغصان الشجر مسبوك يدوياً من النحاس الأصفر الخالص للأبواب المزدوجة الفاخرة."
+    "descAr": "زوج مميز من مقابض الأبواب بتصميم أغصان الشجر مسبوك يدوياً من النحاس الأصفر للأبواب المزدوجة الفاخرة."
   },
   {
     "id": "handles-item-5",
     "src": "/assets/images/handles/minimalist-tbar-escutcheon-pull.jpg",
     "desktopSrc": "/assets/images/handles/minimalist-tbar-escutcheon-pull-desktop.jpg",
     "title": "مقبض باب نحاس عصري بقاعدة مربعة مصقولة",
-    "desc": "مقبض باب عصري بشكل حرف T مخروط بدقة من النحاس الأصفر الخالص ومثبت على قاعدة مربعة ناعمة الحواف.",
+    "desc": "مقبض باب عصري بشكل حرف T مخروط بدقة من النحاس الأصفر ومثبت على قاعدة مربعة ناعمة الحواف.",
     "titleEn": "MINIMALIST T-BAR ESCUTCHEON PULL",
-    "descEn": "A precision-turned solid brass T-bar handle mounted to a softly radiused square backplate escutcheon in polished golden brass.",
+    "descEn": "A precision-turned brass T-bar handle mounted to a softly radiused square backplate escutcheon in polished golden brass.",
     "titleAr": "مقبض باب نحاس عصري بقاعدة مربعة مصقولة",
-    "descAr": "مقبض باب عصري بشكل حرف T مخروط بدقة من النحاس الأصفر الخالص ومثبت على قاعدة مربعة ناعمة الحواف."
+    "descAr": "مقبض باب عصري بشكل حرف T مخروط بدقة من النحاس الأصفر ومثبت على قاعدة مربعة ناعمة الحواف."
   },
   {
     "id": "handles-item-6",
     "src": "/assets/images/handles/handle-01.jpg",
     "desktopSrc": "/assets/images/handles/handle-01-desktop.jpg",
     "title": "مقبض باب رئيسي نحاس على هيئة غصن ممدود",
-    "desc": "مقبض باب رئيسي كبير مسبوك يدوياً من النحاس الأصفر الخالص يحاكي انسيابية غصن الشجرة الطبيعي.",
+    "desc": "مقبض باب رئيسي كبير مسبوك يدوياً من النحاس الأصفر يحاكي انسيابية غصن الشجرة الطبيعي.",
     "titleEn": "ORGANIC BOUGH DOOR PULL",
-    "descEn": "A monumental entrance door pull hand-cast in solid brass, echoing the graceful form of an outstretched tree bough.",
+    "descEn": "A monumental entrance door pull hand-cast in brass, echoing the graceful form of an outstretched tree bough.",
     "titleAr": "مقبض باب رئيسي نحاس على هيئة غصن ممدود",
-    "descAr": "مقبض باب رئيسي كبير مسبوك يدوياً من النحاس الأصفر الخالص يحاكي انسيابية غصن الشجرة الطبيعي."
+    "descAr": "مقبض باب رئيسي كبير مسبوك يدوياً من النحاس الأصفر يحاكي انسيابية غصن الشجرة الطبيعي."
   },
   {
     "id": "handles-item-7",
     "src": "/assets/images/handles/handle-02.jpg",
     "desktopSrc": "/assets/images/handles/handle-02-desktop.jpg",
     "title": "زوج مقابض أبواب نصف دائرية بملمس صخري بارز",
-    "desc": "زوج فني من مقابض الأبواب النصف دائرية المسبوكة من النحاس الأصفر الخالص بملمس بارز غني بالتفاصيل.",
+    "desc": "زوج فني من مقابض الأبواب النصف دائرية المسبوكة من النحاس الأصفر بملمس بارز غني بالتفاصيل.",
     "titleEn": "RELIEF TEXTURED SEMICIRCULAR BRASS PULLS",
-    "descEn": "A sculptural pair of semicircular door pulls featuring deep molten solid brass casting and rich tactile relief texture.",
+    "descEn": "A sculptural pair of semicircular door pulls featuring deep molten brass casting and rich tactile relief texture.",
     "titleAr": "زوج مقابض أبواب نصف دائرية بملمس صخري بارز",
-    "descAr": "زوج فني من مقابض الأبواب النصف دائرية المسبوكة من النحاس الأصفر الخالص بملمس بارز غني بالتفاصيل."
+    "descAr": "زوج فني من مقابض الأبواب النصف دائرية المسبوكة من النحاس الأصفر بملمس بارز غني بالتفاصيل."
   },
   {
     "id": "handles-item-8",
     "src": "/assets/images/handles/handle-03.jpg",
     "desktopSrc": "/assets/images/handles/handle-03-desktop.jpg",
     "title": "مقبض باب طولي نحاس بتصميم غصن منحوت",
-    "desc": "مقبض باب طولي من النحاس الأصفر الخالص بانحناءات طبيعية انسيابية وتشطيب يدوي معتّق دافئ.",
+    "desc": "مقبض باب طولي من النحاس الأصفر بانحناءات طبيعية انسيابية وتشطيب يدوي معتّق دافئ.",
     "titleEn": "SCULPTED TWIG VERTICAL PULL",
-    "descEn": "An elongated solid brass door pull with undulating organic contours and hand-finished warm antique patina.",
+    "descEn": "An elongated brass door pull with undulating organic contours and hand-finished warm antique patina.",
     "titleAr": "مقبض باب طولي نحاس بتصميم غصن منحوت",
-    "descAr": "مقبض باب طولي من النحاس الأصفر الخالص بانحناءات طبيعية انسيابية وتشطيب يدوي معتّق دافئ."
+    "descAr": "مقبض باب طولي من النحاس الأصفر بانحناءات طبيعية انسيابية وتشطيب يدوي معتّق دافئ."
   },
   {
     "id": "handles-item-9",
     "src": "/assets/images/handles/handle-04.jpg",
     "desktopSrc": "/assets/images/handles/handle-04-desktop.jpg",
     "title": "زوج مقابض أبواب نحاس متماثلة للأبواب المزدوجة",
-    "desc": "زوج متماثل من مقابض الأبواب بتصميم الأغصان المسبوكة يدوياً من النحاس الأصفر الخالص للأبواب المزدوجة.",
+    "desc": "زوج متماثل من مقابض الأبواب بتصميم الأغصان المسبوكة يدوياً من النحاس الأصفر للأبواب المزدوجة.",
     "titleEn": "SYMMETRIC BRANCH PULL PAIR",
-    "descEn": "A symmetrical pair of branching solid brass door handles hand-cast and finished for grand double entrance doors.",
+    "descEn": "A symmetrical pair of branching brass door handles hand-cast and finished for grand double entrance doors.",
     "titleAr": "زوج مقابض أبواب نحاس متماثلة للأبواب المزدوجة",
-    "descAr": "زوج متماثل من مقابض الأبواب بتصميم الأغصان المسبوكة يدوياً من النحاس الأصفر الخالص للأبواب المزدوجة."
+    "descAr": "زوج متماثل من مقابض الأبواب بتصميم الأغصان المسبوكة يدوياً من النحاس الأصفر للأبواب المزدوجة."
   }
 ];
 
@@ -865,11 +806,11 @@
           : `${categorySlug}-item-${(typeof currentIndex !== 'undefined' ? currentIndex : 0) + 1}`;
         
         const title = (currentItem && currentItem.title) || (typeof titleEl !== 'undefined' && titleEl ? titleEl.innerText : document.title);
-        const desc = (currentItem && currentItem.desc) || ('تحفة فنية فريدة مشغولة يدوياً من النحاس الخالص من ورشة تراث مصر.');
+        const desc = (currentItem && currentItem.desc) || ('تحفة فنية فريدة مشغولة يدوياً من النحاس من ورشة تراث مصر.');
         
         const shareUrl = `https://turath-egypt.vercel.app/products/${activeProductId}/`;
         const shareTitle = title + ' | Turath Egypt';
-        const shareText = `${title}\n${desc}\n\nاستكشف تفاصيل القطعة وصورها المشغولة يدوياً من النحاس الخالص:`;
+        const shareText = `${title}\n${desc}\n\nاستكشف تفاصيل القطعة وصورها المشغولة يدوياً من النحاس:`;
 
         // Capture product image as File for native share
         let fileToShare = null;
@@ -1155,147 +1096,156 @@
     var __turathCatalog = [
   {
     "id": "handles-item-1",
-    "title": "CIRCULAR RELIEF TEXTURED BRASS DOOR PULLS",
-    "titleAr": "مقابض أبواب نحاس دائرية بملمس بارز",
-    "description": "A monumental pair of semicircular entry door handles cast in solid brass, featuring deep organic relief texturing.",
-    "descriptionAr": "زوج فخم من مقابض الأبواب النصف دائرية المسبوكة من النحاس الأصفر الخالص، بملمس يدوي بارز للأبواب الرئيسية.",
-    "keywords": "مقابض أبواب نحاس, مقبض باب رئيسي نحاس, أوكر ومقابض نحاس خالص, إكسسوارات أبواب نحاس, ورشة تراث, سامي عادل, القاهرة التاريخية, Turath Egypt, Solid Brass Door Pull, Cast Brass Handle, Bespoke Brass Hardware, تصنيع مقابض نحاس عمولة",
+    "title": "CIRCULAR COBBLESTONE BRASS DOOR PULLS",
+    "titleAr": "مقابض أبواب نحاسية دائرية بملمس الحصى البارز",
+    "description": "A monumental pair of semicircular entry door handles cast in brass, featuring deep organic cobblestone relief texturing.",
+    "descriptionAr": "زوج فخم من مقابض الأبواب النصف دائرية المسبوكة من النحاس الأصفر، يتميز بملمس حجري عضوي بارز محفور يدويًا للأبواب الرئيسية والقصور.",
+    "keywords": "مقابض أبواب نحاس, مسكات أبواب, إكسسوارات معمارية, brass door handles, brass pulls, architectural hardware, custom handles, مقابض أبواب نحاسية دائرية بملمس الحصى البارز, CIRCULAR COBBLESTONE BRASS DOOR PULLS",
     "image": "/assets/images/handles/circular-cobblestone-brass-door-pulls.jpg",
     "categorySlug": "handles",
-    "categoryTitle": "Bespoke Handles",
-    "categoryTitleAr": "مقابض أبواب نحاسية",
+    "categoryTitle": "Architectural Handles",
+    "categoryTitleAr": "مقابض أبواب نحاسية فاخرة",
     "categoryFile": "handles.html",
-    "desc": "A monumental pair of semicircular entry door handles cast in solid brass, featuring deep organic relief texturing.",
-    "descAr": "زوج فخم من مقابض الأبواب النصف دائرية المسبوكة من النحاس الأصفر الخالص، بملمس يدوي بارز للأبواب الرئيسية.",
-    "specifications": "100% Solid Cast & Forged Brass — Heavy-gauge hardware with concealed mounting in Historic Cairo, Egypt (نحاس أصفر عالي النقاء مسبوك ومطروق يدوياً 100% مع تثبيت مخفي — القاهرة التاريخية)"
+    "desc": "A monumental pair of semicircular entry door handles cast in brass, featuring deep organic relief texturing.",
+    "descAr": "زوج فخم من مقابض الأبواب النصف دائرية المسبوكة من النحاس الأصفر، بملمس يدوي بارز للأبواب الرئيسية.",
+    "specifications": "Handcrafted metalwork in Cairo, Egypt — material and finish are selected for each individual design (تشكيل معدني يدوي في القاهرة — تُحدد الخامة والتشطيب لكل تصميم على حدة)",
+    "material": "Yellow Brass (النحاس الأصفر)"
   },
   {
     "id": "handles-item-2",
     "title": "HAMMERED HONEYCOMB BRASS PULL",
-    "titleAr": "مقبض باب نحاس مطروق بنقش خلية النحل",
-    "description": "A rectilinear door pull in solid brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core.",
-    "descriptionAr": "مقبض باب طولي من النحاس الأصفر الخالص بإطار مشطوف يحصر بداخله ملمس خلية النحل المطروق يدوياً بكثافة.",
-    "keywords": "مقابض أبواب نحاس, مقبض باب رئيسي نحاس, أوكر ومقابض نحاس خالص, إكسسوارات أبواب نحاس, ورشة تراث, سامي عادل, القاهرة التاريخية, Turath Egypt, Solid Brass Door Pull, Cast Brass Handle, Bespoke Brass Hardware, تصنيع مقابض نحاس عمولة",
+    "titleAr": "مقبض باب نحاسي مطروق بنقشة خلية النحل",
+    "description": "A rectilinear bespoke door pull in brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core.",
+    "descriptionAr": "مقبض باب نحاسي بتكوين مستطيل وحواف مشطوفة، يتوسطه سطح ذو ملمس مطروق يدويًا بنقشة خلية النحل.",
+    "keywords": "مقابض أبواب نحاس, مسكات أبواب, إكسسوارات معمارية, brass door handles, brass pulls, architectural hardware, custom handles, مقبض باب نحاسي مطروق بنقشة خلية النحل, HAMMERED HONEYCOMB BRASS PULL",
     "image": "/assets/images/handles/hammered-honeycomb-brass-pull.jpg",
     "categorySlug": "handles",
-    "categoryTitle": "Bespoke Handles",
-    "categoryTitleAr": "مقابض أبواب نحاسية",
+    "categoryTitle": "Architectural Handles",
+    "categoryTitleAr": "مقابض أبواب نحاسية فاخرة",
     "categoryFile": "handles.html",
-    "desc": "A rectilinear door pull in solid brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core.",
-    "descAr": "مقبض باب طولي من النحاس الأصفر الخالص بإطار مشطوف يحصر بداخله ملمس خلية النحل المطروق يدوياً بكثافة.",
-    "specifications": "100% Solid Cast & Forged Brass — Heavy-gauge hardware with concealed mounting in Historic Cairo, Egypt (نحاس أصفر عالي النقاء مسبوك ومطروق يدوياً 100% مع تثبيت مخفي — القاهرة التاريخية)"
+    "desc": "A rectilinear door pull in brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core.",
+    "descAr": "مقبض باب طولي من النحاس الأصفر بإطار مشطوف يحصر بداخله ملمس خلية النحل المطروق يدوياً بكثافة.",
+    "specifications": "Handcrafted metalwork in Cairo, Egypt — material and finish are selected for each individual design (تشكيل معدني يدوي في القاهرة — تُحدد الخامة والتشطيب لكل تصميم على حدة)",
+    "material": "Yellow Brass (النحاس الأصفر)"
   },
   {
     "id": "handles-item-3",
-    "title": "SCULPTURAL MOLTEN CAST BRASS PULL",
-    "titleAr": "مقبض باب نحاس مسبوك بتموجات انسيابية",
-    "description": "A full-height entry door pull hand-cast in solid brass, capturing fluid metallic ripples and rich organic textures.",
-    "descriptionAr": "مقبض باب رئيسي طويل مسبوك يدوياً من النحاس الأصفر الخالص يجسد التموجات الانسيابية للمعدن المصهور.",
-    "keywords": "مقابض أبواب نحاس, مقبض باب رئيسي نحاس, أوكر ومقابض نحاس خالص, إكسسوارات أبواب نحاس, ورشة تراث, سامي عادل, القاهرة التاريخية, Turath Egypt, Solid Brass Door Pull, Cast Brass Handle, Bespoke Brass Hardware, تصنيع مقابض نحاس عمولة",
+    "title": "SCULPTURAL FLUID MAGMA BRASS PULL",
+    "titleAr": "مقبض باب نحاسي منحوت بتعرجات انسيابية",
+    "description": "A monumental full-height bespoke door pull hand-cast in brass, capturing liquid ripples and dynamic molten geological flows.",
+    "descriptionAr": "مقبض باب نحاسي كبير بتكوين نحتي، يتميز بسطح انسيابي يستحضر حركة المعدن السائل والتعرجات الطبيعية.",
+    "keywords": "مقابض أبواب نحاس, مسكات أبواب, إكسسوارات معمارية, brass door handles, brass pulls, architectural hardware, custom handles, مقبض باب نحاسي منحوت بتعرجات انسيابية, SCULPTURAL FLUID MAGMA BRASS PULL",
     "image": "/assets/images/handles/sculptural-fluid-magma-brass-pull.jpg",
     "categorySlug": "handles",
-    "categoryTitle": "Bespoke Handles",
-    "categoryTitleAr": "مقابض أبواب نحاسية",
+    "categoryTitle": "Architectural Handles",
+    "categoryTitleAr": "مقابض أبواب نحاسية فاخرة",
     "categoryFile": "handles.html",
-    "desc": "A full-height entry door pull hand-cast in solid brass, capturing fluid metallic ripples and rich organic textures.",
-    "descAr": "مقبض باب رئيسي طويل مسبوك يدوياً من النحاس الأصفر الخالص يجسد التموجات الانسيابية للمعدن المصهور.",
-    "specifications": "100% Solid Cast & Forged Brass — Heavy-gauge hardware with concealed mounting in Historic Cairo, Egypt (نحاس أصفر عالي النقاء مسبوك ومطروق يدوياً 100% مع تثبيت مخفي — القاهرة التاريخية)"
+    "desc": "A full-height entry door pull hand-cast in brass, capturing fluid metallic ripples and rich organic textures.",
+    "descAr": "مقبض باب رئيسي طويل مسبوك يدوياً من النحاس الأصفر يجسد التموجات الانسيابية للمعدن المصهور.",
+    "specifications": "Handcrafted metalwork in Cairo, Egypt — material and finish are selected for each individual design (تشكيل معدني يدوي في القاهرة — تُحدد الخامة والتشطيب لكل تصميم على حدة)",
+    "material": "Yellow Brass (النحاس الأصفر)"
   },
   {
     "id": "handles-item-4",
     "title": "PAIR CAST BRASS BRANCH PULLS",
-    "titleAr": "زوج مقابض أبواب نحاس بتصميم أغصان شجر",
-    "description": "A dramatic pair of branching solid brass door handles crafted for grand double doors and luxury entranceways.",
-    "descriptionAr": "زوج مميز من مقابض الأبواب بتصميم أغصان الشجر مسبوك يدوياً من النحاس الأصفر الخالص للأبواب المزدوجة الفاخرة.",
-    "keywords": "مقابض أبواب نحاس, مقبض باب رئيسي نحاس, أوكر ومقابض نحاس خالص, إكسسوارات أبواب نحاس, ورشة تراث, سامي عادل, القاهرة التاريخية, Turath Egypt, Solid Brass Door Pull, Cast Brass Handle, Bespoke Brass Hardware, تصنيع مقابض نحاس عمولة",
+    "titleAr": "زوج مقابض أبواب نحاسية بتصميم أغصان مصبوبة",
+    "description": "A dramatic pair of branching brass door handles engineered for grand double doors and luxury entranceways.",
+    "descriptionAr": "زوج من مقابض الأبواب النحاسية المتفرعة بتصميم درامي، صُمم للأبواب المزدوجة الكبيرة والمداخل الفاخرة.",
+    "keywords": "مقابض أبواب نحاس, مسكات أبواب, إكسسوارات معمارية, brass door handles, brass pulls, architectural hardware, custom handles, زوج مقابض أبواب نحاسية بتصميم أغصان مصبوبة, PAIR CAST BRASS BRANCH PULLS",
     "image": "/assets/images/handles/pair-cast-brass-branch-pulls.jpg",
     "categorySlug": "handles",
-    "categoryTitle": "Bespoke Handles",
-    "categoryTitleAr": "مقابض أبواب نحاسية",
+    "categoryTitle": "Architectural Handles",
+    "categoryTitleAr": "مقابض أبواب نحاسية فاخرة",
     "categoryFile": "handles.html",
-    "desc": "A dramatic pair of branching solid brass door handles crafted for grand double doors and luxury entranceways.",
-    "descAr": "زوج مميز من مقابض الأبواب بتصميم أغصان الشجر مسبوك يدوياً من النحاس الأصفر الخالص للأبواب المزدوجة الفاخرة.",
-    "specifications": "100% Solid Cast & Forged Brass — Heavy-gauge hardware with concealed mounting in Historic Cairo, Egypt (نحاس أصفر عالي النقاء مسبوك ومطروق يدوياً 100% مع تثبيت مخفي — القاهرة التاريخية)"
+    "desc": "A dramatic pair of branching brass door handles crafted for grand double doors and luxury entranceways.",
+    "descAr": "زوج مميز من مقابض الأبواب بتصميم أغصان الشجر مسبوك يدوياً من النحاس الأصفر للأبواب المزدوجة الفاخرة.",
+    "specifications": "Handcrafted metalwork in Cairo, Egypt — material and finish are selected for each individual design (تشكيل معدني يدوي في القاهرة — تُحدد الخامة والتشطيب لكل تصميم على حدة)",
+    "material": "Yellow Brass (النحاس الأصفر)"
   },
   {
     "id": "handles-item-5",
     "title": "MINIMALIST T-BAR ESCUTCHEON PULL",
-    "titleAr": "مقبض باب نحاس عصري بقاعدة مربعة مصقولة",
-    "description": "A precision-turned solid brass T-bar handle mounted to a softly radiused square backplate escutcheon in polished golden brass.",
-    "descriptionAr": "مقبض باب عصري بشكل حرف T مخروط بدقة من النحاس الأصفر الخالص ومثبت على قاعدة مربعة ناعمة الحواف.",
-    "keywords": "مقابض أبواب نحاس, مقبض باب رئيسي نحاس, أوكر ومقابض نحاس خالص, إكسسوارات أبواب نحاس, ورشة تراث, سامي عادل, القاهرة التاريخية, Turath Egypt, Solid Brass Door Pull, Cast Brass Handle, Bespoke Brass Hardware, تصنيع مقابض نحاس عمولة",
+    "titleAr": "مقبض باب نحاسي على شكل حرف T مع قاعدة زخرفية",
+    "description": "A precision-machined brass T-bar handle mounted to a softly radiused square backplate escutcheon in polished golden brass.",
+    "descriptionAr": "مقبض نحاسي على شكل حرف T، مشغول بدقة آلية ومثبت على قاعدة مربعة ناعمة الحواف من النحاس الذهبي المصقول.",
+    "keywords": "مقابض أبواب نحاس, مسكات أبواب, إكسسوارات معمارية, brass door handles, brass pulls, architectural hardware, custom handles, مقبض باب نحاسي على شكل حرف T مع قاعدة زخرفية, MINIMALIST T-BAR ESCUTCHEON PULL",
     "image": "/assets/images/handles/minimalist-tbar-escutcheon-pull.jpg",
     "categorySlug": "handles",
-    "categoryTitle": "Bespoke Handles",
-    "categoryTitleAr": "مقابض أبواب نحاسية",
+    "categoryTitle": "Architectural Handles",
+    "categoryTitleAr": "مقابض أبواب نحاسية فاخرة",
     "categoryFile": "handles.html",
-    "desc": "A precision-turned solid brass T-bar handle mounted to a softly radiused square backplate escutcheon in polished golden brass.",
-    "descAr": "مقبض باب عصري بشكل حرف T مخروط بدقة من النحاس الأصفر الخالص ومثبت على قاعدة مربعة ناعمة الحواف.",
-    "specifications": "100% Solid Cast & Forged Brass — Heavy-gauge hardware with concealed mounting in Historic Cairo, Egypt (نحاس أصفر عالي النقاء مسبوك ومطروق يدوياً 100% مع تثبيت مخفي — القاهرة التاريخية)"
+    "desc": "A precision-turned brass T-bar handle mounted to a softly radiused square backplate escutcheon in polished golden brass.",
+    "descAr": "مقبض باب عصري بشكل حرف T مخروط بدقة من النحاس الأصفر ومثبت على قاعدة مربعة ناعمة الحواف.",
+    "specifications": "Handcrafted metalwork in Cairo, Egypt — material and finish are selected for each individual design (تشكيل معدني يدوي في القاهرة — تُحدد الخامة والتشطيب لكل تصميم على حدة)",
+    "material": "Yellow Brass (النحاس الأصفر)"
   },
   {
     "id": "handles-item-6",
     "title": "ORGANIC BOUGH DOOR PULL",
-    "titleAr": "مقبض باب رئيسي نحاس على هيئة غصن ممدود",
-    "description": "A monumental entrance door pull hand-cast in solid brass, echoing the graceful form of an outstretched tree bough.",
-    "descriptionAr": "مقبض باب رئيسي كبير مسبوك يدوياً من النحاس الأصفر الخالص يحاكي انسيابية غصن الشجرة الطبيعي.",
-    "keywords": "مقابض أبواب نحاس, مقبض باب رئيسي نحاس, أوكر ومقابض نحاس خالص, إكسسوارات أبواب نحاس, ورشة تراث, سامي عادل, القاهرة التاريخية, Turath Egypt, Solid Brass Door Pull, Cast Brass Handle, Bespoke Brass Hardware, تصنيع مقابض نحاس عمولة",
+    "titleAr": "مقبض باب نحاسي بتصميم غصن عضوي",
+    "description": "A monumental entrance door pull hand-cast in brass, echoing the graceful form of an outstretched tree bough.",
+    "descriptionAr": "مقبض باب مدخل كبير من النحاس الأصفر، مصبوب يدويًا بتكوين يستلهم الانحناءة الطبيعية لغصن شجرة ممتد.",
+    "keywords": "مقابض أبواب نحاس, مسكات أبواب, إكسسوارات معمارية, brass door handles, brass pulls, architectural hardware, custom handles, مقبض باب نحاسي بتصميم غصن عضوي, ORGANIC BOUGH DOOR PULL",
     "image": "/assets/images/handles/handle-01.jpg",
     "categorySlug": "handles",
-    "categoryTitle": "Bespoke Handles",
-    "categoryTitleAr": "مقابض أبواب نحاسية",
+    "categoryTitle": "Architectural Handles",
+    "categoryTitleAr": "مقابض أبواب نحاسية فاخرة",
     "categoryFile": "handles.html",
-    "desc": "A monumental entrance door pull hand-cast in solid brass, echoing the graceful form of an outstretched tree bough.",
-    "descAr": "مقبض باب رئيسي كبير مسبوك يدوياً من النحاس الأصفر الخالص يحاكي انسيابية غصن الشجرة الطبيعي.",
-    "specifications": "100% Solid Cast & Forged Brass — Heavy-gauge hardware with concealed mounting in Historic Cairo, Egypt (نحاس أصفر عالي النقاء مسبوك ومطروق يدوياً 100% مع تثبيت مخفي — القاهرة التاريخية)"
+    "desc": "A monumental entrance door pull hand-cast in brass, echoing the graceful form of an outstretched tree bough.",
+    "descAr": "مقبض باب رئيسي كبير مسبوك يدوياً من النحاس الأصفر يحاكي انسيابية غصن الشجرة الطبيعي.",
+    "specifications": "Handcrafted metalwork in Cairo, Egypt — material and finish are selected for each individual design (تشكيل معدني يدوي في القاهرة — تُحدد الخامة والتشطيب لكل تصميم على حدة)",
+    "material": "Yellow Brass (النحاس الأصفر)"
   },
   {
     "id": "handles-item-7",
-    "title": "RELIEF TEXTURED SEMICIRCULAR BRASS PULLS",
-    "titleAr": "زوج مقابض أبواب نصف دائرية بملمس صخري بارز",
-    "description": "A sculptural pair of semicircular door pulls featuring deep molten solid brass casting and rich tactile relief texture.",
-    "descriptionAr": "زوج فني من مقابض الأبواب النصف دائرية المسبوكة من النحاس الأصفر الخالص بملمس بارز غني بالتفاصيل.",
-    "keywords": "مقابض أبواب نحاس, مقبض باب رئيسي نحاس, أوكر ومقابض نحاس خالص, إكسسوارات أبواب نحاس, ورشة تراث, سامي عادل, القاهرة التاريخية, Turath Egypt, Solid Brass Door Pull, Cast Brass Handle, Bespoke Brass Hardware, تصنيع مقابض نحاس عمولة",
+    "title": "TOPOGRAPHIC BRUTALIST HANDLES",
+    "titleAr": "مقابض نحاسية بزخارف طبوغرافية بارزة",
+    "description": "A sculptural pair of semicircular door pulls featuring deep molten brass casting and rich tactile topography.",
+    "descriptionAr": "زوج من مقابض الأبواب نصف الدائرية بتكوين نحتي، مصنوع من سبك النحاس الأصفر العميق ذي التفاصيل الغنية والملمس البارز.",
+    "keywords": "مقابض أبواب نحاس, مسكات أبواب, إكسسوارات معمارية, brass door handles, brass pulls, architectural hardware, custom handles, مقابض نحاسية بزخارف طبوغرافية بارزة, TOPOGRAPHIC BRUTALIST HANDLES",
     "image": "/assets/images/handles/handle-02.jpg",
     "categorySlug": "handles",
-    "categoryTitle": "Bespoke Handles",
-    "categoryTitleAr": "مقابض أبواب نحاسية",
+    "categoryTitle": "Architectural Handles",
+    "categoryTitleAr": "مقابض أبواب نحاسية فاخرة",
     "categoryFile": "handles.html",
-    "desc": "A sculptural pair of semicircular door pulls featuring deep molten solid brass casting and rich tactile relief texture.",
-    "descAr": "زوج فني من مقابض الأبواب النصف دائرية المسبوكة من النحاس الأصفر الخالص بملمس بارز غني بالتفاصيل.",
-    "specifications": "100% Solid Cast & Forged Brass — Heavy-gauge hardware with concealed mounting in Historic Cairo, Egypt (نحاس أصفر عالي النقاء مسبوك ومطروق يدوياً 100% مع تثبيت مخفي — القاهرة التاريخية)"
+    "desc": "A sculptural pair of semicircular door pulls featuring deep molten brass casting and rich tactile relief texture.",
+    "descAr": "زوج فني من مقابض الأبواب النصف دائرية المسبوكة من النحاس الأصفر بملمس بارز غني بالتفاصيل.",
+    "specifications": "Handcrafted metalwork in Cairo, Egypt — material and finish are selected for each individual design (تشكيل معدني يدوي في القاهرة — تُحدد الخامة والتشطيب لكل تصميم على حدة)",
+    "material": "Yellow Brass (النحاس الأصفر)"
   },
   {
     "id": "handles-item-8",
     "title": "SCULPTED TWIG VERTICAL PULL",
-    "titleAr": "مقبض باب طولي نحاس بتصميم غصن منحوت",
-    "description": "An elongated solid brass door pull with undulating organic contours and hand-finished warm antique patina.",
-    "descriptionAr": "مقبض باب طولي من النحاس الأصفر الخالص بانحناءات طبيعية انسيابية وتشطيب يدوي معتّق دافئ.",
-    "keywords": "مقابض أبواب نحاس, مقبض باب رئيسي نحاس, أوكر ومقابض نحاس خالص, إكسسوارات أبواب نحاس, ورشة تراث, سامي عادل, القاهرة التاريخية, Turath Egypt, Solid Brass Door Pull, Cast Brass Handle, Bespoke Brass Hardware, تصنيع مقابض نحاس عمولة",
+    "titleAr": "مقبض باب نحاسي رأسي بتصميم غصن ملتف",
+    "description": "An elongated brass bespoke pull with undulating organic contours and hand-finished bronze undertones.",
+    "descriptionAr": "مقبض معماري طويل من النحاس الأصفر، بخطوط عضوية متموجة وتشطيب يدوي بدرجات برونزية.",
+    "keywords": "مقابض أبواب نحاس, مسكات أبواب, إكسسوارات معمارية, brass door handles, brass pulls, architectural hardware, custom handles, مقبض باب نحاسي رأسي بتصميم غصن ملتف, SCULPTED TWIG VERTICAL PULL",
     "image": "/assets/images/handles/handle-03.jpg",
     "categorySlug": "handles",
-    "categoryTitle": "Bespoke Handles",
-    "categoryTitleAr": "مقابض أبواب نحاسية",
+    "categoryTitle": "Architectural Handles",
+    "categoryTitleAr": "مقابض أبواب نحاسية فاخرة",
     "categoryFile": "handles.html",
-    "desc": "An elongated solid brass door pull with undulating organic contours and hand-finished warm antique patina.",
-    "descAr": "مقبض باب طولي من النحاس الأصفر الخالص بانحناءات طبيعية انسيابية وتشطيب يدوي معتّق دافئ.",
-    "specifications": "100% Solid Cast & Forged Brass — Heavy-gauge hardware with concealed mounting in Historic Cairo, Egypt (نحاس أصفر عالي النقاء مسبوك ومطروق يدوياً 100% مع تثبيت مخفي — القاهرة التاريخية)"
+    "desc": "An elongated brass door pull with undulating organic contours and hand-finished warm antique patina.",
+    "descAr": "مقبض باب طولي من النحاس الأصفر بانحناءات طبيعية انسيابية وتشطيب يدوي معتّق دافئ.",
+    "specifications": "Handcrafted metalwork in Cairo, Egypt — material and finish are selected for each individual design (تشكيل معدني يدوي في القاهرة — تُحدد الخامة والتشطيب لكل تصميم على حدة)",
+    "material": "Yellow Brass (النحاس الأصفر)"
   },
   {
     "id": "handles-item-9",
     "title": "SYMMETRIC BRANCH PULL PAIR",
-    "titleAr": "زوج مقابض أبواب نحاس متماثلة للأبواب المزدوجة",
-    "description": "A symmetrical pair of branching solid brass door handles hand-cast and finished for grand double entrance doors.",
-    "descriptionAr": "زوج متماثل من مقابض الأبواب بتصميم الأغصان المسبوكة يدوياً من النحاس الأصفر الخالص للأبواب المزدوجة.",
-    "keywords": "مقابض أبواب نحاس, مقبض باب رئيسي نحاس, أوكر ومقابض نحاس خالص, إكسسوارات أبواب نحاس, ورشة تراث, سامي عادل, القاهرة التاريخية, Turath Egypt, Solid Brass Door Pull, Cast Brass Handle, Bespoke Brass Hardware, تصنيع مقابض نحاس عمولة",
+    "titleAr": "زوج مقابض أبواب نحاسية بتصميم أغصان متناظرة",
+    "description": "A dramatic pair of branching brass door handles engineered for grand double doors and luxury entranceways.",
+    "descriptionAr": "زوج من مقابض الأبواب النحاسية المتفرعة بتصميم لافت، مخصص للأبواب المزدوجة الكبيرة والمداخل الفاخرة.",
+    "keywords": "مقابض أبواب نحاس, مسكات أبواب, إكسسوارات معمارية, brass door handles, brass pulls, architectural hardware, custom handles, زوج مقابض أبواب نحاسية بتصميم أغصان متناظرة, SYMMETRIC BRANCH PULL PAIR",
     "image": "/assets/images/handles/handle-04.jpg",
     "categorySlug": "handles",
-    "categoryTitle": "Bespoke Handles",
-    "categoryTitleAr": "مقابض أبواب نحاسية",
+    "categoryTitle": "Architectural Handles",
+    "categoryTitleAr": "مقابض أبواب نحاسية فاخرة",
     "categoryFile": "handles.html",
-    "desc": "A symmetrical pair of branching solid brass door handles hand-cast and finished for grand double entrance doors.",
-    "descAr": "زوج متماثل من مقابض الأبواب بتصميم الأغصان المسبوكة يدوياً من النحاس الأصفر الخالص للأبواب المزدوجة.",
-    "specifications": "100% Solid Cast & Forged Brass — Heavy-gauge hardware with concealed mounting in Historic Cairo, Egypt (نحاس أصفر عالي النقاء مسبوك ومطروق يدوياً 100% مع تثبيت مخفي — القاهرة التاريخية)"
+    "desc": "A symmetrical pair of branching brass door handles hand-cast and finished for grand double entrance doors.",
+    "descAr": "زوج متماثل من مقابض الأبواب بتصميم الأغصان المسبوكة يدوياً من النحاس الأصفر للأبواب المزدوجة.",
+    "specifications": "Handcrafted metalwork in Cairo, Egypt — material and finish are selected for each individual design (تشكيل معدني يدوي في القاهرة — تُحدد الخامة والتشطيب لكل تصميم على حدة)",
+    "material": "Yellow Brass (النحاس الأصفر)"
   }
 ];
     var __dataArray = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));

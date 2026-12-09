@@ -66,15 +66,9 @@
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow">
     <!-- Geographic & Local Search Meta Tags -->
-  <meta name="geo.region" content="EG-C">
-  <meta name="geo.placename" content="Cairo, Bab El-Nasr, El-Gamaliya">
-  <meta name="geo.position" content="30.0511;31.2622">
-  <meta name="ICBM" content="30.0511, 31.2622">
-  <title>Tables & Consoles | طاولات وكونسول نحاسي فاخر | TURATH — Bespoke Solid Brass & Copper</title>
-  <meta name="description" content="Luxury solid brass coffee tables, console tables, and cast table legs forged in Historic Cairo. — ترابيزات وكونسول وأرجل طاولات نحاس خالص فاخر للفلل والقصور.">
-  <meta name="keywords" content="طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي">
-
-    <!-- Favicon & Icons -->
+  <title>Brass Tables &amp; Consoles | TURATH Egypt</title>
+  <meta name="description" content="Handcrafted brass tables, consoles and side tables, made to order in Cairo. TURATH works in yellow brass and red copper.">
+<!-- Favicon & Icons -->
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -90,14 +84,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TURATH Egypt — تراث لتصنيع النحاس">
   <meta property="og:url" content="https://turath-egypt.vercel.app/tables.html">
-  <meta property="og:title" content="Tables & Consoles | طاولات وكونسول نحاسي فاخر | TURATH — Bespoke Solid Brass & Copper">
-  <meta property="og:description" content="Luxury solid brass coffee tables, console tables, and cast table legs forged in Historic Cairo. — ترابيزات وكونسول وأرجل طاولات نحاس خالص فاخر للفلل والقصور.">
+  <meta property="og:title" content="Brass Tables &amp; Consoles | TURATH Egypt">
+  <meta property="og:description" content="Handcrafted brass tables, consoles and side tables, made to order in Cairo. TURATH works in yellow brass and red copper.">
   <meta property="og:image" content="https://turath-egypt.vercel.app/assets/images/tables/table-01.jpg">
   <meta property="og:image:secure_url" content="https://turath-egypt.vercel.app/assets/images/tables/table-01.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="Solid Brass Luxury Coffee & Console Tables — TURATH Egypt Atelier">
+  <meta property="og:image:alt" content="brass Luxury Coffee & Console Tables — TURATH Egypt Atelier">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ar_EG">
 
@@ -106,10 +100,10 @@
   <meta name="twitter:site" content="@turath_egypt">
   <meta name="twitter:creator" content="@turath_egypt">
   <meta name="twitter:url" content="https://turath-egypt.vercel.app/tables.html">
-  <meta name="twitter:title" content="Tables & Consoles | طاولات وكونسول نحاسي فاخر | TURATH — Bespoke Solid Brass & Copper">
-  <meta name="twitter:description" content="Luxury solid brass coffee tables, console tables, and cast table legs forged in Historic Cairo. — ترابيزات وكونسول وأرجل طاولات نحاس خالص فاخر للفلل والقصور.">
+  <meta name="twitter:title" content="Brass Tables &amp; Consoles | TURATH Egypt">
+  <meta name="twitter:description" content="Handcrafted brass tables, consoles and side tables, made to order in Cairo. TURATH works in yellow brass and red copper.">
   <meta name="twitter:image" content="https://turath-egypt.vercel.app/assets/images/tables/table-01.jpg">
-  <meta name="twitter:image:alt" content="Solid Brass Luxury Coffee & Console Tables — TURATH Egypt Atelier">
+  <meta name="twitter:image:alt" content="brass Luxury Coffee & Console Tables — TURATH Egypt Atelier">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -234,7 +228,7 @@
     // Dynamic Metadata & Route Sync Utility
     function updateTurathDynamicMeta(item) {
       if (!item) return;
-      var title = (item.title || '') + (item.titleAr ? ' | ' + item.titleAr : '') + ' | TURATH — Bespoke Solid Brass & Copper';
+      var title = (item.title || '') + (item.titleAr ? ' | ' + item.titleAr : '') + ' | TURATH — Bespoke brass & Copper';
       var desc = ((item.desc || item.description || '') + (item.descAr || item.descriptionAr ? ' — ' + (item.descAr || item.descriptionAr) : '')).trim();
       var canonical = item.id ? ('https://turath-egypt.vercel.app/products/' + item.id + '/') : window.location.href.split('?')[0];
       var img = item.desktopSrc ? ('https://turath-egypt.vercel.app' + item.desktopSrc) : (item.src ? ('https://turath-egypt.vercel.app' + item.src) : (item.poster ? ('https://turath-egypt.vercel.app' + item.poster) : ''));
@@ -270,8 +264,7 @@
   </script>
 
   <!-- CollectionPage & ItemList JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -293,49 +286,19 @@
     },
     {
       "@type": "CollectionPage",
-      "name": "Tables & Consoles | ترابيزات وطاولات كونسول نحاسية | TURATH",
-      "description": "Monumental coffee tables, side tables, and console tables handcrafted with solid brass bases, fluted legs, and bespoke liquid patinas.",
+      "name": "Tables & Consoles",
+      "description": "Handcrafted brass tables, consoles and side tables, made to order in Cairo. TURATH works in yellow brass and red copper.",
       "url": "https://turath-egypt.vercel.app/tables.html",
-      "keywords": "solid brass, bespoke metalwork, unlacquered brass, antique brass finish, Egypt, GCC, US, UK, نحاس أصفر, نحاس أحمر, ورشة تصنيع نحاس",
+      "keywords": "brass, bespoke metalwork, unlacquered brass, antique brass finish, Egypt, GCC, نحاس أصفر, نحاس أحمر, ورشة تصنيع نحاس",
       "publisher": {
         "@type": "Organization",
         "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
         "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
-        "url": "https://turath-egypt.vercel.app/",
-        "areaServed": [
-          {
-            "@type": "Country",
-            "name": "Egypt"
-          },
-          {
-            "@type": "Country",
-            "name": "Saudi Arabia"
-          },
-          {
-            "@type": "Country",
-            "name": "United Arab Emirates"
-          },
-          {
-            "@type": "Country",
-            "name": "Kuwait"
-          },
-          {
-            "@type": "Country",
-            "name": "Qatar"
-          },
-          {
-            "@type": "Country",
-            "name": "United States"
-          },
-          {
-            "@type": "Country",
-            "name": "United Kingdom"
-          }
-        ]
+        "url": "https://turath-egypt.vercel.app/"
       },
       "mainEntity": {
         "@type": "ItemList",
-        "name": "Tables & Consoles Collection",
+        "name": "Tables & Consoles",
         "numberOfItems": 9,
         "itemListElement": [
           {
@@ -403,31 +366,9 @@
           }
         ]
       }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Does TURATH fabricate heavy solid cast brass console tables and coffee tables?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, we sand-cast solid brass table bases and structural legs engineered to support heavy natural marble and glass tops."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can TURATH produce organic tree-branch consoles from architectural drawings?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, our master craftsmen sculpt and cast organic brass branch consoles and fluid silhouettes according to architectural specs and 3D models."
-          }
-        }
-      ]
     }
   ]
-}
-  </script>
+}</script>
 
   <script type="speculationrules">
   {
@@ -556,7 +497,7 @@
       <!-- Main Product Image -->
       <picture id="slider-picture">
         <source id="slider-source-desktop" media="(min-width: 1024px)" srcset="/assets/images/tables/staggered-brass-plate-cylinder-table-desktop.jpg">
-        <img id="slider-image" src="/assets/images/tables/staggered-brass-plate-cylinder-table.jpg" alt="Staggered Solid Brass Plate Cylinder Coffee Table | TURATH Tables" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
+        <img id="slider-image" src="/assets/images/tables/staggered-brass-plate-cylinder-table.jpg" alt="Staggered brass Plate Cylinder Coffee Table | TURATH Tables" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
       </picture>
       
       <!-- Bottom Overlay: AI Description & Dashes -->
@@ -585,7 +526,7 @@
     <h3>All Collections / كافة التصنيفات</h3>
     <ul>
       <li><a href="/lighting.html">Lighting Collection (وحدات إضاءة وثريات نحاسية فاخرة)</a></li>
-      <li><a href="/mirrors.html">Solid Brass Mirrors (مرايا نحاس أصفر عالي النقاء)</a></li>
+      <li><a href="/mirrors.html">brass Mirrors (مرايا نحاس أصفر )</a></li>
       <li><a href="/tables.html">Tables & Consoles (طاولات وكونسول نحاسي فاخر)</a></li>
       <li><a href="/handles.html">Bespoke Handles (مقابض أبواب نحاسية فاخرة)</a></li>
       <li><a href="/handrails.html">Custom Handrails (درابزين وهندريل نحاس مخصص)</a></li>
@@ -824,7 +765,7 @@
           : `${categorySlug}-item-${(typeof currentIndex !== 'undefined' ? currentIndex : 0) + 1}`;
         
         const title = (currentItem && currentItem.title) || (typeof titleEl !== 'undefined' && titleEl ? titleEl.innerText : document.title);
-        const desc = (currentItem && currentItem.desc) || ('A handcrafted authentic pure brass masterpiece by Turath Egypt.');
+        const desc = (currentItem && currentItem.desc) || ('A handcrafted brass or copper piece by Turath Egypt, with the material selected for each design.');
         
         const shareUrl = `https://turath-egypt.vercel.app/products/${activeProductId}/`;
         const shareTitle = title + ' | Turath Egypt';
@@ -1111,7 +1052,7 @@
   </script>
   <script>
     // Enrich slider items with metadata from catalog for instant reactive SEO
-    var __turathCatalog = [{"id":"tables-item-1","title":"STAGGERED BRASS PLATE CYLINDER TABLE","titleAr":"طاولة أسطوانية بألواح نحاسية متدرجة","description":"A sculptural drum side table base crafted from vertical brass rods and staggered patinated rectangular brass plates, designed to support a glass top.","descriptionAr":"طاولة جانبية أسطوانية منحوتة بسطح زجاجي شفاف، تستند إلى قاعدة فاخرة من قضبان النحاس الرأسية وألواح نحاسية متدرجة معالجة كيميائيًا بالباتينا.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/staggered-brass-plate-cylinder-table.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"},{"id":"tables-item-2","title":"TIERED BRASS TUBULAR NESTING TABLES","titleAr":"TIERED BRASS TUBULAR NESTING TABLES","description":"A refined pair of tiered accent tables featuring slender brushed brass columns and cross stretchers designed for clear glass tops.","descriptionAr":"A refined pair of tiered accent drink tables with clear glass tops supported by slender brushed solid brass columns and bespoke tiered cross stretchers.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"},{"id":"tables-item-3","title":"NESTING BRASS COFFEE TABLES","titleAr":"NESTING BRASS COFFEE TABLES","description":"A sophisticated duo of nesting circular coffee table bases featuring slender triple-rod brass pillars and continuous circular ground rings.","descriptionAr":"A sophisticated duo of nesting circular coffee tables featuring inset glass tops, slender triple-rod brass pillars, and continuous circular ground rings.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/nesting-circular-brass-coffee-tables.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"},{"id":"tables-item-4","title":"GEOMETRIC BRASS X-BASE BENCH FRAME","titleAr":"GEOMETRIC BRASS X-BASE TUFTED BENCH","description":"A luxury brass X-frame bench base custom-fabricated in heavy-gauge brushed brass, ready to be paired with custom upholstery.","descriptionAr":"A luxurious console bench combining a deeply tufted charcoal velvet cushion with an bespoke geometric solid brass X-frame trestle base.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/geometric-brass-x-base-tufted-bench.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"},{"id":"tables-item-5","title":"ORGANIC BRANCH BRASS CONSOLE BASE","titleAr":"ORGANIC BRANCH BRASS CONSOLE","description":"A sculptural console base handcrafted in brass casting, capturing the organic silhouette of intertwining natural branches.","descriptionAr":"A sculptural console base handcrafted in solid brass casting, capturing the organic silhouette of intertwining natural branches.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/table-01.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"},{"id":"tables-item-6","title":"BRANCH LEG ARTISAN CONSOLE BASE","titleAr":"BRANCH LEG ARTISAN CONSOLE","description":"Hand-cast brass branch console legs featuring tactile bark-like texturing, crafted to support custom wood or glass tabletops.","descriptionAr":"Sleek dark timber console elevated by hand-cast solid brass branch legs featuring tactile textured detailing.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/table-02.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"},{"id":"tables-item-7","title":"FLUTED BRASS TRIPOD SIDE TABLE BASE","titleAr":"FLUTED BRASS MARBLE GUÉRIDON","description":"An elegant side table base crafted from slender fluted brass columns and a tripod footing, built to carry custom round tabletops.","descriptionAr":"An elegant side table featuring Italian veined marble supported by slender fluted brass columns and tripod footing.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/table-03.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"},{"id":"tables-item-8","title":"TEXTURED AGED BRASS DRUM TABLE","titleAr":"BRUTALIST BRASS DRUM TABLE","description":"A circular coffee table base constructed from a hand-welded cylindrical cage of aged, textured brass panels.","descriptionAr":"A circular coffee table with tempered glass resting on a hand-welded cylindrical cage of aged brass panels.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/table-04.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"},{"id":"tables-item-9","title":"FLUTED COLUMN BRASS CONSOLE BASE","titleAr":"FLUTED COLUMN BRASS CONSOLE","description":"A luxury console base anchored by fluted brass uprights mounted to a solid polished brass plinth, designed for custom tabletops.","descriptionAr":"Nero Marquina marble console anchored by bespoke fluted brass uprights mounted to a solid polished plinth.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/table-05.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"}];
+    var __turathCatalog = [{"id":"tables-item-1","title":"STAGGERED BRASS PLATE CYLINDER TABLE","titleAr":"طاولة أسطوانية بألواح نحاسية متدرجة","description":"A sculptural drum side table featuring a clear glass top supported by a bespoke cylinder of vertical brass rods and staggered patinated rectangular plates.","descriptionAr":"طاولة جانبية أسطوانية منحوتة بسطح زجاجي شفاف، تستند إلى قاعدة فاخرة من قضبان النحاس الرأسية وألواح نحاسية متدرجة معالجة كيميائيًا بالباتينا.","keywords":"طاولات نحاس, كونسول نحاس, طاولات جانبية, أثاث حسب الطلب, brass tables, brass consoles, side tables, bespoke furniture, custom metal furniture, طاولة أسطوانية بألواح نحاسية متدرجة, STAGGERED BRASS PLATE CYLINDER TABLE","image":"/assets/images/tables/staggered-brass-plate-cylinder-table.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"tables-item-2","title":"TIERED BRASS TUBULAR NESTING TABLES","titleAr":"طاولات جانبية نحاسية متداخلة بطبقات","description":"A refined pair of tiered accent drink tables with clear glass tops supported by slender brushed brass columns and bespoke tiered cross stretchers.","descriptionAr":"طاولتان جانبيتان متداخلتان بطبقات، بسطحين من الزجاج الشفاف تدعمهما أعمدة نحاسية رفيعة ودعامات هندسية.","keywords":"طاولات نحاس, كونسول نحاس, طاولات جانبية, أثاث حسب الطلب, brass tables, brass consoles, side tables, bespoke furniture, custom metal furniture, طاولات جانبية نحاسية متداخلة بطبقات, TIERED BRASS TUBULAR NESTING TABLES","image":"/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"tables-item-3","title":"NESTING BRASS COFFEE TABLES","titleAr":"طاولات قهوة نحاسية متداخلة","description":"A sophisticated duo of nesting circular coffee tables featuring inset glass tops, slender triple-rod brass pillars, and continuous circular ground rings.","descriptionAr":"طقم من طاولتي قهوة دائريتين متداخلتين، بسطحين زجاجيين غاطسين وأعمدة نحاسية رفيعة ثلاثية القضبان، ترتكز على حلقات دائرية متصلة.","keywords":"طاولات نحاس, كونسول نحاس, طاولات جانبية, أثاث حسب الطلب, brass tables, brass consoles, side tables, bespoke furniture, custom metal furniture, طاولات قهوة نحاسية متداخلة, NESTING BRASS COFFEE TABLES","image":"/assets/images/tables/nesting-circular-brass-coffee-tables.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"tables-item-4","title":"GEOMETRIC BRASS X-BASE TUFTED BENCH","titleAr":"مقعد كونسول بقاعدة نحاسية هندسية","description":"A luxurious console bench combining a deeply tufted charcoal velvet cushion with a bespoke geometric brass X-frame trestle base.","descriptionAr":"مقعد كونسول فاخر يجمع بين وسادة مخملية داكنة مبطنة وقاعدة هندسية من النحاس.","keywords":"طاولات نحاس, كونسول نحاس, طاولات جانبية, أثاث حسب الطلب, brass tables, brass consoles, side tables, bespoke furniture, custom metal furniture, مقعد كونسول بقاعدة نحاسية هندسية, GEOMETRIC BRASS X-BASE TUFTED BENCH","image":"/assets/images/tables/geometric-brass-x-base-tufted-bench.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"tables-item-5","title":"ORGANIC BRANCH BRASS CONSOLE","titleAr":"كونسول نحاسي بتصميم أغصان عضوية","description":"A sculptural console base handcrafted in brass casting, capturing the organic silhouette of intertwining natural branches.","descriptionAr":"قاعدة كونسول نحاسية منحوتة ومسبوكة يدويًا من النحاس الأصفر، تستلهم شكل الأغصان الطبيعية المتشابكة.","keywords":"طاولات نحاس, كونسول نحاس, طاولات جانبية, أثاث حسب الطلب, brass tables, brass consoles, side tables, bespoke furniture, custom metal furniture, كونسول نحاسي بتصميم أغصان عضوية, ORGANIC BRANCH BRASS CONSOLE","image":"/assets/images/tables/table-01.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"tables-item-6","title":"BRANCH LEG ARTISAN CONSOLE","titleAr":"كونسول نحاسي بأرجل مستوحاة من الأغصان","description":"Sleek dark timber console elevated by hand-cast brass branch legs featuring tactile textured detailing.","descriptionAr":"كونسول أنيق من الخشب الداكن، يرتكز على أرجل من فروع النحاس الأصفر المصبوبة يدويًا، مع تفاصيل سطحية بارزة الملمس.","keywords":"طاولات نحاس, كونسول نحاس, طاولات جانبية, أثاث حسب الطلب, brass tables, brass consoles, side tables, bespoke furniture, custom metal furniture, كونسول نحاسي بأرجل مستوحاة من الأغصان, BRANCH LEG ARTISAN CONSOLE","image":"/assets/images/tables/table-02.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"tables-item-7","title":"FLUTED BRASS MARBLE GUÉRIDON","titleAr":"طاولة جانبية نحاسية بسطح رخامي وعمود مخدد","description":"An elegant side table featuring Italian veined marble supported by slender fluted brass columns and tripod footing.","descriptionAr":"طاولة جانبية أنيقة بسطح من الرخام الإيطالي ذي العروق الطبيعية، تحمله أعمدة نحاسية رفيعة مخددة وقاعدة ثلاثية الأرجل.","keywords":"طاولات نحاس, كونسول نحاس, طاولات جانبية, أثاث حسب الطلب, brass tables, brass consoles, side tables, bespoke furniture, custom metal furniture, طاولة جانبية نحاسية بسطح رخامي وعمود مخدد, FLUTED BRASS MARBLE GUÉRIDON","image":"/assets/images/tables/table-03.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"tables-item-8","title":"BRUTALIST BRASS DRUM TABLE","titleAr":"طاولة أسطوانية نحاسية بتصميم كتلي","description":"A circular coffee table with tempered glass resting on a hand-welded cylindrical cage of aged brass panels.","descriptionAr":"طاولة قهوة دائرية بسطح من الزجاج المقسى، ترتكز على هيكل أسطواني ملحوم يدويًا من ألواح نحاسية معتقة.","keywords":"طاولات نحاس, كونسول نحاس, طاولات جانبية, أثاث حسب الطلب, brass tables, brass consoles, side tables, bespoke furniture, custom metal furniture, طاولة أسطوانية نحاسية بتصميم كتلي, BRUTALIST BRASS DRUM TABLE","image":"/assets/images/tables/table-04.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html","material":"Yellow Brass (النحاس الأصفر)"},{"id":"tables-item-9","title":"FLUTED COLUMN BRASS CONSOLE","titleAr":"كونسول رخامي بأعمدة نحاسية مخددة","description":"Nero Marquina marble console anchored by bespoke fluted brass uprights mounted to a polished plinth.","descriptionAr":"كونسول بسطح من رخام نيرو ماركينا، ترتكز عليه قوائم نحاسية رأسية مخددة وقاعدة مصقولة.","keywords":"طاولات نحاس, كونسول نحاس, طاولات جانبية, أثاث حسب الطلب, brass tables, brass consoles, side tables, bespoke furniture, custom metal furniture, كونسول رخامي بأعمدة نحاسية مخددة, FLUTED COLUMN BRASS CONSOLE","image":"/assets/images/tables/table-05.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html","material":"Yellow Brass (النحاس الأصفر)"}];
     var __dataArray = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));
     if (__dataArray && __dataArray.length) {
       __dataArray.forEach(function(item, idx) {

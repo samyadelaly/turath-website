@@ -1,6 +1,5 @@
 import fs from 'fs';
 import path from 'path';
-import vm from 'vm';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -33,22 +32,17 @@ function escapeHtml(str) {
     .trim();
 }
 
-function getMimeType(filePath) {
-  const ext = path.extname(filePath.split('?')[0]).toLowerCase();
-  switch (ext) {
-    case '.png':
-      return 'image/png';
-    case '.webp':
-      return 'image/webp';
-    case '.svg':
-      return 'image/svg+xml';
-    case '.gif':
-      return 'image/gif';
-    case '.jpg':
-    case '.jpeg':
-    default:
-      return 'image/jpeg';
+function excerptForMeta(value, maxLength) {
+  const text = String(value || '').replace(/\s+/g, ' ').trim();
+  if (text.length <= maxLength) return text;
+  const sentenceEnd = text.search(/[.!?؟](?:\s|$)/);
+  if (sentenceEnd >= 0 && sentenceEnd + 1 <= maxLength) {
+    return text.slice(0, sentenceEnd + 1).trim();
   }
+  const candidate = text.slice(0, maxLength + 1);
+  const lastSpace = candidate.lastIndexOf(' ');
+  const end = lastSpace >= Math.floor(maxLength * 0.65) ? lastSpace : maxLength;
+  return `${text.slice(0, end).trim()}…`;
 }
 
 // Categories definitions matching all HTML pages and metadata
@@ -58,77 +52,66 @@ const CATEGORIES = [
     file: 'lighting.html',
     title: 'Lighting Fixtures',
     titleAr: 'وحدات إضاءة وثريات نحاسية فاخرة',
-    defaultKeywords: 'نحاس، نجف، أبليك، إضاءة فاخرة، دلايات نحاس، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية, Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي'
   },
   {
     slug: 'mirrors',
     file: 'mirrors.html',
-    title: 'Solid Brass Mirrors',
-    titleAr: 'مرايا نحاس أصفر فاخرة',
-    defaultKeywords: 'مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث, Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي'
+    title: 'Brass Mirrors',
+    titleAr: 'مرايا بإطارات من النحاس الأصفر',
   },
   {
     slug: 'tables',
     file: 'tables.html',
     title: 'Tables & Consoles',
     titleAr: 'طاولات وكونسول نحاسي فاخر',
-    defaultKeywords: 'طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث, Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي'
   },
   {
     slug: 'handles',
     file: 'handles.html',
     title: 'Bespoke Brass Handles',
     titleAr: 'مقابض أبواب نحاسية فاخرة',
-    defaultKeywords: 'مقابض أبواب، مقابض نحاس، سبك نحاس، إكسسوارات فاخرة، نحاس خالص، تراث, Turath, Door Pulls, Brass Handles, Luxury Hardware, Sand Casting, Luxury Villas, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي'
   },
   {
     slug: 'handrails',
     file: 'handrails.html',
     title: 'Custom Handrails',
     titleAr: 'درابزين سلالم نحاسي مخصص',
-    defaultKeywords: 'درابزين نحاس، هاندريل، سلالم قصور، رخام ونحاس، قواطع زخرفية، تراث, Turath, Handrail, Balustrade, Pierced Brass, Marble Architecture, Luxury Interiors, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي'
   },
   {
     slug: 'decor',
     file: 'decor.html',
     title: 'Decorative Objects',
     titleAr: 'تحف وصواني ديكور نحاسية',
-    defaultKeywords: 'أطباق نحاس، صواني معلقة، تحف نحاسية، حفر على النحاس، فنون إسلامية، خان الخليلي، تراث, Turath, Wall Charger, Brass Plate, Geometric & Floral Relief, Islamic Antiques, Egyptian Artisans, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي'
   },
   {
     slug: 'wall-art',
     file: 'wall-art.html',
     title: 'Brass & Copper Wall Art',
     titleAr: 'لوحات جدارية من النحاس الأصفر والأحمر',
-    defaultKeywords: 'لوحات نحاس، تجليد حوائط، نحاس بارز، فنون معدنية، ديكور جداري، تراث, Turath, Brass Wall Art, Metal Relief, Botanical Sculpture, Hand-hammered Copper, Wall Cladding, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي'
   },
   {
     slug: 'partitions',
     file: 'partitions.html',
     title: 'Partitions & Screens',
     titleAr: 'قواطع وفواصل ديكور نحاسية',
-    defaultKeywords: 'قواطع نحاسية، بارتشن، مشربية، زجاج عنبري، فواصل ديكور، تراث, Turath, Brass Partitions, Screens, Mashrabiya, Amber Glass, Space Dividers, Bespoke Metal, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي'
   },
   {
     slug: 'tableware',
     file: 'tableware.html',
     title: 'Luxury Tableware',
     titleAr: 'أدوات مائدة وأواني ضيافة نحاسية',
-    defaultKeywords: 'أواني نحاسية، أدوات مائدة، صواني تقديم، نحاس أصفر وأحمر، سبك وفورجينج، تراث, Turath, Luxury Tableware, Brass Vessels, Hand-cast Hollowware, Artisanal Dining, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي'
   },
   {
     slug: 'masterpieces',
     file: 'masterpieces.html',
     title: 'Signature Masterpieces',
     titleAr: 'روائع نحاسية فنية نادرة',
-    defaultKeywords: 'تحف نحاسية، أعمال فنية نادرة، كونسول نحاس منحوت، سبك نحاس عضوي، ورشة تراث, Turath, Masterpieces, Sculptural Brass, Luxury Atelier, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي'
   },
   {
     slug: 'action',
     file: 'action.html',
     title: 'Turath in Action',
-    titleAr: 'حرفية النحاس في ورش تراث التاريخية',
-    defaultKeywords: 'ورشة تراث، تصنيع نحاس يدوي، تشكيل معادن، فن الريبوسيه، تخريم يدوي، باتينا، القاهرة التاريخية, Turath in Action, Egyptian Metalcraft, Artisans at Work, Handcrafted Metalwork, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي'
+    titleAr: 'حرفية تشكيل النحاس في ورشة تراث',
   }
 ];
 
@@ -139,19 +122,7 @@ if (!fs.existsSync(productsDataPath)) {
 
 const productsData = JSON.parse(fs.readFileSync(productsDataPath, 'utf8'));
 
-// Extract action videos and posters from action.html
-let actionFilms = [];
-const distActionHtmlPath = path.join(distDir, 'action.html');
-const actionHtmlPath = fs.existsSync(distActionHtmlPath) ? distActionHtmlPath : path.join(rootDir, 'action.html');
-if (fs.existsSync(actionHtmlPath)) {
-  const actionContent = fs.readFileSync(actionHtmlPath, 'utf8');
-  const filmsMatch = actionContent.match(/const\s+filmsData\s*=\s*(\[[\s\S]*?\]);/);
-  if (filmsMatch) {
-    try {
-      actionFilms = eval(filmsMatch[1]);
-    } catch (e) {}
-  }
-}
+// Action video metadata is stored with each action item in data/products.json.
 
 let totalGenerated = 0;
 
@@ -172,11 +143,13 @@ for (const cat of CATEGORIES) {
 
     const fullProductUrl = `${BASE_URL}/products/${productId}/`;
     const canonicalTargetUrl = item.isShowcaseOf || (item.canonicalUrl ? `${BASE_URL}${item.canonicalUrl}` : fullProductUrl);
-    const fullImageUrl = `${BASE_URL}${item.image}`;
-    const imageMimeType = getMimeType(item.image);
-    const bilingualTitle = `${item.title} | ${item.titleAr} | TURATH — Bespoke Solid Brass & Copper`;
+    const isActionVideo = cat.slug === 'action';
+    const fullImageUrl = `${BASE_URL}${isActionVideo ? (item.videoPoster || item.image) : item.image}`;
+    const fullVideoUrl = isActionVideo && item.videoUrl ? `${BASE_URL}${encodeURI(item.videoUrl)}` : '';
+    const seoTitle = item.title.length <= 49 ? `${item.title} | TURATH Egypt` : item.title;
     const bilingualDesc = `${item.desc || item.description || ''} — ${item.descAr || item.descriptionAr || ''}`.trim();
-    const imageAlt = `${item.title} - ${item.titleAr} | Handcrafted Solid Brass & Copper | ورشة تراث مصر`;
+    const metaDescription = [excerptForMeta(item.description, 88), excerptForMeta(item.descriptionAr, 58)].filter(Boolean).join(' — ');
+    const imageAlt = `${item.title} - ${item.titleAr} | Handcrafted metalwork by TURATH`;
 
     // WhatsApp pre-filled text
     const waText = encodeURIComponent(`مرحباً ورشة تراث مصر، أود الاستفسار عن: ${item.title} (${item.titleAr})\nالرابط: ${fullProductUrl}`);
@@ -198,31 +171,32 @@ for (const cat of CATEGORIES) {
     pageHtml = pageHtml.replace(/<link\s+rel="canonical"\s+href="[^"]*"/i, `<link rel="canonical" href="${canonicalTargetUrl}"`);
 
     // 4. Set unique <title> and meta description
-    pageHtml = pageHtml.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(bilingualTitle)}</title>`);
-    pageHtml = pageHtml.replace(/<meta\s+name="description"\s+content="[^"]*"/i, `<meta name="description" content="${escapeHtml(bilingualDesc)}"`);
+    pageHtml = pageHtml.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(seoTitle)}</title>`);
+    pageHtml = pageHtml.replace(/<meta\s+name="description"\s+content="[^"]*"/i, `<meta name="description" content="${escapeHtml(metaDescription)}"`);
 
     // 5. Update Open Graph and Twitter Card tags with product-specific image and alt
-    pageHtml = pageHtml.replace(/<meta\s+property="og:url"\s+content="[^"]*"/i, `<meta property="og:url" content="${fullProductUrl}"`);
-    pageHtml = pageHtml.replace(/<meta\s+property="og:title"\s+content="[^"]*"/i, `<meta property="og:title" content="${escapeHtml(bilingualTitle)}"`);
-    pageHtml = pageHtml.replace(/<meta\s+property="og:description"\s+content="[^"]*"/i, `<meta property="og:description" content="${escapeHtml(bilingualDesc)}"`);
+    pageHtml = pageHtml.replace(/<meta\s+property="og:url"\s+content="[^"]*"/i, `<meta property="og:url" content="${canonicalTargetUrl}"`);
+    pageHtml = pageHtml.replace(/<meta\s+property="og:title"\s+content="[^"]*"/i, `<meta property="og:title" content="${escapeHtml(seoTitle)}"`);
+    pageHtml = pageHtml.replace(/<meta\s+property="og:description"\s+content="[^"]*"/i, `<meta property="og:description" content="${escapeHtml(metaDescription)}"`);
     pageHtml = pageHtml.replace(/<meta\s+property="og:image"\s+content="[^"]*"/i, `<meta property="og:image" content="${fullImageUrl}"`);
     pageHtml = pageHtml.replace(/<meta\s+property="og:image:secure_url"\s+content="[^"]*"/i, `<meta property="og:image:secure_url" content="${fullImageUrl}"`);
     pageHtml = pageHtml.replace(/<meta\s+property="og:image:alt"\s+content="[^"]*"/i, `<meta property="og:image:alt" content="${escapeHtml(imageAlt)}"`);
-    pageHtml = pageHtml.replace(/<meta\s+property="og:type"\s+content="[^"]*"/i, `<meta property="og:type" content="product"`);
+    const ogType = isActionVideo ? 'video.other' : 'product';
+    pageHtml = pageHtml.replace(/<meta\s+property="og:type"\s+content="[^"]*"/i, `<meta property="og:type" content="${ogType}"`);
 
-    pageHtml = pageHtml.replace(/<meta\s+name="twitter:url"\s+content="[^"]*"/i, `<meta name="twitter:url" content="${fullProductUrl}"`);
-    pageHtml = pageHtml.replace(/<meta\s+name="twitter:title"\s+content="[^"]*"/i, `<meta name="twitter:title" content="${escapeHtml(bilingualTitle)}"`);
-    pageHtml = pageHtml.replace(/<meta\s+name="twitter:description"\s+content="[^"]*"/i, `<meta name="twitter:description" content="${escapeHtml(bilingualDesc)}"`);
+    pageHtml = pageHtml.replace(/<meta\s+name="twitter:url"\s+content="[^"]*"/i, `<meta name="twitter:url" content="${canonicalTargetUrl}"`);
+    pageHtml = pageHtml.replace(/<meta\s+name="twitter:title"\s+content="[^"]*"/i, `<meta name="twitter:title" content="${escapeHtml(seoTitle)}"`);
+    pageHtml = pageHtml.replace(/<meta\s+name="twitter:description"\s+content="[^"]*"/i, `<meta name="twitter:description" content="${escapeHtml(metaDescription)}"`);
     pageHtml = pageHtml.replace(/<meta\s+name="twitter:image"\s+content="[^"]*"/i, `<meta name="twitter:image" content="${fullImageUrl}"`);
     pageHtml = pageHtml.replace(/<meta\s+name="twitter:image:alt"\s+content="[^"]*"/i, `<meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}"`);
 
-    // 6. Inject Product + Manufacturer JSON-LD Schema (No fabricated prices, valid Made-to-Order craftsmanship)
+    // 6. Inject Product or VideoObject JSON-LD according to the page's actual content type.
     const breadcrumbSchema = {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "TURATH Home", "item": `${BASE_URL}/` },
         { "@type": "ListItem", "position": 2, "name": cat.title, "item": `${BASE_URL}/${cat.file}` },
-        { "@type": "ListItem", "position": 3, "name": item.title, "item": fullProductUrl }
+        { "@type": "ListItem", "position": 3, "name": item.title, "item": canonicalTargetUrl }
       ]
     };
     const productSchema = {
@@ -235,29 +209,57 @@ for (const cat of CATEGORIES) {
       "category": cat.title,
       "brand": { "@type": "Brand", "name": "TURATH" },
       "manufacturer": { "@id": `${BASE_URL}/#organization` },
+      "countryOfOrigin": { "@type": "Country", "name": "Egypt" },
       "url": fullProductUrl
     };
     if (item.titleAr && /[؀-ۿ]/.test(item.titleAr)) {
       productSchema.alternateName = item.titleAr;
     }
+    if (item.material) {
+      productSchema.material = item.material;
+    }
 
-    // Product pages are quotation-based. Add Product identity data without inventing Offer prices or reviews.
-    // Non-canonical showcase pages retain breadcrumbs only and point to their canonical product URL.
-    const productGraph = [breadcrumbSchema];
-    if (canonicalTargetUrl === fullProductUrl) productGraph.push(productSchema);
-    const productJsonLd = `
+    const videoSchema = {
+      "@type": "VideoObject",
+      "@id": `${fullProductUrl}#video`,
+      "name": item.title,
+      "description": bilingualDesc || item.description || item.descriptionAr || "",
+      "thumbnailUrl": [fullImageUrl],
+      "contentUrl": fullVideoUrl,
+      "url": fullProductUrl,
+      "publisher": { "@id": `${BASE_URL}/#organization` },
+      "creator": { "@id": `${BASE_URL}/#organization` },
+    };
+    if (item.titleAr && /[؀-ۿ]/.test(item.titleAr)) {
+      videoSchema.alternateName = item.titleAr;
+    }
+
+    // Physical product pages are inquiry-based; action pages use VideoObject instead of Product.
+    // Non-canonical showcase pages retain breadcrumbs only and point to their canonical content URL.
+    const pageContentSchema = isActionVideo ? videoSchema : productSchema;
+    const pageGraph = [breadcrumbSchema];
+    if (canonicalTargetUrl === fullProductUrl) pageGraph.push(pageContentSchema);
+    const pageJsonLd = `
   <script type="application/ld+json">
 ${JSON.stringify({
       "@context": "https://schema.org",
-      "@graph": productGraph
+      "@graph": pageGraph
     }, null, 2)}
   </script>
 `;
 
-    // Inject the generated breadcrumb and (for canonical pages) Product schema into the page head.
-    pageHtml = pageHtml.replace('</head>', `${productJsonLd}</head>`);
+    // Standalone pages must not inherit the source category's CollectionPage or FAQPage schema.
+    // Keep only the page-specific BreadcrumbList and Product or VideoObject graph generated above.
+    pageHtml = pageHtml.replace(/<script\s+type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, '');
 
-    // 6. Pre-render initial Product Content in the DOM:
+    // Add shareable video metadata to action pages; product pages retain their product card metadata.
+    const socialVideoMeta = isActionVideo && fullVideoUrl
+      ? `<meta property="og:video" content="${fullVideoUrl}">\n<meta property="og:video:secure_url" content="${fullVideoUrl}">\n<meta property="og:video:type" content="video/mp4">\n`
+      : '';
+    // Inject the generated breadcrumb and page-specific Product or VideoObject schema.
+    pageHtml = pageHtml.replace('</head>', `${socialVideoMeta}${pageJsonLd}</head>`);
+
+    // 6. Pre-render the initial page content in the DOM:
     // Back button in Top Navbar points to category collection
     pageHtml = pageHtml.replace(
       /<a\s+href="[^"]*"\s+class="[^"]*arrow-turath[^"]*"\s+aria-label="[^"]*">/,
@@ -285,10 +287,9 @@ ${JSON.stringify({
     );
 
     // Initial Media (image / desktop source or video)
-    if (cat.slug === 'action') {
-      const film = actionFilms[idx] || {};
-      const videoSrc = film.src || item.video || item.src || '';
-      const videoPoster = film.poster || item.poster || itemSrc || '';
+    if (isActionVideo) {
+      const videoSrc = item.videoUrl ? encodeURI(item.videoUrl) : '';
+      const videoPoster = item.videoPoster || item.image || itemSrc || '';
       pageHtml = pageHtml.replace(
         /<video\s+id="slider-video"[^>]*>[\s\S]*?<\/video>/i,
         `<video id="slider-video" src="${videoSrc}" poster="${videoPoster}" playsinline loop autoplay muted class="w-full h-full object-cover lg:object-contain transition-opacity duration-300"></video>`
@@ -308,35 +309,36 @@ ${JSON.stringify({
       );
     }
 
-    // 7. Navigation Arrows: semantic <a> tags with exact previous & next product URLs and descriptive aria-label
+    // 7. Navigation Arrows: semantic links with labels that match products or action videos.
+    const navigationNoun = isActionVideo ? 'video' : 'item';
     pageHtml = pageHtml.replace(
       /<a\s+id="prev-btn"[^>]*>([\s\S]*?)<\/a>/i,
-      `<a id="prev-btn" href="/products/${prevItem.id}/" class="nav-arrow-turath text-white/90 hover:text-[#D7C797] text-3xl md:text-4xl font-light transition-colors pointer-events-auto cursor-pointer" aria-label="Previous item: ${escapeHtml(prevItem.title)}">$1</a>`
+      `<a id="prev-btn" href="/products/${prevItem.id}/" class="nav-arrow-turath text-white/90 hover:text-[#D7C797] text-3xl md:text-4xl font-light transition-colors pointer-events-auto cursor-pointer" aria-label="Previous ${navigationNoun}: ${escapeHtml(prevItem.title)}">$1</a>`
     );
     pageHtml = pageHtml.replace(
       /<a\s+id="next-btn"[^>]*>([\s\S]*?)<\/a>/i,
-      `<a id="next-btn" href="/products/${nextItem.id}/" class="nav-arrow-turath text-white/90 hover:text-[#D7C797] text-3xl md:text-4xl font-light transition-colors pointer-events-auto cursor-pointer" aria-label="Next item: ${escapeHtml(nextItem.title)}">$1</a>`
+      `<a id="next-btn" href="/products/${nextItem.id}/" class="nav-arrow-turath text-white/90 hover:text-[#D7C797] text-3xl md:text-4xl font-light transition-colors pointer-events-auto cursor-pointer" aria-label="Next ${navigationNoun}: ${escapeHtml(nextItem.title)}">$1</a>`
     );
 
     // 8. Semantic fallback text inside <noscript> for crawlers
-    const productNoscript = `
+    const pageNoscript = `
   <noscript>
     <div class="sr-only">
       <h1>${escapeHtml(item.title)} — ${escapeHtml(item.titleAr)}</h1>
       <p>${escapeHtml(bilingualDesc)}</p>
-      <p>Material: Solid Brass & Copper. Atelier: Historic Cairo, Egypt. Custom bespoke fabrication.</p>
-      <nav aria-label="Product Navigation">
-        <a href="/products/${prevItem.id}/">Previous: ${escapeHtml(prevItem.title)}</a>
-        <a href="/products/${nextItem.id}/">Next: ${escapeHtml(nextItem.title)}</a>
+      <p>Materials and finishes are selected according to each design. Custom metalwork is available by inquiry.</p>
+      <nav aria-label="${isActionVideo ? 'Video' : 'Product'} Navigation">
+        <a href="/products/${prevItem.id}/">Previous ${navigationNoun}: ${escapeHtml(prevItem.title)}</a>
+        <a href="/products/${nextItem.id}/">Next ${navigationNoun}: ${escapeHtml(nextItem.title)}</a>
         <a href="/${cat.file}">Back to ${escapeHtml(cat.title)}</a>
       </nav>
     </div>
   </noscript>
 `;
     if (pageHtml.includes('<!-- Semantic Crawlable Catalog Index')) {
-      pageHtml = pageHtml.replace('<!-- Semantic Crawlable Catalog Index', `${productNoscript}\n  <!-- Semantic Crawlable Catalog Index`);
+      pageHtml = pageHtml.replace('<!-- Semantic Crawlable Catalog Index', `${pageNoscript}\n  <!-- Semantic Crawlable Catalog Index`);
     } else {
-      pageHtml = pageHtml.replace('</body>', `${productNoscript}\n</body>`);
+      pageHtml = pageHtml.replace('</body>', `${pageNoscript}\n</body>`);
     }
 
     // 9. Initialize slider script with currentIndex = idx
@@ -352,7 +354,7 @@ ${JSON.stringify({
       );
     }
 
-    // 10. Standalone Product Page JavaScript Optimization:
+    // 10. Standalone Page JavaScript Optimization:
     // A. Prevent updateTurathDynamicMeta from mutating canonical tag or pushing ?product= query params on standalone product pages
     pageHtml = pageHtml.replace(
       /function\s+updateTurathDynamicMeta\s*\(\s*item\s*\)\s*\{/g,
@@ -460,16 +462,16 @@ const masterCatalogHtml = `<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0A0A0A">
-  <title>Complete Bespoke Catalog | فهرس تحف ومنتجات النحاس | TURATH — Bespoke Solid Brass &amp; Copper</title>
-  <meta name="description" content="Explore the complete bespoke collection of handcrafted solid brass &amp; copper chandeliers, mirrors, consoles, handrails, partitions, and bespoke decor by Turath Egypt. — الدليل الكامل لمنتجات ورشة تراث مصر لتصنيع النحاس الأصفر والأحمر بالجمالية.">
+  <title>Complete Bespoke Catalog | فهرس منتجات تراث | TURATH — Bespoke Brass &amp; Copper Metalwork</title>
+  <meta name="description" content="Explore the complete bespoke collection of handcrafted brass &amp; copper chandeliers, mirrors, consoles, handrails, partitions, and bespoke decor by Turath Egypt. — الدليل الكامل لمنتجات ورشة تراث مصر لتصنيع النحاس الأصفر والأحمر بالجمالية.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="${BASE_URL}/products/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="${BASE_URL}/products/">
-  <meta property="og:title" content="Complete Bespoke Catalog | TURATH — Bespoke Solid Brass &amp; Copper">
-  <meta property="og:description" content="Handcrafted solid brass &amp; copper lighting, mirrors, furniture, and bespoke cladding crafted in Historic Cairo.">
+  <meta property="og:title" content="Complete Bespoke Catalog | TURATH — Bespoke Brass &amp; Copper Metalwork">
+  <meta property="og:description" content="Handcrafted brass &amp; copper lighting, mirrors, furniture, and bespoke metalwork crafted in Cairo.">
   <meta property="og:image" content="${BASE_URL}/turath-brand-logo.jpg">
 
   <!-- Favicon & Icons -->
@@ -491,7 +493,7 @@ const masterCatalogHtml = `<!DOCTYPE html>
     "@type": "CollectionPage",
     "name": "Turath Complete Bespoke Metalwork Catalog",
     "url": "${BASE_URL}/products/",
-    "description": "Complete catalog of handcrafted solid brass and copper lighting, furniture, mirrors, and decor.",
+    "description": "Complete catalog of handcrafted brass and copper lighting, furniture, mirrors, and decor.",
     "publisher": {
       "@type": "Organization",
       "logo": "${BASE_URL}/turath-brand-logo.jpg",
@@ -500,7 +502,7 @@ const masterCatalogHtml = `<!DOCTYPE html>
     },
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
-      "name": "Turath Handcrafted Solid Brass & Copper Masterpieces",
+      "name": "Turath Handcrafted Brass & Copper Metalwork",
       "numberOfItems": ${catalogItemsList.length}
     }
   }
@@ -523,10 +525,10 @@ const masterCatalogHtml = `<!DOCTYPE html>
 
   <main class="max-w-7xl mx-auto px-6 py-12 md:py-16">
     <div class="text-center max-w-3xl mx-auto mb-16">
-      <p class="text-xs md:text-sm font-semibold tracking-[0.3em] uppercase text-[#D7C797] mb-3">HISTORIC CAIRO ATELIER</p>
+      <p class="text-xs md:text-sm font-semibold tracking-[0.3em] uppercase text-[#D7C797] mb-3">Cairo ATELIER</p>
       <h1 class="text-3xl md:text-5xl font-bold tracking-wider uppercase text-white mb-6">Complete Product Catalog</h1>
       <p class="text-white/70 text-sm md:text-base leading-relaxed">
-        Browse our comprehensive portfolio of 118+ bespoke solid brass and copper fixtures, handcrafted lanterns, sculptural mirrors, partitions, and museum-grade masterworks.
+        Browse our comprehensive portfolio of 118+ bespoke brass and copper fixtures, handcrafted lanterns, sculptural mirrors, partitions, and bespoke decorative metalwork.
       </p>
     </div>
 
@@ -562,7 +564,7 @@ const masterCatalogHtml = `<!DOCTYPE html>
   </main>
 
   <footer class="border-t border-white/10 py-8 px-6 text-center text-xs text-white/40 tracking-wider">
-    &copy; ${new Date().getFullYear()} TURATH EGYPT — Bespoke Solid Brass &amp; Copper Bespoke Metalwork. All rights reserved.
+    &copy; ${new Date().getFullYear()} TURATH EGYPT — Bespoke Brass &amp; Copper Metalwork. All rights reserved.
   </footer>
 </body>
 </html>
