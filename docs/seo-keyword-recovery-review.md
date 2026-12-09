@@ -129,3 +129,14 @@ Do not add unsupported alloy grades, purity percentages, or claims that a produc
 
 ### Search validation status
 These are relevance-based language and category mappings, not claims of verified search volume. The available Search Console sample is small; validate query demand over time before expanding into separate landing pages.
+
+
+### Lighting subcategory targeting
+Lighting product keywords are assigned by the actual fixture type rather than copying every lighting synonym to every item:
+- Chandeliers: نجف نحاس، نجفة نحاس، ثريا نحاس، ثريات نحاسية، ثريات حسب الطلب; brass chandeliers, custom brass chandeliers.
+- Pendants: دلاية نحاس، دلايات نحاس، إنارة معلقة نحاسية; brass pendant lights, hanging brass lights.
+- Wall fixtures: أباليك نحاس، أبليك نحاس، إنارة جدارية نحاسية; brass wall sconces, brass wall lights.
+- Lanterns: فوانيس نحاس، فانوس نحاس; brass lanterns.
+- Floor lamps: مصباح أرضي نحاسي، أباجورات أرضية نحاس; brass floor lamps.
+
+The singular/plural Arabic forms and Gulf-facing chandelier terms are relevance candidates, not measured-volume claims. Product-specific material terms remain separate and the material field remains authoritative.
