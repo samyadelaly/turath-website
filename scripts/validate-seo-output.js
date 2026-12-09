@@ -40,6 +40,8 @@ const sitemapUpdater = fs.readFileSync(path.resolve(__dirname, 'update_sitemap.c
 const sitemapGenerator = fs.readFileSync(path.resolve(__dirname, 'generate-sitemap.js'), 'utf8');
 const builtLlmsText = readDist('llms.txt');
 const builtLlmsFullText = readDist('llms-full.txt');
+const builtRobotsTxt = readDist('robots.txt');
+const sourceRobotsTxt = fs.readFileSync(path.resolve(__dirname, '..', 'public', 'robots.txt'), 'utf8');
 const productsJson = fs.readFileSync(path.resolve(__dirname, '..', 'data', 'products.json'), 'utf8');
 const packageJson = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'package.json'), 'utf8'));
 const packageLock = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', 'package-lock.json'), 'utf8'));
@@ -124,6 +126,11 @@ for (const item of allProducts) {
 }
 assert(llmsText.includes('Established: 2012') && llmsFullText.includes('Established: 2012'), 'LLM reference files preserve the verified founding year');
 assert(builtLlmsText.includes('Established: 2012') && builtLlmsFullText.includes('Established: 2012'), 'Build output includes both LLM reference files');
+assert(builtLlmsText.trim() === llmsText.trim() && builtLlmsFullText.trim() === llmsFullText.trim(), 'Build output preserves the current AI reference files exactly');
+assert(builtRobotsTxt.trim() === sourceRobotsTxt.trim(), 'Build output preserves the current robots.txt crawler policy');
+for (const bot of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'GPTBot', 'Google-Extended', 'ClaudeBot', 'PerplexityBot']) {
+  assert(new RegExp('User-agent: ' + bot + '\\\\s+Allow: /').test(sourceRobotsTxt), 'robots.txt permits ' + bot + ' to crawl the public website');
+}
 assert(llmsText.includes('yellow brass') && llmsText.includes('red copper'), 'LLM summary identifies the verified primary materials');
 assert(llmsFullText.includes('brass manufacturer Egypt') && llmsFullText.includes('ورشة نحاس في مصر'), 'LLM reference includes relevant English and Arabic search vocabulary');
 assert(llmsFullText.includes('## Frequently asked questions') && llmsFullText.includes('ما الفرق بين النحاس الأصفر والنحاس الأحمر؟'), 'LLM reference retains verified bilingual FAQs outside invisible structured data');
