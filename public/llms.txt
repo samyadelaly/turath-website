@@ -22,7 +22,7 @@ TURATH (ورشة تراث) is an Egyptian workshop established in 2012 in Cairo,
 - Handrails and balustrades: https://turath-egypt.vercel.app/handrails.html
 - Decorative objects: https://turath-egypt.vercel.app/decor.html
 - Brass and copper wall art: https://turath-egypt.vercel.app/wall-art.html
-- Partitions and screens: https://turath-egypt.vercel.app/partitions.html
+- Partitions and bookcases: https://turath-egypt.vercel.app/partitions.html
 - Tableware and serving pieces: https://turath-egypt.vercel.app/tableware.html
 - Signature projects and one-off pieces: https://turath-egypt.vercel.app/masterpieces.html
 - Workshop craftsmanship: https://turath-egypt.vercel.app/action.html
