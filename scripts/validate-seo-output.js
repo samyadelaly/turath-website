@@ -127,6 +127,9 @@ assert(builtLlmsText.includes('Established: 2012') && builtLlmsFullText.includes
 assert(llmsText.includes('yellow brass') && llmsText.includes('red copper'), 'LLM summary identifies the verified primary materials');
 assert(llmsFullText.includes('brass manufacturer Egypt') && llmsFullText.includes('ورشة نحاس في مصر'), 'LLM reference includes relevant English and Arabic search vocabulary');
 assert(llmsFullText.includes('## Frequently asked questions') && llmsFullText.includes('ما الفرق بين النحاس الأصفر والنحاس الأحمر؟'), 'LLM reference retains verified bilingual FAQs outside invisible structured data');
+assert(/(?:^|\\n)- Partitions and bookcases: https:\/\/turath-egypt\\.vercel\\.app\/partitions\\.html(?:\\n|$)/.test(llmsText), 'LLM summary uses the approved Partitions and Bookcases category name');
+assert(/^### Partitions and bookcases$/m.test(llmsFullText) && /^### Partitions & Bookcases \/ قواطع وفواصل ديكور نحاسية$/m.test(llmsFullText), 'Extended LLM reference uses the approved bilingual partitions category name');
+assert(staticGenerator.includes("title: 'Partitions & Bookcases'") && !staticGenerator.includes("title: 'Partitions & Screens'"), 'Generated product breadcrumbs use the approved Partitions and Bookcases category name');
 assert(!/Lead Engineer|turath-egypt\.com/.test(llmsText + llmsFullText), 'LLM reference omits unconfirmed founder titles and alternate domains');
 const canonicalProducts = allProducts.filter(item =>
   item.id && !item.canonicalId && !item.canonicalUrl && !item.isShowcaseOf
