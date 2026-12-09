@@ -66,7 +66,7 @@ for (const [label, html] of [['English homepage', englishHtml], ['Arabic homepag
   const schemas = getSchemas(html, label);
   const homepageNodes = schemas.flatMap(schema => schema['@graph'] || [schema]).filter(Boolean);
   assert(!homepageNodes.some(node => node['@type'] === 'FAQPage'), `${label} does not publish FAQPage markup without visible FAQ content`);
-  if (label === 'Arabic homepage') assert(html.includes('Partitions and bookcases / الفواصل والمكتبات'), 'Arabic homepage identifies the partitions and bookcases category bilingually');
+  assert(html.includes('Partitions & Bookcases / قواطع وفواصل ومكتبات نحاسية'), `${label} identifies the approved partitions and bookcases category bilingually`);
   const businesses = schemas.filter(schema =>
     schema['@id'] === `${baseUrl}/#organization` &&
     (Array.isArray(schema['@type']) ? schema['@type'].includes('LocalBusiness') : schema['@type'] === 'LocalBusiness')
