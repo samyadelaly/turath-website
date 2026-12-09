@@ -389,7 +389,9 @@ for (const file of categoryFiles) {
           const expectedImage = item.videoPoster || item.image;
           assert(entry['@type'] === 'ListItem' && entry.position === index + 1, `${file} ${label}: ${item.id} has the correct ItemList position`);
           assert(entry.name === expectedName, `${file} ${label}: ${item.id} ItemList name matches the visible-language catalog title`);
-          assert(entry.url === `${baseUrl}/products/${item.id}/`, `${file} ${label}: ${item.id} ItemList URL matches its product or video page`);
+          const sourceRecord = allProducts.find(product => product.id === item.id);
+          const expectedItemUrl = sourceRecord?.isShowcaseOf || (sourceRecord?.canonicalUrl ? `${baseUrl}${sourceRecord.canonicalUrl}` : `${baseUrl}/products/${item.id}/`);
+          assert(entry.url === expectedItemUrl, `${file} ${label}: ${item.id} ItemList URL matches its canonical product or video page`);
           assert(entry.image === `${baseUrl}${expectedImage}`, `${file} ${label}: ${item.id} ItemList image matches its catalog image or video poster`);
         }
       }
