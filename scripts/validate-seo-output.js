@@ -107,6 +107,7 @@ for (const item of allProducts) {
   assert(/[\u0600-\u06FF]/.test(item.descriptionAr || ''), `Product ${item.id} has an Arabic description`);
   const productCopy = Object.entries(item).filter(([key, value]) => typeof value === 'string' && !['image', 'videoUrl', 'videoPoster', 'categoryFile'].includes(key)).map(([, value]) => value).join(' ');
   assert(!/(?:\bsolid\b|\bpure\b|100\s*%|مصمت(?:ة)?|خالص)/i.test(productCopy), `Product ${item.id} avoids unverified solid or purity claims`);
+  assert((item.keywords || '').toLowerCase().includes((item.title || '').toLowerCase()), `Product ${item.id} keywords include its exact current product title`);
   assert(!/TURATH works with both yellow brass and red copper|تعمل تراث بخامتي النحاس الأصفر والنحاس الأحمر/i.test(productCopy), `Product ${item.id} keeps workshop material capability out of individual product copy`);
   if (/\bcopper\b/i.test(item.title || '')) {
     assert(/\bcopper\b/i.test(item.description || ''), `Product ${item.id} title and English description agree on copper material`);
