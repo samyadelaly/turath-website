@@ -238,7 +238,10 @@ Yes. The workshop can review technical drawings and reference photographs to ass
 Both individual pieces and project quantities can be discussed.
 
 **Which materials are used?**  
-The primary materials are yellow brass and red copper. The material for each piece is determined by its design and requirements.
+The primary materials are yellow brass (Brass) and red copper (Copper). TURATH works with both materials, but each individual product uses the material documented for that piece.  
+
+**What do brassware and copperware mean?**  
+Brassware refers to products made from brass, while copperware refers to products made from copper. These are broad workshop and product-family terms; check each product page for its specific material.
 
 **What is the difference between yellow brass and red copper?**  
 Yellow brass has a yellow or golden appearance, while red copper has a reddish-brown appearance. The appropriate material is selected for each product according to its design and requirements.
@@ -251,6 +254,9 @@ Yes. The workshop undertakes work for residential, hotel, restaurant, commercial
 
 **Does TURATH ship internationally?**  
 International shipping can be discussed and arranged according to the order and destination.
+
+**ما المقصود بكلمة نحاسيات؟**  
+نحاسيات وصف عام لمجموعة المنتجات والمشغولات المصنوعة من النحاس. وتستخدم تراث النحاس الأصفر (Brass) والنحاس الأحمر (Copper)، مع تحديد خامة كل منتج بشكل مستقل حسب تصميمه ومواصفاته.
 
 **ما الفرق بين النحاس الأصفر والنحاس الأحمر؟**  
 النحاس الأصفر (Brass) يتميز بلونه الأصفر أو الذهبي، بينما النحاس الأحمر (Copper) يميل لونه إلى الأحمر أو البني. وتُحدد الخامة المناسبة لكل منتج وفقًا للتصميم ومتطلبات الاستخدام.
