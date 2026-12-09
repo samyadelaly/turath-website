@@ -121,6 +121,15 @@ for (const item of allProducts) {
     if (item.material.includes('Red Copper')) assert(/\bcopper\b/i.test(item.description || ''), `Product ${item.id} Red Copper material is supported by its description`);
     if (item.material.includes('silvered bronze')) assert(/silvered bronze/i.test(item.description || ''), `Product ${item.id} keeps bronze distinct from Brass and Copper`);
   }
+  if (item.categorySlug === 'lighting') {
+    const lightingTitle = (item.title || '').toUpperCase();
+    const lightingKeywords = (item.keywords || '').toLowerCase();
+    if (lightingTitle.includes('CHANDELIER')) assert(lightingKeywords.includes('brass chandeliers') && lightingKeywords.includes('ثريا نحاس'), `Lighting product ${item.id} includes relevant chandelier terms`);
+    if (lightingTitle.includes('PENDANT')) assert(lightingKeywords.includes('brass pendant lights') && lightingKeywords.includes('دلاية نحاس') && !lightingKeywords.includes('brass chandeliers'), `Lighting product ${item.id} targets pendant lighting, not chandeliers`);
+    if (lightingTitle.includes('SCONCE') || lightingTitle.includes('APPLIQUE') || /أبليك|أباليك/.test(item.titleAr || '')) assert(lightingKeywords.includes('brass wall sconces') && lightingKeywords.includes('أباليك نحاس') && !lightingKeywords.includes('brass chandeliers'), `Lighting product ${item.id} targets wall lighting, not chandeliers`);
+    if (lightingTitle.includes('LANTERN')) assert(lightingKeywords.includes('brass lanterns') && lightingKeywords.includes('فوانيس نحاس') && !lightingKeywords.includes('brass chandeliers'), `Lighting product ${item.id} targets lanterns, not chandeliers`);
+    if (lightingTitle.includes('FLOOR LAMP')) assert(lightingKeywords.includes('brass floor lamps') && !lightingKeywords.includes('brass chandeliers'), `Lighting product ${item.id} targets floor lamps, not chandeliers`);
+  }
   const materialSearchTerms = ['Yellow Brass', 'Red Copper', 'النحاس الأصفر', 'النحاس الأحمر'];
   assert(materialSearchTerms.every(term => (item.keywords || '').toLowerCase().includes(term.toLowerCase())), `Product ${item.id} includes separate Brass and Copper search terms in English and Arabic`);
   assert(!/historic cairo|khan el-khalili|solid brass|pure copper|pure red copper|antiques|luxury villas|sand casting|laser cutting/i.test(item.keywords || ''), `Product ${item.id} uses relevant, supportable search terms`);
