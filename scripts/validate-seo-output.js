@@ -202,6 +202,7 @@ for (const item of canonicalProducts) {
       assert(contentNode.alternateName === item.titleAr, 'Product ' + item.id + ' preserves its Arabic alternate name in structured data');
       assert(contentNode.manufacturer?.['@id'] === baseUrl + '/#organization', 'Product ' + item.id + ' points to the canonical TURATH entity');
       assert(contentNode.material === item.material, 'Product ' + item.id + ' schema material matches its verified catalog material');
+      assert(contentNode.keywords === item.keywords, 'Product ' + item.id + ' schema exposes its bilingual search keywords');
       assert(contentNode.countryOfOrigin?.['@type'] === 'Country' && contentNode.countryOfOrigin.name === 'Egypt', 'Product ' + item.id + ' schema identifies Egypt as its country of origin');
       assert(!contentNode.offers && !contentNode.aggregateRating && !contentNode.review, 'Product ' + item.id + ' has no fabricated prices or reviews');
       productSchemaCount++;
