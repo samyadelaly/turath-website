@@ -142,6 +142,11 @@ assert(!/Lead Engineer|turath-egypt\.com/.test(llmsText + llmsFullText), 'LLM re
 const canonicalProducts = allProducts.filter(item =>
   item.id && !item.canonicalId && !item.canonicalUrl && !item.isShowcaseOf
 );
+const canonicalPhysicalProducts = canonicalProducts.filter(item => item.categorySlug !== 'action');
+const canonicalWorkshopVideos = canonicalProducts.filter(item => item.categorySlug === 'action');
+assert(canonicalPhysicalProducts.length === 106, 'Canonical physical product page count is 106, excluding three non-canonical showcase records');
+assert(canonicalWorkshopVideos.length === 9, 'Canonical workshop video page count is 9');
+assert(canonicalProducts.length === 115, 'Canonical product and workshop video page count is 115');
 assert(canonicalProducts.every(item => llmsFullText.includes(`https://turath-egypt.vercel.app/products/${item.id}/`)), 'LLM full reference lists every canonical product and workshop video page');
 const llmsProductUrls = [...llmsFullText.matchAll(/https:\/\/turath-egypt\.vercel\.app\/products\/([a-z0-9-]+)\//g)].map(match => match[1]);
 assert(llmsProductUrls.length === canonicalProducts.length && new Set(llmsProductUrls).size === canonicalProducts.length, 'LLM full reference lists each canonical product and video URL exactly once');
@@ -378,7 +383,7 @@ const uniqueSitemapUrls = new Set(sitemapUrls);
 const sitemapProductUrls = sitemapUrls.filter(url => url.startsWith(`${baseUrl}/products/`) && url !== `${baseUrl}/products/`);
 const expectedProductUrls = canonicalProducts.map(item => `${baseUrl}/products/${item.id}/`);
 assert(sitemapUrls.length === uniqueSitemapUrls.size, 'Sitemap URLs are unique');
-assert(sitemapProductUrls.length === canonicalProducts.length, 'Sitemap includes every canonical product exactly once');
+assert(sitemapProductUrls.length === canonicalProducts.length, 'Sitemap includes every canonical product and workshop video page exactly once');
 for (const url of expectedProductUrls) assert(uniqueSitemapUrls.has(url), `Sitemap includes ${url}`);
 assert(!/<lastmod>/i.test(sitemapXml), 'Sitemap omits unverified lastmod timestamps');
 const sourceSitemapUrls = [...sourceSitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
