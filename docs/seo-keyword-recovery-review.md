@@ -98,3 +98,34 @@ Both material families are relevant search terms and must appear across the prod
 Approved product-search vocabulary includes: yellow brass, brass products, red copper, copper products, تصنيع النحاس الأصفر، تصنيع النحاس الأحمر، مشغولات النحاس الأصفر، مشغولات النحاس الأحمر.
 
 Do not add unsupported alloy grades, purity percentages, or claims that a product is solid/pure brass or copper.
+
+
+## Keyword-to-page decisions — 9 December 2026
+
+### Workshop-level umbrella terms
+- Arabic: نحاسيات، نحاسيات مصر، نحاسيات القاهرة، نحاسيات يدوية، نحاسيات حسب الطلب، مشغولات نحاسية.
+- English: brassware, copperware, handcrafted brass and copper products, bespoke brass and copper decor.
+- Use these in the business overview, workshop page, product-directory introduction, and relevant FAQs. Do not append them mechanically to every product keyword field.
+
+### Category targeting
+| Page | Arabic focus | English focus |
+|---|---|---|
+| Lighting | نجف نحاس، نجفة نحاس، ثريا نحاس، ثريات نحاسية، أباليك نحاس، فوانيس نحاسية | brass chandeliers, brass pendant lights, brass wall sconces, brass lanterns |
+| Mirrors | مرايا نحاس، إطارات مرايا نحاسية، مرايا حسب الطلب | brass mirrors, bespoke brass mirror frames |
+| Tables | طاولات نحاس، طاولات جانبية، كونسول نحاس | brass tables, brass side tables, brass consoles |
+| Handles | مقابض أبواب نحاس، مسكات أبواب | brass door handles, brass pulls, architectural hardware |
+| Handrails | درابزين نحاس، هاندريل نحاس | brass handrails, brass balustrades |
+| Decor | تحف نحاسية، صواني نحاس، ديكور نحاسي | brass decor, copper trays, decorative metal objects |
+| Wall art | لوحات نحاس، لوحات جدارية نحاسية | brass wall art, copper wall art, metal relief |
+| Partitions | فواصل نحاس، بارتشن نحاس، فواصل مجالس، مكتبات نحاس | brass room dividers, brass screens, brass bookcases |
+| Tableware | أدوات تقديم نحاسية، صواني تقديم، أواني نحاسية | brass serving trays, copper tableware, serving pieces |
+| Masterpieces | أعمال نحاسية فنية، قطع نحاسية حسب الطلب | bespoke metalwork, sculptural metalwork, custom metal art |
+| Workshop videos | تشكيل النحاس يدويًا، ورشة نحاسيات، حرفية تشكيل النحاس | Egyptian metalcraft, metalworking workshop, handcrafted metalwork |
+
+### Material accuracy
+- The business-level content may state that TURATH works with both Yellow Brass (Brass) and Red Copper (Copper).
+- Each product page must prioritize its own `material` field and matching description. Do not imply that every product contains both materials.
+- Do not use broad umbrella words such as نحاسيات as a substitute for a specific product type or material specification.
+
+### Search validation status
+These are relevance-based language and category mappings, not claims of verified search volume. The available Search Console sample is small; validate query demand over time before expanding into separate landing pages.
