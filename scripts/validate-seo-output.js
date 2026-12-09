@@ -66,6 +66,7 @@ for (const [label, html] of [['English homepage', englishHtml], ['Arabic homepag
   const schemas = getSchemas(html, label);
   const homepageNodes = schemas.flatMap(schema => schema['@graph'] || [schema]).filter(Boolean);
   assert(!homepageNodes.some(node => node['@type'] === 'FAQPage'), `${label} does not publish FAQPage markup without visible FAQ content`);
+  if (label === 'Arabic homepage') assert(html.includes('Partitions and bookcases / الفواصل والمكتبات'), 'Arabic homepage identifies the partitions and bookcases category bilingually');
   const businesses = schemas.filter(schema =>
     schema['@id'] === `${baseUrl}/#organization` &&
     (Array.isArray(schema['@type']) ? schema['@type'].includes('LocalBusiness') : schema['@type'] === 'LocalBusiness')
@@ -277,6 +278,8 @@ for (const [englishFile, arabicFile] of categoryPairs) {
     const collection = schemas.flatMap(schema => schema['@graph'] || [schema]).find(node => node && node['@type'] === 'CollectionPage');
     assert(Boolean(collection), `${file} has a CollectionPage schema`);
     if (collection) {
+      if (file === 'partitions.html') assert(collection.name === 'Partitions & Bookcases', 'English partitions collection uses the approved category name');
+      if (file === 'partitions-ar.html') assert(collection.name === 'قواطع وفواصل ومكتبات نحاسية', 'Arabic partitions collection uses the approved category name');
       assert(collection.url === expectedCanonical, `${file} CollectionPage URL matches its canonical`);
       assert(collection.description === pageDescription, `${file} CollectionPage description matches its concise meta description`);
       assert(!collection.publisher?.areaServed, `${file} avoids unsupported collection-level service-area claims`);
