@@ -156,8 +156,8 @@ for (const item of showcaseRecords) {
 for (const item of showcaseRecords) {
   const html = readDist('products/' + item.id + '/index.html');
   const expectedCanonical = item.isShowcaseOf || `${baseUrl}${item.canonicalUrl}`;
-  const pageCanonical = html.match(/<link\s+rel="canonical"\\s+href="([^"]+)"/i)?.[1];
-  const pageOgUrl = html.match(/<meta\s+property="og:url"\\s+content="([^"]+)"/i)?.[1];
+  const pageCanonical = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1];
+  const pageOgUrl = html.match(/<meta\s+property="og:url"\s+content="([^"]+)"/i)?.[1];
   const schemas = getSchemas(html, 'products/' + item.id + '/index.html');
   const schemaNodes = schemas.flatMap(schema => schema['@graph'] || [schema]).filter(Boolean);
   assert(pageCanonical === expectedCanonical, 'Showcase ' + item.id + ' canonical points to its canonical product page');
