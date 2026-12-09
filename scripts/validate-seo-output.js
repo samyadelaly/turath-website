@@ -142,6 +142,16 @@ assert(!/Lead Engineer|turath-egypt\.com/.test(llmsText + llmsFullText), 'LLM re
 const canonicalProducts = allProducts.filter(item =>
   item.id && !item.canonicalId && !item.canonicalUrl && !item.isShowcaseOf
 );
+const showcaseRecords = allProducts.filter(item => item.canonicalId || item.canonicalUrl || item.isShowcaseOf);
+assert(showcaseRecords.length === 3, 'Exactly three showcase records are intentionally non-canonical');
+for (const item of showcaseRecords) {
+  const target = canonicalProducts.find(product => product.id === item.canonicalId);
+  const expectedPath = `/products/${item.canonicalId}/`;
+  const expectedUrl = `${baseUrl}${expectedPath}`;
+  assert(Boolean(target), `Showcase ${item.id} points to an existing canonical product record`);
+  assert(item.canonicalUrl === expectedPath, `Showcase ${item.id} canonical path matches its canonicalId`);
+  assert(item.isShowcaseOf === expectedUrl, `Showcase ${item.id} canonical URL matches its canonicalId`);
+}
 const canonicalPhysicalProducts = canonicalProducts.filter(item => item.categorySlug !== 'action');
 const canonicalWorkshopVideos = canonicalProducts.filter(item => item.categorySlug === 'action');
 assert(canonicalPhysicalProducts.length === 106, 'Canonical physical product page count is 106, excluding three non-canonical showcase records');
