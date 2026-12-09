@@ -92,7 +92,7 @@ const CATEGORIES = [
   {
     slug: 'partitions',
     file: 'partitions.html',
-    title: 'Partitions & Screens',
+    title: 'Partitions & Bookcases',
     titleAr: 'قواطع وفواصل ديكور نحاسية',
   },
   {
@@ -204,6 +204,7 @@ for (const cat of CATEGORIES) {
       "@id": `${fullProductUrl}#product`,
       "name": item.title,
       "description": bilingualDesc || item.description || item.descriptionAr || "",
+      "keywords": item.keywords || undefined,
       "image": [fullImageUrl],
       "sku": productId,
       "category": cat.title,
