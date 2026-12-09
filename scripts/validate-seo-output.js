@@ -135,6 +135,9 @@ for (const bot of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'GPTBot', 'Google-Ex
 assert(llmsText.includes('yellow brass') && llmsText.includes('red copper'), 'LLM summary identifies the verified primary materials');
 assert(llmsFullText.includes('brass manufacturer Egypt') && llmsFullText.includes('ورشة نحاس في مصر'), 'LLM reference includes relevant English and Arabic search vocabulary');
 assert(llmsFullText.includes('## Frequently asked questions') && llmsFullText.includes('ما الفرق بين النحاس الأصفر والنحاس الأحمر؟'), 'LLM reference retains verified bilingual FAQs outside invisible structured data');
+assert(llmsText.includes('نحاسيات') && llmsText.includes('brassware') && llmsText.includes('copperware'), 'LLM summary includes the approved broad Arabic and English workshop vocabulary');
+assert(llmsFullText.includes('- نحاسيات') && llmsFullText.includes('- نحاسيات حسب الطلب') && llmsFullText.includes('- brassware') && llmsFullText.includes('- copperware'), 'Extended LLM reference includes workshop-level brassware and copperware search vocabulary');
+assert(products.categories?.partitions?.title === 'Partitions & Bookcases' && products.categories.partitions.items.every(item => item.categoryTitle === 'Partitions & Bookcases'), 'Partitions category source and all product records use the approved Partitions & Bookcases label');
 assert(llmsText.includes('- Partitions and bookcases: https://turath-egypt.vercel.app/partitions.html'), 'LLM summary uses the approved Partitions and Bookcases category name');
 assert(/^### Partitions and bookcases$/m.test(llmsFullText) && /^### Partitions & Bookcases \/ قواطع وفواصل ومكتبات نحاسية$/m.test(llmsFullText), 'Extended LLM reference uses the approved bilingual partitions category name');
 assert(staticGenerator.includes("titleAr: 'قواطع وفواصل ومكتبات نحاسية'"), 'Static generator uses the approved Arabic partitions category name');
