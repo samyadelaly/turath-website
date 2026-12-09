@@ -1,0 +1,118 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const distDir = path.resolve(__dirname, '..', 'dist');
+const baseUrl = 'https://turath-egypt.vercel.app';
+
+function assert(condition, message) {
+  if (!condition) {
+    console.error(`SEO validation failed: ${message}`);
+    process.exitCode = 1;
+  }
+}
+
+function readDist(relativePath) {
+  const filePath = path.join(distDir, relativePath);
+  assert(fs.existsSync(filePath), `Missing build output: ${relativePath}`);
+  return fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf8') : '';
+}
+
+function getSchemas(html, fileLabel) {
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+  return blocks.map((match, index) => {
+    try {
+      return JSON.parse(match[1].trim());
+    } catch (error) {
+      assert(false, `Invalid JSON-LD in ${fileLabel}, block ${index + 1}: ${error.message}`);
+      return null;
+    }
+  }).filter(Boolean);
+}
+
+const englishHtml = readDist('index.html');
+const arabicHtml = readDist('ar.html');
+const sitemapXml = readDist('sitemap.xml');
+const productsJson = fs.readFileSync(path.resolve(__dirname, '..', 'data', 'products.json'), 'utf8');
+
+for (const [label, html] of [['English homepage', englishHtml], ['Arabic homepage', arabicHtml]]) {
+  assert(/<title>[^<]+<\/title>/i.test(html), `${label} has a title`);
+  assert(/<meta name="description" content="[^"]+"/i.test(html), `${label} has a meta description`);
+  const schemas = getSchemas(html, label);
+  const businesses = schemas.filter(schema =>
+    schema['@id'] === `${baseUrl}/#organization` &&
+    (Array.isArray(schema['@type']) ? schema['@type'].includes('LocalBusiness') : schema['@type'] === 'LocalBusiness')
+  );
+  assert(businesses.length === 1, `${label} has exactly one canonical LocalBusiness identity`);
+  const business = businesses[0];
+  if (business) {
+    assert(business.foundingDate === '2012', `${label} preserves TURATH founding year 2012`);
+    assert(!business.priceRange, `${label} does not invent a public price range`);
+    assert(!JSON.stringify(business.sameAs || []).includes('wikidata.org'), `${label} has no unrelated Wikidata sameAs links`);
+    assert((business.sameAs || []).includes('https://www.facebook.com/Egyptian.Turath'), `${label} links the official Facebook profile`);
+    assert((business.sameAs || []).includes('https://www.instagram.com/turath_egypt/'), `${label} links the official Instagram profile`);
+    assert(!(business.contactPoint || []).some(point => point.contactOption === 'TollFree'), `${label} does not label a mobile number toll-free`);
+  }
+}
+
+let products;
+try {
+  products = JSON.parse(productsJson);
+} catch (error) {
+  assert(false, `Product source JSON is valid: ${error.message}`);
+  products = { categories: {} };
+}
+
+const allProducts = Object.values(products.categories || {}).flatMap(category => category.items || []);
+const canonicalProducts = allProducts.filter(item =>
+  item.id && !item.canonicalId && !item.canonicalUrl && !item.isShowcaseOf
+);
+
+let productSchemaCount = 0;
+for (const item of canonicalProducts) {
+  const html = readDist(`products/${item.id}/index.html`);
+  const schemas = getSchemas(html, `products/${item.id}/index.html`);
+  const productNodes = schemas.flatMap(schema => schema['@graph'] || [schema])
+    .filter(node => node && node['@type'] === 'Product');
+  assert(productNodes.length === 1, `Canonical product ${item.id} has exactly one Product node`);
+  if (productNodes[0]) {
+    productSchemaCount++;
+    assert(productNodes[0]['@id'] === `${baseUrl}/products/${item.id}/#product`, `Product ${item.id} has its canonical @id`);
+    assert(productNodes[0].manufacturer?.['@id'] === `${baseUrl}/#organization`, `Product ${item.id} points to the canonical TURATH entity`);
+    assert(!productNodes[0].offers && !productNodes[0].aggregateRating && !productNodes[0].review, `Product ${item.id} has no fabricated prices or reviews`);
+  }
+}
+
+const categoryFiles = [
+  'lighting.html', 'lighting-ar.html',
+  'mirrors.html', 'mirrors-ar.html',
+  'tables.html', 'tables-ar.html',
+  'handles.html', 'handles-ar.html',
+  'handrails.html', 'handrails-ar.html',
+  'decor.html', 'decor-ar.html',
+  'wall-art.html', 'wall-art-ar.html',
+  'partitions.html', 'partitions-ar.html',
+  'tableware.html', 'tableware-ar.html',
+  'masterpieces.html', 'masterpieces-ar.html',
+  'action.html', 'action-ar.html'
+];
+for (const file of categoryFiles) readDist(file);
+readDist('products/index.html');
+
+const sitemapUrls = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+assert(sitemapUrls.length === 2 + 1 + categoryFiles.length + canonicalProducts.length, 'Sitemap contains both homepages, the catalog hub, all category pages, and all canonical products');
+const uniqueSitemapUrls = new Set(sitemapUrls);
+const sitemapProductUrls = sitemapUrls.filter(url => url.startsWith(`${baseUrl}/products/`) && url !== `${baseUrl}/products/`);
+const expectedProductUrls = canonicalProducts.map(item => `${baseUrl}/products/${item.id}/`);
+assert(sitemapUrls.length === uniqueSitemapUrls.size, 'Sitemap URLs are unique');
+assert(sitemapProductUrls.length === canonicalProducts.length, 'Sitemap includes every canonical product exactly once');
+for (const url of expectedProductUrls) assert(uniqueSitemapUrls.has(url), `Sitemap includes ${url}`);
+assert(!/<lastmod>/i.test(sitemapXml), 'Sitemap omits unverified lastmod timestamps');
+
+if (process.exitCode) {
+  console.error('SEO output validation failed.');
+} else {
+  console.log(`SEO output validation passed: 2 homepages, 1 canonical brand entity per homepage, ${productSchemaCount} Product schemas, and ${sitemapUrls.length} unique sitemap URLs.`);
+}

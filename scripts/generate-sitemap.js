@@ -17,9 +17,6 @@ const sitemapDistPath = path.join(distDir, 'sitemap.xml');
 const robotsPublicPath = path.join(publicDir, 'robots.txt');
 const robotsDistPath = path.join(distDir, 'robots.txt');
 
-// Current date in YYYY-MM-DD format for lastmod
-const today = new Date().toISOString().split('T')[0];
-
 if (!fs.existsSync(productsDataPath)) {
   console.error(`Error: Products data file not found at ${productsDataPath}`);
   process.exit(1);
@@ -32,21 +29,18 @@ const urls = [];
 // 1. Homepages (English & Arabic) & Catalog Hub
 urls.push({
   loc: `${BASE_URL}/`,
-  lastmod: today,
   changefreq: 'daily',
   priority: '1.0'
 });
 
 urls.push({
   loc: `${BASE_URL}/ar.html`,
-  lastmod: today,
   changefreq: 'daily',
   priority: '1.0'
 });
 
 urls.push({
   loc: `${BASE_URL}/products/`,
-  lastmod: today,
   changefreq: 'weekly',
   priority: '0.9'
 });
@@ -69,7 +63,6 @@ const categoryFiles = [
 for (const catFile of categoryFiles) {
   urls.push({
     loc: `${BASE_URL}/${catFile}`,
-    lastmod: today,
     changefreq: 'weekly',
     priority: '0.9'
   });
@@ -90,7 +83,6 @@ for (const [categoryKey, categoryData] of Object.entries(data.categories)) {
 
     urls.push({
       loc: `${BASE_URL}/products/${productId}/`,
-      lastmod: today,
       changefreq: 'weekly',
       priority: '0.8'
     });
@@ -105,7 +97,6 @@ ${urls
   .map(
     url => `  <url>
     <loc>${url.loc}</loc>
-    <lastmod>${url.lastmod}</lastmod>
     <changefreq>${url.changefreq}</changefreq>
     <priority>${url.priority}</priority>
   </url>`
@@ -199,5 +190,5 @@ console.log(`\n======================================================`);
 console.log(`Sitemap generated successfully!`);
 console.log(`Saved to: ${sitemapPublicPath}${fs.existsSync(distDir) ? ' and ' + sitemapDistPath : ''}`);
 console.log(`Total URLs: ${urls.length} (2 homepages, ${categoryFiles.length} categories, ${productCount} products)`);
-console.log(`Robots.txt verified with all AI search engine permissions.`);
+console.log(`Robots.txt generated with the configured search crawler permissions.`);
 console.log(`======================================================\n`);

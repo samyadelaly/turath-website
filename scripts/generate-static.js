@@ -217,31 +217,45 @@ for (const cat of CATEGORIES) {
     pageHtml = pageHtml.replace(/<meta\s+name="twitter:image:alt"\s+content="[^"]*"/i, `<meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}"`);
 
     // 6. Inject Product + Manufacturer JSON-LD Schema (No fabricated prices, valid Made-to-Order craftsmanship)
+    const breadcrumbSchema = {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "TURATH Home", "item": `${BASE_URL}/` },
+        { "@type": "ListItem", "position": 2, "name": cat.title, "item": `${BASE_URL}/${cat.file}` },
+        { "@type": "ListItem", "position": 3, "name": item.title, "item": fullProductUrl }
+      ]
+    };
+    const productSchema = {
+      "@type": "Product",
+      "@id": `${fullProductUrl}#product`,
+      "name": item.title,
+      "description": bilingualDesc || item.description || item.descriptionAr || "",
+      "image": [fullImageUrl],
+      "sku": productId,
+      "category": cat.title,
+      "brand": { "@type": "Brand", "name": "TURATH" },
+      "manufacturer": { "@id": `${BASE_URL}/#organization` },
+      "url": fullProductUrl
+    };
+    if (item.titleAr && /[؀-ۿ]/.test(item.titleAr)) {
+      productSchema.alternateName = item.titleAr;
+    }
+
+    // Product pages are quotation-based. Add Product identity data without inventing Offer prices or reviews.
+    // Non-canonical showcase pages retain breadcrumbs only and point to their canonical product URL.
+    const productGraph = [breadcrumbSchema];
+    if (canonicalTargetUrl === fullProductUrl) productGraph.push(productSchema);
     const productJsonLd = `
-  <!-- Breadcrumb JSON-LD only. TURATH products are quotation-based; no fixed public Offer price or verified review data exists. -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "TURATH Home", "item": "${BASE_URL}/" },
-          { "@type": "ListItem", "position": 2, "name": ${JSON.stringify(cat.title)}, "item": "${BASE_URL}/${cat.file}" },
-          { "@type": "ListItem", "position": 3, "name": ${JSON.stringify(item.title)}, "item": "${fullProductUrl}" }
-        ]
-      }
-    ]
-  }
+${JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": productGraph
+    }, null, 2)}
   </script>
 `;
 
-    // Replace category CollectionPage schema with BreadcrumbList-only markup
-    if (/<!-- CollectionPage[\s\S]*?<\/script>/i.test(pageHtml)) {
-      pageHtml = pageHtml.replace(/<!-- CollectionPage[\s\S]*?<\/script>/i, productJsonLd.trim());
-    } else {
-      pageHtml = pageHtml.replace('</head>', `${productJsonLd}\n</head>`);
-    }
+    // Inject the generated breadcrumb and (for canonical pages) Product schema into the page head.
+    pageHtml = pageHtml.replace('</head>', `${productJsonLd}</head>`);
 
     // 6. Pre-render initial Product Content in the DOM:
     // Back button in Top Navbar points to category collection
@@ -310,7 +324,7 @@ for (const cat of CATEGORIES) {
     <div class="sr-only">
       <h1>${escapeHtml(item.title)} — ${escapeHtml(item.titleAr)}</h1>
       <p>${escapeHtml(bilingualDesc)}</p>
-      <p>Material: Solid Brass & Copper. Atelier: Historic Cairo, Egypt. Custom bespoke bespoke fabrication.</p>
+      <p>Material: Solid Brass & Copper. Atelier: Historic Cairo, Egypt. Custom bespoke fabrication.</p>
       <nav aria-label="Product Navigation">
         <a href="/products/${prevItem.id}/">Previous: ${escapeHtml(prevItem.title)}</a>
         <a href="/products/${nextItem.id}/">Next: ${escapeHtml(nextItem.title)}</a>
@@ -477,7 +491,7 @@ const masterCatalogHtml = `<!DOCTYPE html>
     "@type": "CollectionPage",
     "name": "Turath Complete Bespoke Metalwork Catalog",
     "url": "${BASE_URL}/products/",
-    "description": "Complete catalog of 118+ handcrafted solid brass and copper bespoke lighting, furniture, mirrors, and decor.",
+    "description": "Complete catalog of handcrafted solid brass and copper lighting, furniture, mirrors, and decor.",
     "publisher": {
       "@type": "Organization",
       "logo": "${BASE_URL}/turath-brand-logo.jpg",
@@ -512,7 +526,7 @@ const masterCatalogHtml = `<!DOCTYPE html>
       <p class="text-xs md:text-sm font-semibold tracking-[0.3em] uppercase text-[#D7C797] mb-3">HISTORIC CAIRO ATELIER</p>
       <h1 class="text-3xl md:text-5xl font-bold tracking-wider uppercase text-white mb-6">Complete Product Catalog</h1>
       <p class="text-white/70 text-sm md:text-base leading-relaxed">
-        Browse our comprehensive portfolio of 118+ bespoke solid brass and copper bespoke fixtures, handcrafted lanterns, sculptural mirrors, partitions, and museum-grade masterworks.
+        Browse our comprehensive portfolio of 118+ bespoke solid brass and copper fixtures, handcrafted lanterns, sculptural mirrors, partitions, and museum-grade masterworks.
       </p>
     </div>
 
