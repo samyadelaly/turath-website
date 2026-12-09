@@ -167,3 +167,13 @@ The bilingual CollectionPage keyword fields have been normalized to each categor
 - Repaired escaped literal \\n sequences in the LLM search-vocabulary lists so each phrase is rendered as an individual list item rather than one malformed line.
 - No additional language pages were created. No visual, animation, product-image, or product-record changes were made in this pass.
 - No build, preview, merge, or production deployment was run.
+
+
+## Structured data cross-check — 10 December 2026
+
+- Found stale CollectionPage ItemList names on 20 of the 22 bilingual category pages. The category catalogs and product data had newer English/Arabic titles, while the JSON-LD ItemList retained older names. Updated the 20 stale lists to use the matching language-specific catalog titles; preserved intentional canonical targets for showcase entries in the Masterpieces category.
+- Expanded `scripts/validate-seo-output.js` to compare source and built CollectionPage ItemLists against each category catalog: count, position, language-specific name, canonical product/video URL (including showcase targets), and image/poster URL.
+- Added homepage language, canonical, and reciprocal hreflang checks, plus Product/VideoObject identity checks for name and URL and Product image/brand consistency.
+- Source-level JSON-LD parsing and ItemList comparisons were run after the edits. The full SEO validator remains unexecuted because it requires the final build output; no build or preview was run.
+- Current product source records expose one `image` field per product, and the repository has no product-gallery manifest in this branch. Product JSON-LD therefore still uses the one verified primary image. Do not invent additional gallery URLs; integrate the verified 3–4 image gallery source before expanding Product.image arrays.
+- Current action-video records do not provide verified publication dates. VideoObject `uploadDate` has not been fabricated; add it only when reliable dates are available.
