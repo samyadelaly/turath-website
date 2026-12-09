@@ -156,3 +156,14 @@ The product title, bilingual description, and documented material remain the sou
 ## Category schema keyword cleanup — 10 December 2026
 
 The bilingual CollectionPage keyword fields have been normalized to each category's actual product vocabulary. Removed unsupported blanket finish claims ("unlacquered brass", "antique brass finish") and the generic "GCC" tag from those fields. Added relevant Arabic workshop umbrella terms including "نحاسيات" and corresponding brassware/copperware vocabulary without implying that every individual product contains both metals. Product-level material remains authoritative; category schema does not replace the documented material of an individual item. These are descriptive relevance terms, not verified search-volume claims.
+
+
+## Homepage, FAQ and LLM reference alignment — 10 December 2026
+
+- Updated the English and Arabic homepage business keyword arrays with workshop-level terms: brassware, copperware, نحاسيات, نحاسيات مصر, نحاسيات القاهرة, نحاسيات يدوية, and نحاسيات حسب الطلب.
+- Updated the visible homepage FAQ answers in both languages to explain the business-level brassware/copperware and نحاسيات terms while preserving product-specific material accuracy.
+- Clarified that Yellow Brass (Brass) and Red Copper (Copper) are both workshop materials, but each individual product uses the material documented for that product.
+- Expanded the LLM FAQ with definitions for brassware, copperware, and نحاسيات.
+- Repaired escaped literal \\n sequences in the LLM search-vocabulary lists so each phrase is rendered as an individual list item rather than one malformed line.
+- No additional language pages were created. No visual, animation, product-image, or product-record changes were made in this pass.
+- No build, preview, merge, or production deployment was run.
