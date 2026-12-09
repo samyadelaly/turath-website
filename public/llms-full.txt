@@ -52,7 +52,7 @@ Brass and copper wall art, relief work, and decorative wall panels.
 - English: https://turath-egypt.vercel.app/wall-art.html
 - Arabic: https://turath-egypt.vercel.app/wall-art-ar.html
 
-### Partitions and screens
+### Partitions and bookcases
 Decorative partitions, screens, room dividers, and bookcases.
 - English: https://turath-egypt.vercel.app/partitions.html
 - Arabic: https://turath-egypt.vercel.app/partitions-ar.html
@@ -177,7 +177,7 @@ Each entry links to one canonical page. The listed material is specific to that 
 - **BOTANICAL BRANCH BRASS RELIEF / لوحة نحاسية بارزة بتصميم غصن نباتي** — Material: Yellow Brass (النحاس الأصفر). A framed high-relief wall artwork crafted with hand-chased brass foliage radiating from an articulated central branch. / عمل فني جداري مؤطر بنقش بارز، تتفرع فيه أوراق نحاسية مطاردة يدويًا من غصن مركزي ذي تكوين مفصلي. Page: https://turath-egypt.vercel.app/products/wall-art-item-7/
 - **FOLKLORIC RED COPPER BAS-RELIEF / لوحة بارزة من النحاس الأحمر بتصميم تراثي** — Material: Red Copper (النحاس الأحمر). A narrative hammered copper mural depicting folkloric maritime and nature motifs with an authentic antique patina. / لوحة جدارية سردية من النحاس الأحمر المطروق، تصور مشاهد بحرية وطبيعية مستوحاة من الفلكلور، مع طبقة تعتيق أصلية. Page: https://turath-egypt.vercel.app/products/wall-art-item-8/
 
-### Partitions & Screens / قواطع وفواصل ديكور نحاسية
+### Partitions & Bookcases / قواطع وفواصل ديكور نحاسية
 - **AMBER SCALLOP ARCHITECTURAL BRASS SCREEN / قاطع معماري نحاسي بزجاج العنبر الصدفي** — Material: Yellow Brass (النحاس الأصفر). A tall bespoke brass partition screen featuring an organic cascading pattern of artisan scalloped fish-scale panels in antique amber glass and brass framing. / بارتشن وفاصل معماري نحاسي شاهق يتميز بنمط صدفي عضوي متساقط من ألواح زجاج العنبر العتيق المؤطرة بالنحاس الأصفر. Page: https://turath-egypt.vercel.app/products/partitions-item-1/
 - **RHOMBUS GEOMETRIC BRASS BOOKCASE / مكتبة نحاسية هندسية بتصميم معينات** — Material: Yellow Brass (النحاس الأصفر). A monumental bespoke bookcase hand-welded from square brass tubing, featuring a bold central diamond focal structure with cantilevered open glass display shelving. / مكتبة معمارية كبيرة من قطاعات نحاسية مربعة، يتوسطها تكوين ماسي مع أرفف عرض زجاجية مفتوحة. Page: https://turath-egypt.vercel.app/products/partitions-item-2/
 - **ASYMMETRIC BRASS BOOKCASE / مكتبة نحاسية بتكوين غير متماثل** — Material: Yellow Brass (النحاس الأصفر). A monumental open-frame bookcase precision-welded in brass with staggered floating glass display tiers. / مكتبة مفتوحة بإطار نحاسي ملحوم بدقة، تضم أرفف عرض زجاجية عائمة موزعة على مستويات متدرجة. Page: https://turath-egypt.vercel.app/products/partitions-item-3/
