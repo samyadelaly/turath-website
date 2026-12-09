@@ -130,6 +130,25 @@ for (const item of allProducts) {
     if (lightingTitle.includes('LANTERN')) assert(lightingKeywords.includes('brass lanterns') && lightingKeywords.includes('فوانيس نحاس') && !lightingKeywords.includes('brass chandeliers'), `Lighting product ${item.id} targets lanterns, not chandeliers`);
     if (lightingTitle.includes('FLOOR LAMP')) assert(lightingKeywords.includes('brass floor lamps') && !lightingKeywords.includes('brass chandeliers'), `Lighting product ${item.id} targets floor lamps, not chandeliers`);
   }
+
+  if (item.categorySlug === 'tableware') {
+    const t = (item.title || '').toUpperCase();
+    const k = (item.keywords || '').toLowerCase();
+    assert(!k.includes('brass serving trays'), `Tableware product ${item.id} does not inherit an irrelevant brass-tray phrase`);
+    if (t.includes('COPPER CUP')) assert(k.includes('red copper cup') && !k.includes('brass tea set'), `Tableware product ${item.id} targets its copper cup type`);
+  }
+  if (item.categorySlug === 'masterpieces') {
+    const t = (item.title || '').toUpperCase();
+    const k = (item.keywords || '').toLowerCase();
+    if (!t.includes('CONSOLE')) assert(!k.includes('كونسول نحاس') && !k.includes('brass console'), `Masterpiece ${item.id} does not inherit console terms`);
+    if (!t.includes('MIRROR')) assert(!k.includes('مرايا نحاس') && !k.includes('brass mirrors'), `Masterpiece ${item.id} does not inherit mirror terms`);
+  }
+  if (item.categorySlug === 'partitions') {
+    const t = (item.title || '').toUpperCase();
+    const k = (item.keywords || '').toLowerCase();
+    if (t.includes('BOOKCASE')) assert(k.includes('brass bookcases') && !k.includes('brass room dividers'), `Partition-category bookcase ${item.id} targets bookcases, not room dividers`);
+    if (t.includes('SHELF') || t.includes('ÉTAGÈRE')) assert(k.includes('brass shelving') && !k.includes('brass bookcases'), `Partition-category shelf ${item.id} targets shelving, not bookcases`);
+  }
   const materialSearchTerms = ['Yellow Brass', 'Red Copper', 'النحاس الأصفر', 'النحاس الأحمر'];
   assert(materialSearchTerms.every(term => (item.keywords || '').toLowerCase().includes(term.toLowerCase())), `Product ${item.id} includes separate Brass and Copper search terms in English and Arabic`);
   assert(!/historic cairo|khan el-khalili|solid brass|pure copper|pure red copper|antiques|luxury villas|sand casting|laser cutting/i.test(item.keywords || ''), `Product ${item.id} uses relevant, supportable search terms`);
