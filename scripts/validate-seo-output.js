@@ -42,8 +42,8 @@ const builtLlmsText = readDist('llms.txt');
 const builtLlmsFullText = readDist('llms-full.txt');
 const catalogHubSourceHtml = fs.readFileSync(path.resolve(__dirname, '..', 'public', 'products', 'index.html'), 'utf8');
 const catalogHubBuiltHtml = readDist('products/index.html');
-const catalogHubTitle = catalogHubSourceHtml.match(/<title>([^<]+)<\\/title>/i)?.[1] || '';
-const catalogHubDescription = catalogHubSourceHtml.match(/<meta\\s+name="description"\\s+content="([^"]+)"/i)?.[1] || '';
+const catalogHubTitle = catalogHubSourceHtml.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
+const catalogHubDescription = catalogHubSourceHtml.match(/<meta\s+name="description"\s+content="([^"]+)"/i)?.[1] || '';
 const catalogHubSchemas = getSchemas(catalogHubSourceHtml, 'public/products/index.html');
 const catalogHubBuiltSchemas = getSchemas(catalogHubBuiltHtml, 'products/index.html build');
 const catalogHubCollection = catalogHubSchemas.flatMap(schema => schema['@graph'] || [schema]).find(node => node && node['@type'] === 'CollectionPage');
@@ -52,10 +52,10 @@ assert(catalogHubTitle.length > 0 && catalogHubTitle.length <= 70, 'Product cata
 assert(catalogHubDescription.length > 0 && catalogHubDescription.length <= 160, 'Product catalog hub has a concise description');
 assert(catalogHubSourceHtml.includes('<link rel="canonical" href="https://turath-egypt.vercel.app/products/"'), 'Product catalog hub has its self-referencing canonical');
 assert(catalogHubSourceHtml.includes('<meta property="og:title" content="' + catalogHubTitle + '"'), 'Product catalog hub Open Graph title matches its search title');
-const catalogHubOgDescription = catalogHubSourceHtml.match(/<meta\\s+property="og:description"\\s+content="([^"]+)"/i)?.[1] || '';
+const catalogHubOgDescription = catalogHubSourceHtml.match(/<meta\s+property="og:description"\s+content="([^"]+)"/i)?.[1] || '';
 assert(catalogHubOgDescription.length > 0 && catalogHubOgDescription.length <= 160, 'Product catalog hub has a concise social description');
-assert(!/(?:\\bsolid\\s+(?:brass|copper)|\\bpure\\s+(?:brass|copper)|museum-grade|Historic Cairo|bespoke cladding)/i.test(catalogHubOgDescription), 'Product catalog hub social description avoids unverified claims');
-assert(!/(?:\\bsolid\\s+(?:brass|copper)|\\bpure\\s+(?:brass|copper)|museum-grade|Historic Cairo|bespoke cladding|مصمت(?:ة)?|خالص)/i.test(catalogHubSourceHtml), 'Product catalog hub avoids unverified material, process, and location claims');
+assert(!/(?:\bsolid\s+(?:brass|copper)|\bpure\s+(?:brass|copper)|museum-grade|Historic Cairo|bespoke cladding)/i.test(catalogHubOgDescription), 'Product catalog hub social description avoids unverified claims');
+assert(!/(?:\bsolid\s+(?:brass|copper)|\bpure\s+(?:brass|copper)|museum-grade|Historic Cairo|bespoke cladding|مصمت(?:ة)?|خالص)/i.test(catalogHubSourceHtml), 'Product catalog hub avoids unverified material, process, and location claims');
 assert(Boolean(catalogHubCollection) && Boolean(catalogHubBuiltCollection), 'Product catalog hub has CollectionPage schema in source and build');
 assert(catalogHubCollection?.url === 'https://turath-egypt.vercel.app/products/' && catalogHubBuiltCollection?.url === catalogHubCollection.url, 'Product catalog hub schema URL matches its canonical in source and build');
 assert(catalogHubCollection?.hasOfferCatalog?.numberOfItems === 118, 'Product catalog hub declares the 118 catalog entries accurately');
@@ -188,7 +188,7 @@ assert(builtLlmsText.includes('Established: 2012') && builtLlmsFullText.includes
 assert(builtLlmsText.trim() === llmsText.trim() && builtLlmsFullText.trim() === llmsFullText.trim(), 'Build output preserves the current AI reference files exactly');
 assert(builtRobotsTxt.trim() === sourceRobotsTxt.trim(), 'Build output preserves the current robots.txt crawler policy');
 for (const bot of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'GPTBot', 'Google-Extended', 'ClaudeBot', 'PerplexityBot']) {
-  assert(new RegExp('User-agent: ' + bot + '\\s+Allow: /').test(sourceRobotsTxt), 'robots.txt permits ' + bot + ' to crawl the public website');
+  assert(new RegExp('User-agent: ' + bot + '\s+Allow: /').test(sourceRobotsTxt), 'robots.txt permits ' + bot + ' to crawl the public website');
 }
 assert(llmsText.includes('yellow brass') && llmsText.includes('red copper'), 'LLM summary identifies the verified primary materials');
 assert(llmsFullText.includes('brass manufacturer Egypt') && llmsFullText.includes('ورشة نحاس في مصر'), 'LLM reference includes relevant English and Arabic search vocabulary');
