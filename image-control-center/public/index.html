@@ -122,7 +122,7 @@ byId("main-mobile").addEventListener("click",function(){assignSelected("mobile",
 byId("thumb-desktop").addEventListener("click",function(){assignSelected("desktop","thumb")});
 byId("thumb-tablet").addEventListener("click",function(){assignSelected("tablet","thumb")});
 byId("thumb-mobile").addEventListener("click",function(){assignSelected("mobile","thumb")});
-byId("pair-selected").addEventListener("click",function(){if(state.selectedImages.length<2){message("حدد صورتين على الأقل لتكوين مجموعة.",true);return}var d=draftForProduct();for(var i=0;i+1<state.selectedImages.length;i+=2){var pair=[state.selectedImages[i],state.selectedImages[i+1]];if(!d.pairs.some(function(p){return p.length===2&&p.every(function(id){return pair.includes(id)})}))d.pairs.push(pair);pair.forEach(function(id){if(!d.added.includes(id))d.added.push(id);d.excluded=d.excluded.filter(function(x){return x!==id})})}state.selectedImages=[];saveDraft()});
+
 byId("exclude-selected").addEventListener("click",function(){var d=draftForProduct();state.selectedImages.forEach(function(id){d.excluded.push(id);d.added=d.added.filter(function(x){return x!==id});["desktop","tablet","mobile"].forEach(function(k){if(d.placements[k].main===id)d.placements[k].main="";d.placements[k].thumbs=d.placements[k].thumbs.filter(function(x){return x!==id})})});state.selectedImages=[];saveDraft()});
 byId("clear-selected").addEventListener("click",function(){state.selectedImages=[];renderImages()});
 byId("save-draft").addEventListener("click",saveDraft);
