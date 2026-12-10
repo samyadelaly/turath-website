@@ -57,11 +57,31 @@
 <script>
 (function(){
 "use strict";
-var state={products:[],images:[],selected:"",sources:null,exchangeFiles:[],driveFiles:[],selectedImages:[],drafts:{},showAll:false};
+var state={products:[],images:[],selected:"",sources:null,exchangeFiles:[],driveFiles:[],selectedImages:[],drafts:{},showAll:true};
 var DRAFT_KEY="turath-image-control-center-drafts-v1";
 try{state.drafts=JSON.parse(localStorage.getItem(DRAFT_KEY)||"{}")||{}}catch{state.drafts={}}
 function draftForProduct(){if(!state.drafts[state.selected])state.drafts[state.selected]={added:[],excluded:[],pairs:[],placements:{desktop:{main:"",thumbs:[]},tablet:{main:"",thumbs:[]},mobile:{main:"",thumbs:[]}}};var d=state.drafts[state.selected];d.placements=d.placements||{};["desktop","tablet","mobile"].forEach(function(k){d.placements[k]=d.placements[k]||{main:"",thumbs:[]};d.placements[k].thumbs=d.placements[k].thumbs||[]});d.added=d.added||[];d.excluded=d.excluded||[];d.pairs=d.pairs||[];return d}
-function saveDraft(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify(state.drafts));message("تم حفظ مسودة الصور محليًا على هذا المتصفح. لم يتم تعديل Drive أو الموقع.");renderImages();return true}catch(e){message("تعذر حفظ المسودة في المتصفح: "+e.message,true);return false}}
+async function saveDraft(){
+ var d=draftForProduct();
+ try{localStorage.setItem(DRAFT_KEY,JSON.stringify(state.drafts))}catch(e){message("تعذر حفظ النسخة المحلية: "+e.message,true);return false}
+ try{
+  var response=await fetch("/api/review-state?product_id="+encodeURIComponent(state.selected),{method:"PUT",credentials:"same-origin",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(d)});
+  var result=await response.json().catch(function(){return {error:"Invalid server response"}});
+  if(!response.ok||!result.ok)throw new Error(result.error||("HTTP "+response.status));
+  message("تم حفظ المسودة مركزيًا وبنجاح. يمكنك فتح اللوحة من جهاز آخر بنفس تسجيل الدخول.");
+  renderImages();return true;
+ }catch(e){message("المسودة محفوظة محليًا فقط؛ تعذر الحفظ المركزي: "+e.message,true);renderImages();return false}
+}
+async function loadReviewDraft(productId){
+ try{
+  var response=await fetch("/api/review-state?product_id="+encodeURIComponent(productId),{credentials:"same-origin",headers:{Accept:"application/json"}});
+  var result=await response.json();
+  if(!response.ok||!result.ok)throw new Error(result.error||("HTTP "+response.status));
+  if(result.exists&&result.state){state.drafts[productId]=result.state;try{localStorage.setItem(DRAFT_KEY,JSON.stringify(state.drafts))}catch{}}
+  else if(state.drafts[productId]){var local=state.drafts[productId];var saved=await fetch("/api/review-state?product_id="+encodeURIComponent(productId),{method:"PUT",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(local)});if(!saved.ok)throw new Error("Could not sync this browser's saved draft.");}
+  return true;
+ }catch(e){message("تعذر تحميل المسودة المركزية: "+e.message,true);return false}
+}
 function selectedRecords(){return state.images.filter(function(x){return state.selectedImages.includes(x.drive_file_id)})}
 function renderAssignments(){var d=draftForProduct(),root=byId("device-assignments");root.replaceChildren();var names={desktop:"Laptop / Desktop · 16:9",tablet:"Tablet",mobile:"Mobile · 9:16"};["desktop","tablet","mobile"].forEach(function(device){var box=document.createElement("div");box.className="device-box";var head=document.createElement("b");text(head,names[device]);var main=document.createElement("small");var mainImage=state.images.find(function(x){return x.drive_file_id===d.placements[device].main});text(main,"Main: "+(mainImage?(mainImage.original_filename||mainImage.drive_file_id):"لم يتم التعيين"));var thumbs=document.createElement("small");var thumbNames=d.placements[device].thumbs.map(function(id){var x=state.images.find(function(y){return y.drive_file_id===id});return x?(x.original_filename||id):id});text(thumbs,"Thumbnails: "+(thumbNames.join("، ")||"لا توجد"));box.append(head,main,thumbs);root.append(box)});var pairs=d.pairs.map(function(pair,i){return "Pair "+(i+1)+": "+pair.map(function(id){var x=state.images.find(function(y){return y.drive_file_id===id});return x?(x.original_filename||id):id}).join(" + ")});text(byId("pair-summary"),pairs.length?"المجموعات: "+pairs.join(" | "):"لا توجد مجموعات صور محفوظة لهذا المنتج.");text(byId("selection-status"),state.selectedImages.length+" صورة محددة.");}
 var byId=function(id){return document.getElementById(id)};
@@ -71,7 +91,7 @@ async function request(path){var response=await fetch(path,{cache:"no-store",hea
 function loadImagePreview(img,path){img.onerror=function(){img.alt="Preview unavailable";var note=img.nextElementSibling;if(!note||!note.classList.contains("bad")){note=document.createElement("small");note.className="bad";img.insertAdjacentElement("afterend",note)}note.textContent="Preview unavailable. Refresh sources to renew the secure preview link."};img.onload=function(){var note=img.nextElementSibling;if(note&&note.classList.contains("bad"))note.remove()};img.src=path}
 function showView(name){document.querySelectorAll(".tab").forEach(function(button){button.classList.toggle("active",button.dataset.view===name)});["products","exchange","drive"].forEach(function(key){byId(key+"-view").classList.toggle("hidden",key!==name)})}
 document.querySelectorAll(".tab").forEach(function(button){button.addEventListener("click",function(){showView(button.dataset.view)})});
-function renderProducts(){var term=byId("search").value.toLowerCase().trim();var target=byId("products");target.replaceChildren();var list=state.products.filter(function(p){return (p.id+" "+p.title_en+" "+p.title_ar+" "+p.category).toLowerCase().includes(term)});text(byId("product-count"),list.length+" / "+state.products.length);if(!list.length){target.innerHTML='<div class="empty">No products found.</div>';return}list.forEach(function(product){var item=document.createElement("div");item.className="product"+(product.id===state.selected?" active":"");var title=document.createElement("b");text(title,product.title_en||product.title_ar||product.id);var meta=document.createElement("small");text(meta,product.id+" · "+product.category);item.append(title,meta);item.addEventListener("click",function(){state.selected=product.id;renderProducts();renderImages()});target.append(item)})}
+function renderProducts(){var term=byId("search").value.toLowerCase().trim();var target=byId("products");target.replaceChildren();var list=state.products.filter(function(p){return (p.id+" "+p.title_en+" "+p.title_ar+" "+p.category).toLowerCase().includes(term)});text(byId("product-count"),list.length+" / "+state.products.length);if(!list.length){target.innerHTML='<div class="empty">No products found.</div>';return}list.forEach(function(product){var item=document.createElement("div");item.className="product"+(product.id===state.selected?" active":"");var title=document.createElement("b");text(title,product.title_en||product.title_ar||product.id);var meta=document.createElement("small");text(meta,product.id+" · "+product.category);item.append(title,meta);item.addEventListener("click",async function(){state.selected=product.id;renderProducts();renderImages();await loadReviewDraft(product.id);if(state.selected===product.id)renderImages()});target.append(item)})}
 function renderImages(){
  var product=state.products.find(function(p){return p.id===state.selected});
  text(byId("selected-name"),product?(product.title_en||product.id):"اختار منتج");
@@ -97,7 +117,7 @@ function renderImages(){
   info.append(title,detail,status);
   var actions=document.createElement("div");actions.className="image-actions";
   function action(label,kind,fn){var b=document.createElement("button");b.className="btn";text(b,label);b.addEventListener("click",fn);actions.append(b)}
-  function persist(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify(state.drafts));renderImages();}catch(e){message("تعذر حفظ المسودة: "+e.message,true)}}
+  function persist(){saveDraft()}
   var pick=document.createElement("label");pick.style.cssText="display:flex;align-items:center;gap:7px;margin:8px 0;color:var(--sand);font-size:12px";
   var check=document.createElement("input");check.type="checkbox";check.checked=state.selectedImages.includes(id);check.style.cssText="width:auto;margin:0";
   check.addEventListener("change",function(){if(check.checked){if(!state.selectedImages.includes(id))state.selectedImages.push(id)}else{state.selectedImages=state.selectedImages.filter(function(x){return x!==id})}renderAssignments()});
@@ -113,7 +133,7 @@ function renderImages(){
 }
 function renderManifests(){var body=byId("manifest-rows");body.replaceChildren();state.exchangeFiles.forEach(function(file){var row=document.createElement("tr");[file.name,file.drive_file_id,String(file.bytes),file.integrity].forEach(function(value){var cell=document.createElement("td");text(cell,value);row.append(cell)});body.append(row)});text(byId("exchange-status"),state.exchangeFiles.length+" / 9 validated")}
 async function load(force){byId("refresh").disabled=true;message("Checking Service Account access and reading the website catalog…");text(byId("connection-details"),"Verifying Google authentication and the two shared Drive folders…");try{var diagnostic=await request("/api/diagnostics");if(!diagnostic.ok)throw new Error(diagnostic.stage+": "+diagnostic.error);text(byId("connection-details"),"Google authentication: OK · Shared folders: OK · Exchange manifest identities: "+diagnostic.manifests.passed+"/"+diagnostic.manifests.total+" verified · "+diagnostic.service_account);message("Drive permissions verified. Loading the product catalog and Exchange image data…");var data=await request("/api/bootstrap"+(force?"?refresh=1":""));state.products=data.products||[];state.images=data.images||[];state.sources=data.sources||{};state.exchangeFiles=data.exchange_files||[];text(byId("stat-products"),data.summary.products||0);text(byId("stat-images"),data.summary.images||0);text(byId("stat-manifests"),data.summary.validated_exchange_files+"/9");renderProducts();renderImages();renderManifests();var cat=state.sources.website_catalog;var exchange=state.sources.image_exchange;if(data.ok){message("Connected. Product catalog is read-only and all nine Exchange manifests passed their identity, size, and SHA-256 checks. Human Review remains separate and is not imported.");}else{var errors=[];if(cat&&!cat.ok)errors.push("Catalog: "+cat.error);if(exchange&&!exchange.ok)errors.push("Google Drive: "+exchange.error);message(errors.join("\n")||"One or more sources are unavailable.",true)}}catch(error){var detail=error&&typeof error.message==="string"?error.message:JSON.stringify(error);message(detail||"Unexpected application error.",true);text(byId("connection-details"),"Connection is not confirmed. Review the error above; no Drive files were changed.")}finally{byId("refresh").disabled=false}}
-byId("show-all-images").addEventListener("change",function(e){state.showAll=e.target.checked;renderImages()});
+byId("show-all-images").checked=state.showAll;byId("show-all-images").addEventListener("change",function(e){state.showAll=e.target.checked;renderImages()});
 byId("link-selected").addEventListener("click",function(){var d=draftForProduct();state.selectedImages.forEach(function(id){if(!d.added.includes(id))d.added.push(id);d.excluded=d.excluded.filter(function(x){return x!==id})});state.selectedImages=[];saveDraft()});
 function assignSelected(device,kind){if(!state.selectedImages.length){message("حدد صورة واحدة على الأقل أولاً.",true);return}var d=draftForProduct();state.selectedImages.forEach(function(id,index){if(!d.added.includes(id))d.added.push(id);d.excluded=d.excluded.filter(function(x){return x!==id});d.decisions=d.decisions||{};d.decisions[id]="approved";if(kind==="main"&&index===0)d.placements[device].main=id;if(kind==="thumb"&&!d.placements[device].thumbs.includes(id))d.placements[device].thumbs.push(id)});state.selectedImages=[];saveDraft()}
 byId("main-desktop").addEventListener("click",function(){assignSelected("desktop","main")});
