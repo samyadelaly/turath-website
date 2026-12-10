@@ -52,7 +52,9 @@ assert(catalogHubTitle.length > 0 && catalogHubTitle.length <= 70, 'Product cata
 assert(catalogHubDescription.length > 0 && catalogHubDescription.length <= 160, 'Product catalog hub has a concise description');
 assert(catalogHubSourceHtml.includes('<link rel="canonical" href="https://turath-egypt.vercel.app/products/"'), 'Product catalog hub has its self-referencing canonical');
 assert(catalogHubSourceHtml.includes('<meta property="og:title" content="' + catalogHubTitle + '"'), 'Product catalog hub Open Graph title matches its search title');
-assert(catalogHubSourceHtml.includes('<meta property="og:description" content="' + catalogHubDescription + '"') === false, 'Product catalog hub social description is independently concise and accurate');
+const catalogHubOgDescription = catalogHubSourceHtml.match(/<meta\\s+property="og:description"\\s+content="([^"]+)"/i)?.[1] || '';
+assert(catalogHubOgDescription.length > 0 && catalogHubOgDescription.length <= 160, 'Product catalog hub has a concise social description');
+assert(!/(?:\\bsolid\\s+(?:brass|copper)|\\bpure\\s+(?:brass|copper)|museum-grade|Historic Cairo|bespoke cladding)/i.test(catalogHubOgDescription), 'Product catalog hub social description avoids unverified claims');
 assert(!/(?:\\bsolid\\s+(?:brass|copper)|\\bpure\\s+(?:brass|copper)|museum-grade|Historic Cairo|bespoke cladding|مصمت(?:ة)?|خالص)/i.test(catalogHubSourceHtml), 'Product catalog hub avoids unverified material, process, and location claims');
 assert(Boolean(catalogHubCollection) && Boolean(catalogHubBuiltCollection), 'Product catalog hub has CollectionPage schema in source and build');
 assert(catalogHubCollection?.url === 'https://turath-egypt.vercel.app/products/' && catalogHubBuiltCollection?.url === catalogHubCollection.url, 'Product catalog hub schema URL matches its canonical in source and build');
