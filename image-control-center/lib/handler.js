@@ -485,6 +485,7 @@ export async function handle(req, res) {
       const token = await getDriveAccessToken();
       const metadataUrl = new URL("https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(fileId));
       metadataUrl.searchParams.set("fields", "id,name,mimeType,parents,size");
+      metadataUrl.searchParams.set("supportsAllDrives", "true");
       const metadataResponse = await driveApi(metadataUrl, token);
       const metadata = await metadataResponse.json();
       if (metadata.id !== fileId || !(metadata.parents || []).includes(PRODUCT_FOLDER_ID)
@@ -492,7 +493,10 @@ export async function handle(req, res) {
         return json(res, 404, { ok: false, error: "This image is not an image file directly inside the approved Turath products folder." });
       }
       if (Number(metadata.size || 0) > 15 * 1024 * 1024) return json(res, 413, { ok: false, error: "Image exceeds the 15 MB preview limit." });
-      const mediaResponse = await driveApi("https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(fileId) + "?alt=media", token);
+      const mediaUrl = new URL("https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(fileId));
+      mediaUrl.searchParams.set("alt", "media");
+      mediaUrl.searchParams.set("supportsAllDrives", "true");
+      const mediaResponse = await driveApi(mediaUrl, token);
       const bytes = Buffer.from(await mediaResponse.arrayBuffer());
       if (bytes.length > 15 * 1024 * 1024) return json(res, 413, { ok: false, error: "Image exceeds the 15 MB preview limit." });
       res.writeHead(200, {
@@ -504,6 +508,10 @@ export async function handle(req, res) {
       });
       return res.end(bytes);
     } catch (error) {
+      console.error("[drive-image-preview] failed", {
+        file_id: fileId,
+        message: error && typeof error.message === "string" ? error.message : "Unknown Drive image preview error"
+      });
       return json(res, 502, { ok: false, error: error.message || "Drive image preview failed." });
     }
   }
