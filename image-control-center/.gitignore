@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+*.json.key
+service-account*.json
+*-service-account*.json
+.vercel
+node_modules

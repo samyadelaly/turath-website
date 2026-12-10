@@ -1,0 +1,477 @@
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { createSign, createHash, timingSafeEqual } from "node:crypto";
+
+const PORT = Number(process.env.PORT || 3000);
+const PRODUCT_FOLDER_ID = "1bqaX75EJk1gf77pYCv9AtNdJqCnt6Kbr";
+const PRODUCT_FOLDER_NAME = "Turath products ";
+const EXCHANGE_FOLDER_ID = "1B291JX-e6Tq1rjaiB_OtjfhJf-qcHWVQ";
+const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.readonly";
+const TOKEN_URL = "https://oauth2.googleapis.com/token";
+const CATALOG_URL = "https://raw.githubusercontent.com/samyadelaly/turath-website/geo-comprehensive-repair/data/products.json";
+const MANIFESTS = [
+  { name: "image_inventory.csv", id: "10CELZZHJzixVC-A06CinFmUExooUOd1B", bytes: 853278, sha256: "303abb48e9c4f0241aefbeb16f91574fbcc5e18a2164a4f66233c010415439a0", format: "csv" },
+  { name: "image_inventory.json", id: "1pD7vUS19F18h37wVndee6sNdsalCtsMJ", bytes: 2246896, sha256: "c458fc9c5a68e4b3983f82269e72666d929eff869d46190a45db06d516bad282", format: "json" },
+  { name: "duplicate_groups.json", id: "1dhYkNnF4X8QRVSK76OpBZYErjtBAy8Um", bytes: 684128, sha256: "832aba6f74420b3e6a93a5d2e9b71bb79e3dc603fe5c02d027ceb0adbf641081", format: "json" },
+  { name: "similar_angles.json", id: "1vm_TUITWYfmtrr-P6VEZ8qwajZrU326o", bytes: 655443, sha256: "a5e9bb6df93c63f2eec13e0c6ebd5640fa674026871e617dc4fef78cfd9ca54a", format: "json" },
+  { name: "product_image_matches.json", id: "170EsrIQ50Pz7l97wIlicsH4_7MklIHbJ", bytes: 1437004, sha256: "e61ae1b9ddd422a55909f771ec6ab94df701c36a4f6dbd528279e8c87a82210b", format: "json" },
+  { name: "orientation_classification.json", id: "1q5w_1dj0tfIhk7c9FmXl8OkH56JpE-KT", bytes: 472081, sha256: "0fb0c2f63f7984ab571120869c5550fbd4d4f11898423e20fa6130d71b2319a6", format: "json" },
+  { name: "recommended_product_images.json", id: "1Xuc-ymv3MTJhuL8-cu4hb3uK5bGqXVk8", bytes: 1837552, sha256: "6087bbdb4c07fa0439275caf5d94f4bdd2718954ddccc7d1eeb647c98995e77c", format: "json" },
+  { name: "review_status.json", id: "1CZIeJiLjB4dFqx_e9Vt_Dn1EW-SPHKjE", bytes: 1086897, sha256: "7f5f7391317ef8a98109ca3808cfabd0a1cc74618c28527539913c3e7f3a769e", format: "json" },
+  { name: "audit_summary.md", id: "1d6l95RCEweU3N3zqIVVEElyBllZXKAJh", bytes: 7490, sha256: "7677eeb76f3763ccb74c8e451ba4e7f52f42a2143c36985547b24fbdbaabcae8", format: "markdown" }
+];
+
+let accessTokenCache = { token: "", expiresAt: 0, pending: null };
+let exchangeCache = { data: null, expiresAt: 0, pending: null };
+let catalogCache = { data: null, expiresAt: 0, pending: null };
+const CACHE_MS = 5 * 60 * 1000;
+
+function json(res, status, value, headers = {}) {
+  res.writeHead(status, {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff",
+    ...headers
+  });
+  res.end(JSON.stringify(value));
+}
+
+function safeEqual(a, b) {
+  const left = Buffer.from(String(a || ""));
+  const right = Buffer.from(String(b || ""));
+  return left.length === right.length && timingSafeEqual(left, right);
+}
+
+function requireAuth(req, res) {
+  const expectedUser = process.env.TURATH_CONTROL_CENTER_USER || "";
+  const expectedPassword = process.env.TURATH_CONTROL_CENTER_PASSWORD || "";
+  if (!expectedUser || !expectedPassword) {
+    json(res, 503, {
+      ok: false,
+      error: "Control Center login is not configured yet. Add TURATH_CONTROL_CENTER_USER and TURATH_CONTROL_CENTER_PASSWORD to the Vercel Preview environment."
+    });
+    return false;
+  }
+  const header = req.headers.authorization || "";
+  if (!header.startsWith("Basic ")) {
+    res.writeHead(401, {
+      "WWW-Authenticate": 'Basic realm="TURATH Image Control Center", charset="UTF-8"',
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff"
+    });
+    res.end("Authentication required");
+    return false;
+  }
+  let decoded = "";
+  try { decoded = Buffer.from(header.slice(6), "base64").toString("utf8"); } catch {}
+  const split = decoded.indexOf(":");
+  const valid = split > 0
+    && safeEqual(decoded.slice(0, split), expectedUser)
+    && safeEqual(decoded.slice(split + 1), expectedPassword);
+  if (!valid) {
+    res.writeHead(401, {
+      "WWW-Authenticate": 'Basic realm="TURATH Image Control Center", charset="UTF-8"',
+      "Cache-Control": "no-store"
+    });
+    res.end("Invalid credentials");
+    return false;
+  }
+  return true;
+}
+
+function base64url(value) {
+  return Buffer.from(value).toString("base64").replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+}
+
+function getServiceAccount() {
+  const raw = process.env.TURATH_GOOGLE_SERVICE_ACCOUNT_JSON || "";
+  if (!raw.trim()) throw new Error("Google Service Account is not configured. Add TURATH_GOOGLE_SERVICE_ACCOUNT_JSON to the Vercel Preview environment.");
+  let account;
+  try { account = JSON.parse(raw); } catch {
+    throw new Error("TURATH_GOOGLE_SERVICE_ACCOUNT_JSON is not valid JSON. Paste the complete downloaded service-account JSON file.");
+  }
+  if (!account.client_email || !account.private_key) {
+    throw new Error("The Service Account JSON is missing client_email or private_key.");
+  }
+  return account;
+}
+
+async function getDriveAccessToken() {
+  const now = Math.floor(Date.now() / 1000);
+  if (accessTokenCache.token && accessTokenCache.expiresAt > now + 90) return accessTokenCache.token;
+  if (accessTokenCache.pending) return accessTokenCache.pending;
+  accessTokenCache.pending = (async () => {
+    const account = getServiceAccount();
+    const header = base64url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
+    const claims = base64url(JSON.stringify({
+      iss: account.client_email,
+      scope: DRIVE_SCOPE,
+      aud: TOKEN_URL,
+      iat: now,
+      exp: now + 3600
+    }));
+    const unsigned = header + "." + claims;
+    const signer = createSign("RSA-SHA256");
+    signer.update(unsigned);
+    signer.end();
+    const assertion = unsigned + "." + signer.sign(account.private_key).toString("base64url");
+    const response = await fetch(TOKEN_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+        assertion
+      }),
+      signal: AbortSignal.timeout(20000)
+    });
+    if (!response.ok) throw new Error("Google rejected the Service Account token request (HTTP " + response.status + "). Check the JSON key and confirm the Drive API is enabled.");
+    const result = await response.json();
+    if (!result.access_token) throw new Error("Google did not return a Drive access token.");
+    accessTokenCache = {
+      token: result.access_token,
+      expiresAt: now + Number(result.expires_in || 3600),
+      pending: null
+    };
+    return result.access_token;
+  })();
+  try { return await accessTokenCache.pending; }
+  finally { accessTokenCache.pending = null; }
+}
+
+async function driveApi(url, token) {
+  const response = await fetch(url, {
+    headers: { Authorization: "Bearer " + token },
+    signal: AbortSignal.timeout(30000)
+  });
+  if (!response.ok) {
+    const status = response.status;
+    if (status === 403 || status === 404) {
+      throw new Error("Google Drive denied access (HTTP " + status + "). Confirm the service-account email has Viewer access to both TURATH folders and that Drive API is enabled.");
+    }
+    throw new Error("Google Drive request failed (HTTP " + status + ").");
+  }
+  return response;
+}
+
+async function fetchManifest(token, manifest) {
+  const metadataUrl = new URL("https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(manifest.id));
+  metadataUrl.searchParams.set("fields", "id,name,mimeType,size,parents,trashed");
+  const metadataResponse = await driveApi(metadataUrl, token);
+  const metadata = await metadataResponse.json();
+  if (metadata.trashed || metadata.name !== manifest.name || !(metadata.parents || []).includes(EXCHANGE_FOLDER_ID)) {
+    throw new Error("Exchange manifest identity/folder validation failed for " + manifest.name + ".");
+  }
+  const downloadUrl = "https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(manifest.id) + "?alt=media";
+  const downloadResponse = await driveApi(downloadUrl, token);
+  const bytes = Buffer.from(await downloadResponse.arrayBuffer());
+  const sha256 = createHash("sha256").update(bytes).digest("hex");
+  if (bytes.length !== manifest.bytes || sha256 !== manifest.sha256) {
+    throw new Error("Exchange manifest integrity check failed for " + manifest.name + ". The file has changed since the registered inventory snapshot.");
+  }
+  let data = null;
+  if (manifest.format === "json") {
+    try { data = JSON.parse(bytes.toString("utf8").replace(/^\uFEFF/, "")); }
+    catch { throw new Error("Exchange manifest contains invalid JSON: " + manifest.name + "."); }
+  }
+  return { name: manifest.name, id: manifest.id, bytes: bytes.length, sha256: sha256, valid: true, data: data };
+}
+
+async function readExchange(force = false) {
+  if (!force && exchangeCache.data && exchangeCache.expiresAt > Date.now()) return exchangeCache.data;
+  if (!force && exchangeCache.pending) return exchangeCache.pending;
+  exchangeCache.pending = (async () => {
+    const token = await getDriveAccessToken();
+    const results = await Promise.all(MANIFESTS.map(function (item) { return fetchManifest(token, item); }));
+    const parsed = {};
+    for (const item of results) parsed[item.name] = item.data;
+    const inventory = parsed["image_inventory.json"] || {};
+    const images = mergeImageRecords(parsed);
+    const data = {
+      ok: results.length === MANIFESTS.length,
+      folder_id: EXCHANGE_FOLDER_ID,
+      folder_name: "TURATH_Image_Exchange",
+      validated_files: results.length,
+      expected_files: MANIFESTS.length,
+      files: results.map(function (item) { return { name: item.name, drive_file_id: item.id, bytes: item.bytes, sha256: item.sha256, integrity: "PASS" }; }),
+      images: images,
+      summary: {
+        image_records: images.length,
+        unique_drive_images: new Set(images.map(function (item) { return item.drive_file_id; }).filter(Boolean)).size,
+        inventory_record_count: Array.isArray(inventory.records) ? inventory.records.length : images.length
+      }
+    };
+    exchangeCache = { data: data, expiresAt: Date.now() + CACHE_MS, pending: null };
+    return data;
+  })();
+  try { return await exchangeCache.pending; }
+  finally { exchangeCache.pending = null; }
+}
+
+function normalizedObject(record) {
+  const result = {};
+  for (const key of Object.keys(record || {})) result[key.toLowerCase().replace(/[^a-z0-9]/g, "")] = record[key];
+  return result;
+}
+
+function pick(record, names) {
+  const values = normalizedObject(record);
+  for (const name of names) {
+    const value = values[name.toLowerCase().replace(/[^a-z0-9]/g, "")];
+    if (value !== undefined && value !== null && value !== "") return value;
+  }
+  return "";
+}
+
+function collectObjects(root) {
+  const rows = [];
+  const seen = new WeakSet();
+  function walk(value) {
+    if (!value || typeof value !== "object" || seen.has(value)) return;
+    seen.add(value);
+    if (Array.isArray(value)) {
+      for (const child of value) walk(child);
+      return;
+    }
+    rows.push(value);
+    for (const child of Object.values(value)) walk(child);
+  }
+  walk(root);
+  return rows;
+}
+
+function mergeImageRecords(parsed) {
+  const merged = new Map();
+  const sources = [
+    "image_inventory.json",
+    "product_image_matches.json",
+    "orientation_classification.json",
+    "recommended_product_images.json",
+    "review_status.json"
+  ];
+  for (const sourceName of sources) {
+    const root = parsed[sourceName];
+    for (const raw of collectObjects(root)) {
+      const imageId = String(pick(raw, ["image_record_id", "image_id", "record_id"]) || "");
+      const driveId = String(pick(raw, ["drive_file_id", "file_id", "google_drive_id"]) || "");
+      if (!imageId && !driveId) continue;
+      const key = imageId || driveId;
+      const current = merged.get(key) || {
+        image_record_id: imageId || "",
+        drive_file_id: driveId || "",
+        product_ids: [],
+        original_filename: "",
+        orientation: "",
+        match_status: "",
+        review_status: "PENDING"
+      };
+      const productId = pick(raw, ["product_id", "assigned_product_id", "matched_product_id", "target_product_id"]);
+      const manyProducts = Array.isArray(raw.product_ids) ? raw.product_ids : [];
+      for (const candidate of [productId].concat(manyProducts)) {
+        if (candidate && !current.product_ids.includes(String(candidate))) current.product_ids.push(String(candidate));
+      }
+      current.drive_file_id = current.drive_file_id || driveId;
+      current.image_record_id = current.image_record_id || imageId;
+      current.original_filename = current.original_filename || String(pick(raw, ["original_filename", "filename", "name"]) || "");
+      current.orientation = current.orientation || String(pick(raw, ["orientation", "orientation_class", "aspect_ratio", "image_orientation"]) || "");
+      current.match_status = current.match_status || String(pick(raw, ["match_status", "confidence_status"]) || "");
+      current.review_status = String(pick(raw, ["review_status", "human_review_status"]) || current.review_status);
+      const confidence = pick(raw, ["confidence_score", "match_score", "similarity_score"]);
+      if (confidence !== "") current.confidence_score = Number(confidence);
+      const width = pick(raw, ["width", "image_width"]);
+      const height = pick(raw, ["height", "image_height"]);
+      if (width !== "") current.width = Number(width);
+      if (height !== "") current.height = Number(height);
+      const groupId = pick(raw, ["duplicate_group_id", "exact_duplicate_group_id"]);
+      if (groupId) current.duplicate_group_id = String(groupId);
+      merged.set(key, current);
+    }
+  }
+  return Array.from(merged.values()).filter(function (item) { return item.drive_file_id; });
+}
+
+function normalizeCatalog(document) {
+  const products = [];
+  const categories = document && document.categories && typeof document.categories === "object" ? document.categories : {};
+  for (const [slug, category] of Object.entries(categories)) {
+    const items = Array.isArray(category.items) ? category.items : [];
+    for (const item of items) {
+      if (!item || !item.id) continue;
+      products.push({
+        id: String(item.id),
+        title_en: String(item.title || ""),
+        title_ar: String(item.titleAr || ""),
+        category: String(item.categoryTitle || category.title || slug),
+        category_ar: String(item.categoryTitleAr || category.titleAr || ""),
+        category_slug: slug,
+        material: String(item.material || ""),
+        record_type: item.videoUrl || slug === "action" ? "ACTION_VIDEO" : "PHYSICAL_PRODUCT"
+      });
+    }
+  }
+  return products.sort(function (a, b) { return a.id.localeCompare(b.id); });
+}
+
+async function readCatalog(force = false) {
+  if (!force && catalogCache.data && catalogCache.expiresAt > Date.now()) return catalogCache.data;
+  if (!force && catalogCache.pending) return catalogCache.pending;
+  catalogCache.pending = (async () => {
+    const response = await fetch(CATALOG_URL, { signal: AbortSignal.timeout(20000) });
+    if (!response.ok) throw new Error("Website product catalog could not be read (HTTP " + response.status + ").");
+    const document = await response.json();
+    const products = normalizeCatalog(document);
+    if (!products.length) throw new Error("Website catalog schema returned no product records.");
+    const data = { products: products, total: products.length, source: "GitHub read-only catalog", ref: "geo-comprehensive-repair" };
+    catalogCache = { data: data, expiresAt: Date.now() + CACHE_MS, pending: null };
+    return data;
+  })();
+  try { return await catalogCache.pending; }
+  finally { catalogCache.pending = null; }
+}
+
+async function listDriveImages(token, folderId) {
+  const items = [];
+  let pageToken = "";
+  do {
+    const url = new URL("https://www.googleapis.com/drive/v3/files");
+    url.searchParams.set("q", "'" + folderId + "' in parents and trashed=false");
+    url.searchParams.set("fields", "nextPageToken,files(id,name,mimeType,size,md5Checksum,createdTime,modifiedTime)");
+    url.searchParams.set("pageSize", "1000");
+    url.searchParams.set("supportsAllDrives", "true");
+    url.searchParams.set("includeItemsFromAllDrives", "true");
+    if (pageToken) url.searchParams.set("pageToken", pageToken);
+    const response = await driveApi(url, token);
+    const result = await response.json();
+    for (const file of (result.files || [])) {
+      if (file.mimeType !== "application/vnd.google-apps.folder"
+          && ((file.mimeType || "").startsWith("image/") || /\.(jpe?g|png|webp)$/i.test(file.name || ""))) items.push(file);
+    }
+    pageToken = result.nextPageToken || "";
+  } while (pageToken);
+  return items;
+}
+
+function sendHtml(res, html) {
+  res.writeHead(200, {
+    "Content-Type": "text/html; charset=utf-8",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'"
+  });
+  res.end(html);
+}
+
+async function handle(req, res) {
+  const url = new URL(req.url || "/", "https://control-center.local");
+  const pathname = url.pathname;
+
+  if (!requireAuth(req, res)) return;
+  if (req.method !== "GET") return json(res, 405, { ok: false, error: "This release is read-only. Only GET requests are allowed." });
+
+  if (pathname === "/" || pathname === "/index.html") {
+    try {
+      const html = await readFile(resolve(process.cwd(), "public", "index.html"), "utf8");
+      return sendHtml(res, html);
+    } catch {
+      return json(res, 500, { ok: false, error: "The Control Center interface could not be loaded." });
+    }
+  }
+
+  if (pathname === "/api/status") {
+    let serviceAccountConfigured = false;
+    try { getServiceAccount(); serviceAccountConfigured = true; } catch {}
+    return json(res, 200, {
+      ok: true,
+      mode: "HOSTED_READ_ONLY",
+      service_account_configured: serviceAccountConfigured,
+      folder_ids: { products: PRODUCT_FOLDER_ID, exchange: EXCHANGE_FOLDER_ID },
+      writes_enabled: false,
+      publishing_enabled: false
+    });
+  }
+
+  if (pathname === "/api/bootstrap") {
+    const force = url.searchParams.get("refresh") === "1";
+    const results = await Promise.allSettled([readCatalog(force), readExchange(force)]);
+    const catalog = results[0].status === "fulfilled" ? results[0].value : null;
+    const exchange = results[1].status === "fulfilled" ? results[1].value : null;
+    return json(res, catalog || exchange ? 200 : 503, {
+      ok: Boolean(catalog && exchange),
+      products: catalog ? catalog.products : [],
+      images: exchange ? exchange.images : [],
+      summary: {
+        products: catalog ? catalog.total : 0,
+        images: exchange ? exchange.summary.image_records : 0,
+        validated_exchange_files: exchange ? exchange.validated_files : 0
+      },
+      sources: {
+        website_catalog: catalog ? { ok: true, source: catalog.source, ref: catalog.ref, count: catalog.total } : { ok: false, error: results[0].reason && results[0].reason.message || "Catalog unavailable" },
+        image_exchange: exchange ? { ok: true, folder: exchange.folder_name, validated_files: exchange.validated_files, expected_files: exchange.expected_files, summary: exchange.summary } : { ok: false, error: results[1].reason && results[1].reason.message || "Exchange unavailable" }
+      },
+      exchange_files: exchange ? exchange.files : [],
+      human_review: { loaded: false, note: "Human Review snapshot is intentionally not imported into the public repository. It remains separate from AI matches." },
+      editing_enabled: false,
+      approval_enabled: false,
+      publishing_enabled: false,
+      mode: "HOSTED_READ_ONLY"
+    });
+  }
+
+  if (pathname === "/api/drive-scan") {
+    try {
+      const token = await getDriveAccessToken();
+      const files = await listDriveImages(token, PRODUCT_FOLDER_ID);
+      return json(res, 200, {
+        ok: true,
+        folder_id: PRODUCT_FOLDER_ID,
+        folder_name: PRODUCT_FOLDER_NAME,
+        total_images: files.length,
+        files: files.map(function (item) {
+          return { id: item.id, name: item.name, mimeType: item.mimeType, size: Number(item.size || 0), modifiedTime: item.modifiedTime || "" };
+        }),
+        originals_modified: false
+      });
+    } catch (error) {
+      return json(res, 502, { ok: false, error: error.message || "Drive scan failed.", originals_modified: false });
+    }
+  }
+
+  const imageMatch = pathname.match(/^\/api\/image\/([A-Za-z0-9_-]{10,})$/);
+  if (imageMatch) {
+    try {
+      const exchange = await readExchange();
+      const fileId = imageMatch[1];
+      const allowed = exchange.images.some(function (image) { return image.drive_file_id === fileId; });
+      if (!allowed) return json(res, 404, { ok: false, error: "This image is not in the validated Exchange inventory." });
+      const token = await getDriveAccessToken();
+      const response = await driveApi("https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(fileId) + "?alt=media", token);
+      const bytes = Buffer.from(await response.arrayBuffer());
+      if (bytes.length > 15 * 1024 * 1024) return json(res, 413, { ok: false, error: "Image exceeds the 15 MB preview limit." });
+      const metadata = await (await driveApi("https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(fileId) + "?fields=mimeType", token)).json();
+      res.writeHead(200, {
+        "Content-Type": metadata.mimeType || "application/octet-stream",
+        "Content-Length": bytes.length,
+        "Cache-Control": "private, max-age=300",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY"
+      });
+      return res.end(bytes);
+    } catch (error) {
+      return json(res, 502, { ok: false, error: error.message || "Image preview failed." });
+    }
+  }
+
+  return json(res, 404, { ok: false, error: "Not found." });
+}
+
+const server = createServer(function (req, res) {
+  handle(req, res).catch(function () {
+    if (!res.headersSent) json(res, 500, { ok: false, error: "Unexpected server error. Check Vercel logs; secrets are not returned to the browser." });
+    else res.end();
+  });
+});
+server.listen(PORT, "0.0.0.0", function () {
+  console.log("TURATH Image Control Center ready in hosted read-only mode on port " + PORT + ".");
+});
