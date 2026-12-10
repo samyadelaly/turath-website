@@ -1,5 +1,5 @@
-import { get as getPrivateBlob, put as putPrivateBlob } from "@vercel/blob";
-import { createSign, createHash, createHmac, timingSafeEqual } from "node:crypto";
+import { get as getPrivateBlob, put as putPrivateBlob, del as deletePrivateBlob } from "@vercel/blob";
+import { createSign, createHash, createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 
 const PRODUCT_FOLDER_ID = "1bqaX75EJk1gf77pYCv9AtNdJqCnt6Kbr";
 const PRODUCT_FOLDER_NAME = "Turath products ";
@@ -563,6 +563,22 @@ export async function handle(req, res) {
         };
       }));
       const missing = manifestChecks.filter(function (item) { return !item.ok; });
+      let privateReviewStorage = { ok: false, round_trip: "not_tested" };
+      if (!missing.length) {
+        stage = "private_review_storage";
+        const testPath = "turath-review-drafts/.health-" + randomUUID() + ".json";
+        const testPayload = JSON.stringify({ ok: true, checked_at: new Date().toISOString() });
+        await putPrivateBlob(testPath, testPayload, {
+          access: "private", addRandomSuffix: false, allowOverwrite: true,
+          contentType: "application/json", cacheControlMaxAge: 60
+        });
+        const stored = await getPrivateBlob(testPath, { access: "private" });
+        if (!stored) throw new Error("Private review storage write succeeded but the test file could not be read back.");
+        const storedText = await new Response(stored.stream).text();
+        if (storedText !== testPayload) throw new Error("Private review storage read-back did not match the saved test data.");
+        await deletePrivateBlob(testPath);
+        privateReviewStorage = { ok: true, access: "private", round_trip: "verified", test_file_deleted: true };
+      }
       return json(res, missing.length ? 409 : 200, {
         ok: missing.length === 0,
         stage: "complete",
@@ -570,7 +586,8 @@ export async function handle(req, res) {
         token: "OK",
         folders: { products: folders[0], exchange: folders[1] },
         manifests: { total: manifestChecks.length, passed: manifestChecks.length - missing.length, failed: missing.length, files: manifestChecks },
-        mode: "HOSTED_READ_ONLY",
+        private_review_storage: privateReviewStorage,
+        mode: "PRIVATE_REVIEW_DRAFTS",
         writes_enabled: false
       });
     } catch (error) {
