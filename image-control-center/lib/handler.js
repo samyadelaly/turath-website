@@ -547,9 +547,9 @@ export async function handle(req, res) {
   }
 
   if (imageMatch) {
+    const fileId = imageMatch[1];
     try {
       const exchange = await readExchange();
-      const fileId = imageMatch[1];
       const allowed = exchange.images.some(function (image) { return image.drive_file_id === fileId; });
       if (!allowed) return json(res, 404, { ok: false, error: "This image is not in the validated Exchange inventory." });
       const token = await getDriveAccessToken();
