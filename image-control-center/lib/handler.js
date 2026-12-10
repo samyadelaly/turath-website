@@ -375,8 +375,8 @@ async function listDriveImages(token, folderId) {
 export async function handle(req, res) {
   const url = new URL(req.url || "/", "https://control-center.local");
   const pathname = url.pathname;
-  const driveImageMatch = pathname.match(/^\\/api\\/drive-image\\/([A-Za-z0-9_-]{10,})$/);
-  const imageMatch = pathname.match(/^\\/api\\/image\\/([A-Za-z0-9_-]{10,})$/);
+  const driveImageMatch = pathname.match(/^\/api\/drive-image\/([A-Za-z0-9_-]{10,})$/);
+  const imageMatch = pathname.match(/^\/api\/image\/([A-Za-z0-9_-]{10,})$/);
   const signedImageAccess = Boolean(
     (driveImageMatch && validPreviewToken(driveImageMatch[1], url.searchParams.get("token"))) ||
     (imageMatch && validPreviewToken(imageMatch[1], url.searchParams.get("token")))
@@ -509,7 +509,6 @@ export async function handle(req, res) {
     }
   }
 
-  const driveImageMatch = pathname.match(/^\/api\/drive-image\/([A-Za-z0-9_-]{10,})$/);
   if (driveImageMatch) {
     try {
       const fileId = driveImageMatch[1];
@@ -547,7 +546,6 @@ export async function handle(req, res) {
     }
   }
 
-  const imageMatch = pathname.match(/^\/api\/image\/([A-Za-z0-9_-]{10,})$/);
   if (imageMatch) {
     try {
       const exchange = await readExchange();
