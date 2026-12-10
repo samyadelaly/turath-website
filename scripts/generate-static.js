@@ -571,10 +571,8 @@ const masterCatalogHtml = `<!DOCTYPE html>
 </html>
 `;
 
-fs.writeFileSync(path.join(publicDir, 'products.html'), masterCatalogHtml, 'utf8');
 
 if (fs.existsSync(distDir)) {
-  fs.writeFileSync(path.join(distDir, 'products.html'), masterCatalogHtml, 'utf8');
 }
 
 console.log(`\n======================================================`);
