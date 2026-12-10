@@ -1,3 +1,4 @@
+import { get as getPrivateBlob, put as putPrivateBlob } from "@vercel/blob";
 import { createSign, createHash, createHmac, timingSafeEqual } from "node:crypto";
 
 const PRODUCT_FOLDER_ID = "1bqaX75EJk1gf77pYCv9AtNdJqCnt6Kbr";
@@ -265,6 +266,8 @@ function mergeImageRecords(parsed) {
   const merged = new Map();
   const sources = [
     "image_inventory.json",
+    "duplicate_groups.json",
+    "similar_angles.json",
     "product_image_matches.json",
     "orientation_classification.json",
     "recommended_product_images.json",
@@ -303,8 +306,17 @@ function mergeImageRecords(parsed) {
       const height = pick(raw, ["height", "image_height"]);
       if (width !== "") current.width = Number(width);
       if (height !== "") current.height = Number(height);
-      const groupId = pick(raw, ["duplicate_group_id", "exact_duplicate_group_id"]);
-      if (groupId) current.duplicate_group_id = String(groupId);
+      const exactGroup = pick(raw, ["exact_duplicate_group_id", "duplicate_group_id", "exact_group_id"]);
+      const visualGroup = pick(raw, ["visual_duplicate_group_id", "perceptual_duplicate_group_id", "visual_group_id"]);
+      const angleGroup = pick(raw, ["similar_angle_group_id", "angle_group_id", "similarity_group_id"]);
+      if (exactGroup) current.exact_duplicate_group_id = String(exactGroup);
+      if (visualGroup) current.visual_duplicate_group_id = String(visualGroup);
+      if (angleGroup) current.similar_angle_group_id = String(angleGroup);
+      if (pick(raw, ["duplicate_role", "image_role"])) current.duplicate_role = String(pick(raw, ["duplicate_role", "image_role"]));
+      const exactHash = pick(raw, ["sha256", "sha_256", "content_sha256", "file_sha256"]);
+      const perceptualHash = pick(raw, ["perceptual_hash", "phash", "p_hash", "dhash"]);
+      if (exactHash) current.exact_hash = String(exactHash).toLowerCase();
+      if (perceptualHash) current.perceptual_hash = String(perceptualHash).toLowerCase();
       merged.set(key, current);
     }
   }
@@ -372,6 +384,48 @@ async function listDriveImages(token, folderId) {
   return items;
 }
 
+
+function validProductId(value) { return /^[A-Za-z0-9_-]{1,80}$/.test(String(value || "")); }
+function validDriveId(value) { return /^[A-Za-z0-9_-]{10,}$/.test(String(value || "")); }
+function cleanReviewState(input) {
+  if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("Review state must be a JSON object.");
+  const list = (value, field) => {
+    if (value === undefined) return [];
+    if (!Array.isArray(value) || value.length > 2000 || value.some((id) => !validDriveId(id))) throw new Error("Invalid " + field + " list.");
+    return Array.from(new Set(value.map(String)));
+  };
+  const added = list(input.added, "added");
+  const excluded = list(input.excluded, "excluded");
+  const pairs = Array.isArray(input.pairs) ? input.pairs.slice(0, 1000).map((pair) => {
+    if (!Array.isArray(pair) || pair.length < 2 || pair.length > 20 || pair.some((id) => !validDriveId(id))) throw new Error("Invalid image group.");
+    return Array.from(new Set(pair.map(String)));
+  }) : [];
+  const decisions = {};
+  if (input.decisions && typeof input.decisions === "object" && !Array.isArray(input.decisions)) {
+    for (const [id, decision] of Object.entries(input.decisions).slice(0, 2000)) {
+      if (!validDriveId(id) || !["approved", "later", "excluded"].includes(decision)) throw new Error("Invalid image decision.");
+      decisions[id] = decision;
+    }
+  }
+  const placements = {};
+  for (const device of ["desktop", "tablet", "mobile"]) {
+    const item = input.placements && input.placements[device] || {};
+    if (item.main && !validDriveId(item.main)) throw new Error("Invalid " + device + " main image.");
+    placements[device] = { main: item.main || "", thumbs: list(item.thumbs, device + " thumbnails") };
+  }
+  return { added, excluded, pairs, decisions, placements, updatedAt: new Date().toISOString() };
+}
+async function readRequestJson(req, limit = 150000) {
+  const chunks = []; let size = 0;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size > limit) throw new Error("Review state exceeds the 150 KB limit.");
+    chunks.push(chunk);
+  }
+  try { return JSON.parse(Buffer.concat(chunks).toString("utf8")); }
+  catch { throw new Error("Request body must be valid JSON."); }
+}
+
 export async function handle(req, res) {
   const url = new URL(req.url || "/", "https://control-center.local");
   const pathname = url.pathname;
@@ -383,7 +437,36 @@ export async function handle(req, res) {
   );
 
   if (!signedImageAccess && !requireAuth(req, res)) return;
-  if (req.method !== "GET") return json(res, 405, { ok: false, error: "This release is read-only. Only GET requests are allowed." });
+  const reviewPath = pathname === "/api/review-state";
+  if (!reviewPath && req.method !== "GET") return json(res, 405, { ok: false, error: "This endpoint is read-only." });
+  if (reviewPath && !["GET", "PUT"].includes(req.method)) return json(res, 405, { ok: false, error: "Only GET and PUT are supported for private review drafts." });
+
+  if (reviewPath) {
+    const productId = url.searchParams.get("product_id") || "";
+    if (!validProductId(productId)) return json(res, 400, { ok: false, error: "A valid product_id is required." });
+    try {
+      const pathname = "turath-review-drafts/" + productId + ".json";
+      if (req.method === "GET") {
+        const blob = await getPrivateBlob(pathname, { access: "private" });
+        if (!blob) return json(res, 200, { ok: true, exists: false, product_id: productId, state: null });
+        const raw = await new Response(blob.stream).text();
+        const saved = JSON.parse(raw);
+        return json(res, 200, { ok: true, exists: true, product_id: productId, state: saved });
+      }
+      const catalog = await readCatalog();
+      if (!catalog.products.some((product) => product.id === productId)) return json(res, 404, { ok: false, error: "Product is not in the current TURATH catalog." });
+      const input = await readRequestJson(req);
+      const state = cleanReviewState(input);
+      await putPrivateBlob(pathname, JSON.stringify(state), {
+        access: "private", addRandomSuffix: false, allowOverwrite: true,
+        contentType: "application/json; charset=utf-8", cacheControlMaxAge: 60
+      });
+      return json(res, 200, { ok: true, saved: true, product_id: productId, updatedAt: state.updatedAt });
+    } catch (error) {
+      console.error("[review-state]", error && error.message ? error.message : "unknown error");
+      return json(res, 500, { ok: false, error: error && error.message ? error.message : "Private review storage failed." });
+    }
+  }
 
   if (pathname === "/api/status") {
     let serviceAccountConfigured = false;
