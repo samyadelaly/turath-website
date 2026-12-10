@@ -510,8 +510,8 @@ export async function handle(req, res) {
   }
 
   if (driveImageMatch) {
+    const fileId = driveImageMatch[1];
     try {
-      const fileId = driveImageMatch[1];
       const token = await getDriveAccessToken();
       const metadataUrl = new URL("https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(fileId));
       metadataUrl.searchParams.set("fields", "id,name,mimeType,parents,size");
@@ -572,6 +572,10 @@ export async function handle(req, res) {
       });
       return res.end(bytes);
     } catch (error) {
+      console.error("[exchange-image-preview] failed", {
+        file_id: fileId,
+        message: error && typeof error.message === "string" ? error.message : "Unknown Exchange image preview error"
+      });
       return json(res, 502, { ok: false, error: error.message || "Image preview failed." });
     }
   }
