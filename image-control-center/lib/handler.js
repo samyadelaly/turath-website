@@ -262,6 +262,27 @@ function collectObjects(root) {
   return rows;
 }
 
+function collectObjectsWithProductContext(root) {
+  const rows = [];
+  const seen = new WeakSet();
+  function walk(value, inheritedProductId) {
+    if (!value || typeof value !== "object" || seen.has(value)) return;
+    seen.add(value);
+    if (Array.isArray(value)) {
+      for (const child of value) walk(child, inheritedProductId);
+      return;
+    }
+    const ownProductId = pick(value, ["product_id", "assigned_product_id", "matched_product_id", "target_product_id"]);
+    const contextProductId = ownProductId || inheritedProductId || "";
+    rows.push({ raw: value, productId: contextProductId });
+    for (const [key, child] of Object.entries(value)) {
+      const keyedProductId = /^TUR-[A-Z]{2,5}-\d{2,5}$/i.test(key) ? key : contextProductId;
+      walk(child, keyedProductId);
+    }
+  }
+  walk(root, "");
+  return rows;
+}
 function mergeImageRecords(parsed) {
   const merged = new Map();
   const sources = [
@@ -275,7 +296,8 @@ function mergeImageRecords(parsed) {
   ];
   for (const sourceName of sources) {
     const root = parsed[sourceName];
-    for (const raw of collectObjects(root)) {
+    for (const entry of collectObjectsWithProductContext(root)) {
+      const raw = entry.raw;
       const imageId = String(pick(raw, ["image_record_id", "image_id", "record_id"]) || "");
       const driveId = String(pick(raw, ["drive_file_id", "file_id", "google_drive_id"]) || "");
       if (!imageId && !driveId) continue;
@@ -289,7 +311,7 @@ function mergeImageRecords(parsed) {
         match_status: "",
         review_status: "PENDING"
       };
-      const productId = pick(raw, ["product_id", "assigned_product_id", "matched_product_id", "target_product_id"]);
+      const productId = pick(raw, ["product_id", "assigned_product_id", "matched_product_id", "target_product_id"]) || entry.productId;
       const manyProducts = Array.isArray(raw.product_ids) ? raw.product_ids : [];
       for (const candidate of [productId].concat(manyProducts)) {
         if (candidate && !current.product_ids.includes(String(candidate))) current.product_ids.push(String(candidate));
