@@ -1,4 +1,4 @@
-import { createSign, createHash, timingSafeEqual } from "node:crypto";
+import { createSign, createHash, createHmac, timingSafeEqual } from "node:crypto";
 
 const PRODUCT_FOLDER_ID = "1bqaX75EJk1gf77pYCv9AtNdJqCnt6Kbr";
 const PRODUCT_FOLDER_NAME = "Turath products ";
@@ -37,6 +37,28 @@ function safeEqual(a, b) {
   const left = Buffer.from(String(a || ""));
   const right = Buffer.from(String(b || ""));
   return left.length === right.length && timingSafeEqual(left, right);
+}
+
+function previewToken(fileId, expiresAt) {
+  const secret = process.env.TURATH_CONTROL_CENTER_PASSWORD || "";
+  if (!secret) throw new Error("Preview token signing is unavailable.");
+  const payload = String(fileId) + "." + String(expiresAt);
+  const signature = createHmac("sha256", secret).update(payload).digest("base64url");
+  return String(expiresAt) + "." + signature;
+}
+
+function validPreviewToken(fileId, token) {
+  const parts = String(token || "").split(".");
+  if (parts.length !== 2 || !/^\\d{10}$/.test(parts[0]) || !/^[A-Za-z0-9_-]{40,50}$/.test(parts[1])) return false;
+  const expiresAt = Number(parts[0]);
+  const now = Math.floor(Date.now() / 1000);
+  if (!Number.isSafeInteger(expiresAt) || expiresAt < now || expiresAt > now + 20 * 60) return false;
+  try {
+    const expected = previewToken(fileId, expiresAt).split(".")[1];
+    return safeEqual(parts[1], expected);
+  } catch {
+    return false;
+  }
 }
 
 function requireAuth(req, res) {
@@ -353,8 +375,14 @@ async function listDriveImages(token, folderId) {
 export async function handle(req, res) {
   const url = new URL(req.url || "/", "https://control-center.local");
   const pathname = url.pathname;
+  const driveImageMatch = pathname.match(/^\\/api\\/drive-image\\/([A-Za-z0-9_-]{10,})$/);
+  const imageMatch = pathname.match(/^\\/api\\/image\\/([A-Za-z0-9_-]{10,})$/);
+  const signedImageAccess = Boolean(
+    (driveImageMatch && validPreviewToken(driveImageMatch[1], url.searchParams.get("token"))) ||
+    (imageMatch && validPreviewToken(imageMatch[1], url.searchParams.get("token")))
+  );
 
-  if (!requireAuth(req, res)) return;
+  if (!signedImageAccess && !requireAuth(req, res)) return;
   if (req.method !== "GET") return json(res, 405, { ok: false, error: "This release is read-only. Only GET requests are allowed." });
 
   if (pathname === "/api/status") {
@@ -440,7 +468,9 @@ export async function handle(req, res) {
     return json(res, catalog || exchange ? 200 : 503, {
       ok: Boolean(catalog && exchange),
       products: catalog ? catalog.products : [],
-      images: exchange ? exchange.images : [],
+      images: exchange ? exchange.images.map(function (item) {
+        return item.drive_file_id ? { ...item, preview_token: previewToken(item.drive_file_id, Math.floor(Date.now() / 1000) + 15 * 60) } : item;
+      }) : [],
       summary: {
         products: catalog ? catalog.total : 0,
         images: exchange ? exchange.summary.image_records : 0,
@@ -469,7 +499,8 @@ export async function handle(req, res) {
         folder_name: PRODUCT_FOLDER_NAME,
         total_images: files.length,
         files: files.map(function (item) {
-          return { id: item.id, name: item.name, mimeType: item.mimeType, size: Number(item.size || 0), modifiedTime: item.modifiedTime || "" };
+          const expiresAt = Math.floor(Date.now() / 1000) + 15 * 60;
+          return { id: item.id, name: item.name, mimeType: item.mimeType, size: Number(item.size || 0), modifiedTime: item.modifiedTime || "", preview_token: previewToken(item.id, expiresAt) };
         }),
         originals_modified: false
       });
