@@ -85,12 +85,12 @@ for (const [label, html] of [['English homepage', englishHtml], ['Arabic homepag
   assert(/<meta name="description" content="[^"]+"/i.test(html), `${label} has a meta description`);
   const homeLanguage = label === 'English homepage' ? 'en' : 'ar';
   const alternateLanguage = homeLanguage === 'en' ? 'ar' : 'en';
-  const alternateFile = alternateLanguage === 'en' ? 'index.html' : 'ar.html';
+  const expectedAlternateHomeUrl = alternateLanguage === 'en' ? `${baseUrl}/` : `${baseUrl}/ar.html`;
   const expectedHomeUrl = homeLanguage === 'en' ? `${baseUrl}/` : `${baseUrl}/ar.html`;
   assert(new RegExp(`<html[^>]*lang=["']${homeLanguage}["']`, 'i').test(html), `${label} declares its correct language`);
   assert(html.includes(`<link rel="canonical" href="${expectedHomeUrl}"`), `${label} has the correct self-referencing canonical`);
   assert(html.includes(`hreflang="${homeLanguage}" href="${expectedHomeUrl}"`), `${label} declares its own language alternate`);
-  assert(html.includes(`hreflang="${alternateLanguage}" href="${baseUrl}/${alternateFile}"`), `${label} links to the paired homepage language`);
+  assert(html.includes(`hreflang="${alternateLanguage}" href="${expectedAlternateHomeUrl}"`), `${label} links to the paired homepage language`);
   assert(html.includes(`hreflang="x-default" href="${baseUrl}/`), `${label} points x-default to the English homepage`);
   const schemas = getSchemas(html, label);
   const homepageNodes = schemas.flatMap(schema => schema['@graph'] || [schema]).filter(Boolean);
@@ -188,7 +188,7 @@ assert(builtLlmsText.includes('Established: 2012') && builtLlmsFullText.includes
 assert(builtLlmsText.trim() === llmsText.trim() && builtLlmsFullText.trim() === llmsFullText.trim(), 'Build output preserves the current AI reference files exactly');
 assert(builtRobotsTxt.trim() === sourceRobotsTxt.trim(), 'Build output preserves the current robots.txt crawler policy');
 for (const bot of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'GPTBot', 'Google-Extended', 'ClaudeBot', 'PerplexityBot']) {
-  assert(new RegExp('User-agent: ' + bot + '\s+Allow: /').test(sourceRobotsTxt), 'robots.txt permits ' + bot + ' to crawl the public website');
+  assert(new RegExp('User-agent: ' + bot + '\\s+Allow: /').test(sourceRobotsTxt), 'robots.txt permits ' + bot + ' to crawl the public website');
 }
 assert(llmsText.includes('yellow brass') && llmsText.includes('red copper'), 'LLM summary identifies the verified primary materials');
 assert(llmsFullText.includes('brass manufacturer Egypt') && llmsFullText.includes('ورشة نحاس في مصر'), 'LLM reference includes relevant English and Arabic search vocabulary');
