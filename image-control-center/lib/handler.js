@@ -478,7 +478,7 @@ export async function handle(req, res) {
     }
   }
 
-  const driveImageMatch = pathname.match(/^\\/api\\/drive-image\\/([A-Za-z0-9_-]{10,})$/);
+  const driveImageMatch = pathname.match(/^\/api\/drive-image\/([A-Za-z0-9_-]{10,})$/);
   if (driveImageMatch) {
     try {
       const fileId = driveImageMatch[1];
