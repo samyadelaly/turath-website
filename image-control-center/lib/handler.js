@@ -49,7 +49,7 @@ function previewToken(fileId, expiresAt) {
 
 function validPreviewToken(fileId, token) {
   const parts = String(token || "").split(".");
-  if (parts.length !== 2 || !/^\\d{10}$/.test(parts[0]) || !/^[A-Za-z0-9_-]{40,50}$/.test(parts[1])) return false;
+  if (parts.length !== 2 || !/^\d{10}$/.test(parts[0]) || !/^[A-Za-z0-9_-]{40,50}$/.test(parts[1])) return false;
   const expiresAt = Number(parts[0]);
   const now = Math.floor(Date.now() / 1000);
   if (!Number.isSafeInteger(expiresAt) || expiresAt < now || expiresAt > now + 20 * 60) return false;
