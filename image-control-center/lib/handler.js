@@ -323,11 +323,11 @@ function mergeImageRecords(parsed) {
 
   function membersOf(group) {
     const found = [];
-    for (const key of ["image_ids", "member_ids", "file_ids", "images", "members", "files", "records", "items"]) {
+    for (const key of ["image_ids", "image_record_ids", "member_ids", "member_image_ids", "group_members", "file_ids", "images", "members", "files", "duplicate_images", "similar_images", "records", "items"]) {
       const value = group && group[key];
       if (!Array.isArray(value)) continue;
       for (const member of value) {
-        const id = typeof member === "string" ? member : pick(member, ["drive_file_id", "file_id", "google_drive_id", "image_record_id", "image_id", "id"]);
+        const id = typeof member === "string" ? member : pick(member, ["drive_file_id", "file_id", "google_drive_id", "image_record_id", "image_id", "record_id", "id"]);
         if (id) found.push(String(id));
       }
     }
@@ -360,6 +360,38 @@ function mergeImageRecords(parsed) {
   }
   for (const [hash, records] of exactBuckets) if (records.length > 1) records.forEach((item) => { item.exact_duplicate_group_id = item.exact_duplicate_group_id || "sha256:" + hash; });
   for (const [hash, records] of visualBuckets) if (records.length > 1) records.forEach((item) => { item.visual_duplicate_group_id = item.visual_duplicate_group_id || "perceptual:" + hash; });
+  const hashed = Array.from(merged.values()).filter((item) => item.perceptual_hash && /^(?:[a-f0-9]+|[01]+)$/i.test(item.perceptual_hash));
+  const parent = hashed.map((_, index) => index);
+  function rootOf(index) { while (parent[index] !== index) { parent[index] = parent[parent[index]]; index = parent[index]; } return index; }
+  function join(a, b) { const ra = rootOf(a), rb = rootOf(b); if (ra !== rb) parent[rb] = ra; }
+  function distance(a, b) {
+    if (a.length !== b.length) return Infinity;
+    let total = 0;
+    for (let i = 0; i < a.length; i++) {
+      const x = parseInt(a[i], /^[01]+$/.test(a) ? 2 : 16);
+      const y = parseInt(b[i], /^[01]+$/.test(b) ? 2 : 16);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return Infinity;
+      let bits = x ^ y;
+      while (bits) { total += bits & 1; bits >>= 1; }
+      if (total > 6) return total;
+    }
+    return total;
+  }
+  for (let i = 0; i < hashed.length; i++) {
+    for (let j = i + 1; j < hashed.length; j++) {
+      if (distance(hashed[i].perceptual_hash, hashed[j].perceptual_hash) <= 6) join(i, j);
+    }
+  }
+  const clusters = new Map();
+  hashed.forEach((item, index) => {
+    const root = rootOf(index);
+    if (!clusters.has(root)) clusters.set(root, []);
+    clusters.get(root).push(item);
+  });
+  for (const [root, records] of clusters) if (records.length > 1) {
+    const groupId = "phash-near:" + records.map((item) => item.drive_file_id).sort().join(":");
+    records.forEach((item) => { item.visual_duplicate_group_id = item.visual_duplicate_group_id || groupId; });
+  }
   return Array.from(merged.values()).filter(function (item) { return item.drive_file_id; });
 }
 
