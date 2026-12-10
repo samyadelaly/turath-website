@@ -301,8 +301,9 @@ function mergeImageRecords(parsed) {
       const imageId = String(pick(raw, ["image_record_id", "image_id", "record_id"]) || "");
       const driveId = String(pick(raw, ["drive_file_id", "file_id", "google_drive_id"]) || "");
       if (!imageId && !driveId) continue;
-      const key = imageId || driveId;
-      const current = merged.get(key) || {
+      const key = driveId || imageId;
+      const existingKey = (driveId && merged.has(driveId)) ? driveId : (imageId && merged.has(imageId)) ? imageId : key;
+      const current = merged.get(existingKey) || {
         image_record_id: imageId || "",
         drive_file_id: driveId || "",
         product_ids: [],
@@ -339,6 +340,7 @@ function mergeImageRecords(parsed) {
       const perceptualHash = pick(raw, ["perceptual_hash", "phash", "p_hash", "dhash"]);
       if (exactHash) current.exact_hash = String(exactHash).toLowerCase();
       if (perceptualHash) current.perceptual_hash = String(perceptualHash).toLowerCase();
+      if (existingKey !== key) merged.delete(existingKey);
       merged.set(key, current);
     }
   }
