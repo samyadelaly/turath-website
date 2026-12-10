@@ -1,25 +1,30 @@
 # TURATH Image Control Center
 
-Hosted, read-only image workspace. The website product catalog is read from the public TURATH website repository; the nine registered TURATH_Image_Exchange manifests and previews are read from Google Drive using a Google Service Account.
+Private image-review workspace for TURATH. The website product catalog and the nine registered TURATH_Image_Exchange manifests are read-only. Product image previews are streamed from Google Drive using the dedicated read-only Service Account.
 
-## Vercel Preview environment variables
+## Preview environment variables
 
-Set all values for Preview only (not Production):
+Configure these for the `image-control-center-preview` branch only:
 
-- TURATH_GOOGLE_SERVICE_ACCOUNT_JSON: the complete JSON key file downloaded for turath-image-control-center-re@turath-admin-sync.iam.gserviceaccount.com.
-- TURATH_CONTROL_CENTER_USER: a unique login name for this private workspace.
-- TURATH_CONTROL_CENTER_PASSWORD: a long, unique password.
+- `TURATH_GOOGLE_SERVICE_ACCOUNT_JSON`: complete JSON key for `turath-image-control-center-re@turath-admin-sync.iam.gserviceaccount.com`.
+- `TURATH_CONTROL_CENTER_USER` and `TURATH_CONTROL_CENTER_PASSWORD`: private workspace login.
+- `BLOB_READ_WRITE_TOKEN`: created automatically by the connected private Vercel Blob store. It must remain scoped to Preview / `image-control-center-preview`.
 
-Do not paste the JSON key into GitHub, the browser, source files, chat messages, or logs. Do not upload it to the website repository.
+Never commit credentials or paste them into browser code, source files, logs, or chat.
 
-The service account must have Viewer access to only these two Drive folders:
-- Turath products  (the trailing space in the actual folder name is intentional).
-- TURATH_Image_Exchange.
+## Image review workflow
 
-The backend requests only the drive.readonly scope. It validates all nine Exchange files against the registered names, parent folder, exact byte sizes, and SHA-256 digests before enabling previews.
+- Select a catalog product; the Exchange candidates appear in the review gallery.
+- Duplicate groups are derived from the exact-duplicate and similar-angle manifests, SHA-256 values, and perceptual hashes when those values are present.
+- Select one or more images and assign the main image or thumbnails separately for Desktop, Tablet, and Mobile.
+- Approve for this product, exclude from this product, or defer for later review.
+- Drafts are saved to private Vercel Blob storage per product and can be loaded on another device using the same workspace login.
+- The diagnostics endpoint performs a temporary private-storage write/read/delete check before the workspace reports the storage connection as healthy.
 
-## Safety
+## Safety boundaries
 
-This release is strictly read-only. It does not save selections, approve/reject images, write to Drive, import files, modify originals, update the website, publish, or change Gallery V3 or n8n. The Human Review snapshot is not placed in the public repository; its status is shown as separate/not loaded.
-
-Vercel's Node.js server entrypoint is server.ts. The application uses only Node built-in modules and fetch; no persistent local filesystem is used.
+- Google Drive access remains `drive.readonly`.
+- Original product images, Exchange manifests, and their folder structure are never modified, moved, renamed, or deleted.
+- Review drafts are stored separately in the private Vercel Blob store; they do not alter AI matching files or the Human Review source.
+- Saving a draft is not final human approval and does not publish or update the TURATH website.
+- The private Blob token is configured for the Preview branch only. Do not add it to Production.
