@@ -105,7 +105,16 @@ function renderImages(){
  var root=byId("images");root.replaceChildren();
  if(!product){root.innerHTML='<div class="empty">اختار منتج من القائمة لعرض صوره.</div>';return}
  if(!rows.length){root.innerHTML='<div class="empty">لا توجد صور مرتبطة حاليًا. فعّل «عرض كل صور Exchange للمطابقة» لعرض الصور المرشحة.</div>';return}
+ var shownGroups={};
  rows.slice(0,300).forEach(function(image){
+  var groupKey=image.exact_duplicate_group_id?"exact:"+image.exact_duplicate_group_id:image.visual_duplicate_group_id?"visual:"+image.visual_duplicate_group_id:image.similar_angle_group_id?"angle:"+image.similar_angle_group_id:"";
+  if(groupKey&&!shownGroups[groupKey]){
+   shownGroups[groupKey]=true;
+   var groupHeading=document.createElement("div");groupHeading.style.cssText="grid-column:1/-1;padding:9px 12px;border:1px solid #80683d;background:#211b11;color:var(--gold);font-size:12px";
+   var groupLabel=groupKey.indexOf("exact:")===0?"مجموعة صور مكررة تمامًا":groupKey.indexOf("visual:")===0?"صور متشابهة بصريًا": "زوايا تصوير متقاربة";
+   var groupSize=rows.filter(function(x){return (x.exact_duplicate_group_id?"exact:"+x.exact_duplicate_group_id:x.visual_duplicate_group_id?"visual:"+x.visual_duplicate_group_id:x.similar_angle_group_id?"angle:"+x.similar_angle_group_id:"")===groupKey}).length;
+   text(groupHeading,groupLabel+" · "+groupSize+" صور");root.append(groupHeading);
+  }
   var id=image.drive_file_id,decision=d.decisions[id]||"pending",card=document.createElement("article");
   card.className="image-card "+(decision==="approved"?"approved":decision==="later"?"pending":"");
   var img=document.createElement("img");img.loading="lazy";img.alt=image.original_filename||"TURATH image";
