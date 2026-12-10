@@ -1,9 +1,5 @@
-import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
 import { createSign, createHash, timingSafeEqual } from "node:crypto";
 
-const PORT = Number(process.env.PORT || 3000);
 const PRODUCT_FOLDER_ID = "1bqaX75EJk1gf77pYCv9AtNdJqCnt6Kbr";
 const PRODUCT_FOLDER_NAME = "Turath products ";
 const EXCHANGE_FOLDER_ID = "1B291JX-e6Tq1rjaiB_OtjfhJf-qcHWVQ";
@@ -354,33 +350,12 @@ async function listDriveImages(token, folderId) {
   return items;
 }
 
-function sendHtml(res, html) {
-  res.writeHead(200, {
-    "Content-Type": "text/html; charset=utf-8",
-    "Cache-Control": "no-store",
-    "X-Content-Type-Options": "nosniff",
-    "X-Frame-Options": "DENY",
-    "Referrer-Policy": "no-referrer",
-    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'"
-  });
-  res.end(html);
-}
-
-async function handle(req, res) {
+export async function handle(req, res) {
   const url = new URL(req.url || "/", "https://control-center.local");
   const pathname = url.pathname;
 
   if (!requireAuth(req, res)) return;
   if (req.method !== "GET") return json(res, 405, { ok: false, error: "This release is read-only. Only GET requests are allowed." });
-
-  if (pathname === "/" || pathname === "/index.html") {
-    try {
-      const html = await readFile(resolve(process.cwd(), "public", "index.html"), "utf8");
-      return sendHtml(res, html);
-    } catch {
-      return json(res, 500, { ok: false, error: "The Control Center interface could not be loaded." });
-    }
-  }
 
   if (pathname === "/api/status") {
     let serviceAccountConfigured = false;
@@ -531,12 +506,3 @@ async function handle(req, res) {
   return json(res, 404, { ok: false, error: "Not found." });
 }
 
-const server = createServer(function (req, res) {
-  handle(req, res).catch(function () {
-    if (!res.headersSent) json(res, 500, { ok: false, error: "Unexpected server error. Check Vercel logs; secrets are not returned to the browser." });
-    else res.end();
-  });
-});
-server.listen(PORT, "0.0.0.0", function () {
-  console.log("TURATH Image Control Center ready in hosted read-only mode on port " + PORT + ".");
-});
