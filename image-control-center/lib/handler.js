@@ -320,6 +320,46 @@ function mergeImageRecords(parsed) {
       merged.set(key, current);
     }
   }
+
+  function membersOf(group) {
+    const found = [];
+    for (const key of ["image_ids", "member_ids", "file_ids", "images", "members", "files", "records", "items"]) {
+      const value = group && group[key];
+      if (!Array.isArray(value)) continue;
+      for (const member of value) {
+        const id = typeof member === "string" ? member : pick(member, ["drive_file_id", "file_id", "google_drive_id", "image_record_id", "image_id", "id"]);
+        if (id) found.push(String(id));
+      }
+    }
+    return Array.from(new Set(found));
+  }
+  for (const [sourceName, field] of [["duplicate_groups.json", "exact_duplicate_group_id"], ["similar_angles.json", "similar_angle_group_id"]]) {
+    const root = parsed[sourceName];
+    for (const group of collectObjects(root)) {
+      const ids = membersOf(group);
+      if (ids.length < 2) continue;
+      const groupId = String(pick(group, ["group_id", "duplicate_group_id", "similar_angle_group_id", "id"]) || sourceName + ":" + ids.slice().sort().join(":"));
+      for (const id of ids) {
+        const record = Array.from(merged.values()).find((item) => item.drive_file_id === id || item.image_record_id === id);
+        if (record && !record[field]) record[field] = groupId;
+      }
+    }
+  }
+  const exactBuckets = new Map(), visualBuckets = new Map();
+  for (const record of merged.values()) {
+    if (record.exact_hash) {
+      const key = record.exact_hash;
+      if (!exactBuckets.has(key)) exactBuckets.set(key, []);
+      exactBuckets.get(key).push(record);
+    }
+    if (record.perceptual_hash) {
+      const key = record.perceptual_hash;
+      if (!visualBuckets.has(key)) visualBuckets.set(key, []);
+      visualBuckets.get(key).push(record);
+    }
+  }
+  for (const [hash, records] of exactBuckets) if (records.length > 1) records.forEach((item) => { item.exact_duplicate_group_id = item.exact_duplicate_group_id || "sha256:" + hash; });
+  for (const [hash, records] of visualBuckets) if (records.length > 1) records.forEach((item) => { item.visual_duplicate_group_id = item.visual_duplicate_group_id || "perceptual:" + hash; });
   return Array.from(merged.values()).filter(function (item) { return item.drive_file_id; });
 }
 
