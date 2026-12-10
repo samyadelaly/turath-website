@@ -177,3 +177,11 @@ The bilingual CollectionPage keyword fields have been normalized to each categor
 - Source-level JSON-LD parsing and ItemList comparisons were run after the edits. The full SEO validator remains unexecuted because it requires the final build output; no build or preview was run.
 - Current product source records expose one `image` field per product, and the repository has no product-gallery manifest in this branch. Product JSON-LD therefore still uses the one verified primary image. Do not invent additional gallery URLs; integrate the verified 3–4 image gallery source before expanding Product.image arrays.
 - Current action-video records do not provide verified publication dates. VideoObject `uploadDate` has not been fabricated; add it only when reliable dates are available.
+
+## Product catalog hub copy and validation — 10 December 2026
+
+- Audited the standalone `/products/` catalog hub, which is a real page at `public/products/index.html` and is intentionally included in the sitemap separately from the 115 canonical product/video URLs.
+- Removed unsupported blanket claims from catalog metadata and visible copy, including “solid brass”, “solid copper”, “museum-grade”, “Historic Cairo”, and “cladding”. Preserved source image filenames where they are only asset paths, not displayed material claims.
+- Aligned the catalog page title and Open Graph title, shortened the bilingual meta description to 143 characters, and clarified that its 118 entries include products and workshop videos.
+- Added source/build validation for the catalog hub's title and description lengths, canonical URL, CollectionPage schema, 118-entry catalog count, and unsupported-claim exclusions.
+- No build, preview, merge, or production deployment was run.
