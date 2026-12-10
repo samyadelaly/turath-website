@@ -478,6 +478,36 @@ export async function handle(req, res) {
     }
   }
 
+  const driveImageMatch = pathname.match(/^\\/api\\/drive-image\\/([A-Za-z0-9_-]{10,})$/);
+  if (driveImageMatch) {
+    try {
+      const fileId = driveImageMatch[1];
+      const token = await getDriveAccessToken();
+      const metadataUrl = new URL("https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(fileId));
+      metadataUrl.searchParams.set("fields", "id,name,mimeType,parents,size");
+      const metadataResponse = await driveApi(metadataUrl, token);
+      const metadata = await metadataResponse.json();
+      if (metadata.id !== fileId || !(metadata.parents || []).includes(PRODUCT_FOLDER_ID)
+          || !String(metadata.mimeType || "").startsWith("image/")) {
+        return json(res, 404, { ok: false, error: "This image is not an image file directly inside the approved Turath products folder." });
+      }
+      if (Number(metadata.size || 0) > 15 * 1024 * 1024) return json(res, 413, { ok: false, error: "Image exceeds the 15 MB preview limit." });
+      const mediaResponse = await driveApi("https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(fileId) + "?alt=media", token);
+      const bytes = Buffer.from(await mediaResponse.arrayBuffer());
+      if (bytes.length > 15 * 1024 * 1024) return json(res, 413, { ok: false, error: "Image exceeds the 15 MB preview limit." });
+      res.writeHead(200, {
+        "Content-Type": metadata.mimeType,
+        "Content-Length": bytes.length,
+        "Cache-Control": "private, max-age=300",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY"
+      });
+      return res.end(bytes);
+    } catch (error) {
+      return json(res, 502, { ok: false, error: error.message || "Drive image preview failed." });
+    }
+  }
+
   const imageMatch = pathname.match(/^\/api\/image\/([A-Za-z0-9_-]{10,})$/);
   if (imageMatch) {
     try {
