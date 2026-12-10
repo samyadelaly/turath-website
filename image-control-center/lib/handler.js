@@ -553,10 +553,16 @@ export async function handle(req, res) {
       const allowed = exchange.images.some(function (image) { return image.drive_file_id === fileId; });
       if (!allowed) return json(res, 404, { ok: false, error: "This image is not in the validated Exchange inventory." });
       const token = await getDriveAccessToken();
-      const response = await driveApi("https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(fileId) + "?alt=media", token);
+      const mediaUrl = new URL("https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(fileId));
+      mediaUrl.searchParams.set("alt", "media");
+      mediaUrl.searchParams.set("supportsAllDrives", "true");
+      const response = await driveApi(mediaUrl, token);
       const bytes = Buffer.from(await response.arrayBuffer());
       if (bytes.length > 15 * 1024 * 1024) return json(res, 413, { ok: false, error: "Image exceeds the 15 MB preview limit." });
-      const metadata = await (await driveApi("https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(fileId) + "?fields=mimeType", token)).json();
+      const metadataUrl = new URL("https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(fileId));
+      metadataUrl.searchParams.set("fields", "mimeType");
+      metadataUrl.searchParams.set("supportsAllDrives", "true");
+      const metadata = await (await driveApi(metadataUrl, token)).json();
       res.writeHead(200, {
         "Content-Type": metadata.mimeType || "application/octet-stream",
         "Content-Length": bytes.length,
