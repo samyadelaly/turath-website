@@ -94,6 +94,9 @@ function getServiceAccount() {
   if (!account.client_email || !account.private_key) {
     throw new Error("The Service Account JSON is missing client_email or private_key.");
   }
+  if (account.client_email !== "turath-image-control-center-re@turath-admin-sync.iam.gserviceaccount.com") {
+    throw new Error("The configured JSON belongs to a different Service Account. Use the turath-image-control-center-re account JSON key.");
+  }
   return account;
 }
 
@@ -390,6 +393,68 @@ async function handle(req, res) {
       writes_enabled: false,
       publishing_enabled: false
     });
+  }
+
+  if (pathname === "/api/diagnostics") {
+    let stage = "service_account_json";
+    try {
+      const account = getServiceAccount();
+      stage = "google_token";
+      const token = await getDriveAccessToken();
+      stage = "drive_folder_permissions";
+      async function checkFolder(id, expectedName) {
+        const endpoint = new URL("https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(id));
+        endpoint.searchParams.set("fields", "id,name,mimeType,trashed");
+        const response = await driveApi(endpoint, token);
+        const folder = await response.json();
+        const ok = folder.id === id && folder.name === expectedName && folder.mimeType === "application/vnd.google-apps.folder" && !folder.trashed;
+        return { ok, name: folder.name || "", expected_name_matches: folder.name === expectedName, folder_type: folder.mimeType || "", id_matches: folder.id === id };
+      }
+      const folders = await Promise.all([
+        checkFolder(PRODUCT_FOLDER_ID, PRODUCT_FOLDER_NAME),
+        checkFolder(EXCHANGE_FOLDER_ID, "TURATH_Image_Exchange")
+      ]);
+      if (folders.some(function (folder) { return !folder.ok; })) {
+        return json(res, 403, {
+          ok: false,
+          stage: "drive_folder_permissions",
+          error: "Google authenticated successfully, but one or both shared folders are unavailable or their folder names do not match.",
+          service_account: account.client_email,
+          folders: { products: folders[0], exchange: folders[1] }
+        });
+      }
+      stage = "exchange_manifest_metadata";
+      const manifestChecks = await Promise.all(MANIFESTS.map(async function (manifest) {
+        const endpoint = new URL("https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(manifest.id));
+        endpoint.searchParams.set("fields", "id,name,mimeType,parents,trashed");
+        const response = await driveApi(endpoint, token);
+        const metadata = await response.json();
+        return {
+          name: manifest.name,
+          ok: metadata.id === manifest.id && metadata.name === manifest.name && (metadata.parents || []).includes(EXCHANGE_FOLDER_ID) && !metadata.trashed,
+          in_exchange_folder: (metadata.parents || []).includes(EXCHANGE_FOLDER_ID),
+          name_matches: metadata.name === manifest.name
+        };
+      }));
+      const missing = manifestChecks.filter(function (item) { return !item.ok; });
+      return json(res, missing.length ? 409 : 200, {
+        ok: missing.length === 0,
+        stage: "complete",
+        service_account: account.client_email,
+        token: "OK",
+        folders: { products: folders[0], exchange: folders[1] },
+        manifests: { total: manifestChecks.length, passed: manifestChecks.length - missing.length, failed: missing.length, files: manifestChecks },
+        mode: "HOSTED_READ_ONLY",
+        writes_enabled: false
+      });
+    } catch (error) {
+      return json(res, 502, {
+        ok: false,
+        stage: stage,
+        error: error && typeof error.message === "string" ? error.message : "The connection test failed. Check the Vercel function logs.",
+        writes_enabled: false
+      });
+    }
   }
 
   if (pathname === "/api/bootstrap") {
