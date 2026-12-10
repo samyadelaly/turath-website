@@ -11,15 +11,15 @@ const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.readonly";
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const CATALOG_URL = "https://raw.githubusercontent.com/samyadelaly/turath-website/geo-comprehensive-repair/data/products.json";
 const MANIFESTS = [
-  { name: "image_inventory.csv", id: "10CELZZHJzixVC-A06CinFmUExooUOd1B", bytes: 853278, sha256: "303abb48e9c4f0241aefbeb16f91574fbcc5e18a2164a4f66233c010415439a0", format: "csv" },
-  { name: "image_inventory.json", id: "1pD7vUS19F18h37wVndee6sNdsalCtsMJ", bytes: 2246896, sha256: "c458fc9c5a68e4b3983f82269e72666d929eff869d46190a45db06d516bad282", format: "json" },
-  { name: "duplicate_groups.json", id: "1dhYkNnF4X8QRVSK76OpBZYErjtBAy8Um", bytes: 684128, sha256: "832aba6f74420b3e6a93a5d2e9b71bb79e3dc603fe5c02d027ceb0adbf641081", format: "json" },
-  { name: "similar_angles.json", id: "1vm_TUITWYfmtrr-P6VEZ8qwajZrU326o", bytes: 655443, sha256: "a5e9bb6df93c63f2eec13e0c6ebd5640fa674026871e617dc4fef78cfd9ca54a", format: "json" },
-  { name: "product_image_matches.json", id: "170EsrIQ50Pz7l97wIlicsH4_7MklIHbJ", bytes: 1437004, sha256: "e61ae1b9ddd422a55909f771ec6ab94df701c36a4f6dbd528279e8c87a82210b", format: "json" },
-  { name: "orientation_classification.json", id: "1q5w_1dj0tfIhk7c9FmXl8OkH56JpE-KT", bytes: 472081, sha256: "0fb0c2f63f7984ab571120869c5550fbd4d4f11898423e20fa6130d71b2319a6", format: "json" },
-  { name: "recommended_product_images.json", id: "1Xuc-ymv3MTJhuL8-cu4hb3uK5bGqXVk8", bytes: 1837552, sha256: "6087bbdb4c07fa0439275caf5d94f4bdd2718954ddccc7d1eeb647c98995e77c", format: "json" },
-  { name: "review_status.json", id: "1CZIeJiLjB4dFqx_e9Vt_Dn1EW-SPHKjE", bytes: 1086897, sha256: "7f5f7391317ef8a98109ca3808cfabd0a1cc74618c28527539913c3e7f3a769e", format: "json" },
-  { name: "audit_summary.md", id: "1d6l95RCEweU3N3zqIVVEElyBllZXKAJh", bytes: 7490, sha256: "7677eeb76f3763ccb74c8e451ba4e7f52f42a2143c36985547b24fbdbaabcae8", format: "markdown" }
+  { name: "image_inventory.csv", id: "10CELZZHJzixVC-A06CinFmUExooUOd1B", format: "csv" },
+  { name: "image_inventory.json", id: "1pD7vUS19F18h37wVndee6sNdsalCtsMJ", format: "json" },
+  { name: "duplicate_groups.json", id: "1dhYkNnF4X8QRVSK76OpBZYErjtBAy8Um", format: "json" },
+  { name: "similar_angles.json", id: "1vm_TUITWYfmtrr-P6VEZ8qwajZrU326o", format: "json" },
+  { name: "product_image_matches.json", id: "170EsrIQ50Pz7l97wIlicsH4_7MklIHbJ", format: "json" },
+  { name: "orientation_classification.json", id: "1q5w_1dj0tfIhk7c9FmXl8OkH56JpE-KT", format: "json" },
+  { name: "recommended_product_images.json", id: "1Xuc-ymv3MTJhuL8-cu4hb3uK5bGqXVk8", format: "json" },
+  { name: "review_status.json", id: "1CZIeJiLjB4dFqx_e9Vt_Dn1EW-SPHKjE", format: "json" },
+  { name: "audit_summary.md", id: "1d6l95RCEweU3N3zqIVVEElyBllZXKAJh", format: "markdown" }
 ];
 
 let accessTokenCache = { token: "", expiresAt: 0, pending: null };
@@ -159,15 +159,15 @@ async function fetchManifest(token, manifest) {
   metadataUrl.searchParams.set("fields", "id,name,mimeType,size,parents,trashed");
   const metadataResponse = await driveApi(metadataUrl, token);
   const metadata = await metadataResponse.json();
-  if (metadata.trashed || metadata.name !== manifest.name || !(metadata.parents || []).includes(EXCHANGE_FOLDER_ID)) {
+  if (metadata.id !== manifest.id || metadata.trashed || metadata.name !== manifest.name || !(metadata.parents || []).includes(EXCHANGE_FOLDER_ID)) {
     throw new Error("Exchange manifest identity/folder validation failed for " + manifest.name + ".");
   }
   const downloadUrl = "https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(manifest.id) + "?alt=media";
   const downloadResponse = await driveApi(downloadUrl, token);
   const bytes = Buffer.from(await downloadResponse.arrayBuffer());
   const sha256 = createHash("sha256").update(bytes).digest("hex");
-  if (bytes.length !== manifest.bytes || sha256 !== manifest.sha256) {
-    throw new Error("Exchange manifest integrity check failed for " + manifest.name + ". The file has changed since the registered inventory snapshot.");
+  if (metadata.size && Number(metadata.size) !== bytes.length) {
+    throw new Error("Exchange manifest size differs from Google Drive metadata for " + manifest.name + ".");
   }
   let data = null;
   if (manifest.format === "json") {
@@ -193,7 +193,7 @@ async function readExchange(force = false) {
       folder_name: "TURATH_Image_Exchange",
       validated_files: results.length,
       expected_files: MANIFESTS.length,
-      files: results.map(function (item) { return { name: item.name, drive_file_id: item.id, bytes: item.bytes, sha256: item.sha256, integrity: "PASS" }; }),
+      files: results.map(function (item) { return { name: item.name, drive_file_id: item.id, bytes: item.bytes, sha256: item.sha256, integrity: "ID + NAME + FOLDER VERIFIED" }; }),
       images: images,
       summary: {
         image_records: images.length,
