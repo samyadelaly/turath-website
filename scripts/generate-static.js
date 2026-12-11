@@ -135,39 +135,33 @@ const CATEGORIES = [
 // Keep every category page's canonical URL aligned with Vercel cleanUrls.
 // Also prevent the collection slider's selected product from replacing the
 // collection page's canonical URL with a product URL.
-function normalizeCleanSeoUrls(filePath, replacements = []) {
+const cleanUrlReplacements = [
+  [`${BASE_URL}/ar.html`, `${BASE_URL}/ar`],
+  ...CATEGORIES.flatMap(cat => [
+    [`${BASE_URL}/${cat.file}`, `${BASE_URL}/${cat.slug}`],
+    [`${BASE_URL}/${cat.slug}-ar.html`, `${BASE_URL}/${cat.slug}-ar`]
+  ])
+];
+
+function normalizeCleanSeoUrls(filePath) {
   if (!fs.existsSync(filePath)) return;
   let html = fs.readFileSync(filePath, 'utf8');
-  for (const [from, to] of replacements) {
+  for (const [from, to] of cleanUrlReplacements) {
     html = html.split(from).join(to);
   }
-  html = html.replace(
-    /var canonical = item\\.id \\? \\('https:\\/\\/turath-egypt\\.vercel\\.app\\/products\\/' \\+ item\\.id \\+ '\\/'\\) : window\\.location\\.href\\.split\\('\\?'\\)\\[0\\];/g,
+  const dynamicProductCanonical = "var canonical = item.id ? ('https://turath-egypt.vercel.app/products/' + item.id + '/') : window.location.href.split('?')[0];";
+  html = html.split(dynamicProductCanonical).join(
     'var canonical = window.location.origin + window.location.pathname;'
   );
   fs.writeFileSync(filePath, html, 'utf8');
 }
 
 if (fs.existsSync(distDir)) {
-  normalizeCleanSeoUrls(path.join(distDir, 'index.html'), [
-    [`${BASE_URL}/ar.html`, `${BASE_URL}/ar`]
-  ]);
-  normalizeCleanSeoUrls(path.join(distDir, 'ar.html'), [
-    [`${BASE_URL}/ar.html`, `${BASE_URL}/ar`]
-  ]);
-
+  normalizeCleanSeoUrls(path.join(distDir, 'index.html'));
+  normalizeCleanSeoUrls(path.join(distDir, 'ar.html'));
   for (const cat of CATEGORIES) {
-    const englishPath = path.join(distDir, cat.file);
-    const arabicFile = `${cat.slug}-ar.html`;
-    const arabicPath = path.join(distDir, arabicFile);
-    normalizeCleanSeoUrls(englishPath, [
-      [`${BASE_URL}/${cat.file}`, `${BASE_URL}/${cat.slug}`],
-      [`${BASE_URL}/${arabicFile}`, `${BASE_URL}/${cat.slug}-ar`]
-    ]);
-    normalizeCleanSeoUrls(arabicPath, [
-      [`${BASE_URL}/${cat.file}`, `${BASE_URL}/${cat.slug}`],
-      [`${BASE_URL}/${arabicFile}`, `${BASE_URL}/${cat.slug}-ar`]
-    ]);
+    normalizeCleanSeoUrls(path.join(distDir, cat.file));
+    normalizeCleanSeoUrls(path.join(distDir, `${cat.slug}-ar.html`));
   }
 }
 
