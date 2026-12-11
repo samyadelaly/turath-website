@@ -70,6 +70,36 @@ const canonicalProducts = allProducts.filter(item =>
   item.id && !item.canonicalId && !item.canonicalUrl && !item.isShowcaseOf
 );
 
+const publicDir = path.resolve(__dirname, '..', 'public');
+const productIds = new Set();
+const canonicalIds = new Set(canonicalProducts.map(item => item.id));
+
+assert(Array.isArray(allProducts), 'Product catalog resolves to a product list');
+for (const item of allProducts) {
+  assert(Boolean(item.id), 'Every product has an ID');
+  if (item.id) {
+    assert(!productIds.has(item.id), `Product ID ${item.id} is unique`);
+    productIds.add(item.id);
+  }
+
+  for (const field of ['title', 'titleAr', 'description', 'descriptionAr', 'image']) {
+    assert(typeof item[field] === 'string' && item[field].trim().length > 0,
+      `Product ${item.id || '(missing ID)'} has a non-empty ${field}`);
+  }
+
+  if (typeof item.image === 'string' && item.image.startsWith('/assets/')) {
+    const imagePath = path.resolve(publicDir, item.image.replace(/^\//, ''));
+    const isInsidePublic = imagePath.startsWith(publicDir + path.sep);
+    assert(isInsidePublic && fs.existsSync(imagePath),
+      `Product ${item.id} references an existing local image: ${item.image}`);
+  }
+
+  if (item.canonicalId) {
+    assert(canonicalIds.has(item.canonicalId),
+      `Showcase product ${item.id} points to an existing canonical product: ${item.canonicalId}`);
+  }
+}
+
 let productSchemaCount = 0;
 for (const item of canonicalProducts) {
   const html = readDist(`products/${item.id}/index.html`);
