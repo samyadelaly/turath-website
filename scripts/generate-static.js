@@ -132,6 +132,45 @@ const CATEGORIES = [
   }
 ];
 
+// Keep every category page's canonical URL aligned with Vercel cleanUrls.
+// Also prevent the collection slider's selected product from replacing the
+// collection page's canonical URL with a product URL.
+function normalizeCleanSeoUrls(filePath, replacements = []) {
+  if (!fs.existsSync(filePath)) return;
+  let html = fs.readFileSync(filePath, 'utf8');
+  for (const [from, to] of replacements) {
+    html = html.split(from).join(to);
+  }
+  html = html.replace(
+    /var canonical = item\\.id \\? \\('https:\\/\\/turath-egypt\\.vercel\\.app\\/products\\/' \\+ item\\.id \\+ '\\/'\\) : window\\.location\\.href\\.split\\('\\?'\\)\\[0\\];/g,
+    'var canonical = window.location.origin + window.location.pathname;'
+  );
+  fs.writeFileSync(filePath, html, 'utf8');
+}
+
+if (fs.existsSync(distDir)) {
+  normalizeCleanSeoUrls(path.join(distDir, 'index.html'), [
+    [`${BASE_URL}/ar.html`, `${BASE_URL}/ar`]
+  ]);
+  normalizeCleanSeoUrls(path.join(distDir, 'ar.html'), [
+    [`${BASE_URL}/ar.html`, `${BASE_URL}/ar`]
+  ]);
+
+  for (const cat of CATEGORIES) {
+    const englishPath = path.join(distDir, cat.file);
+    const arabicFile = `${cat.slug}-ar.html`;
+    const arabicPath = path.join(distDir, arabicFile);
+    normalizeCleanSeoUrls(englishPath, [
+      [`${BASE_URL}/${cat.file}`, `${BASE_URL}/${cat.slug}`],
+      [`${BASE_URL}/${arabicFile}`, `${BASE_URL}/${cat.slug}-ar`]
+    ]);
+    normalizeCleanSeoUrls(arabicPath, [
+      [`${BASE_URL}/${cat.file}`, `${BASE_URL}/${cat.slug}`],
+      [`${BASE_URL}/${arabicFile}`, `${BASE_URL}/${cat.slug}-ar`]
+    ]);
+  }
+}
+
 if (!fs.existsSync(productsDataPath)) {
   console.error(`Error: Products data file not found at ${productsDataPath}`);
   process.exit(1);
@@ -221,7 +260,7 @@ for (const cat of CATEGORIES) {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "TURATH Home", "item": `${BASE_URL}/` },
-        { "@type": "ListItem", "position": 2, "name": cat.title, "item": `${BASE_URL}/${cat.file}` },
+        { "@type": "ListItem", "position": 2, "name": cat.title, "item": `${BASE_URL}/${cat.file.replace(/\\.html$/, '')}` },
         { "@type": "ListItem", "position": 3, "name": item.title, "item": fullProductUrl }
       ]
     };
