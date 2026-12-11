@@ -37,6 +37,14 @@ const arabicHtml = readDist('ar.html');
 const sitemapXml = readDist('sitemap.xml');
 const productsJson = fs.readFileSync(path.resolve(__dirname, '..', 'data', 'products.json'), 'utf8');
 
+assert(englishHtml.includes(`<link rel="canonical" href="${baseUrl}/">`), 'English homepage uses the root canonical URL');
+assert(arabicHtml.includes(`<link rel="canonical" href="${baseUrl}/ar">`), 'Arabic homepage uses the clean /ar canonical URL');
+assert(indexHtmlUsesArabicCleanHreflang(englishHtml, baseUrl), 'English homepage hreflang points to the clean Arabic URL');
+
+function indexHtmlUsesArabicCleanHreflang(html, origin) {
+  return html.includes(`hreflang="ar" href="${origin}/ar"`) && !html.includes(`${origin}/ar.html`);
+}
+
 for (const [label, html] of [['English homepage', englishHtml], ['Arabic homepage', arabicHtml]]) {
   assert(/<title>[^<]+<\/title>/i.test(html), `${label} has a title`);
   assert(/<meta name="description" content="[^"]+"/i.test(html), `${label} has a meta description`);
@@ -128,7 +136,20 @@ const categoryFiles = [
   'masterpieces.html', 'masterpieces-ar.html',
   'action.html', 'action-ar.html'
 ];
-for (const file of categoryFiles) readDist(file);
+for (const file of categoryFiles) {
+  const html = readDist(file);
+  const slug = file.replace(/\\.html$/i, '');
+  const expectedCanonical = `${baseUrl}/${slug}`;
+  const canonical = html.match(/<link\\s+rel="canonical"\\s+href="([^"]+)"/i)?.[1];
+  assert(canonical === expectedCanonical, `Category ${file} uses its clean canonical URL`);
+  assert(!html.includes(`${baseUrl}/${file}`), `Category ${file} does not advertise its redirected .html URL`);
+  assert(!html.includes("var canonical = item.id ?"), `Category ${file} does not replace its canonical with a product URL`);
+  const nodes = getSchemas(html, file).flatMap(schema => schema['@graph'] || [schema]);
+  const collectionPage = nodes.find(node => node && node['@type'] === 'CollectionPage');
+  if (collectionPage) {
+    assert(collectionPage.url === expectedCanonical, `CollectionPage schema for ${file} uses its clean URL`);
+  }
+}
 readDist('products/index.html');
 
 const sitemapUrls = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
@@ -139,6 +160,7 @@ const expectedProductUrls = canonicalProducts.map(item => `${baseUrl}/products/$
 assert(sitemapUrls.length === uniqueSitemapUrls.size, 'Sitemap URLs are unique');
 assert(sitemapProductUrls.length === canonicalProducts.length, 'Sitemap includes every canonical product exactly once');
 for (const url of expectedProductUrls) assert(uniqueSitemapUrls.has(url), `Sitemap includes ${url}`);
+assert(!sitemapUrls.some(url => /\\.html(?:$|[?#])/i.test(url)), 'Sitemap contains only canonical clean URLs, not redirected .html URLs');
 assert(!/<lastmod>/i.test(sitemapXml), 'Sitemap omits unverified lastmod timestamps');
 
 if (process.exitCode) {
