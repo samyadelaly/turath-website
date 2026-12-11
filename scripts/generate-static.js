@@ -79,7 +79,7 @@ const CATEGORIES = [
     file: 'handles.html',
     title: 'Bespoke Brass Handles',
     titleAr: 'مقابض أبواب نحاسية فاخرة',
-    defaultKeywords: 'مقابض أبواب، مقابض نحاس، سبك نحاس، إكسسوارات فاخرة، نحاس خالص، تراث, Turath, Door Pulls, Brass Handles, Luxury Hardware, Sand Casting, Luxury Villas, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي'
+    defaultKeywords: 'مقابض أبواب، مقابض نحاس، سبك نحاس، إكسسوارات فاخرة، نحاس، تراث, Turath, Door Pulls, Brass Handles, Luxury Hardware, Sand Casting, Luxury Villas, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي'
   },
   {
     slug: 'handrails',
@@ -131,6 +131,59 @@ const CATEGORIES = [
     defaultKeywords: 'ورشة تراث، تصنيع نحاس يدوي، تشكيل معادن، فن الريبوسيه، تخريم يدوي، باتينا، القاهرة التاريخية, Turath in Action, Egyptian Metalcraft, Artisans at Work, Handcrafted Metalwork, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي'
   }
 ];
+
+// Keep every category page's canonical URL aligned with Vercel cleanUrls.
+// Also prevent the collection slider's selected product from replacing the
+// collection page's canonical URL with a product URL.
+const cleanUrlSlugs = [...new Set([...CATEGORIES.map(cat => cat.slug), 'action'])];
+const cleanUrlReplacements = [
+  [`${BASE_URL}/ar.html`, `${BASE_URL}/ar`],
+  ...cleanUrlSlugs.flatMap(slug => [
+    [`${BASE_URL}/${slug}.html`, `${BASE_URL}/${slug}`],
+    [`${BASE_URL}/${slug}-ar.html`, `${BASE_URL}/${slug}-ar`]
+  ])
+];
+
+function normalizeCleanSeoUrls(filePath, arabicSlug = null) {
+  if (!fs.existsSync(filePath)) return;
+  let html = fs.readFileSync(filePath, 'utf8');
+
+  // Arabic collection schemas and breadcrumbs must identify the Arabic page,
+  // not the English page that the original templates referenced.
+  if (arabicSlug) {
+    html = html.split(`${BASE_URL}/${arabicSlug}.html`)
+      .join(`${BASE_URL}/${arabicSlug}-ar.html`);
+  }
+
+  for (const [from, to] of cleanUrlReplacements) {
+    html = html.split(from).join(to);
+  }
+
+  // Keep language alternates reciprocal after correcting the Arabic schema URL.
+  if (arabicSlug) {
+    const arabicCleanUrl = `${BASE_URL}/${arabicSlug}-ar`;
+    const englishCleanUrl = `${BASE_URL}/${arabicSlug}`;
+    html = html.split(`hreflang="en" href="${arabicCleanUrl}"`)
+      .join(`hreflang="en" href="${englishCleanUrl}"`);
+    html = html.split(`hreflang="x-default" href="${arabicCleanUrl}"`)
+      .join(`hreflang="x-default" href="${englishCleanUrl}"`);
+  }
+
+  const dynamicProductCanonical = "var canonical = item.id ? ('https://turath-egypt.vercel.app/products/' + item.id + '/') : window.location.href.split('?')[0];";
+  html = html.split(dynamicProductCanonical).join(
+    'var canonical = window.location.origin + window.location.pathname;'
+  );
+  fs.writeFileSync(filePath, html, 'utf8');
+}
+
+if (fs.existsSync(distDir)) {
+  normalizeCleanSeoUrls(path.join(distDir, 'index.html'));
+  normalizeCleanSeoUrls(path.join(distDir, 'ar.html'));
+  for (const slug of cleanUrlSlugs) {
+    normalizeCleanSeoUrls(path.join(distDir, `${slug}.html`));
+    normalizeCleanSeoUrls(path.join(distDir, `${slug}-ar.html`), slug);
+  }
+}
 
 if (!fs.existsSync(productsDataPath)) {
   console.error(`Error: Products data file not found at ${productsDataPath}`);
@@ -221,7 +274,7 @@ for (const cat of CATEGORIES) {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "TURATH Home", "item": `${BASE_URL}/` },
-        { "@type": "ListItem", "position": 2, "name": cat.title, "item": `${BASE_URL}/${cat.file}` },
+        { "@type": "ListItem", "position": 2, "name": cat.title, "item": `${BASE_URL}/${cat.file.replace(/\.html$/, '')}` },
         { "@type": "ListItem", "position": 3, "name": item.title, "item": fullProductUrl }
       ]
     };
@@ -460,16 +513,16 @@ const masterCatalogHtml = `<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0A0A0A">
-  <title>Complete Bespoke Catalog | فهرس تحف ومنتجات النحاس | TURATH — Bespoke Solid Brass &amp; Copper</title>
-  <meta name="description" content="Explore the complete bespoke collection of handcrafted solid brass &amp; copper chandeliers, mirrors, consoles, handrails, partitions, and bespoke decor by Turath Egypt. — الدليل الكامل لمنتجات ورشة تراث مصر لتصنيع النحاس الأصفر والأحمر بالجمالية.">
+  <title>TURATH Egypt | Brass &amp; Copper Collections</title>
+  <meta name="description" content="Browse TURATH's handcrafted brass and red copper lighting, mirrors, furniture and architectural metalwork, made to order in Cairo, Egypt.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="${BASE_URL}/products/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="${BASE_URL}/products/">
-  <meta property="og:title" content="Complete Bespoke Catalog | TURATH — Bespoke Solid Brass &amp; Copper">
-  <meta property="og:description" content="Handcrafted solid brass &amp; copper lighting, mirrors, furniture, and bespoke cladding crafted in Historic Cairo.">
+  <meta property="og:title" content="TURATH Egypt | Brass &amp; Copper Collections">
+  <meta property="og:description" content="Browse TURATH's handcrafted brass and red copper lighting, mirrors, furniture and architectural metalwork, made to order in Cairo, Egypt.">
   <meta property="og:image" content="${BASE_URL}/turath-brand-logo.jpg">
 
   <!-- Favicon & Icons -->
@@ -491,7 +544,7 @@ const masterCatalogHtml = `<!DOCTYPE html>
     "@type": "CollectionPage",
     "name": "Turath Complete Bespoke Metalwork Catalog",
     "url": "${BASE_URL}/products/",
-    "description": "Complete catalog of handcrafted solid brass and copper lighting, furniture, mirrors, and decor.",
+    "description": "Browse TURATH's handcrafted brass and red copper lighting, mirrors, furniture and architectural metalwork, made to order in Cairo, Egypt.",
     "publisher": {
       "@type": "Organization",
       "logo": "${BASE_URL}/turath-brand-logo.jpg",
@@ -526,7 +579,7 @@ const masterCatalogHtml = `<!DOCTYPE html>
       <p class="text-xs md:text-sm font-semibold tracking-[0.3em] uppercase text-[#D7C797] mb-3">HISTORIC CAIRO ATELIER</p>
       <h1 class="text-3xl md:text-5xl font-bold tracking-wider uppercase text-white mb-6">Complete Product Catalog</h1>
       <p class="text-white/70 text-sm md:text-base leading-relaxed">
-        Browse our comprehensive portfolio of 118+ bespoke solid brass and copper fixtures, handcrafted lanterns, sculptural mirrors, partitions, and museum-grade masterworks.
+        Browse TURATH's bespoke brass and red copper lighting, mirrors, furniture, partitions and tableware, made to order in Cairo, Egypt.
       </p>
     </div>
 
