@@ -48,6 +48,11 @@ function indexHtmlUsesArabicCleanHreflang(html, origin) {
 for (const [label, html] of [['English homepage', englishHtml], ['Arabic homepage', arabicHtml]]) {
   assert(/<title>[^<]+<\/title>/i.test(html), `${label} has a title`);
   assert(/<meta name="description" content="[^"]+"/i.test(html), `${label} has a meta description`);
+  const titleText = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
+  const descriptionText = html.match(/<meta name="description" content="([^"]+)"/i)?.[1] || '';
+  assert(titleText.length <= 60, `${label} title is 60 characters or fewer`);
+  assert(descriptionText.length <= 160, `${label} description is 160 characters or fewer`);
+  assert(!html.includes('Unable to submit inquiry at this time') && !html.includes('تعذر إرسال الطلب حالياً'), `${label} does not expose a static form failure message`);
   const schemas = getSchemas(html, label);
   const businesses = schemas.filter(schema =>
     schema['@id'] === `${baseUrl}/#organization` &&
@@ -57,6 +62,9 @@ for (const [label, html] of [['English homepage', englishHtml], ['Arabic homepag
   const business = businesses[0];
   if (business) {
     assert(business.foundingDate === '2012', `${label} preserves TURATH founding year 2012`);
+    assert((business.sameAs || []).includes('https://turath.myportfolio.com'), `${label} links the official portfolio`);
+    assert(!business.currenciesAccepted && !business.paymentAccepted && !business.openingHoursSpecification, `${label} does not publish unverified payment, currency or opening-hour details`);
+    assert(!JSON.stringify(business.hasOfferCatalog || {}).match(/sink|bathtub|faucet|range hood|shower/i), `${label} offer catalog stays within the published nine collections`);
     assert(!business.priceRange, `${label} does not invent a public price range`);
     assert(!JSON.stringify(business.sameAs || []).includes('wikidata.org'), `${label} has no unrelated Wikidata sameAs links`);
     assert((business.sameAs || []).includes('https://www.facebook.com/Egyptian.Turath'), `${label} links the official Facebook profile`);
@@ -86,6 +94,9 @@ for (const file of ['llms.txt', 'llms-full.txt']) {
     const content = fs.readFileSync(filePath, 'utf8');
     assert(!content.includes('.html'),
       `AI reference file public/${file} uses clean collection URLs`);
+    assert(!content.includes('turath-egypt.com'), `AI reference file public/${file} does not advertise an unconnected custom domain`);
+    assert(!/C26000|C36000|1,050°C|10mm|99\.9%|Incoterms|electrophoretic|oven-baked/i.test(content),
+      `AI reference file public/${file} contains no unverified technical specifications or export terms`);
   }
 }
 const productIds = new Set();
@@ -159,7 +170,11 @@ for (const file of categoryFiles) {
     assert(collectionPage.url === expectedCanonical, `CollectionPage schema for ${file} uses its clean URL`);
   }
 }
-readDist('products/index.html');
+const catalogHtml = readDist('products/index.html');
+const catalogTitle = catalogHtml.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
+const catalogDescription = catalogHtml.match(/<meta name="description" content="([^"]+)"/i)?.[1] || '';
+assert(catalogTitle.length <= 60, 'Catalog title is 60 characters or fewer');
+assert(catalogDescription.length <= 160, 'Catalog description is 160 characters or fewer');
 
 const sitemapUrls = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 assert(sitemapUrls.length === 2 + 1 + categoryFiles.length + canonicalProducts.length, 'Sitemap contains both homepages, the catalog hub, all category pages, and all canonical products');

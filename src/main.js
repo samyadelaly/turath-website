@@ -3015,8 +3015,6 @@ const TURATH_I18N = {
     messageLabel: 'تفاصيل ومقاسات المشروع',
     messagePlaceholder: 'اكتب تفاصيل المقاسات، نوع التشطيب، والكمية المطلوبة...',
     submitBtn: 'إرسال الطلب',
-    formError: 'تعذر إرسال الطلب حالياً. يرجى المحاولة مرة أخرى أو مراسلتنا مباشرة على واتساب أو عبر Turath.egypt@gmail.com',
-    formSuccess: 'شكراً لتواصلك معنا. سيقوم فريقنا بمراجعة طلبك والرد عليك في أقرب وقت.',
     // Scene 05 Signature
     scene05Headline: 'مختارات تراث النحاسية المميزة',
     scene05Desc: 'أكثر أعمالنا طلباً ومبيعاً، منفذة يدوياً من النحاس الأصفر والأحمر والمعادن المختلفة لتلبي مختلف الأذواق ومتطلبات المشاريع.',
@@ -3098,8 +3096,6 @@ const TURATH_I18N = {
     messageLabel: 'Project Details & Specifications',
     messagePlaceholder: 'Describe dimensions, finishes, quantity, and design intent...',
     submitBtn: 'SUBMIT INQUIRY',
-    formError: 'Unable to submit inquiry at this time. Please try again or email us directly at Turath.egypt@gmail.com',
-    formSuccess: 'Thank you for your inquiry. Our team will review your request and get back to you soon.',
     // Scene 05 Signature
     scene05Headline: 'SIGNATURE HANDCRAFTED<br />CREATIONS',
     scene05Desc: 'Our best-selling pieces and most requested custom creations, handcrafted in brass, copper, and other metals to suit diverse interior styles and project needs.',
@@ -3223,10 +3219,6 @@ export function applyTurathLanguage(lang) {
   const submitBtn = document.getElementById('btn-submit-inquiry');
   if (submitBtn) submitBtn.innerText = data.submitBtn;
 
-  const formErr = document.getElementById('form-error');
-  if (formErr) formErr.innerText = data.formError;
-  const formSucc = document.getElementById('form-success');
-  if (formSucc) formSucc.innerText = data.formSuccess;
 
   // Scene 05 Signature
   const s05Headline = document.querySelector('#scene05-content-card .scene05-headline');

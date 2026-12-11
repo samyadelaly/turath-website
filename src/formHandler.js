@@ -69,6 +69,9 @@ export function setupFormHandler(formElement, options = {}) {
 
     if (errorElement) {
       errorElement.classList.add('hidden');
+      errorElement.hidden = true;
+      errorElement.setAttribute('aria-hidden', 'true');
+      errorElement.textContent = '';
       errorElement.style.display = 'none';
     }
 
@@ -110,11 +113,15 @@ export function setupFormHandler(formElement, options = {}) {
       formElement.style.display = 'none';
 
       if (successElement) {
+        const isArabic = document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl';
+        successElement.hidden = false;
+        successElement.removeAttribute('hidden');
         successElement.classList.remove('hidden');
+        successElement.setAttribute('aria-hidden', 'false');
         successElement.style.display = 'block';
-        if (response.message) {
-          successElement.textContent = response.message;
-        }
+        successElement.textContent = isArabic
+          ? 'شكراً لتواصلك معنا. سنراجع طلبك ونتواصل معك قريباً.'
+          : (response.message || 'Thank you for your enquiry. Our team will review it and get back to you soon.');
       }
     } catch (err) {
       console.error('[setupFormHandler] Form submission failed:', err);
@@ -132,12 +139,19 @@ export function setupFormHandler(formElement, options = {}) {
         }, 4000);
       }
 
+      const isArabic = document.documentElement.lang === 'ar' || document.documentElement.dir === 'rtl';
+      const friendlyError = isArabic
+        ? 'تعذّر إرسال طلبك حالياً. حاول مرة أخرى أو تواصل معنا مباشرة عبر Turath.egypt@gmail.com.'
+        : 'We could not send your request right now. Please try again or contact Turath directly at Turath.egypt@gmail.com.';
       if (errorElement) {
+        errorElement.hidden = false;
+        errorElement.removeAttribute('hidden');
         errorElement.classList.remove('hidden');
+        errorElement.setAttribute('aria-hidden', 'false');
         errorElement.style.display = 'block';
-        errorElement.textContent = err.message || 'Unable to send inquiry. Please try again.';
+        errorElement.textContent = friendlyError;
       } else {
-        alert(err.message || 'Unable to send inquiry. Please try again.');
+        alert(friendlyError);
       }
     } finally {
       if (submitButton) {
