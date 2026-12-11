@@ -215,17 +215,17 @@ TURATH – Custom Brass & Copper Manufacturing from Egypt
 We turn ideas and designs into carefully crafted brass and metal products for residential, architectural, and commercial projects.
 
 ## Collections Index
-- Lighting Fixtures: https://turath-egypt.vercel.app/lighting.html
-- Solid Brass Mirrors: https://turath-egypt.vercel.app/mirrors.html
-- Tables & Consoles: https://turath-egypt.vercel.app/tables.html
-- Architectural Handles: https://turath-egypt.vercel.app/handles.html
-- Custom Handrails: https://turath-egypt.vercel.app/handrails.html
-- Decorative Objects: https://turath-egypt.vercel.app/decor.html
-- Brass & Copper Wall Art: https://turath-egypt.vercel.app/wall-art.html
-- Partitions & Bookcases: https://turath-egypt.vercel.app/partitions.html
-- Tableware: https://turath-egypt.vercel.app/tableware.html
-- Masterpieces: https://turath-egypt.vercel.app/masterpieces.html
-- Workshop Action: https://turath-egypt.vercel.app/action.html
+- Lighting Fixtures: https://turath-egypt.vercel.app/lighting
+- Solid Brass Mirrors: https://turath-egypt.vercel.app/mirrors
+- Tables & Consoles: https://turath-egypt.vercel.app/tables
+- Architectural Handles: https://turath-egypt.vercel.app/handles
+- Custom Handrails: https://turath-egypt.vercel.app/handrails
+- Decorative Objects: https://turath-egypt.vercel.app/decor
+- Brass & Copper Wall Art: https://turath-egypt.vercel.app/wall-art
+- Partitions & Bookcases: https://turath-egypt.vercel.app/partitions
+- Tableware: https://turath-egypt.vercel.app/tableware
+- Masterpieces: https://turath-egypt.vercel.app/masterpieces
+- Workshop Action: https://turath-egypt.vercel.app/action
 
 
 ---
