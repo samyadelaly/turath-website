@@ -53,6 +53,8 @@ for (const [label, html] of [['English homepage', englishHtml], ['Arabic homepag
   assert(titleText.length <= 60, `${label} title is 60 characters or fewer`);
   assert(descriptionText.length <= 160, `${label} description is 160 characters or fewer`);
   assert(!html.includes('Unable to submit inquiry at this time') && !html.includes('تعذر إرسال الطلب حالياً'), `${label} does not expose a static form failure message`);
+  assert(!/<meta\\s+name=[\"']keywords[\"']/i.test(html), `${label} does not use obsolete meta keywords`);
+  assert(!/most sought-after|best-selling|أكثر أعمالنا طلباً ومبيعاً/i.test(html), `${label} avoids unsupported bestseller claims`);
   const schemas = getSchemas(html, label);
   const businesses = schemas.filter(schema =>
     schema['@id'] === `${baseUrl}/#organization` &&
