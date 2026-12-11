@@ -377,7 +377,7 @@ ${JSON.stringify({
     <div class="sr-only">
       <h1>${escapeHtml(item.title)} — ${escapeHtml(item.titleAr)}</h1>
       <p>${escapeHtml(bilingualDesc)}</p>
-      <p>Material: Solid Brass & Copper. Atelier: Historic Cairo, Egypt. Custom bespoke fabrication.</p>
+      <p>Material: Solid Brass & Copper. Made in TURATH's Cairo workshop, Egypt. Custom bespoke fabrication.</p>
       <nav aria-label="Product Navigation">
         <a href="/products/${prevItem.id}/">Previous: ${escapeHtml(prevItem.title)}</a>
         <a href="/products/${nextItem.id}/">Next: ${escapeHtml(nextItem.title)}</a>
