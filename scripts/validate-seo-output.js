@@ -138,7 +138,7 @@ const categoryFiles = [
 ];
 for (const file of categoryFiles) {
   const html = readDist(file);
-  const slug = file.replace(/\\.html$/i, '');
+  const slug = file.replace(/\.html$/i, '');
   const expectedCanonical = `${baseUrl}/${slug}`;
   const canonical = html.match(/<link\\s+rel="canonical"\\s+href="([^"]+)"/i)?.[1];
   assert(canonical === expectedCanonical, `Category ${file} uses its clean canonical URL`);
@@ -160,7 +160,7 @@ const expectedProductUrls = canonicalProducts.map(item => `${baseUrl}/products/$
 assert(sitemapUrls.length === uniqueSitemapUrls.size, 'Sitemap URLs are unique');
 assert(sitemapProductUrls.length === canonicalProducts.length, 'Sitemap includes every canonical product exactly once');
 for (const url of expectedProductUrls) assert(uniqueSitemapUrls.has(url), `Sitemap includes ${url}`);
-assert(!sitemapUrls.some(url => /\\.html(?:$|[?#])/i.test(url)), 'Sitemap contains only canonical clean URLs, not redirected .html URLs');
+assert(!sitemapUrls.some(url => /\.html(?:$|[?#])/i.test(url)), 'Sitemap contains only canonical clean URLs, not redirected .html URLs');
 assert(!/<lastmod>/i.test(sitemapXml), 'Sitemap omits unverified lastmod timestamps');
 
 if (process.exitCode) {
