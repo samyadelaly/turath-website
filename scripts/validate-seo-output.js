@@ -140,7 +140,7 @@ for (const file of categoryFiles) {
   const html = readDist(file);
   const slug = file.replace(/\.html$/i, '');
   const expectedCanonical = `${baseUrl}/${slug}`;
-  const canonical = html.match(/<link\\s+rel="canonical"\\s+href="([^"]+)"/i)?.[1];
+  const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1];
   assert(canonical === expectedCanonical, `Category ${file} uses its clean canonical URL`);
   assert(!html.includes(`${baseUrl}/${file}`), `Category ${file} does not advertise its redirected .html URL`);
   assert(!html.includes("var canonical = item.id ?"), `Category ${file} does not replace its canonical with a product URL`);
