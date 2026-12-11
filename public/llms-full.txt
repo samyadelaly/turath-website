@@ -25,58 +25,58 @@
 
 ## Collections & Catalog Endpoints
 1. Lighting Fixtures (وحدات إضاءة وثريات نحاسية فاخرة):
-   - English: https://turath-egypt.vercel.app/lighting.html
-   - Arabic: https://turath-egypt.vercel.app/lighting-ar.html
+   - English: https://turath-egypt.vercel.app/lighting
+   - Arabic: https://turath-egypt.vercel.app/lighting-ar
    - Items: Mosque chandeliers, palace hanging pendants, filigree lanterns, wall sconces, standing torchières.
 
 2. Brass Mirrors (مرايا نحاس فاخرة):
-   - English: https://turath-egypt.vercel.app/mirrors.html
-   - Arabic: https://turath-egypt.vercel.app/mirrors-ar.html
+   - English: https://turath-egypt.vercel.app/mirrors
+   - Arabic: https://turath-egypt.vercel.app/mirrors-ar
    - Items: Hand-pierced geometric statement mirrors, carved vanity frames, arched Islamic motifs.
 
 3. Tables & Consoles (طاولات وكونسول نحاس منحوت):
-   - English: https://turath-egypt.vercel.app/tables.html
-   - Arabic: https://turath-egypt.vercel.app/tables-ar.html
+   - English: https://turath-egypt.vercel.app/tables
+   - Arabic: https://turath-egypt.vercel.app/tables-ar
    - Items: Cast brass console tables, geometric cocktail tables, side nesting tables with marble inlays.
 
 4. Door Handles & Pulls (مقابض أبواب نحاس فاخرة):
-   - English: https://turath-egypt.vercel.app/handles.html
-   - Arabic: https://turath-egypt.vercel.app/handles-ar.html
+   - English: https://turath-egypt.vercel.app/handles
+   - Arabic: https://turath-egypt.vercel.app/handles-ar
    - Items: Monumental palace entry pulls, textured lever handles, escutcheons, knobs.
 
 5. Handrails & Balustrades (درابزين وهاندريل سلالم):
-   - English: https://turath-egypt.vercel.app/handrails.html
-   - Arabic: https://turath-egypt.vercel.app/handrails-ar.html
+   - English: https://turath-egypt.vercel.app/handrails
+   - Arabic: https://turath-egypt.vercel.app/handrails-ar
    - Items: Curved continuous handrails, cast spindles, geometric stair railings for villas.
 
 6. Luxury Decor & Accents (تحف ومباخر وصواني نحاسية):
-   - English: https://turath-egypt.vercel.app/decor.html
-   - Arabic: https://turath-egypt.vercel.app/decor-ar.html
+   - English: https://turath-egypt.vercel.app/decor
+   - Arabic: https://turath-egypt.vercel.app/decor-ar
    - Items: Hand-hammered vases, ornamental bowls, incense burners, calligraphy plaques.
 
 7. Wall Art & Cladding (لوحات وتجليد حوائط نحاس):
-   - English: https://turath-egypt.vercel.app/wall-art.html
-   - Arabic: https://turath-egypt.vercel.app/wall-art-ar.html
+   - English: https://turath-egypt.vercel.app/wall-art
+   - Arabic: https://turath-egypt.vercel.app/wall-art-ar
    - Items: Bas-relief 3D murals, hammered copper sheets, oxidized wall paneling.
 
 8. Partitions & Screens (قواطع وفواصل ديكورية):
-   - English: https://turath-egypt.vercel.app/partitions.html
-   - Arabic: https://turath-egypt.vercel.app/partitions-ar.html
+   - English: https://turath-egypt.vercel.app/partitions
+   - Arabic: https://turath-egypt.vercel.app/partitions-ar
    - Items: Mashrabiya-inspired pierced brass room dividers, sliding screens, bespoke bookcases.
 
 9. Luxury Tableware & Sinks (مغاسل وأواني نحاسية):
-   - English: https://turath-egypt.vercel.app/tableware.html
-   - Arabic: https://turath-egypt.vercel.app/tableware-ar.html
+   - English: https://turath-egypt.vercel.app/tableware
+   - Arabic: https://turath-egypt.vercel.app/tableware-ar
    - Items: Hand-hammered copper powder room sinks, serving trays, hollowware.
 
 10. Bespoke Masterpieces (روائع نحاسية فنية عمولة):
-    - English: https://turath-egypt.vercel.app/masterpieces.html
-    - Arabic: https://turath-egypt.vercel.app/masterpieces-ar.html
+    - English: https://turath-egypt.vercel.app/masterpieces
+    - Arabic: https://turath-egypt.vercel.app/masterpieces-ar
     - Items: Unique architectural monuments, custom presidential gifts, monumental mosque crests.
 
 11. Turath in Action (تراث في الميدان):
-    - English: https://turath-egypt.vercel.app/action.html
-    - Arabic: https://turath-egypt.vercel.app/action-ar.html
+    - English: https://turath-egypt.vercel.app/action
+    - Arabic: https://turath-egypt.vercel.app/action-ar
     - Items: Live workshop documentation, smelting furnaces, master metal-spinners at work in Cairo.
 
 ## Target Markets & Global Logistics
