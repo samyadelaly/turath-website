@@ -79,6 +79,15 @@ const canonicalProducts = allProducts.filter(item =>
 );
 
 const publicDir = path.resolve(__dirname, '..', 'public');
+for (const file of ['llms.txt', 'llms-full.txt']) {
+  const filePath = path.join(publicDir, file);
+  assert(fs.existsSync(filePath), `AI reference file exists: public/${file}`);
+  if (fs.existsSync(filePath)) {
+    const content = fs.readFileSync(filePath, 'utf8');
+    assert(!/https:\/\/turath-egypt\\.vercel\\.app\/[A-Za-z0-9/_-]+\\.html/i.test(content),
+      `AI reference file public/${file} uses clean collection URLs`);
+  }
+}
 const productIds = new Set();
 const canonicalIds = new Set(canonicalProducts.map(item => item.id));
 
