@@ -151,15 +151,24 @@ function normalizeCleanSeoUrls(filePath, arabicSlug = null) {
   // Arabic collection schemas and breadcrumbs must identify the Arabic page,
   // not the English page that the original templates referenced.
   if (arabicSlug) {
-    html = html.replace(
-      /<script type="application\\/ld\\+json">[\\s\\S]*?<\\/script>/gi,
-      block => block.split(`${BASE_URL}/${arabicSlug}.html`).join(`${BASE_URL}/${arabicSlug}-ar.html`)
-    );
+    html = html.split(`${BASE_URL}/${arabicSlug}.html`)
+      .join(`${BASE_URL}/${arabicSlug}-ar.html`);
   }
 
   for (const [from, to] of cleanUrlReplacements) {
     html = html.split(from).join(to);
   }
+
+  // Keep language alternates reciprocal after correcting the Arabic schema URL.
+  if (arabicSlug) {
+    const arabicCleanUrl = `${BASE_URL}/${arabicSlug}-ar`;
+    const englishCleanUrl = `${BASE_URL}/${arabicSlug}`;
+    html = html.split(`hreflang="en" href="${arabicCleanUrl}"`)
+      .join(`hreflang="en" href="${englishCleanUrl}"`);
+    html = html.split(`hreflang="x-default" href="${arabicCleanUrl}"`)
+      .join(`hreflang="x-default" href="${englishCleanUrl}"`);
+  }
+
   const dynamicProductCanonical = "var canonical = item.id ? ('https://turath-egypt.vercel.app/products/' + item.id + '/') : window.location.href.split('?')[0];";
   html = html.split(dynamicProductCanonical).join(
     'var canonical = window.location.origin + window.location.pathname;'
