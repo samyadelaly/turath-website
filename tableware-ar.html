@@ -567,7 +567,7 @@
     <h3>All Collections / كافة التصنيفات</h3>
     <ul>
       <li><a href="/lighting-ar.html">Lighting Collection (وحدات إضاءة نحاسية)</a></li>
-      <li><a href="/mirrors-ar.html">Solid Brass Mirrors (مرايا نحاس أصفر عالي النقاء)</a></li>
+      <li><a href="/mirrors-ar.html">Solid Brass Mirrors (مرايا نحاس أصفر)</a></li>
       <li><a href="/tables-ar.html">Tables & Consoles (طاولات وكونسول نحاسي فاخر)</a></li>
       <li><a href="/handles-ar.html">Bespoke Handles (مقابض أبواب نحاسية)</a></li>
       <li><a href="/handrails-ar.html">Custom Handrails (درابزين وهندريل نحاس مخصص)</a></li>
@@ -836,11 +836,11 @@
           : `${categorySlug}-item-${(typeof currentIndex !== 'undefined' ? currentIndex : 0) + 1}`;
         
         const title = (currentItem && currentItem.title) || (typeof titleEl !== 'undefined' && titleEl ? titleEl.innerText : document.title);
-        const desc = (currentItem && currentItem.desc) || ('تحفة فنية فريدة مشغولة يدوياً من النحاس الخالص من ورشة تراث مصر.');
+        const desc = (currentItem && currentItem.desc) || ('قطعة فنية مشغولة يدوياً من النحاس الأصفر أو الأحمر من ورشة تراث مصر.');
         
         const shareUrl = `https://turath-egypt.vercel.app/products/${activeProductId}/`;
         const shareTitle = title + ' | Turath Egypt';
-        const shareText = `${title}\n${desc}\n\nاستكشف تفاصيل القطعة وصورها المشغولة يدوياً من النحاس الخالص:`;
+        const shareText = `${title}\n${desc}\n\nاستكشف تفاصيل القطعة وصورها وتفاصيلها المشغولة يدوياً:`;
 
         // Capture product image as File for native share
         let fileToShare = null;
