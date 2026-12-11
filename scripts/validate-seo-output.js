@@ -84,7 +84,7 @@ for (const file of ['llms.txt', 'llms-full.txt']) {
   assert(fs.existsSync(filePath), `AI reference file exists: public/${file}`);
   if (fs.existsSync(filePath)) {
     const content = fs.readFileSync(filePath, 'utf8');
-    assert(!/https:\/\/turath-egypt\\.vercel\\.app\/[A-Za-z0-9/_-]+\\.html/i.test(content),
+    assert(!content.includes('.html'),
       `AI reference file public/${file} uses clean collection URLs`);
   }
 }
