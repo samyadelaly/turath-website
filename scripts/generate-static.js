@@ -135,17 +135,28 @@ const CATEGORIES = [
 // Keep every category page's canonical URL aligned with Vercel cleanUrls.
 // Also prevent the collection slider's selected product from replacing the
 // collection page's canonical URL with a product URL.
+const cleanUrlSlugs = [...new Set([...CATEGORIES.map(cat => cat.slug), 'action'])];
 const cleanUrlReplacements = [
   [`${BASE_URL}/ar.html`, `${BASE_URL}/ar`],
-  ...CATEGORIES.flatMap(cat => [
-    [`${BASE_URL}/${cat.file}`, `${BASE_URL}/${cat.slug}`],
-    [`${BASE_URL}/${cat.slug}-ar.html`, `${BASE_URL}/${cat.slug}-ar`]
+  ...cleanUrlSlugs.flatMap(slug => [
+    [`${BASE_URL}/${slug}.html`, `${BASE_URL}/${slug}`],
+    [`${BASE_URL}/${slug}-ar.html`, `${BASE_URL}/${slug}-ar`]
   ])
 ];
 
-function normalizeCleanSeoUrls(filePath) {
+function normalizeCleanSeoUrls(filePath, arabicSlug = null) {
   if (!fs.existsSync(filePath)) return;
   let html = fs.readFileSync(filePath, 'utf8');
+
+  // Arabic collection schemas and breadcrumbs must identify the Arabic page,
+  // not the English page that the original templates referenced.
+  if (arabicSlug) {
+    html = html.replace(
+      /<script type="application\\/ld\\+json">[\\s\\S]*?<\\/script>/gi,
+      block => block.split(`${BASE_URL}/${arabicSlug}.html`).join(`${BASE_URL}/${arabicSlug}-ar.html`)
+    );
+  }
+
   for (const [from, to] of cleanUrlReplacements) {
     html = html.split(from).join(to);
   }
@@ -159,9 +170,9 @@ function normalizeCleanSeoUrls(filePath) {
 if (fs.existsSync(distDir)) {
   normalizeCleanSeoUrls(path.join(distDir, 'index.html'));
   normalizeCleanSeoUrls(path.join(distDir, 'ar.html'));
-  for (const cat of CATEGORIES) {
-    normalizeCleanSeoUrls(path.join(distDir, cat.file));
-    normalizeCleanSeoUrls(path.join(distDir, `${cat.slug}-ar.html`));
+  for (const slug of cleanUrlSlugs) {
+    normalizeCleanSeoUrls(path.join(distDir, `${slug}.html`));
+    normalizeCleanSeoUrls(path.join(distDir, `${slug}-ar.html`), slug);
   }
 }
 
