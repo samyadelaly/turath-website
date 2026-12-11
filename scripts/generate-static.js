@@ -98,8 +98,8 @@ const CATEGORIES = [
   {
     slug: 'partitions',
     file: 'partitions.html',
-    title: 'Partitions & Screens',
-    titleAr: 'قواطع وفواصل ديكور نحاسية'
+    title: 'Partitions & Bookcases',
+    titleAr: 'قواطع ومكتبات نحاسية'
   },
   {
     slug: 'tableware',
@@ -565,7 +565,7 @@ const masterCatalogHtml = `<!DOCTYPE html>
 
   <main class="max-w-7xl mx-auto px-6 py-12 md:py-16">
     <div class="text-center max-w-3xl mx-auto mb-16">
-      <p class="text-xs md:text-sm font-semibold tracking-[0.3em] uppercase text-[#D7C797] mb-3">HISTORIC CAIRO ATELIER</p>
+      <p class="text-xs md:text-sm font-semibold tracking-[0.3em] uppercase text-[#D7C797] mb-3">TURATH CAIRO WORKSHOP</p>
       <h1 class="text-3xl md:text-5xl font-bold tracking-wider uppercase text-white mb-6">Complete Product Catalog</h1>
       <p class="text-white/70 text-sm md:text-base leading-relaxed">
         Browse TURATH's bespoke brass and red copper lighting, mirrors, furniture, partitions and tableware, made to order in Cairo, Egypt.
