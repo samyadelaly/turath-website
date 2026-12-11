@@ -254,7 +254,7 @@ for (const cat of CATEGORIES) {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "TURATH Home", "item": `${BASE_URL}/` },
-        { "@type": "ListItem", "position": 2, "name": cat.title, "item": `${BASE_URL}/${cat.file.replace(/\\.html$/, '')}` },
+        { "@type": "ListItem", "position": 2, "name": cat.title, "item": `${BASE_URL}/${cat.file.replace(/\.html$/, '')}` },
         { "@type": "ListItem", "position": 3, "name": item.title, "item": fullProductUrl }
       ]
     };
