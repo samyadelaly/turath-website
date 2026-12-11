@@ -62,7 +62,7 @@ const categoryFiles = [
 
 for (const catFile of categoryFiles) {
   urls.push({
-    loc: `${BASE_URL}/${catFile.replace(/\\.html$/, '')}`,
+    loc: `${BASE_URL}/${catFile.replace(/\.html$/, '')}`,
     changefreq: 'weekly',
     priority: '0.9'
   });
