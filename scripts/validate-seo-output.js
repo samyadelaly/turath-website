@@ -45,9 +45,17 @@ function indexHtmlUsesArabicCleanHreflang(html, origin) {
   return html.includes(`hreflang="ar" href="${origin}/ar"`) && !html.includes(`${origin}/ar.html`);
 }
 
+function hasValidHeadingOrder(html) {
+  const levels = [...html.matchAll(/<h([1-6])\b[^>]*>/gi)].map(match => Number(match[1]));
+  return levels.every((level, index) => index === 0 || level <= levels[index - 1] + 1);
+}
+
 for (const [label, html] of [['English homepage', englishHtml], ['Arabic homepage', arabicHtml]]) {
   assert(/<title>[^<]+<\/title>/i.test(html), `${label} has a title`);
   assert(/<meta name="description" content="[^"]+"/i.test(html), `${label} has a meta description`);
+  assert(hasValidHeadingOrder(html), `${label} heading levels do not skip a level`);
+  assert(!/<meta\s+name=["']geo\./i.test(html) && !/<meta\s+name=["']ICBM["']/i.test(html) && !/"geo"\s*:\s*\{/i.test(html), `${label} does not publish unverified geographic coordinates`);
+  assert(!/Historic Cairo|القاهرة التاريخية/i.test(html), `${label} avoids Historic Cairo positioning in brand copy`);
   const titleText = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
   const descriptionText = html.match(/<meta name="description" content="([^"]+)"/i)?.[1] || '';
   assert(titleText.length <= 60, `${label} title is 60 characters or fewer`);
@@ -213,10 +221,21 @@ for (const file of categoryFiles) {
   assert(canonical === expectedCanonical, `Category ${file} uses its clean canonical URL`);
   assert(!html.includes(`${baseUrl}/${file}`), `Category ${file} does not advertise its redirected .html URL`);
   assert(!html.includes("var canonical = item.id ?"), `Category ${file} does not replace its canonical with a product URL`);
+  const categoryTitle = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
+  const categoryDescription = html.match(/<meta name="description" content="([^"]+)"/i)?.[1] || '';
+  assert(categoryTitle.length > 0 && categoryTitle.length <= 60, `Category ${file} title is 60 characters or fewer`);
+  assert(categoryDescription.length > 0 && categoryDescription.length <= 160, `Category ${file} description is 160 characters or fewer`);
+  assert(!/<meta\s+name=["']geo\./i.test(html) && !/<meta\s+name=["']ICBM["']/i.test(html) && !/"geo"\s*:\s*\{/i.test(html), `Category ${file} does not publish unverified geographic coordinates`);
+  assert(!/Historic Cairo|القاهرة التاريخية/i.test(html), `Category ${file} avoids Historic Cairo positioning`);
   const nodes = getSchemas(html, file).flatMap(schema => schema['@graph'] || [schema]);
   const collectionPage = nodes.find(node => node && node['@type'] === 'CollectionPage');
+  assert(Boolean(collectionPage), `Category ${file} has a CollectionPage schema`);
   if (collectionPage) {
     assert(collectionPage.url === expectedCanonical, `CollectionPage schema for ${file} uses its clean URL`);
+    assert(typeof collectionPage.description === 'string' && collectionPage.description.length > 0, `CollectionPage schema for ${file} has an accurate description`);
+    assert(typeof collectionPage.keywords === 'string' && collectionPage.keywords.length > 0, `CollectionPage schema for ${file} has category-specific keywords`);
+    assert(!collectionPage.publisher?.areaServed, `CollectionPage schema for ${file} does not claim unverified service regions`);
+    assert(!/solid brass|pure copper|high-purity|United States|United Kingdom/i.test(`${collectionPage.description} ${collectionPage.keywords}`), `CollectionPage schema for ${file} avoids unverified material and service-area claims`);
   }
 }
 const catalogHtml = readDist('products/index.html');
