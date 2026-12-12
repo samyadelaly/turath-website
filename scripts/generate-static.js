@@ -221,10 +221,18 @@ for (const cat of CATEGORIES) {
     const bilingualTitle = `${item.title} | ${item.titleAr} | TURATH — Brass & Copper`;
     const bilingualDesc = `${item.desc || item.description || ''} — ${item.descAr || item.descriptionAr || ''}`.trim();
     const titleSuffix = ' | TURATH';
-    const titleBaseLimit = 60 - titleSuffix.length;
-    const seoTitleBase = item.title.length <= titleBaseLimit
-      ? item.title
-      : `${item.title.slice(0, titleBaseLimit - 1).replace(/\s+\S*$/, '').trimEnd()}…`;
+    let seoTitleBase = item.title.trim();
+    if (escapeHtml(`${seoTitleBase}${titleSuffix}`).length > 60) {
+      const titleWords = seoTitleBase.split(/\s+/);
+      while (titleWords.length > 1) {
+        titleWords.pop();
+        const candidate = `${titleWords.join(' ')}…`;
+        if (escapeHtml(`${candidate}${titleSuffix}`).length <= 60) {
+          seoTitleBase = candidate;
+          break;
+        }
+      }
+    }
     const seoTitle = `${seoTitleBase}${titleSuffix}`;
     const rawSeoDescription = (item.desc || item.description || '').trim();
     const seoDescription = rawSeoDescription.length <= 155
