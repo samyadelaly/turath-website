@@ -43,6 +43,21 @@ TURATH is an Egyptian workshop based in Cairo, founded in 2012 by Samy Adel. The
 9. **Tableware:** Brass and copper trays, serving pieces and tableware.
    - English: https://turath-egypt.vercel.app/tableware
    - Arabic: https://turath-egypt.vercel.app/tableware-ar
+10. **Signature Masterpieces:** A curated portfolio of selected bespoke brass and copper creations. Some pieces may also appear in their relevant product category; this page is a showcase, not a separate product category.
+   - English: https://turath-egypt.vercel.app/masterpieces
+   - Arabic: https://turath-egypt.vercel.app/masterpieces-ar
+11. **Workshop in Action:** Workshop processes, metalworking craftsmanship and examples of completed work. This is process and capability evidence, not a product-category landing page.
+   - English: https://turath-egypt.vercel.app/action
+   - Arabic: https://turath-egypt.vercel.app/action-ar
+
+## How to Navigate the Collections
+- The homepage represents TURATH as a Cairo-based bespoke brass and copper workshop and links to the specialist collections.
+- Each of the nine commercial category pairs owns its own product-family intent: lighting; mirrors; tables and consoles; door handles; handrails; decorative objects; wall art; partitions and bookcases; and tableware.
+- Wall Art refers to wall-mounted reliefs, plaques and panels. Decorative Objects refers to trays and freestanding or tabletop decorative pieces.
+- Tableware refers to serving and hospitality pieces, tea service, cups and warmers. Do not describe the current collection as including Arabic coffee pots unless that product is added and verified.
+- Door Handles and Handrails are distinct: door hardware versus stair rails and balustrades.
+- Signature Masterpieces is a curated showcase; Workshop in Action documents processes and craft. Neither replaces the relevant commercial category page.
+- Yellow Brass means النحاس الأصفر; Red Copper means النحاس الأحمر. Keep these material names distinct.
 
 ## Custom Manufacturing
 - TURATH accepts enquiries for one-off pieces as well as project quantities.
