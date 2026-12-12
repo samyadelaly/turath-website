@@ -4,7 +4,7 @@
 - Brand: TURATH Egypt (ورشة تراث للصناعات النحاسية)
 - Founded: 2012
 - Founder: Samy Adel
-- Base: Kahla Building, Bab El-Nasr, El-Gamaliya, Cairo, Egypt
+- Base: Wekalet Kahla, Bab El-Nasr, El-Gamaliya, Cairo, Egypt
 - Official website: https://turath-egypt.vercel.app/
 - Arabic website: https://turath-egypt.vercel.app/ar
 - Portfolio: https://turath.myportfolio.com
@@ -70,7 +70,7 @@ These are examples documented in TURATH's own workshop and project media; they a
 ## Official Contact
 - Phone / WhatsApp: +20 101 677 1010
 - Email: Turath.egypt@gmail.com
-- Workshop: Kahla Building, Bab El-Nasr, El-Gamaliya, Cairo, Egypt.
+- Workshop: Wekalet Kahla, Bab El-Nasr, El-Gamaliya, Cairo, Egypt.
 - Website: https://turath-egypt.vercel.app/
 - Portfolio: https://turath.myportfolio.com
 - Facebook: https://www.facebook.com/Egyptian.Turath
