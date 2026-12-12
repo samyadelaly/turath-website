@@ -222,7 +222,7 @@ for (const cat of CATEGORIES) {
     const rawSeoDescription = (item.desc || item.description || '').trim();
     const seoDescription = rawSeoDescription.length <= 155
       ? rawSeoDescription
-      : `${rawSeoDescription.slice(0, 152).replace(/\\s+\\S*$/, '').trimEnd()}…`;
+      : `${rawSeoDescription.slice(0, 152).replace(/\s+\S*$/, '').trimEnd()}…`;
     const imageAlt = `${item.title} - ${item.titleAr} | Handcrafted Solid Brass & Copper | ورشة تراث مصر`;
 
     // WhatsApp pre-filled text
