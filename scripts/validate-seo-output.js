@@ -45,9 +45,15 @@ function indexHtmlUsesArabicCleanHreflang(html, origin) {
   return html.includes(`hreflang="ar" href="${origin}/ar"`) && !html.includes(`${origin}/ar.html`);
 }
 
+function hasValidHeadingOrder(html) {
+  const levels = [...html.matchAll(/<h([1-6])\\b[^>]*>/gi)].map(match => Number(match[1]));
+  return levels.every((level, index) => index === 0 || level <= levels[index - 1] + 1);
+}
+
 for (const [label, html] of [['English homepage', englishHtml], ['Arabic homepage', arabicHtml]]) {
   assert(/<title>[^<]+<\/title>/i.test(html), `${label} has a title`);
   assert(/<meta name="description" content="[^"]+"/i.test(html), `${label} has a meta description`);
+  assert(hasValidHeadingOrder(html), `${label} heading levels do not skip a level`);
   const titleText = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
   const descriptionText = html.match(/<meta name="description" content="([^"]+)"/i)?.[1] || '';
   assert(titleText.length <= 60, `${label} title is 60 characters or fewer`);
