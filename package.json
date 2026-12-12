@@ -22,6 +22,7 @@
   },
   "overrides": {
     "axios": "^1.22.0",
-    "follow-redirects": "^1.16.2"
+    "follow-redirects": "^1.16.2",
+    "ws": "^8.23.0"
   }
 }
