@@ -46,7 +46,7 @@ function indexHtmlUsesArabicCleanHreflang(html, origin) {
 }
 
 function hasValidHeadingOrder(html) {
-  const levels = [...html.matchAll(/<h([1-6])\\b[^>]*>/gi)].map(match => Number(match[1]));
+  const levels = [...html.matchAll(/<h([1-6])\b[^>]*>/gi)].map(match => Number(match[1]));
   return levels.every((level, index) => index === 0 || level <= levels[index - 1] + 1);
 }
 
