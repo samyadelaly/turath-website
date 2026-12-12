@@ -214,16 +214,23 @@ for (const cat of CATEGORIES) {
 
     const fullProductUrl = `${BASE_URL}/products/${productId}/`;
     const canonicalTargetUrl = item.isShowcaseOf || (item.canonicalUrl ? `${BASE_URL}${item.canonicalUrl}` : fullProductUrl);
-    const fullImageUrl = `${BASE_URL}${item.image}`;
-    const imageMimeType = getMimeType(item.image);
-    const bilingualTitle = `${item.title} | ${item.titleAr} | TURATH — Bespoke Solid Brass & Copper`;
+    const isActionVideo = cat.slug === 'action';
+    const fullImageUrl = `${BASE_URL}${isActionVideo ? (item.videoPoster || item.image) : item.image}`;
+    const fullVideoUrl = isActionVideo && item.videoUrl ? `${BASE_URL}${encodeURI(item.videoUrl)}` : '';
+    const imageMimeType = getMimeType(isActionVideo ? (item.videoPoster || item.image) : item.image);
+    const bilingualTitle = `${item.title} | ${item.titleAr} | TURATH — Brass & Copper`;
     const bilingualDesc = `${item.desc || item.description || ''} — ${item.descAr || item.descriptionAr || ''}`.trim();
-    const seoTitle = `${item.title} | TURATH`;
+    const titleSuffix = ' | TURATH';
+    const titleBaseLimit = 60 - titleSuffix.length;
+    const seoTitleBase = item.title.length <= titleBaseLimit
+      ? item.title
+      : `${item.title.slice(0, titleBaseLimit - 1).replace(/\s+\S*$/, '').trimEnd()}…`;
+    const seoTitle = `${seoTitleBase}${titleSuffix}`;
     const rawSeoDescription = (item.desc || item.description || '').trim();
     const seoDescription = rawSeoDescription.length <= 155
       ? rawSeoDescription
       : `${rawSeoDescription.slice(0, 152).replace(/\s+\S*$/, '').trimEnd()}…`;
-    const imageAlt = `${item.title} - ${item.titleAr} | Handcrafted Solid Brass & Copper | ورشة تراث مصر`;
+    const imageAlt = `${item.title} - ${item.titleAr} | Handcrafted metalwork by TURATH`;
 
     // WhatsApp pre-filled text
     const waText = encodeURIComponent(`مرحباً ورشة تراث مصر، أود الاستفسار عن: ${item.title} (${item.titleAr})\nالرابط: ${fullProductUrl}`);
@@ -249,15 +256,16 @@ for (const cat of CATEGORIES) {
     pageHtml = pageHtml.replace(/<meta\s+name="description"\s+content="[^"]*"/i, `<meta name="description" content="${escapeHtml(seoDescription)}"`);
 
     // 5. Update Open Graph and Twitter Card tags with product-specific image and alt
-    pageHtml = pageHtml.replace(/<meta\s+property="og:url"\s+content="[^"]*"/i, `<meta property="og:url" content="${fullProductUrl}"`);
+    pageHtml = pageHtml.replace(/<meta\s+property="og:url"\s+content="[^"]*"/i, `<meta property="og:url" content="${canonicalTargetUrl}"`);
     pageHtml = pageHtml.replace(/<meta\s+property="og:title"\s+content="[^"]*"/i, `<meta property="og:title" content="${escapeHtml(seoTitle)}"`);
     pageHtml = pageHtml.replace(/<meta\s+property="og:description"\s+content="[^"]*"/i, `<meta property="og:description" content="${escapeHtml(seoDescription)}"`);
     pageHtml = pageHtml.replace(/<meta\s+property="og:image"\s+content="[^"]*"/i, `<meta property="og:image" content="${fullImageUrl}"`);
     pageHtml = pageHtml.replace(/<meta\s+property="og:image:secure_url"\s+content="[^"]*"/i, `<meta property="og:image:secure_url" content="${fullImageUrl}"`);
     pageHtml = pageHtml.replace(/<meta\s+property="og:image:alt"\s+content="[^"]*"/i, `<meta property="og:image:alt" content="${escapeHtml(imageAlt)}"`);
-    pageHtml = pageHtml.replace(/<meta\s+property="og:type"\s+content="[^"]*"/i, `<meta property="og:type" content="product"`);
+    const ogType = isActionVideo ? 'video.other' : 'product';
+    pageHtml = pageHtml.replace(/<meta\s+property="og:type"\s+content="[^"]*"/i, `<meta property="og:type" content="${ogType}"`);
 
-    pageHtml = pageHtml.replace(/<meta\s+name="twitter:url"\s+content="[^"]*"/i, `<meta name="twitter:url" content="${fullProductUrl}"`);
+    pageHtml = pageHtml.replace(/<meta\s+name="twitter:url"\s+content="[^"]*"/i, `<meta name="twitter:url" content="${canonicalTargetUrl}"`);
     pageHtml = pageHtml.replace(/<meta\s+name="twitter:title"\s+content="[^"]*"/i, `<meta name="twitter:title" content="${escapeHtml(seoTitle)}"`);
     pageHtml = pageHtml.replace(/<meta\s+name="twitter:description"\s+content="[^"]*"/i, `<meta name="twitter:description" content="${escapeHtml(seoDescription)}"`);
     pageHtml = pageHtml.replace(/<meta\s+name="twitter:image"\s+content="[^"]*"/i, `<meta name="twitter:image" content="${fullImageUrl}"`);
@@ -277,32 +285,56 @@ for (const cat of CATEGORIES) {
       "@id": `${fullProductUrl}#product`,
       "name": item.title,
       "description": bilingualDesc || item.description || item.descriptionAr || "",
+      "keywords": item.keywords || undefined,
       "image": [fullImageUrl],
       "sku": productId,
       "category": cat.title,
       "brand": { "@type": "Brand", "name": "TURATH" },
       "manufacturer": { "@id": `${BASE_URL}/#organization` },
+      "countryOfOrigin": { "@type": "Country", "name": "Egypt" },
       "url": fullProductUrl
     };
     if (item.titleAr && /[؀-ۿ]/.test(item.titleAr)) {
       productSchema.alternateName = item.titleAr;
     }
+    if (item.material) {
+      productSchema.material = item.material;
+    }
 
-    // Product pages are quotation-based. Add Product identity data without inventing Offer prices or reviews.
-    // Non-canonical showcase pages retain breadcrumbs only and point to their canonical product URL.
-    const productGraph = [breadcrumbSchema];
-    if (canonicalTargetUrl === fullProductUrl) productGraph.push(productSchema);
-    const productJsonLd = `
+    const videoSchema = {
+      "@type": "VideoObject",
+      "@id": `${fullProductUrl}#video`,
+      "name": item.title,
+      "description": bilingualDesc || item.description || item.descriptionAr || "",
+      "thumbnailUrl": [fullImageUrl],
+      "contentUrl": fullVideoUrl,
+      "url": fullProductUrl,
+      "publisher": { "@id": `${BASE_URL}/#organization` },
+      "creator": { "@id": `${BASE_URL}/#organization` }
+    };
+    if (item.titleAr && /[؀-ۿ]/.test(item.titleAr)) {
+      videoSchema.alternateName = item.titleAr;
+    }
+
+    const pageContentSchema = isActionVideo ? videoSchema : productSchema;
+    const pageGraph = [breadcrumbSchema];
+    if (canonicalTargetUrl === fullProductUrl) pageGraph.push(pageContentSchema);
+    const pageJsonLd = `
   <script type="application/ld+json">
 ${JSON.stringify({
       "@context": "https://schema.org",
-      "@graph": productGraph
+      "@graph": pageGraph
     }, null, 2)}
   </script>
 `;
 
-    // Inject the generated breadcrumb and (for canonical pages) Product schema into the page head.
-    pageHtml = pageHtml.replace('</head>', `${productJsonLd}</head>`);
+    // Standalone pages must not inherit category-level CollectionPage or FAQPage schema.
+    pageHtml = pageHtml.replace(/<script\s+type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, '');
+
+    const socialVideoMeta = isActionVideo && fullVideoUrl
+      ? `<meta property="og:video" content="${fullVideoUrl}">\n<meta property="og:video:secure_url" content="${fullVideoUrl}">\n<meta property="og:video:type" content="video/mp4">\n`
+      : '';
+    pageHtml = pageHtml.replace('</head>', `${socialVideoMeta}${pageJsonLd}</head>`);
 
     // 6. Pre-render initial Product Content in the DOM:
     // Back button in Top Navbar points to category collection
@@ -332,10 +364,10 @@ ${JSON.stringify({
     );
 
     // Initial Media (image / desktop source or video)
-    if (cat.slug === 'action') {
+    if (isActionVideo) {
       const film = actionFilms[idx] || {};
-      const videoSrc = film.src || item.video || item.src || '';
-      const videoPoster = film.poster || item.poster || itemSrc || '';
+      const videoSrc = item.videoUrl ? encodeURI(item.videoUrl) : (film.src || item.video || item.src || '');
+      const videoPoster = item.videoPoster || film.poster || item.poster || itemSrc || '';
       pageHtml = pageHtml.replace(
         /<video\s+id="slider-video"[^>]*>[\s\S]*?<\/video>/i,
         `<video id="slider-video" src="${videoSrc}" poster="${videoPoster}" playsinline loop autoplay muted class="w-full h-full object-cover lg:object-contain transition-opacity duration-300"></video>`
@@ -355,14 +387,15 @@ ${JSON.stringify({
       );
     }
 
-    // 7. Navigation Arrows: semantic <a> tags with exact previous & next product URLs and descriptive aria-label
+    // 7. Navigation Arrows: semantic links for products and action videos
+    const navigationNoun = isActionVideo ? 'video' : 'item';
     pageHtml = pageHtml.replace(
       /<a\s+id="prev-btn"[^>]*>([\s\S]*?)<\/a>/i,
-      `<a id="prev-btn" href="/products/${prevItem.id}/" class="nav-arrow-turath text-white/90 hover:text-[#D7C797] text-3xl md:text-4xl font-light transition-colors pointer-events-auto cursor-pointer" aria-label="Previous item: ${escapeHtml(prevItem.title)}">$1</a>`
+      `<a id="prev-btn" href="/products/${prevItem.id}/" class="nav-arrow-turath text-white/90 hover:text-[#D7C797] text-3xl md:text-4xl font-light transition-colors pointer-events-auto cursor-pointer" aria-label="Previous ${navigationNoun}: ${escapeHtml(prevItem.title)}">$1</a>`
     );
     pageHtml = pageHtml.replace(
       /<a\s+id="next-btn"[^>]*>([\s\S]*?)<\/a>/i,
-      `<a id="next-btn" href="/products/${nextItem.id}/" class="nav-arrow-turath text-white/90 hover:text-[#D7C797] text-3xl md:text-4xl font-light transition-colors pointer-events-auto cursor-pointer" aria-label="Next item: ${escapeHtml(nextItem.title)}">$1</a>`
+      `<a id="next-btn" href="/products/${nextItem.id}/" class="nav-arrow-turath text-white/90 hover:text-[#D7C797] text-3xl md:text-4xl font-light transition-colors pointer-events-auto cursor-pointer" aria-label="Next ${navigationNoun}: ${escapeHtml(nextItem.title)}">$1</a>`
     );
 
     // 8. Semantic fallback text inside <noscript> for crawlers
