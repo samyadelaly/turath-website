@@ -134,7 +134,7 @@ let productSchemaCount = 0;
 const productSeoTitles = new Set();
 for (const item of canonicalProducts) {
   const html = readDist(`products/${item.id}/index.html`);
-  const seoTitle = html.match(/<title>([^<]+)<\\/title>/i)?.[1] || '';
+  const seoTitle = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
   const seoDescription = html.match(/<meta name="description" content="([^"]+)"/i)?.[1] || '';
   assert(seoTitle.length > 0 && seoTitle.length <= 60, `Product ${item.id} has a concise title (60 characters or fewer)`);
   assert(seoDescription.length > 0 && seoDescription.length <= 160, `Product ${item.id} has a concise meta description (160 characters or fewer)`);
