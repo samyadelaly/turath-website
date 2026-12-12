@@ -45,9 +45,17 @@ function indexHtmlUsesArabicCleanHreflang(html, origin) {
   return html.includes(`hreflang="ar" href="${origin}/ar"`) && !html.includes(`${origin}/ar.html`);
 }
 
+function hasValidHeadingOrder(html) {
+  const levels = [...html.matchAll(/<h([1-6])\b[^>]*>/gi)].map(match => Number(match[1]));
+  return levels.every((level, index) => index === 0 || level <= levels[index - 1] + 1);
+}
+
 for (const [label, html] of [['English homepage', englishHtml], ['Arabic homepage', arabicHtml]]) {
   assert(/<title>[^<]+<\/title>/i.test(html), `${label} has a title`);
   assert(/<meta name="description" content="[^"]+"/i.test(html), `${label} has a meta description`);
+  assert(hasValidHeadingOrder(html), `${label} heading levels do not skip a level`);
+  assert(!/<meta\s+name=["']geo\./i.test(html) && !/<meta\s+name=["']ICBM["']/i.test(html) && !/"geo"\s*:\s*\{/i.test(html), `${label} does not publish unverified geographic coordinates`);
+  assert(!/Historic Cairo|القاهرة التاريخية/i.test(html), `${label} avoids Historic Cairo positioning in brand copy`);
   const titleText = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
   const descriptionText = html.match(/<meta name="description" content="([^"]+)"/i)?.[1] || '';
   assert(titleText.length <= 60, `${label} title is 60 characters or fewer`);
@@ -124,26 +132,73 @@ for (const item of allProducts) {
       `Product ${item.id} references an existing local image: ${item.image}`);
   }
 
+  if (item.categorySlug === 'action') {
+    assert(typeof item.videoUrl === 'string' && item.videoUrl.startsWith('/video/'), `Action video ${item.id} has a local video URL`);
+    assert(typeof item.videoPoster === 'string' && item.videoPoster.startsWith('/assets/'), `Action video ${item.id} has a local poster`);
+    if (item.videoUrl) {
+      const videoPath = path.resolve(publicDir, item.videoUrl.replace(/^\//, ''));
+      assert(videoPath.startsWith(publicDir + path.sep) && fs.existsSync(videoPath), `Action video ${item.id} references an existing local video`);
+    }
+    if (item.videoPoster) {
+      const posterPath = path.resolve(publicDir, item.videoPoster.replace(/^\//, ''));
+      assert(posterPath.startsWith(publicDir + path.sep) && fs.existsSync(posterPath), `Action video ${item.id} references an existing local poster`);
+    }
+  } else {
+    assert(typeof item.material === 'string' && item.material.trim().length > 0, `Physical product ${item.id} has a confirmed material`);
+    assert(!/\bsolid\s+(?:brass|copper)|\bpure\s+(?:brass|copper)|high-purity/i.test(`${item.title} ${item.description}`), `Product ${item.id} avoids unverified solid/pure material claims`);
+  }
+
   if (item.canonicalId) {
     assert(canonicalIds.has(item.canonicalId),
       `Showcase product ${item.id} points to an existing canonical product: ${item.canonicalId}`);
   }
 }
 
+const physicalProducts = canonicalProducts.filter(item => item.categorySlug !== 'action');
+const canonicalActionVideos = canonicalProducts.filter(item => item.categorySlug === 'action');
+const allActionVideos = allProducts.filter(item => item.categorySlug === 'action');
+assert(allActionVideos.length === 9, 'Catalog contains the nine confirmed workshop videos');
+
 let productSchemaCount = 0;
+let videoSchemaCount = 0;
+const productSeoTitles = new Set();
 for (const item of canonicalProducts) {
   const html = readDist(`products/${item.id}/index.html`);
-  const schemas = getSchemas(html, `products/${item.id}/index.html`);
-  const productNodes = schemas.flatMap(schema => schema['@graph'] || [schema])
-    .filter(node => node && node['@type'] === 'Product');
-  assert(productNodes.length === 1, `Canonical product ${item.id} has exactly one Product node`);
-  if (productNodes[0]) {
-    productSchemaCount++;
-    assert(productNodes[0]['@id'] === `${baseUrl}/products/${item.id}/#product`, `Product ${item.id} has its canonical @id`);
-    assert(productNodes[0].manufacturer?.['@id'] === `${baseUrl}/#organization`, `Product ${item.id} points to the canonical TURATH entity`);
-    assert(!productNodes[0].offers && !productNodes[0].aggregateRating && !productNodes[0].review, `Product ${item.id} has no fabricated prices or reviews`);
+  const seoTitle = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
+  const seoDescription = html.match(/<meta name="description" content="([^"]+)"/i)?.[1] || '';
+  assert(seoTitle.length > 0 && seoTitle.length <= 60, `Page ${item.id} has a concise title (60 characters or fewer)`);
+  assert(seoDescription.length > 0 && seoDescription.length <= 160, `Page ${item.id} has a concise meta description (160 characters or fewer)`);
+  assert(!productSeoTitles.has(seoTitle), `Page ${item.id} has a unique SEO title`);
+  productSeoTitles.add(seoTitle);
+  const nodes = getSchemas(html, `products/${item.id}/index.html`).flatMap(schema => schema['@graph'] || [schema]);
+
+  if (item.categorySlug === 'action') {
+    const videoNodes = nodes.filter(node => node && node['@type'] === 'VideoObject');
+    const productNodes = nodes.filter(node => node && node['@type'] === 'Product');
+    assert(videoNodes.length === 1, `Action video ${item.id} has exactly one VideoObject node`);
+    assert(productNodes.length === 0, `Action video ${item.id} is not mislabeled as a Product`);
+    if (videoNodes[0]) {
+      videoSchemaCount++;
+      assert(videoNodes[0].contentUrl === `${baseUrl}${encodeURI(item.videoUrl)}`, `Action video ${item.id} has its correct content URL`);
+      assert((videoNodes[0].thumbnailUrl || []).includes(`${baseUrl}${item.videoPoster}`), `Action video ${item.id} uses its confirmed poster`);
+      assert(videoNodes[0].publisher?.['@id'] === `${baseUrl}/#organization`, `Action video ${item.id} points to the canonical TURATH entity`);
+    }
+  } else {
+    const productNodes = nodes.filter(node => node && node['@type'] === 'Product');
+    assert(productNodes.length === 1, `Canonical product ${item.id} has exactly one Product node`);
+    if (productNodes[0]) {
+      productSchemaCount++;
+      assert(productNodes[0]['@id'] === `${baseUrl}/products/${item.id}/#product`, `Product ${item.id} has its canonical @id`);
+      assert(productNodes[0].manufacturer?.['@id'] === `${baseUrl}/#organization`, `Product ${item.id} points to the canonical TURATH entity`);
+      assert(productNodes[0].countryOfOrigin?.name === 'Egypt', `Product ${item.id} has Egypt as country of origin`);
+      assert(productNodes[0].material === item.material, `Product ${item.id} exposes its confirmed material`);
+      assert(productNodes[0].keywords === item.keywords, `Product ${item.id} exposes its product-specific keywords`);
+      assert(!productNodes[0].offers && !productNodes[0].aggregateRating && !productNodes[0].review, `Product ${item.id} has no fabricated prices or reviews`);
+    }
   }
 }
+assert(productSchemaCount === physicalProducts.length, 'Every canonical physical product has one Product schema');
+assert(videoSchemaCount === canonicalActionVideos.length, 'Every canonical workshop video has one VideoObject schema');
 
 const categoryFiles = [
   'lighting.html', 'lighting-ar.html',
@@ -166,10 +221,21 @@ for (const file of categoryFiles) {
   assert(canonical === expectedCanonical, `Category ${file} uses its clean canonical URL`);
   assert(!html.includes(`${baseUrl}/${file}`), `Category ${file} does not advertise its redirected .html URL`);
   assert(!html.includes("var canonical = item.id ?"), `Category ${file} does not replace its canonical with a product URL`);
+  const categoryTitle = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
+  const categoryDescription = html.match(/<meta name="description" content="([^"]+)"/i)?.[1] || '';
+  assert(categoryTitle.length > 0 && categoryTitle.length <= 60, `Category ${file} title is 60 characters or fewer`);
+  assert(categoryDescription.length > 0 && categoryDescription.length <= 160, `Category ${file} description is 160 characters or fewer`);
+  assert(!/<meta\s+name=["']geo\./i.test(html) && !/<meta\s+name=["']ICBM["']/i.test(html) && !/"geo"\s*:\s*\{/i.test(html), `Category ${file} does not publish unverified geographic coordinates`);
+  assert(!/Historic Cairo|القاهرة التاريخية/i.test(html), `Category ${file} avoids Historic Cairo positioning`);
   const nodes = getSchemas(html, file).flatMap(schema => schema['@graph'] || [schema]);
   const collectionPage = nodes.find(node => node && node['@type'] === 'CollectionPage');
+  assert(Boolean(collectionPage), `Category ${file} has a CollectionPage schema`);
   if (collectionPage) {
     assert(collectionPage.url === expectedCanonical, `CollectionPage schema for ${file} uses its clean URL`);
+    assert(typeof collectionPage.description === 'string' && collectionPage.description.length > 0, `CollectionPage schema for ${file} has an accurate description`);
+    assert(typeof collectionPage.keywords === 'string' && collectionPage.keywords.length > 0, `CollectionPage schema for ${file} has category-specific keywords`);
+    assert(!collectionPage.publisher?.areaServed, `CollectionPage schema for ${file} does not claim unverified service regions`);
+    assert(!/solid brass|pure copper|high-purity|United States|United Kingdom/i.test(`${collectionPage.description} ${collectionPage.keywords}`), `CollectionPage schema for ${file} avoids unverified material and service-area claims`);
   }
 }
 const catalogHtml = readDist('products/index.html');
@@ -192,5 +258,5 @@ assert(!/<lastmod>/i.test(sitemapXml), 'Sitemap omits unverified lastmod timesta
 if (process.exitCode) {
   console.error('SEO output validation failed.');
 } else {
-  console.log(`SEO output validation passed: 2 homepages, 1 canonical brand entity per homepage, ${productSchemaCount} Product schemas, and ${sitemapUrls.length} unique sitemap URLs.`);
+  console.log(`SEO output validation passed: 2 homepages, 1 canonical brand entity per homepage, ${productSchemaCount} Product schemas, ${videoSchemaCount} VideoObject schemas, and ${sitemapUrls.length} unique sitemap URLs.`);
 }
