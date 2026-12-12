@@ -53,7 +53,7 @@ for (const [label, html] of [['English homepage', englishHtml], ['Arabic homepag
   assert(titleText.length <= 60, `${label} title is 60 characters or fewer`);
   assert(descriptionText.length <= 160, `${label} description is 160 characters or fewer`);
   assert(!html.includes('Unable to submit inquiry at this time') && !html.includes('تعذر إرسال الطلب حالياً'), `${label} does not expose a static form failure message`);
-  assert(!/<meta\\s+name=[\"']geo\\./i.test(html) && !/<meta\\s+name=[\"']ICBM[\"']/i.test(html) && !/\"geo\"\\s*:\\s*\\{/i.test(html), `${label} does not publish unverified geographic coordinates`);
+  assert(!/<meta\s+name=["']geo\./i.test(html) && !/<meta\s+name=["']ICBM["']/i.test(html) && !/"geo"\s*:\s*\{/i.test(html), `${label} does not publish unverified geographic coordinates`);
   assert(!/Historic Cairo|القاهرة التاريخية/i.test(html), `${label} avoids Historic Cairo positioning in brand copy`);
   assert(!/<meta\s+name=["']keywords["']/i.test(html), `${label} does not use obsolete meta keywords`);
   assert(!/most sought-after|best-selling|أكثر أعمالنا طلباً ومبيعاً/i.test(html), `${label} avoids unsupported bestseller claims`);
@@ -167,11 +167,11 @@ for (const file of categoryFiles) {
   const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1];
   assert(canonical === expectedCanonical, `Category ${file} uses its clean canonical URL`);
   assert(!html.includes(`${baseUrl}/${file}`), `Category ${file} does not advertise its redirected .html URL`);
-  const categoryTitle = html.match(/<title>([^<]+)<\\/title>/i)?.[1] || '';
-  const categoryDescription = html.match(/<meta name=\"description\" content=\"([^\"]+)\"/i)?.[1] || '';
+  const categoryTitle = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
+  const categoryDescription = html.match(/<meta name="description" content="([^"]+)"/i)?.[1] || '';
   assert(categoryTitle.length > 0 && categoryTitle.length <= 60, `Category ${file} title is 60 characters or fewer`);
   assert(categoryDescription.length > 0 && categoryDescription.length <= 160, `Category ${file} description is 160 characters or fewer`);
-  assert(!/<meta\\s+name=[\"']geo\\./i.test(html) && !/<meta\\s+name=[\"']ICBM[\"']/i.test(html) && !/\"geo\"\\s*:\\s*\\{/i.test(html), `Category ${file} does not publish unverified geographic coordinates`);
+  assert(!/<meta\s+name=["']geo\./i.test(html) && !/<meta\s+name=["']ICBM["']/i.test(html) && !/"geo"\s*:\s*\{/i.test(html), `Category ${file} does not publish unverified geographic coordinates`);
   assert(!/Historic Cairo|القاهرة التاريخية/i.test(html), `Category ${file} avoids Historic Cairo positioning`);
   assert(!html.includes("var canonical = item.id ?"), `Category ${file} does not replace its canonical with a product URL`);
   const nodes = getSchemas(html, file).flatMap(schema => schema['@graph'] || [schema]);
