@@ -94,3 +94,30 @@ The sitemap generator publishes clean category routes such as `/lighting`, `/wal
 - Revisit all individual product titles, descriptions, product keyword fields and structured data only after the user adds the new products and completes image review.
 - Recalculate keyword priorities when Search Console has more non-branded query data.
 - Add Arabic AI tracking only after choosing a bilingual tracking design that does not change or misclassify the existing English prompt set, and only when the user approves any collection cost.
+
+
+## Competitive landscape: public positioning snapshot
+
+This is a qualitative website-positioning scan, not a verified ranking report. These businesses appear relevant to parts of TURATH's category mix; their presence in search results does not prove they outrank TURATH for a particular keyword.
+
+### Egypt
+- **BLACKSMITH & COPPERSMITH** — `blacksmitheg.org`: broad architectural metalwork overlap, including brass/copper partitions, custom lighting, handles, staircases, doors and major projects. Its public positioning emphasizes engineering and bespoke project execution.
+- **Moshneb Copper** — `moshneb.com`: brass/copper hardware, door handles, lighting accessories and decorative elements, with a Cairo factory and Dubai showroom. Closest overlap for architectural hardware and lighting accessories.
+- **Bayt El Nehas** — `baytelnehas.com`: Egyptian copper workshop with public examples of brass/copper lanterns, lighting, handrails, plaques and tableware. More traditional broad workshop positioning.
+
+### GCC
+- **Alshhbaa Brassware** — `alshhbaa.com`: specialist luxury chandelier workshop/showrooms in Jeddah, serving Saudi Arabia and GCC with bespoke design, manufacturing, installation and maintenance.
+- **Lighting Design KSA** — `lightingdesign-ksa.com`: made-to-measure lighting and brass/bronze commissions, with showrooms in Al Khobar and Riyadh.
+- **Art Light Chandeliers Factory** — `artlight.sa`: decorative and antique brass lighting for hotels, palaces, mosques and commercial projects.
+- **BrassLight for Chandeliers** — `brasslightchandeliers.com`: UAE-based manufacturing positioning around chandeliers, lanterns, wall brackets and floor lanterns.
+- **Yakeen Lighting** — `yakeen-lighting.com`: engineered bespoke chandeliers for GCC markets, emphasizing technical engineering and installation-ready specifications.
+
+### Positioning opportunity for TURATH
+Do not compete by claiming to be the largest or the best. Make the specific evidence easy to verify:
+1. A single Cairo workshop and the 2012 founding date.
+2. Yellow Brass and Red Copper as distinct materials.
+3. A broad but clearly separated portfolio: lighting, mirrors, tables/consoles, handles, handrails, decorative objects, wall art, partitions/bookcases and tableware.
+4. Custom commissions from drawings or reference photos, including single pieces and project quantities.
+5. Real workshop-process media and completed installation examples, without implying services or warranties not documented on the site.
+
+For Gulf search intent, TURATH can distinguish itself through the breadth of bespoke metalwork beyond chandeliers alone, while keeping each category page focused on its own product family.
