@@ -131,8 +131,15 @@ for (const item of allProducts) {
 }
 
 let productSchemaCount = 0;
+const productSeoTitles = new Set();
 for (const item of canonicalProducts) {
   const html = readDist(`products/${item.id}/index.html`);
+  const seoTitle = html.match(/<title>([^<]+)<\\/title>/i)?.[1] || '';
+  const seoDescription = html.match(/<meta name="description" content="([^"]+)"/i)?.[1] || '';
+  assert(seoTitle.length > 0 && seoTitle.length <= 60, `Product ${item.id} has a concise title (60 characters or fewer)`);
+  assert(seoDescription.length > 0 && seoDescription.length <= 160, `Product ${item.id} has a concise meta description (160 characters or fewer)`);
+  assert(!productSeoTitles.has(seoTitle), `Product ${item.id} has a unique SEO title`);
+  productSeoTitles.add(seoTitle);
   const schemas = getSchemas(html, `products/${item.id}/index.html`);
   const productNodes = schemas.flatMap(schema => schema['@graph'] || [schema])
     .filter(node => node && node['@type'] === 'Product');
