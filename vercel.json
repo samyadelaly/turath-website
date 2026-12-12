@@ -2,6 +2,136 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ar.html",
+      "destination": "/ar",
+      "permanent": true
+    },
+    {
+      "source": "/products.html",
+      "destination": "/products/",
+      "permanent": true
+    },
+    {
+      "source": "/products/:product.html",
+      "destination": "/products/:product/",
+      "permanent": true
+    },
+    {
+      "source": "/lighting.html",
+      "destination": "/lighting",
+      "permanent": true
+    },
+    {
+      "source": "/lighting-ar.html",
+      "destination": "/lighting-ar",
+      "permanent": true
+    },
+    {
+      "source": "/mirrors.html",
+      "destination": "/mirrors",
+      "permanent": true
+    },
+    {
+      "source": "/mirrors-ar.html",
+      "destination": "/mirrors-ar",
+      "permanent": true
+    },
+    {
+      "source": "/tables.html",
+      "destination": "/tables",
+      "permanent": true
+    },
+    {
+      "source": "/tables-ar.html",
+      "destination": "/tables-ar",
+      "permanent": true
+    },
+    {
+      "source": "/handles.html",
+      "destination": "/handles",
+      "permanent": true
+    },
+    {
+      "source": "/handles-ar.html",
+      "destination": "/handles-ar",
+      "permanent": true
+    },
+    {
+      "source": "/handrails.html",
+      "destination": "/handrails",
+      "permanent": true
+    },
+    {
+      "source": "/handrails-ar.html",
+      "destination": "/handrails-ar",
+      "permanent": true
+    },
+    {
+      "source": "/decor.html",
+      "destination": "/decor",
+      "permanent": true
+    },
+    {
+      "source": "/decor-ar.html",
+      "destination": "/decor-ar",
+      "permanent": true
+    },
+    {
+      "source": "/wall-art.html",
+      "destination": "/wall-art",
+      "permanent": true
+    },
+    {
+      "source": "/wall-art-ar.html",
+      "destination": "/wall-art-ar",
+      "permanent": true
+    },
+    {
+      "source": "/partitions.html",
+      "destination": "/partitions",
+      "permanent": true
+    },
+    {
+      "source": "/partitions-ar.html",
+      "destination": "/partitions-ar",
+      "permanent": true
+    },
+    {
+      "source": "/tableware.html",
+      "destination": "/tableware",
+      "permanent": true
+    },
+    {
+      "source": "/tableware-ar.html",
+      "destination": "/tableware-ar",
+      "permanent": true
+    },
+    {
+      "source": "/masterpieces.html",
+      "destination": "/masterpieces",
+      "permanent": true
+    },
+    {
+      "source": "/masterpieces-ar.html",
+      "destination": "/masterpieces-ar",
+      "permanent": true
+    },
+    {
+      "source": "/action.html",
+      "destination": "/action",
+      "permanent": true
+    },
+    {
+      "source": "/action-ar.html",
+      "destination": "/action-ar",
+      "permanent": true
+    },
+    {
       "source": "/collections",
       "destination": "/#gallery",
       "permanent": false
