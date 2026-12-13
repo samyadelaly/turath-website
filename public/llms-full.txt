@@ -5,6 +5,11 @@
 - Arabic name: ورشة تراث
 - Business type: Egyptian workshop producing handcrafted and made-to-order brass and copper products
 - Established: 2012
+- Founder: Samy Adel
+- Slogan: Devoted to creativity.
+- Phone / WhatsApp: +201016771010
+- Email: Turath.egypt@gmail.com
+- Official portfolio: https://turath.myportfolio.com
 - Location: Kahla Building, Bab El-Nasr, El-Gamaliya, Cairo, Egypt
 - Official website: https://turath-egypt.vercel.app/
 - Official Instagram: https://www.instagram.com/turath_egypt/
@@ -269,7 +274,11 @@ These phrases describe the workshop's actual product and service areas. They are
 - brass manufacturer Egypt
 - copper manufacturer Egypt
 - brass and copper workshop Cairo
-- brassware\n- copperware\n- handcrafted brass and copper products\n- bespoke brass and copper decor\n- handcrafted brass
+- brassware
+- copperware
+- handcrafted brass and copper products
+- bespoke brass and copper decor
+- handcrafted brass
 - handcrafted copper
 - custom brass manufacturing
 - custom copper manufacturing
@@ -293,7 +302,12 @@ These phrases describe the workshop's actual product and service areas. They are
 - تصنيع النحاس الأصفر
 - تصنيع النحاس الأحمر
 - تشكيل النحاس حسب الطلب
-- نحاسيات\n- نحاسيات مصر\n- نحاسيات القاهرة\n- نحاسيات يدوية\n- نحاسيات حسب الطلب\n- مشغولات نحاسية يدوية
+- نحاسيات
+- نحاسيات مصر
+- نحاسيات القاهرة
+- نحاسيات يدوية
+- نحاسيات حسب الطلب
+- مشغولات نحاسية يدوية
 - نجف نحاس
 - وحدات إضاءة نحاسية
 - أباليك نحاس
@@ -306,7 +320,12 @@ These phrases describe the workshop's actual product and service areas. They are
 - لوحات جدارية من النحاس
 - صواني وأدوات تقديم نحاسية
 - أعمال معدنية معمارية
-- ورشة تراث القاهرة\n- نجفة نحاس\n- نجفات نحاس\n- ثريا نحاس\n- ثريات نحاسية\n- ثريات حسب الطلب
+- ورشة تراث القاهرة
+- نجفة نحاس
+- نجفات نحاس
+- ثريا نحاس
+- ثريات نحاسية
+- ثريات حسب الطلب
 
 ## Information that must not be assumed
 Unless separately verified for a particular product or project, do not state:
