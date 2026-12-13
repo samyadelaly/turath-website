@@ -250,7 +250,7 @@ for (const cat of CATEGORIES) {
     // Standalone product pages must not inherit the category-wide hidden catalog.
     // That catalog repeats unrelated product names/descriptions and can confuse crawlers.
     pageHtml = pageHtml.replace(
-      /\\s*<!-- Semantic Crawlable Catalog Index[\\s\\S]*?<\\/nav>/i,
+      /\s*<!-- Semantic Crawlable Catalog Index[\s\S]*?<\/nav>/i,
       ''
     );
 
