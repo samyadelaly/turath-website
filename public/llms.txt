@@ -6,6 +6,8 @@
 - Location: Wekalet Kahla, Bab El-Nasr, El-Gamaliya, Cairo, Egypt
 - Website: https://turath-egypt.vercel.app/
 - Arabic website: https://turath-egypt.vercel.app/ar
+- Extended brand and project information: https://turath-egypt.vercel.app/llms-full.txt
+- XML sitemap: https://turath-egypt.vercel.app/sitemap.xml
 - Portfolio: https://turath.myportfolio.com
 - Facebook: https://www.facebook.com/Egyptian.Turath
 - Instagram: https://www.instagram.com/turath_egypt/
