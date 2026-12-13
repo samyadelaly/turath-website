@@ -1,156 +1,67 @@
-import nodemailer from 'nodemailer';
+import nodemailer from "nodemailer";
 
-/**
- * Vercel Serverless Function: /api/contact
- * Handles contact & bespoke inquiries via Nodemailer and Gmail App Password.
- * Credentials must be supplied through Vercel Environment Variables.
- */
 export default async function handler(req, res) {
   const sendJson = (status, data) => {
-    if (typeof res.status === 'function') {
-      return res.status(status).json(data);
-    }
+    if (typeof res.status === "function") return res.status(status).json(data);
     res.statusCode = status;
-    res.setHeader('Content-Type', 'application/json');
+    res.setHeader("Content-Type", "application/json");
     res.end(JSON.stringify(data));
   };
-
-  const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
+  const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
   })[char]);
-
-  if (req.method !== 'POST') {
-    res.setHeader('Allow', ['POST']);
-    return sendJson(405, {
-      success: false,
-      error: `Method ${req.method} Not Allowed. Please use POST.`
-    });
+  if (req.method !== "POST") {
+    res.setHeader("Allow", ["POST"]);
+    return sendJson(405, { success:false, error:"Method Not Allowed. Please use POST." });
   }
-
   try {
     let body = req.body;
-    if (typeof body === 'string') {
-      try {
-        body = JSON.parse(body);
-      } catch (parseErr) {
-        return sendJson(400, {
-          success: false,
-          error: 'Invalid JSON payload.'
-        });
-      }
+    if (typeof body === "string") {
+      try { body = JSON.parse(body); } catch { return sendJson(400,{success:false,error:"Invalid JSON payload."}); }
     } else if (!body && req.on) {
-      const buffers = [];
-      for await (const chunk of req) {
-        buffers.push(chunk);
-      }
-      const rawText = Buffer.concat(buffers).toString();
-      try {
-        body = JSON.parse(rawText);
-      } catch (parseErr) {
-        return sendJson(400, {
-          success: false,
-          error: 'Invalid JSON payload.'
-        });
-      }
+      const chunks=[];
+      for await (const chunk of req) chunks.push(chunk);
+      try { body=JSON.parse(Buffer.concat(chunks).toString()); } catch { return sendJson(400,{success:false,error:"Invalid JSON payload."}); }
     }
-
-    const name = String(body?.name || body?.fullName || 'Anonymous Client').trim();
-    const email = String(body?.email || '').trim().toLowerCase();
-    const phone = String(body?.phone || 'Not provided').trim();
-    const material = String(body?.material || '').trim();
-    const message = String(body?.message || 'No additional project details provided.').trim();
-
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return sendJson(400, {
-        success: false,
-        error: 'A valid email address is required.'
-      });
+    const name=String(body?.fullName || body?.name || "").trim();
+    const company=String(body?.company || "").trim();
+    const email=String(body?.email || "").trim().toLowerCase();
+    const phone=String(body?.phone || "").trim();
+    const material=String(body?.material || "").trim();
+    const message=String(body?.message || "").trim();
+    const attachments=Array.isArray(body?.attachments) ? body.attachments : [];
+    if (!name) return sendJson(400,{success:false,error:"Please enter your full name."});
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return sendJson(400,{success:false,error:"A valid email address is required."});
+    if (!phone) return sendJson(400,{success:false,error:"Please enter your phone or WhatsApp number."});
+    if (attachments.length>5 || attachments.some((item)=>!item || typeof item.name!=="string" || typeof item.url!=="string" || !/^https:\/\//i.test(item.url))) {
+      return sendJson(400,{success:false,error:"Invalid attachment information."});
     }
-
-    const contactEmail = process.env.CONTACT_EMAIL || 'Turath.egypt@gmail.com';
-    const emailApiKey = (process.env.EMAIL_SERVICE_API_KEY || '').replace(/\s+/g, '');
-
-    if (!emailApiKey) {
-      console.error('[CONTACT CONFIG ERROR]: EMAIL_SERVICE_API_KEY is not configured.');
-      return sendJson(500, {
-        success: false,
-        error: 'The contact service is temporarily unavailable. Please try again later.'
-      });
-    }
-
-    const transporter = nodemailer.createTransport({
-      service: 'gmail',
-      auth: {
-        user: contactEmail,
-        pass: emailApiKey
-      }
+    const contactEmail=process.env.CONTACT_EMAIL || "Turath.egypt@gmail.com";
+    const emailApiKey=(process.env.EMAIL_SERVICE_API_KEY || "").replace(/\s+/g,"");
+    if (!emailApiKey) return sendJson(500,{success:false,error:"The contact service is temporarily unavailable."});
+    const safeName=escapeHtml(name), safeCompany=escapeHtml(company), safeEmail=escapeHtml(email);
+    const safePhone=escapeHtml(phone), safeMaterial=escapeHtml(material), safeMessage=escapeHtml(message);
+    const attachmentRows=attachments.map((item)=>'<li style="margin:8px 0"><a href="'+escapeHtml(item.url)+'" style="color:#D7C797">'+escapeHtml(item.name)+'</a></li>').join("");
+    const attachmentText=attachments.map((item)=>item.name+": "+item.url).join("\n");
+    const transporter=nodemailer.createTransport({service:"gmail",auth:{user:contactEmail,pass:emailApiKey}});
+    await transporter.sendMail({
+      from:'"Turath Egypt Inquiries" <'+contactEmail+'>',
+      to:contactEmail,
+      replyTo:email,
+      subject:"New Bespoke Inquiry from "+name.replace(/[\r\n]+/g," ").slice(0,120),
+      text:"New TURATH Bespoke Inquiry\n\nFull Name: "+name+"\nCompany / Organization: "+(company || "Not provided")+"\nEmail: "+email+"\nPhone / WhatsApp: "+phone+"\nMaterial: "+(material || "Not specified")+"\n\nMessage:\n"+(message || "No message provided.")+"\n\nAttachments:\n"+(attachmentText || "None")+"\n\nSubmitted: "+new Date().toISOString(),
+      html:'<div style="font-family:Arial,sans-serif;max-width:620px;margin:auto;background:#0b0b0b;color:#fff;padding:30px;border:1px solid rgba(215,199,151,.35)"><h1 style="color:#D7C797;text-align:center">TURATH · تراث</h1><p style="color:#aaa;text-align:center">Bespoke Project Inquiry</p><hr style="border-color:#554b36"><table style="width:100%;border-collapse:collapse">'+
+        '<tr><td style="padding:9px;color:#D7C797">Full Name</td><td style="padding:9px">'+safeName+'</td></tr>'+
+        '<tr><td style="padding:9px;color:#D7C797">Company</td><td style="padding:9px">'+(safeCompany || "—")+'</td></tr>'+
+        '<tr><td style="padding:9px;color:#D7C797">Email</td><td style="padding:9px"><a href="mailto:'+safeEmail+'" style="color:#D7C797">'+safeEmail+'</a></td></tr>'+
+        '<tr><td style="padding:9px;color:#D7C797">Phone / WhatsApp</td><td style="padding:9px">'+safePhone+'</td></tr>'+
+        '<tr><td style="padding:9px;color:#D7C797">Material</td><td style="padding:9px">'+(safeMaterial || "Not specified")+'</td></tr></table>'+
+        '<div style="background:#171613;padding:18px;margin-top:18px"><h3 style="color:#D7C797">Message</h3><p style="white-space:pre-wrap;line-height:1.7">'+(safeMessage || "No message provided.")+'</p></div>'+
+        '<div style="margin-top:18px"><h3 style="color:#D7C797">Attachments</h3>'+(attachmentRows ? "<ul>"+attachmentRows+"</ul>" : "<p>None</p>")+'</div></div>'
     });
-
-    const safeName = escapeHtml(name);
-    const safeEmail = escapeHtml(email);
-    const safePhone = escapeHtml(phone);
-    const safeMaterial = escapeHtml(material);
-    const safeMessage = escapeHtml(message);
-    const safeSubjectName = name.replace(/[\r\n]+/g, ' ').slice(0, 120);
-
-    const mailOptions = {
-      from: `"Turath Egypt Inquiries" <${contactEmail}>`,
-      to: contactEmail,
-      replyTo: email,
-      subject: `New Bespoke Inquiry from ${safeSubjectName}`,
-      text: `New Custom Inquiry - Turath Egypt\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nMaterial: ${material || 'N/A'}\n\nProject Details:\n${message}\n\nSubmitted at: ${new Date().toISOString()}`,
-      html: `
-        <div style="font-family: 'Helvetica Neue', Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #0b0b0b; color: #ffffff; padding: 32px; border: 1px solid rgba(215, 199, 151, 0.3);">
-          <div style="text-align: center; border-bottom: 1px solid rgba(215, 199, 151, 0.2); padding-bottom: 20px; margin-bottom: 24px;">
-            <h1 style="color: #D7C797; font-size: 24px; letter-spacing: 0.2em; text-transform: uppercase; margin: 0;">TURATH &bull; تراث</h1>
-            <p style="color: #888888; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; margin-top: 6px;">Bespoke Architectural Metalwork Inquiry</p>
-          </div>
-          <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
-            <tr>
-              <td style="padding: 10px 0; color: #D7C797; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; width: 35%;">Client Name:</td>
-              <td style="padding: 10px 0; color: #ffffff; font-size: 14px; font-weight: bold;">${safeName}</td>
-            </tr>
-            <tr>
-              <td style="padding: 10px 0; color: #D7C797; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em;">Email:</td>
-              <td style="padding: 10px 0; color: #ffffff; font-size: 14px;"><a href="mailto:${safeEmail}" style="color: #D7C797; text-decoration: underline;">${safeEmail}</a></td>
-            </tr>
-            <tr>
-              <td style="padding: 10px 0; color: #D7C797; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em;">Phone / WhatsApp:</td>
-              <td style="padding: 10px 0; color: #ffffff; font-size: 14px;"><a href="tel:${safePhone}" style="color: #ffffff; text-decoration: none;">${safePhone}</a></td>
-            </tr>
-            ${material ? `
-            <tr>
-              <td style="padding: 10px 0; color: #D7C797; font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em;">Primary Material:</td>
-              <td style="padding: 10px 0; color: #ffffff; font-size: 14px; text-transform: uppercase;">${safeMaterial}</td>
-            </tr>` : ''}
-          </table>
-          <div style="background-color: rgba(255, 255, 255, 0.05); padding: 20px; border-left: 3px solid #D7C797; margin-bottom: 24px;">
-            <p style="color: #D7C797; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0 10px 0;">Project Details & Specifications:</p>
-            <p style="color: #eeeeee; font-size: 14px; line-height: 1.6; margin: 0; white-space: pre-wrap;">${safeMessage}</p>
-          </div>
-          <div style="text-align: center; border-top: 1px solid rgba(215, 199, 151, 0.2); padding-top: 16px;">
-            <p style="color: #666666; font-size: 11px; margin: 0;">Sent securely from Turath Egypt Website Portal</p>
-          </div>
-        </div>
-      `
-    };
-
-    await transporter.sendMail(mailOptions);
-
-    return sendJson(200, {
-      success: true,
-      message: 'Inquiry sent successfully! Our team will get back to you soon.'
-    });
-
+    return sendJson(200,{success:true,message:"Thank you for your inquiry. Our team will review your request and get back to you soon."});
   } catch (error) {
-    console.error('[NODEMAILER ERROR]:', error);
-    return sendJson(500, {
-      success: false,
-      error: 'An error occurred while sending your message. Please try again or contact us directly at Turath.egypt@gmail.com.'
-    });
+    console.error("[CONTACT ERROR]",error);
+    return sendJson(500,{success:false,error:"We could not send your inquiry right now. Please try again or contact Turath directly at Turath.egypt@gmail.com."});
   }
 }
