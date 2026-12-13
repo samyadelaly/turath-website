@@ -62,8 +62,8 @@ const CATEGORIES = [
   {
     slug: 'mirrors',
     file: 'mirrors.html',
-    title: 'Brass Mirrors',
-    titleAr: 'مرايا نحاس أصفر فاخرة'
+    title: 'Brass & Copper Mirrors',
+    titleAr: 'مرايا من النحاس الأصفر والأحمر'
   },
   {
     slug: 'tables',
@@ -164,8 +164,9 @@ function normalizeCleanSeoUrls(filePath, arabicSlug = null) {
   );
   // Keep the mirrors category label aligned with TURATH's approved material wording.
   // Yellow Brass is the material description; avoid unsupported "solid" or "high-purity" claims.
-  html = html.split('Solid Brass Mirrors').join('Brass Mirrors');
-  html = html.split('مرايا نحاس أصفر عالي النقاء').join('مرايا نحاس أصفر');
+  html = html.split('Solid Brass Mirrors').join('Brass & Copper Mirrors');
+  html = html.split('Brass Mirrors').join('Brass & Copper Mirrors');
+  html = html.split('مرايا نحاس أصفر عالي النقاء').join('مرايا من النحاس الأصفر والأحمر');
 
   fs.writeFileSync(filePath, html, 'utf8');
 }
