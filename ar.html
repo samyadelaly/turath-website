@@ -632,6 +632,38 @@
       window.addEventListener('keydown', function(e) { if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) { e.preventDefault(); return false; } }, { capture: true });
     })();
   </script>
+  <style id="bespoke-form-redesign">
+    #bespoke-form.bespoke-inquiry-form { display:flex; flex-direction:column; gap:18px; color:#fff; }
+    #bespoke-form .bespoke-form-intro { margin:0; color:#eee7d7; font-size:15px; line-height:1.7; }
+    #bespoke-form .bespoke-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    #bespoke-form .bespoke-field { display:flex; min-width:0; flex-direction:column; gap:8px; }
+    #bespoke-form .bespoke-field-full { grid-column:1 / -1; }
+    #bespoke-form .bespoke-field label,#bespoke-form .bespoke-upload-heading { color:#D7C797; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; }
+    #bespoke-form .bespoke-optional { color:#a9a18e; font-size:10px; letter-spacing:.06em; }
+    #bespoke-form input:not([type=file]),#bespoke-form select,#bespoke-form textarea { width:100%; min-width:0; box-sizing:border-box; border:1px solid rgba(215,199,151,.25); border-radius:2px; background:rgba(255,255,255,.07); color:#fff; padding:13px 14px; font:inherit; font-size:14px; outline:none; transition:border-color .2s,background .2s; }
+    #bespoke-form input:not([type=file]),#bespoke-form select { min-height:48px; }
+    #bespoke-form textarea { min-height:116px; resize:vertical; }
+    #bespoke-form input::placeholder,#bespoke-form textarea::placeholder { color:#aaa49a; opacity:1; }
+    #bespoke-form input:focus,#bespoke-form select:focus,#bespoke-form textarea:focus { border-color:#D7C797; background:rgba(255,255,255,.11); }
+    #bespoke-form select option { color:#171511; background:#fff; }
+    #bespoke-form .bespoke-upload-control { display:flex; align-items:center; gap:14px; min-height:72px; padding:12px 16px; border:1px dashed rgba(215,199,151,.55); background:rgba(255,255,255,.045); cursor:pointer; transition:background .2s,border-color .2s; }
+    #bespoke-form .bespoke-upload-control:hover { border-color:#D7C797; background:rgba(215,199,151,.09); }
+    #bespoke-form .bespoke-upload-icon { display:grid; place-items:center; width:36px; height:36px; border:1px solid rgba(215,199,151,.5); color:#D7C797; font-size:24px; line-height:1; }
+    #bespoke-form .bespoke-upload-control strong,#bespoke-form .bespoke-upload-control small { display:block; }
+    #bespoke-form .bespoke-upload-control strong { color:#f4ead0; font-size:13px; letter-spacing:.08em; text-transform:uppercase; }
+    #bespoke-form .bespoke-upload-control small { margin-top:4px; color:#aaa49a; font-size:11px; }
+    #bespoke-form .bespoke-file-input { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; clip-path:inset(50%); }
+    #bespoke-form .bespoke-file-list { display:flex; flex-wrap:wrap; gap:7px; margin:0; padding:0; list-style:none; }
+    #bespoke-form .bespoke-file-list li { padding:6px 9px; border:1px solid rgba(215,199,151,.22); color:#e9dfc8; font-size:11px; overflow-wrap:anywhere; }
+    #bespoke-form .bespoke-form-status { display:none; margin:0; color:#e8d8ad; font-size:13px; line-height:1.6; }
+    #bespoke-form .bespoke-form-status.is-visible { display:block; }
+    #bespoke-form .bespoke-form-status.is-error { color:#ffb6aa; }
+    #bespoke-form .bespoke-submit-button { width:100%; min-height:50px; padding:13px 18px; border:1px solid rgba(215,199,151,.55); background:rgba(255,255,255,.09); color:#f3e5c2; font-size:12px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; transition:background .2s,color .2s,border-color .2s; cursor:pointer; }
+    #bespoke-form .bespoke-submit-button:hover:not(:disabled) { background:#D7C797; border-color:#D7C797; color:#111; }
+    #bespoke-form .bespoke-submit-button:disabled { opacity:.6; cursor:wait; }
+    #bespoke-form input:-webkit-autofill { -webkit-box-shadow:0 0 0 1000px #24221d inset !important; -webkit-text-fill-color:#fff !important; }
+    @media(max-width:640px) { #bespoke-form .bespoke-form-grid { grid-template-columns:minmax(0,1fr); gap:14px; } #bespoke-form .bespoke-field-full { grid-column:auto; } #bespoke-form.bespoke-inquiry-form { gap:15px; } }
+  </style>
 </head>
 <body class="bg-black main-page loading-lock" dir="rtl">
   <!-- تثبيت شاشة اللودر المعتمة 100% مع تفريغ الكلمة بقناع SVG -->
@@ -1123,43 +1155,51 @@
       <h2 class="bespoke-text-anim text-xl md:text-2xl tracking-[0.2em] font-bold text-[#D7C797] mb-2 lg:mb-1 uppercase drop-shadow-md text-center lg:text-right">التصنيع حسب الطلب</h2>
       <p class="bespoke-text-anim text-white text-sm md:text-base lg:text-sm max-w-xl font-medium drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] text-center lg:text-right">أرسل رسماً أو صورة مرجعية مع المقاسات والخامة والتشطيب والكمية المطلوبة. نراجع طلبات القطع الفردية والمشاريع.</p>
 
-      <form id="bespoke-form" class="relative z-[9999] pointer-events-auto select-auto w-full max-w-2xl lg:max-w-[944px] lg:mx-0 mt-6 lg:mt-3 text-left space-y-4 lg:space-y-2.5">
-        <div class="relative z-[9999] pointer-events-auto select-auto flex flex-col gap-2">
-          <label for="fullName" class="text-xs uppercase tracking-widest text-[#D7C797] drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] font-medium">الاسم</label>
-          <input type="text" id="fullName" name="fullName" required placeholder="الاسم" class="relative z-[9999] pointer-events-auto select-auto bg-white/10 backdrop-blur-md border-none text-white placeholder-gray-400 focus:bg-[#D7C797]/10 focus:text-[#D7C797] focus:outline-none focus:ring-0 w-full p-3 lg:py-2 lg:px-3 transition-all rounded-none" />
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="relative z-[9999] pointer-events-auto select-auto flex flex-col gap-2">
-            <label for="email" class="text-xs uppercase tracking-widest text-[#D7C797] drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] font-medium">البريد الإلكتروني</label>
-            <input type="email" id="email" name="email" required placeholder="example@domain.com" class="relative z-[9999] pointer-events-auto select-auto bg-white/10 backdrop-blur-md border-none text-white placeholder-gray-400 focus:bg-[#D7C797]/10 focus:text-[#D7C797] focus:outline-none focus:ring-0 w-full p-3 lg:py-2 lg:px-3 transition-all rounded-none" />
+      <form id="bespoke-form" class="bespoke-inquiry-form relative z-[9999] pointer-events-auto select-auto w-full max-w-2xl lg:max-w-[944px] lg:mx-0 mt-6 lg:mt-3 text-left" novalidate>
+        <p class="bespoke-form-intro">Tell us about your project.</p>
+        <div class="bespoke-form-grid">
+          <div class="bespoke-field">
+            <label for="fullName">Full Name <span aria-hidden="true">*</span></label>
+            <input type="text" id="fullName" name="fullName" autocomplete="name" required placeholder="Your full name" />
           </div>
-          <div class="relative z-[9999] pointer-events-auto select-auto flex flex-col gap-2">
-            <label for="phone" class="text-xs uppercase tracking-widest text-[#D7C797] drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] font-medium">رقم الهاتف / واتساب</label>
-            <input type="tel" id="phone" name="phone" required placeholder="+20 101 677 1010" class="relative z-[9999] pointer-events-auto select-auto bg-white/10 backdrop-blur-md border-none text-white placeholder-gray-400 focus:bg-[#D7C797]/10 focus:text-[#D7C797] focus:outline-none focus:ring-0 w-full p-3 lg:py-2 lg:px-3 transition-all rounded-none" />
+          <div class="bespoke-field">
+            <label for="company">Company / Organization <span class="bespoke-optional">(Optional)</span></label>
+            <input type="text" id="company" name="company" autocomplete="organization" placeholder="Company name" />
+          </div>
+          <div class="bespoke-field">
+            <label for="email">Email Address <span aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" required placeholder="you@example.com" />
+          </div>
+          <div class="bespoke-field">
+            <label for="phone">Phone / WhatsApp <span aria-hidden="true">*</span></label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" required placeholder="+20 101 677 1010" />
+          </div>
+          <div class="bespoke-field bespoke-field-full">
+            <label for="material">Brass or Copper?</label>
+            <select id="material" name="material">
+              <option value="" selected>Select your preferred material</option>
+              <option value="Brass">Brass</option>
+              <option value="Copper">Copper</option>
+              <option value="Both">Both</option>
+              <option value="Other">Other / Not sure yet</option>
+            </select>
+          </div>
+          <div class="bespoke-field bespoke-field-full">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell us a little about your idea or project..."></textarea>
+          </div>
+          <div class="bespoke-field bespoke-field-full">
+            <span class="bespoke-upload-heading">Attach drawings, photos or reference files <span class="bespoke-optional">(Optional)</span></span>
+            <label class="bespoke-upload-control" for="attachments">
+              <span class="bespoke-upload-icon" aria-hidden="true">＋</span>
+              <span><strong>Choose files</strong><small>JPG, PNG, WEBP or PDF · Up to 5 files · 10 MB each</small></span>
+            </label>
+            <input class="bespoke-file-input" type="file" id="attachments" name="attachments" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" multiple />
+            <ul class="bespoke-file-list" id="attachment-list" aria-live="polite"></ul>
           </div>
         </div>
-
-        <div class="relative z-[9999] pointer-events-auto select-auto flex flex-col gap-2">
-          <label for="material" class="text-xs uppercase tracking-widest text-[#D7C797] drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] font-medium">الخامة المطلوبة</label>
-          <select id="material" name="material" required class="relative z-[9999] pointer-events-auto select-auto bg-white/10 backdrop-blur-md border-none text-white placeholder-gray-400 focus:bg-[#D7C797]/10 focus:text-[#D7C797] focus:outline-none focus:ring-0 w-full p-3 lg:py-2 lg:px-3 transition-all rounded-none cursor-pointer">
-            <option value="" disabled selected class="text-gray-900">اختر الخامة المطلوبة</option>
-            <option value="Brass" class="text-gray-900">نحاس أصفر فاخر</option>
-            <option value="Copper" class="text-gray-900">نحاس أحمر</option>
-            <option value="Aluminium" class="text-gray-900">ألومنيوم</option>
-            <option value="Stainless steel" class="text-gray-900">ستانلس ستيل</option>
-            <option value="Iron" class="text-gray-900">حديد مشغول</option>
-          </select>
-        </div>
-
-        <div class="relative z-[9999] pointer-events-auto select-auto flex flex-col gap-2">
-          <label for="message" class="text-xs uppercase tracking-widest text-[#D7C797] drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] font-medium">تفاصيل ومقاسات المشروع</label>
-          <textarea id="message" name="message" rows="4" required placeholder="صف فكرتك، المقاسات التقريبية، ونوع التشطيب المطلوب..." class="relative z-[9999] pointer-events-auto select-auto bg-white/10 backdrop-blur-md border-none text-white placeholder-gray-400 focus:bg-[#D7C797]/10 focus:text-[#D7C797] focus:outline-none focus:ring-0 w-full p-3 lg:py-2 lg:px-3 lg:rows-2 transition-all rounded-none resize-none" style="min-height: 4.5rem;"></textarea>
-        </div>
-
-        <button type="submit" class="relative z-[9999] pointer-events-auto select-auto bg-white/10 backdrop-blur-md border-none text-white hover:bg-white/20 hover:text-[#D7C797] transition-all duration-300 uppercase tracking-[0.2em] font-bold py-3 lg:py-2.5 w-full mt-4 lg:mt-2.5 rounded-none cursor-pointer">
-          إرسال الطلب
-        </button>
+        <p class="bespoke-form-status" data-form-status role="status" aria-live="polite"></p>
+        <button type="submit" class="bespoke-submit-button">SUBMIT INQUIRY</button>
       </form>
 
       <div id="form-error" class="hidden mt-8 text-rose-300 text-center tracking-widest text-sm p-4 border border-rose-500/30 bg-black/80 backdrop-blur-md rounded-sm shadow-2xl" hidden aria-hidden="true" role="alert"></div>
