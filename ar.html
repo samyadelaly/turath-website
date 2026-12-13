@@ -640,21 +640,13 @@
     #bespoke-form .bespoke-field-full { grid-column:1 / -1; }
     #bespoke-form .bespoke-field label,#bespoke-form .bespoke-upload-heading { color:#D7C797; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; }
     #bespoke-form .bespoke-optional { color:#a9a18e; font-size:10px; letter-spacing:.06em; }
+    #bespoke-form .bespoke-field-hint { color:#aaa49a; font-size:11px; line-height:1.5; }
     #bespoke-form input:not([type=file]),#bespoke-form select,#bespoke-form textarea { width:100%; min-width:0; box-sizing:border-box; border:1px solid rgba(215,199,151,.25); border-radius:2px; background:rgba(255,255,255,.07); color:#fff; padding:13px 14px; font:inherit; font-size:14px; outline:none; transition:border-color .2s,background .2s; }
     #bespoke-form input:not([type=file]),#bespoke-form select { min-height:48px; }
     #bespoke-form textarea { min-height:116px; resize:vertical; }
     #bespoke-form input::placeholder,#bespoke-form textarea::placeholder { color:#aaa49a; opacity:1; }
     #bespoke-form input:focus,#bespoke-form select:focus,#bespoke-form textarea:focus { border-color:#D7C797; background:rgba(255,255,255,.11); }
     #bespoke-form select option { color:#171511; background:#fff; }
-    #bespoke-form .bespoke-upload-control { display:flex; align-items:center; gap:14px; min-height:72px; padding:12px 16px; border:1px dashed rgba(215,199,151,.55); background:rgba(255,255,255,.045); cursor:pointer; transition:background .2s,border-color .2s; }
-    #bespoke-form .bespoke-upload-control:hover { border-color:#D7C797; background:rgba(215,199,151,.09); }
-    #bespoke-form .bespoke-upload-icon { display:grid; place-items:center; width:36px; height:36px; border:1px solid rgba(215,199,151,.5); color:#D7C797; font-size:24px; line-height:1; }
-    #bespoke-form .bespoke-upload-control strong,#bespoke-form .bespoke-upload-control small { display:block; }
-    #bespoke-form .bespoke-upload-control strong { color:#f4ead0; font-size:13px; letter-spacing:.08em; text-transform:uppercase; }
-    #bespoke-form .bespoke-upload-control small { margin-top:4px; color:#aaa49a; font-size:11px; }
-    #bespoke-form .bespoke-file-input { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; clip-path:inset(50%); }
-    #bespoke-form .bespoke-file-list { display:flex; flex-wrap:wrap; gap:7px; margin:0; padding:0; list-style:none; }
-    #bespoke-form .bespoke-file-list li { padding:6px 9px; border:1px solid rgba(215,199,151,.22); color:#e9dfc8; font-size:11px; overflow-wrap:anywhere; }
     #bespoke-form .bespoke-form-status { display:none; margin:0; color:#e8d8ad; font-size:13px; line-height:1.6; }
     #bespoke-form .bespoke-form-status.is-visible { display:block; }
     #bespoke-form .bespoke-form-status.is-error { color:#ffb6aa; }
@@ -1189,13 +1181,9 @@
             <textarea id="message" name="message" rows="4" placeholder="Tell us a little about your idea or project..."></textarea>
           </div>
           <div class="bespoke-field bespoke-field-full">
-            <span class="bespoke-upload-heading">Attach drawings, photos or reference files <span class="bespoke-optional">(Optional)</span></span>
-            <label class="bespoke-upload-control" for="attachments">
-              <span class="bespoke-upload-icon" aria-hidden="true">＋</span>
-              <span><strong>Choose files</strong><small>JPG, PNG, WEBP or PDF · Up to 5 files · 10 MB each</small></span>
-            </label>
-            <input class="bespoke-file-input" type="file" id="attachments" name="attachments" accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf" multiple />
-            <ul class="bespoke-file-list" id="attachment-list" aria-live="polite"></ul>
+            <label for="referenceUrl">Reference Link <span class="bespoke-optional">(Optional)</span></label>
+            <input type="url" id="referenceUrl" name="referenceUrl" inputmode="url" autocomplete="url" placeholder="https://..." />
+            <small class="bespoke-field-hint">Add a link to your reference images, drawings or inspiration.</small>
           </div>
         </div>
         <p class="bespoke-form-status" data-form-status role="status" aria-live="polite"></p>
