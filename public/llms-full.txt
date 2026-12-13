@@ -4,6 +4,7 @@
 - Brand: TURATH Egypt (ورشة تراث للصناعات النحاسية)
 - Founded: 2012
 - Founder: Samy Adel
+- Slogan: Devoted to creativity.
 - Base: Wekalet Kahla, Bab El-Nasr, El-Gamaliya, Cairo, Egypt
 - Official website: https://turath-egypt.vercel.app/
 - Arabic website: https://turath-egypt.vercel.app/ar
