@@ -29,27 +29,23 @@ export default async function handler(req, res) {
     const phone=String(body?.phone || "").trim();
     const material=String(body?.material || "").trim();
     const message=String(body?.message || "").trim();
-    const attachments=Array.isArray(body?.attachments) ? body.attachments : [];
+    const referenceUrl=String(body?.referenceUrl || "").trim();
     if (!name) return sendJson(400,{success:false,error:"Please enter your full name."});
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return sendJson(400,{success:false,error:"A valid email address is required."});
     if (!phone) return sendJson(400,{success:false,error:"Please enter your phone or WhatsApp number."});
-    if (attachments.length>5 || attachments.some((item)=>!item || typeof item.name!=="string" || typeof item.url!=="string" || !/^https:\/\//i.test(item.url))) {
-      return sendJson(400,{success:false,error:"Invalid attachment information."});
-    }
+    if (referenceUrl && !/^https:\/\//i.test(referenceUrl)) return sendJson(400,{success:false,error:"Please enter a valid link beginning with https://."});
     const contactEmail=process.env.CONTACT_EMAIL || "Turath.egypt@gmail.com";
     const emailApiKey=(process.env.EMAIL_SERVICE_API_KEY || "").replace(/\s+/g,"");
     if (!emailApiKey) return sendJson(500,{success:false,error:"The contact service is temporarily unavailable."});
     const safeName=escapeHtml(name), safeCompany=escapeHtml(company), safeEmail=escapeHtml(email);
-    const safePhone=escapeHtml(phone), safeMaterial=escapeHtml(material), safeMessage=escapeHtml(message);
-    const attachmentRows=attachments.map((item)=>'<li style="margin:8px 0"><a href="'+escapeHtml(item.url)+'" style="color:#D7C797">'+escapeHtml(item.name)+'</a></li>').join("");
-    const attachmentText=attachments.map((item)=>item.name+": "+item.url).join("\n");
+    const safePhone=escapeHtml(phone), safeMaterial=escapeHtml(material), safeMessage=escapeHtml(message), safeReferenceUrl=escapeHtml(referenceUrl);
     const transporter=nodemailer.createTransport({service:"gmail",auth:{user:contactEmail,pass:emailApiKey}});
     await transporter.sendMail({
       from:'"Turath Egypt Inquiries" <'+contactEmail+'>',
       to:contactEmail,
       replyTo:email,
       subject:"New Bespoke Inquiry from "+name.replace(/[\r\n]+/g," ").slice(0,120),
-      text:"New TURATH Bespoke Inquiry\n\nFull Name: "+name+"\nCompany / Organization: "+(company || "Not provided")+"\nEmail: "+email+"\nPhone / WhatsApp: "+phone+"\nMaterial: "+(material || "Not specified")+"\n\nMessage:\n"+(message || "No message provided.")+"\n\nAttachments:\n"+(attachmentText || "None")+"\n\nSubmitted: "+new Date().toISOString(),
+      text:"New TURATH Bespoke Inquiry\n\nFull Name: "+name+"\nCompany / Organization: "+(company || "Not provided")+"\nEmail: "+email+"\nPhone / WhatsApp: "+phone+"\nMaterial: "+(material || "Not specified")+"\n\nMessage:\n"+(message || "No message provided.")+"\n\nReference Link: "+(referenceUrl || "Not provided")+"\n\nSubmitted: "+new Date().toISOString(),
       html:'<div style="font-family:Arial,sans-serif;max-width:620px;margin:auto;background:#0b0b0b;color:#fff;padding:30px;border:1px solid rgba(215,199,151,.35)"><h1 style="color:#D7C797;text-align:center">TURATH · تراث</h1><p style="color:#aaa;text-align:center">Bespoke Project Inquiry</p><hr style="border-color:#554b36"><table style="width:100%;border-collapse:collapse">'+
         '<tr><td style="padding:9px;color:#D7C797">Full Name</td><td style="padding:9px">'+safeName+'</td></tr>'+
         '<tr><td style="padding:9px;color:#D7C797">Company</td><td style="padding:9px">'+(safeCompany || "—")+'</td></tr>'+
@@ -57,7 +53,7 @@ export default async function handler(req, res) {
         '<tr><td style="padding:9px;color:#D7C797">Phone / WhatsApp</td><td style="padding:9px">'+safePhone+'</td></tr>'+
         '<tr><td style="padding:9px;color:#D7C797">Material</td><td style="padding:9px">'+(safeMaterial || "Not specified")+'</td></tr></table>'+
         '<div style="background:#171613;padding:18px;margin-top:18px"><h3 style="color:#D7C797">Message</h3><p style="white-space:pre-wrap;line-height:1.7">'+(safeMessage || "No message provided.")+'</p></div>'+
-        '<div style="margin-top:18px"><h3 style="color:#D7C797">Attachments</h3>'+(attachmentRows ? "<ul>"+attachmentRows+"</ul>" : "<p>None</p>")+'</div></div>'
+        '<div style="margin-top:18px"><h3 style="color:#D7C797">Reference Link</h3>'+(safeReferenceUrl ? '<p><a href="'+safeReferenceUrl+'" style="color:#D7C797;word-break:break-all">'+safeReferenceUrl+'</a></p>' : "<p>Not provided</p>")+'</div></div>'
     });
     return sendJson(200,{success:true,message:"Thank you for your inquiry. Our team will review your request and get back to you soon."});
   } catch (error) {
