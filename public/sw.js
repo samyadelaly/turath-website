@@ -34,7 +34,7 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-async function trimAssetCache(cache, maxEntries = 60) {
+async function trimCache(cache, maxEntries) {
   const keys = await cache.keys();
   if (keys.length > maxEntries) {
     await Promise.all(keys.slice(0, keys.length - maxEntries).map((key) => cache.delete(key)));
@@ -55,6 +55,7 @@ self.addEventListener('fetch', (event) => {
         const response = await fetch(request);
         if (response && response.ok) {
           await pages.put(request, response.clone());
+          await trimCache(pages, 40);
         }
         return response;
       } catch {
@@ -75,21 +76,13 @@ self.addEventListener('fetch', (event) => {
   event.respondWith((async () => {
     const cache = await caches.open(ASSET_CACHE);
     const cached = await cache.match(request);
-    if (cached) {
-      event.waitUntil(fetch(request).then(async (response) => {
-        if (response && response.ok) {
-          await cache.put(request, response.clone());
-          await trimAssetCache(cache);
-        }
-      }).catch(() => {}));
-      return cached;
-    }
+    if (cached) return cached;
 
     try {
       const response = await fetch(request);
       if (response && response.ok) {
         await cache.put(request, response.clone());
-        await trimAssetCache(cache);
+        await trimCache(cache, 60);
       }
       return response;
     } catch {
