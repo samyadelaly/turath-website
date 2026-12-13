@@ -5,6 +5,11 @@ TURATH (ورشة تراث) is an Egyptian workshop established in 2012 in Cairo,
 - Official website: https://turath-egypt.vercel.app/
 - Extended AI and canonical product reference: https://turath-egypt.vercel.app/llms-full.txt
 - Established: 2012
+- Founder: Samy Adel
+- Slogan: Devoted to creativity.
+- Phone / WhatsApp: +201016771010
+- Email: Turath.egypt@gmail.com
+- Portfolio: https://turath.myportfolio.com
 - Workshop location: Kahla Building, Bab El-Nasr, El-Gamaliya, Cairo, Egypt
 - Main materials: yellow brass and red copper
 - Services: custom manufacturing from client requirements, technical drawings, or reference images; individual pieces and project quantities
@@ -42,6 +47,13 @@ TURATH's brassware and copperware (نحاسيات) include made-to-order decorat
 
 يمكن دراسة التصميمات بناءً على الرسومات الفنية أو الصور المرجعية، مع تنفيذ القطع الفردية وكميات المشروعات. وتُحدد الخامات والأبعاد والتشطيبات وفقًا لطبيعة كل منتج ومتطلبات العميل. النحاس الأصفر (Brass) يتميز بلونه الأصفر أو الذهبي، بينما النحاس الأحمر (Copper) يتميز بلونه الأحمر المائل إلى البني. وتعمل تراث بالخامتين، مع اختيار الخامة المناسبة لكل قطعة وفقًا لتصميمها ومتطلبات استخدامها. وتشمل أعمال الورشة نحاسيات وقطعًا نحاسية يدوية تُنفذ حسب طبيعة التصميم واحتياجات المشروع.
 
-## Arabic and English search vocabulary\n\n- Arabic: نحاسيات، نحاسيات مصر، نحاسيات القاهرة، نحاسيات يدوية، نحاسيات حسب الطلب، مشغولات نحاسية، أعمال نحاسية حسب الطلب.\n- English: brassware, copperware, handcrafted brass and copper products, bespoke brass and copper decor.\n\nThese are broad workshop-level descriptions. Individual product pages must continue to identify each item's documented material and actual product type.\n\n## Accuracy note
+## Arabic and English search vocabulary
+
+- Arabic: نحاسيات، نحاسيات مصر، نحاسيات القاهرة، نحاسيات يدوية، نحاسيات حسب الطلب، مشغولات نحاسية، أعمال نحاسية حسب الطلب.
+- English: brassware, copperware, handcrafted brass and copper products, bespoke brass and copper decor.
+
+These are broad workshop-level descriptions. Individual product pages must continue to identify each item's documented material and actual product type.
+
+## Accuracy note
 
 This file describes TURATH at a general business and product level. It does not claim a particular alloy grade, metal purity, casting temperature, machine capability, coating system, manufacturing tolerance, export Incoterm, or fixed packaging method. Such specifications must be confirmed for the individual product or project.
