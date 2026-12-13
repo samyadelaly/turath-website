@@ -247,6 +247,13 @@ for (const cat of CATEGORIES) {
     // Start from the category baseHtml so it retains the exact full-screen luxury UI
     let pageHtml = baseHtml;
 
+    // Standalone product pages must not inherit the category-wide hidden catalog.
+    // That catalog repeats unrelated product names/descriptions and can confuse crawlers.
+    pageHtml = pageHtml.replace(
+      /\s*<!-- Semantic Crawlable Catalog Index[\s\S]*?<\/nav>/i,
+      ''
+    );
+
     // 1. Ensure <base href="/"> is in <head>
     if (!pageHtml.includes('<base href="/">')) {
       pageHtml = pageHtml.replace('<head>', '<head>\n  <base href="/">');
