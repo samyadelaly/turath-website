@@ -23,7 +23,7 @@
 
 ## Official Collections
 - Lighting: https://turath-egypt.vercel.app/lighting
-- Brass Mirrors: https://turath-egypt.vercel.app/mirrors
+- Brass & Copper Mirrors: https://turath-egypt.vercel.app/mirrors
 - Tables & Consoles: https://turath-egypt.vercel.app/tables
 - Door Handles: https://turath-egypt.vercel.app/handles
 - Handrails: https://turath-egypt.vercel.app/handrails
@@ -240,7 +240,7 @@ We turn ideas and designs into carefully crafted brass and metal products for re
 
 ## Collections Index
 - Lighting Fixtures: https://turath-egypt.vercel.app/lighting
-- Brass Mirrors: https://turath-egypt.vercel.app/mirrors
+- Brass & Copper Mirrors: https://turath-egypt.vercel.app/mirrors
 - Tables & Consoles: https://turath-egypt.vercel.app/tables
 - Architectural Handles: https://turath-egypt.vercel.app/handles
 - Custom Handrails: https://turath-egypt.vercel.app/handrails
