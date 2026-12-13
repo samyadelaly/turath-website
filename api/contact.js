@@ -63,6 +63,16 @@ export default async function handler(req, res) {
     const phone = String(body?.phone || 'Not provided').trim();
     const material = String(body?.material || '').trim();
     const message = String(body?.message || 'No additional project details provided.').trim();
+    const referenceLink = String(body?.referenceLink || '').trim();
+
+    if (referenceLink) {
+      try {
+        const parsedReferenceLink = new URL(referenceLink);
+        if (!['http:', 'https:'].includes(parsedReferenceLink.protocol)) throw new Error('Unsupported protocol');
+      } catch {
+        return sendJson(400, { success: false, error: 'Please provide a valid http or https reference link.' });
+      }
+    }
 
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return sendJson(400, {
@@ -95,6 +105,7 @@ export default async function handler(req, res) {
     const safePhone = escapeHtml(phone);
     const safeMaterial = escapeHtml(material);
     const safeMessage = escapeHtml(message);
+    const safeReferenceLink = escapeHtml(referenceLink);
     const safeSubjectName = name.replace(/[\r\n]+/g, ' ').slice(0, 120);
 
     const mailOptions = {
@@ -102,7 +113,7 @@ export default async function handler(req, res) {
       to: contactEmail,
       replyTo: email,
       subject: `New Bespoke Inquiry from ${safeSubjectName}`,
-      text: `New Custom Inquiry - Turath Egypt\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nMaterial: ${material || 'N/A'}\n\nProject Details:\n${message}\n\nSubmitted at: ${new Date().toISOString()}`,
+      text: `New Custom Inquiry - Turath Egypt\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nMaterial: ${material || 'N/A'}\n\nProject Details:\n${message}\n\nReference Link: ${referenceLink || 'Not provided'}\n\nSubmitted at: ${new Date().toISOString()}`,
       html: `
         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #0b0b0b; color: #ffffff; padding: 32px; border: 1px solid rgba(215, 199, 151, 0.3);">
           <div style="text-align: center; border-bottom: 1px solid rgba(215, 199, 151, 0.2); padding-bottom: 20px; margin-bottom: 24px;">
@@ -132,6 +143,7 @@ export default async function handler(req, res) {
             <p style="color: #D7C797; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0 10px 0;">Project Details & Specifications:</p>
             <p style="color: #eeeeee; font-size: 14px; line-height: 1.6; margin: 0; white-space: pre-wrap;">${safeMessage}</p>
           </div>
+          ${referenceLink ? `<div style="margin: 0 0 24px; padding: 14px 16px; border: 1px solid rgba(215, 199, 151, 0.25);"><p style="color: #D7C797; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0 8px;">Reference Link:</p><a href="${safeReferenceLink}" target="_blank" rel="noopener noreferrer" style="color: #D7C797; font-size: 14px; word-break: break-word;">${safeReferenceLink}</a></div>` : ''}
           <div style="text-align: center; border-top: 1px solid rgba(215, 199, 151, 0.2); padding-top: 16px;">
             <p style="color: #666666; font-size: 11px; margin: 0;">Sent securely from Turath Egypt Website Portal</p>
           </div>
