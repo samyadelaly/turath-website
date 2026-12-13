@@ -3,6 +3,7 @@
 - Official name: TURATH Egypt — ورشة تراث للصناعات النحاسية
 - Founded: 2012
 - Founder: Samy Adel
+- Slogan: Devoted to creativity.
 - Location: Wekalet Kahla, Bab El-Nasr, El-Gamaliya, Cairo, Egypt
 - Website: https://turath-egypt.vercel.app/
 - Arabic website: https://turath-egypt.vercel.app/ar
