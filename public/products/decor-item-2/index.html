@@ -82,7 +82,7 @@
   <link rel="manifest" href="./manifest.json">
   <script>
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js'); });
+      window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(function() {}); });
     }
   </script>
 
@@ -117,8 +117,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Space+Mono:wght@700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com" defer></script>
-
+
   <!-- Critical Anti-FOUC & Strict Sizing Styles -->
   <style>
     #preloader, #luxury-preloader, .preloader {
@@ -213,7 +212,8 @@
       left: 0 !important;
       width: 100% !important;
       height: 100% !important;
-      object-fit: cover !important;
+      -o-object-fit: cover !important;
+         object-fit: cover !important;
     }
   </style>
   <style> 
@@ -376,7 +376,300 @@
       display: none !important;
     }
   </style>
-  <link rel="stylesheet" crossorigin href="./assets/style-CXPpjeLS.css">
+
+  <style id="turath-product-gallery-css">
+    main {
+      height: 100dvh !important;
+      min-height: 100dvh !important;
+      max-height: 100dvh !important;
+      overflow: hidden !important;
+      background-color: #050505 !important;
+    }
+    main > div {
+      position: relative !important;
+      width: 100% !important;
+      max-width: none !important;
+      height: 100dvh !important;
+      aspect-ratio: auto !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      background-color: #050505 !important;
+      overflow: hidden !important;
+    }
+    #slider-picture,
+    main > div > picture {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      padding: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+      background-color: #050505;
+      pointer-events: none;
+    }
+    #slider-picture #slider-image,
+    main > div > picture #slider-image,
+    #slider-image {
+      position: relative !important;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      left: auto !important;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
+      -o-object-fit: contain !important;
+         object-fit: contain !important;
+      -o-object-position: center center !important;
+         object-position: center center !important;
+      display: block !important;
+      pointer-events: auto;
+    }
+    main > div > div[class*="top-1/2"] {
+      z-index: 52 !important;
+      pointer-events: none !important;
+    }
+    main > div > div.bottom-0 {
+      pointer-events: none !important;
+    }
+    main > div > div.bottom-0 * {
+      pointer-events: auto;
+    }
+    #product-gallery-thumbs {
+      position: absolute;
+      top: 50%;
+      bottom: auto;
+      left: 84px;
+      right: auto;
+      transform: translateY(-50%);
+      z-index: 55;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 7px;
+      max-height: calc(100dvh - 240px);
+      overflow: visible;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      border-radius: 12px;
+      background: rgba(8, 8, 8, 0.56);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      pointer-events: auto;
+    }
+    #product-gallery-thumbs::-webkit-scrollbar {
+      display: none;
+    }
+    #product-gallery-thumbs.is-visible {
+      display: flex;
+    }
+    html[dir="rtl"] #product-gallery-thumbs {
+      left: auto;
+      right: 84px;
+    }
+    .turath-gallery-thumb {
+      position: relative;
+      width: clamp(32px, calc((100dvh - 260px) / 10.5), 54px);
+      height: clamp(32px, calc((100dvh - 260px) / 10.5), 54px);
+      padding: 2px;
+      margin: 0;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      background: #0b0b0b;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: border-color 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+      flex-shrink: 0;
+      box-sizing: border-box;
+    }
+    .turath-gallery-thumb:hover {
+      opacity: 1;
+      border-color: rgba(215, 199, 151, 0.65);
+    }
+    .turath-gallery-thumb:focus-visible {
+      outline: 2px solid #D7C797;
+      outline-offset: 2px;
+    }
+    .turath-gallery-thumb.is-active {
+      opacity: 1;
+      border-color: #D7C797;
+      box-shadow: 0 0 0 1px rgba(215, 199, 151, 0.45), 0 6px 16px rgba(0, 0, 0, 0.65);
+    }
+    .turath-gallery-thumb img {
+      position: static !important;
+      width: 100% !important;
+      height: 100% !important;
+      -o-object-fit: contain !important;
+         object-fit: contain !important;
+      -o-object-position: center center !important;
+         object-position: center center !important;
+      background-color: transparent !important;
+      display: block !important;
+      pointer-events: none;
+      -webkit-user-select: none;
+         -moz-user-select: none;
+              user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Portrait Tablet & Portrait Screens (768x1024, 1024x1366): full-height/full-width main image + slim floating bottom thumb strip */
+    @media (orientation: portrait) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 10% !important;
+        padding-inline: 24px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 10px 24px 18px 24px !important;
+        gap: 8px !important;
+      }
+      main > div #slider-desc {
+        min-height: 0 !important;
+      }
+      #product-gallery-thumbs,
+      html[dir="rtl"] #product-gallery-thumbs {
+        top: auto;
+        bottom: 108px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        flex-direction: row;
+        flex-wrap: nowrap;
+        width: -moz-max-content;
+        width: max-content;
+        max-width: calc(100vw - 24px);
+        max-height: none;
+        gap: 6px;
+        padding: 5px 7px;
+        border-radius: 10px;
+      }
+      html[dir="rtl"] #product-gallery-thumbs.is-visible {
+        direction: rtl;
+      }
+      .turath-gallery-thumb {
+        width: clamp(32px, calc((100vw - 120px) / 9), 44px);
+        height: clamp(32px, calc((100vw - 120px) / 9), 44px);
+        border-radius: 6px;
+      }
+    }
+
+    /* Mobile Portrait & Small Mobile (<= 767px portrait): full-width large image + compact bottom strip above desc */
+    @media (max-width: 767px) and (orientation: portrait) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 56px !important;
+        padding-inline: 16px !important;
+      }
+      main > div #slider-title {
+        font-size: clamp(0.86rem, 3.6vw, 1.08rem) !important;
+        line-height: 1.3 !important;
+        letter-spacing: 0.14em !important;
+      }
+      main > div > div[class*="top-1/2"] {
+        padding-inline: 10px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 8px 14px 14px 14px !important;
+        gap: 6px !important;
+      }
+      main > div #slider-desc {
+        font-size: 12.5px !important;
+        line-height: 1.38 !important;
+        min-height: 0 !important;
+      }
+      #product-gallery-thumbs,
+      html[dir="rtl"] #product-gallery-thumbs {
+        bottom: 92px;
+        gap: 4px;
+        padding: 4px 5px;
+        border-radius: 9px;
+      }
+      .turath-gallery-thumb {
+        width: clamp(28px, calc((100vw - 74px) / 9), 36px);
+        height: clamp(28px, calc((100vw - 74px) / 9), 36px);
+        border-radius: 5px;
+      }
+    }
+
+    /* Mobile Landscape (844x390 etc.): full-height large image + edge-docked non-overflowing thumb strip */
+    @media (max-height: 600px) and (orientation: landscape) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="grid-cols-3"] {
+        padding: 8px 20px !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 38px !important;
+        padding-inline: 72px !important;
+      }
+      main > div #slider-title {
+        font-size: 13px !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0.14em !important;
+      }
+      main > div > div[class*="top-1/2"] {
+        padding-inline: 14px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 4px 72px 8px 72px !important;
+        gap: 3px !important;
+      }
+      main > div #slider-desc {
+        font-size: 11.5px !important;
+        line-height: 1.28 !important;
+        min-height: 0 !important;
+        max-width: 640px !important;
+      }
+      #product-gallery-thumbs {
+        top: 50%;
+        bottom: auto;
+        left: 48px;
+        right: auto;
+        transform: translateY(-50%);
+        max-height: none;
+        max-width: none;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 9px;
+      }
+      #product-gallery-thumbs.is-visible {
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(5, auto);
+        align-items: center;
+        justify-items: center;
+      }
+      html[dir="rtl"] #product-gallery-thumbs {
+        left: auto;
+        right: 48px;
+      }
+      .turath-gallery-thumb {
+        width: 32px;
+        height: 32px;
+        border-radius: 5px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" crossorigin href="./assets/style-CSoolo3v.css">
 </head>
 <body class="bg-[#050505] text-white antialiased overflow-hidden selection:bg-[#D7C797] selection:text-black loading-lock">
   <!-- Meta Pixel noscript fallback -->
@@ -458,6 +751,7 @@
         <source id="slider-source-desktop" media="(min-width: 1024px)" srcset="/assets/images/decor/honeycomb-faceted-hammered-copper-shield-desktop.jpg">
         <img id="slider-image" src="/assets/images/decor/honeycomb-faceted-hammered-copper-shield.jpg" alt="HONEYCOMB FACETED HAMMERED COPPER SHIELD - HONEYCOMB FACETED HAMMERED COPPER SHIELD | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
       </picture>
+      <div id="product-gallery-thumbs" role="group" aria-label="Product image gallery" aria-hidden="true"></div>
       
       <!-- Bottom Overlay: AI Description & Dashes -->
       <div class="absolute bottom-0 left-0 w-full p-6 pb-10 bg-gradient-to-t from-black/95 via-black/60 to-transparent z-50 flex flex-col items-center gap-6">
@@ -492,8 +786,19 @@
       <li><a href="/products/decor-item-6/">HAMMERED BRASS VESSEL — HAMMERED BRASS VESSEL</a></li>
       <li><a href="/products/decor-item-7/">ORGANIC CAST BRONZE PLATTER — ORGANIC CAST BRONZE PLATTER</a></li>
       <li><a href="/products/decor-item-8/">SCULPTURAL BRASS DUO BOWLS — SCULPTURAL BRASS DUO BOWLS</a></li>
-      <li><a href="/products/decor-item-9/">ARABESQUE BRASS WALL NICHE — ARABESQUE BRASS WALL NICHE</a></li>
       <li><a href="/products/decor-item-10/">FILIGREE BRASS MEDALLION SHELF — FILIGREE BRASS MEDALLION SHELF</a></li>
+    
+      <!-- AUTO_GENERATED_PRODUCTS_NAV_START -->
+      <li><a href="/products/TUR-DEC-001/">ANTIQUE PATINATED BRASS ROMAN NUMERAL WALL CLOCK — ساعة حائط نحاسية بتشطيب عتيق وأرقام رومانية بارزة</a></li>
+      <li><a href="/products/TUR-DEC-002/">MINIMALIST BLACK RING &amp; BRUSHED BRASS ACCENT WALL CLOCK — ساعة حائط دائرية بإطار معدني أسود ولمسات نحاسية عصرية</a></li>
+      <li><a href="/products/TUR-DEC-003/">HAND-CHASED FLORAL REPOUSSÉ BRASS WALL CHARGER PLATTER — طبق وصينية جدارية نحاسية ذهبية منقوشة بالريبوسيه الكلاسيكي</a></li>
+      <li><a href="/products/TUR-DEC-005/">CONCENTRIC HAMMERED BRASS WALL PLATTER &amp; DISH — طبق وصينية نحاسية مطروقة يدوياً بدوائر نقطية متداخلة</a></li>
+      <li><a href="/products/TUR-DEC-006/">AGED BRONZE DEEP-DIMPLED HAMMERED WALL DISH — طبق حائط برونزي معتق مطروق يدوياً بغمازات عميقة</a></li>
+      <li><a href="/products/TUR-DEC-007/">ARABIC CALLIGRAPHY HAND-ETCHED HERITAGE BRASS WALL PLATE — طبق نحاسي دائري محفور بالخط العربي وزخارف الباتينا</a></li>
+      <li><a href="/products/TUR-DEC-014/">HAND-HAMMERED PURE BRASS TAPERED DECORATIVE VASE — فازة نحاس أصفر طويلة مطروقة يدوياً بتصميم بيضاوي</a></li>
+      <li><a href="/products/TUR-DEC-022/">HAND-ENGRAVED RED COPPER ORNAMENTAL PITCHER / EWER — إبريق ودورق نحاس أحمر منقوش يدوياً بيد معدنية</a></li>
+      <li><a href="/products/TUR-DEC-023/">DOMED-LID PIERCED FILIGREE BRASS TREASURE CHEST BOX — صندوق كنوز ومقتنيات نحاسي بغطاء مقبب مخرم</a></li>
+      <!-- AUTO_GENERATED_PRODUCTS_NAV_END -->
     </ul>
     <h3>All Collections / كافة التصنيفات</h3>
     <ul>
@@ -515,79 +820,969 @@
 
   <script>
     const sliderData = [
-      {
-            "src": "/assets/images/decor/royal-arabesque-brass-wall-charger.jpg",
-            "desktopSrc": "/assets/images/decor/royal-arabesque-brass-wall-charger-desktop.jpg",
-            "title": "HERITAGE EGYPTIAN BRASS WALL CHARGER",
-            "desc": "A monumental wall-mounted circular charger hand-etched in brass, featuring intricate classical Egyptian floral motifs and radiating star medallions."
-      },
-      {
-            "src": "/assets/images/decor/honeycomb-faceted-hammered-copper-shield.jpg",
-            "desktopSrc": "/assets/images/decor/honeycomb-faceted-hammered-copper-shield-desktop.jpg",
-            "title": "HONEYCOMB FACETED HAMMERED COPPER SHIELD",
-            "desc": "A sculptural concave wall medallion hand-hammered in warm pure copper, radiating from a central floral rosette into hundreds of faceted honeycomb cells."
-      },
-      {
-            "src": "/assets/images/decor/golden-divers-cast-brass-wall-sculptures.jpg",
-            "desktopSrc": "/assets/images/decor/golden-divers-cast-brass-wall-sculptures-desktop.jpg",
-            "title": "GOLDEN DIVERS SCULPTURAL WALL INSTALLATION",
-            "desc": "A dynamic set of five cast brass diver figurines hand-sculpted in suspended motion for statement feature walls."
-      },
-      {
-            "src": "/assets/images/decor/pleated-sunburst-polished-brass-disk.jpg",
-            "desktopSrc": "/assets/images/decor/pleated-sunburst-polished-brass-disk-desktop.jpg",
-            "title": "PLEATED SUNBURST POLISHED BRASS DISK",
-            "desc": "A dramatic circular wall sculpture crafted in mirror-polished golden brass, featuring deep accordion pleats that catch the light in a radiating sunburst."
-      },
-      {
-            "src": "/assets/images/decor/openwork-filigree-brass-leaf-sculptures.jpg",
-            "desktopSrc": "/assets/images/decor/openwork-filigree-brass-leaf-sculptures-desktop.jpg",
-            "title": "OPENWORK FILIGREE BRASS BOTANICAL LEAVES",
-            "desc": "A set of four sculptural brass leaves featuring openwork vein filigree and polished contours, casting intricate shadow patterns across walls."
-      },
-      {
-            "src": "/assets/images/decor/decor-01.jpg",
-            "desktopSrc": "/assets/images/decor/decor-01-desktop.jpg",
-            "title": "HAMMERED SOLID BRASS VESSEL",
-            "desc": "A monumental handcrafted brass decorative basin shaped with thousands of precise hand-hammered facets."
-      },
-      {
-            "src": "/assets/images/decor/decor-02.jpg",
-            "desktopSrc": "/assets/images/decor/decor-02-desktop.jpg",
-            "title": "ORGANIC CAST ANTIQUED BRASS PLATTER",
-            "desc": "A multi-compartment artisanal tray hand-cast in brass with an earthy, hand-rubbed antique patina."
-      },
-      {
-            "src": "/assets/images/decor/decor-03.jpg",
-            "desktopSrc": "/assets/images/decor/decor-03-desktop.jpg",
-            "title": "SCULPTURAL BRASS DUO BOWLS",
-            "desc": "A pair of freeform decorative brass bowls with soft undulating rim contours and hand-buffed warm luster."
-      },
-      {
-            "src": "/assets/images/decor/decor-04.jpg",
-            "desktopSrc": "/assets/images/decor/decor-04-desktop.jpg",
-            "title": "HERITAGE BRASS WALL NICHE & LEDGE",
-            "desc": "A handcrafted brass wall sculpture featuring flowing ribbon motifs and an integrated display ledge."
-      },
-      {
-            "src": "/assets/images/decor/decor-05.jpg",
-            "desktopSrc": "/assets/images/decor/decor-05-desktop.jpg",
-            "title": "FILIGREE BRASS MEDALLION SHELF",
-            "desc": "An ornate hand-finished brass wall medallion featuring intricate lattice fretwork and classical symmetrical flourishes."
-      }
-];
+          {
+                "src": "/assets/images/decor/royal-arabesque-brass-wall-charger.jpg",
+                "desktopSrc": "/assets/images/decor/royal-arabesque-brass-wall-charger-desktop.jpg",
+                "title": "HERITAGE EGYPTIAN BRASS WALL CHARGER",
+                "desc": "A monumental wall-mounted circular charger hand-etched in brass, featuring intricate classical Egyptian floral motifs and radiating star medallions.",
+                "id": "decor-item-1",
+                "sheetProductId": "TUR-DEC-004",
+                "width": 571,
+                "height": 1024,
+                "desktopWidth": 1376,
+                "desktopHeight": 768,
+                "gallery": [
+                      {
+                            "src": "/assets/images/decor/royal-arabesque-brass-wall-charger.jpg",
+                            "thumb": "/assets/images/decor/royal-arabesque-brass-wall-charger.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/decor/royal-arabesque-brass-wall-charger-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1JLJxjKSI0st4M69vJIt4mQtEUlGQuSs8.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1JLJxjKSI0st4M69vJIt4mQtEUlGQuSs8.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/1aF5nw8eVFBSPq73zdKy-HhgynkwFd8l8.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1qIK6p1rFUDAAbjG1Xxae_vMgM4kHmxX3.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1qIK6p1rFUDAAbjG1Xxae_vMgM4kHmxX3.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/1FhWZgH9vuUmJvRlLSeougLGQLoF4rxOf.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1XkEvJuVfxgNUEMc1uNaiJ4w18vrQ5qBG.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1XkEvJuVfxgNUEMc1uNaiJ4w18vrQ5qBG.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/1-6jWRYOJ8YlQcYIbawXJTp1ZuEfsofCN.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/17bACiFpPcbMsje5QbWACO-6ZkjkH_Lj7.jpg",
+                            "thumb": "/assets/images/sheet-gallery/17bACiFpPcbMsje5QbWACO-6ZkjkH_Lj7.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/10hgOqIqEZUU_QXc1RHMP4lgiEueJThFx.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/decor/honeycomb-faceted-hammered-copper-shield.jpg",
+                "desktopSrc": "/assets/images/decor/honeycomb-faceted-hammered-copper-shield-desktop.jpg",
+                "title": "HONEYCOMB FACETED HAMMERED COPPER SHIELD",
+                "desc": "A sculptural concave wall medallion hand-hammered in warm pure copper, radiating from a central floral rosette into hundreds of faceted honeycomb cells.",
+                "id": "decor-item-2",
+                "sheetProductId": "TUR-DEC-009",
+                "width": 571,
+                "height": 1024,
+                "desktopWidth": 1376,
+                "desktopHeight": 768,
+                "gallery": [
+                      {
+                            "src": "/assets/images/decor/honeycomb-faceted-hammered-copper-shield.jpg",
+                            "thumb": "/assets/images/decor/honeycomb-faceted-hammered-copper-shield.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/decor/honeycomb-faceted-hammered-copper-shield-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1T7eTpRXM7HQSUuYm6eshGJXc3fs_EMVV.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1T7eTpRXM7HQSUuYm6eshGJXc3fs_EMVV.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/1hQNq7N80UUNedFvAHl86sz9COhV47vbp.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1Td4UrPGkVDAnrwfSVDuKogyKtiLX2qnV.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1Td4UrPGkVDAnrwfSVDuKogyKtiLX2qnV.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/1mWEDlMiRi08xmzWYTbb54GuYvu2W9-dg.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1gdDH_8BqGujfzg7l_ZjuqfF4Aqg5iTtO.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1gdDH_8BqGujfzg7l_ZjuqfF4Aqg5iTtO.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/1POuWnuyi-lkwSqAvZ8WYC5uZ87QstSdG.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/13PFm4ZlPj-_5Ddt_qUjw7jbW9c0GapvY.jpg",
+                            "thumb": "/assets/images/sheet-gallery/13PFm4ZlPj-_5Ddt_qUjw7jbW9c0GapvY.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/1-ZehyC0-IeX8FY9A-uyOQKhp45l6i8cL.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/decor/golden-divers-cast-brass-wall-sculptures.jpg",
+                "desktopSrc": "/assets/images/decor/golden-divers-cast-brass-wall-sculptures-desktop.jpg",
+                "title": "GOLDEN DIVERS SCULPTURAL WALL INSTALLATION",
+                "desc": "A dynamic set of five cast brass diver figurines hand-sculpted in suspended motion for statement feature walls.",
+                "id": "decor-item-3",
+                "sheetProductId": "TUR-WAL-012",
+                "width": 571,
+                "height": 1024,
+                "desktopWidth": 1376,
+                "desktopHeight": 768,
+                "gallery": [
+                      {
+                            "src": "/assets/images/decor/golden-divers-cast-brass-wall-sculptures.jpg",
+                            "thumb": "/assets/images/decor/golden-divers-cast-brass-wall-sculptures.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/decor/golden-divers-cast-brass-wall-sculptures-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1OexezdkjnU2i6naQIGbFKnKiWIgeLsHB.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1OexezdkjnU2i6naQIGbFKnKiWIgeLsHB.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/1ap8QI5hZ6Tj8UbkushEhL6c0h1JC1aPn.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/13ZPOsu7ERixjG9SimAed7Ds43A-x-Dsd.jpg",
+                            "thumb": "/assets/images/sheet-gallery/13ZPOsu7ERixjG9SimAed7Ds43A-x-Dsd.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/1MBREqlWShh100K5CRUuPChEL7f9lvzfx.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/18DC4CRyu96uUC7X5D9d7C3aWvozET4Vj.jpg",
+                            "thumb": "/assets/images/sheet-gallery/18DC4CRyu96uUC7X5D9d7C3aWvozET4Vj.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/1QuRQhR8bD1M69FB-V0TkqwiPenaj9aXE.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1A6Un7N6ANu3T1xJSIUu_h1gSp0frJXxk.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1A6Un7N6ANu3T1xJSIUu_h1gSp0frJXxk.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/1_Q84Q_VVT6emXkpI-rgMCR3Cgaymr7xL.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/decor/pleated-sunburst-polished-brass-disk.jpg",
+                "desktopSrc": "/assets/images/decor/pleated-sunburst-polished-brass-disk-desktop.jpg",
+                "title": "PLEATED SUNBURST POLISHED BRASS DISK",
+                "desc": "A dramatic circular wall sculpture crafted in mirror-polished golden brass, featuring deep accordion pleats that catch the light in a radiating sunburst.",
+                "id": "decor-item-4",
+                "sheetProductId": "TUR-DEC-008",
+                "width": 571,
+                "height": 1024,
+                "desktopWidth": 1376,
+                "desktopHeight": 768,
+                "gallery": [
+                      {
+                            "src": "/assets/images/decor/pleated-sunburst-polished-brass-disk.jpg",
+                            "thumb": "/assets/images/decor/pleated-sunburst-polished-brass-disk.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/decor/pleated-sunburst-polished-brass-disk-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1RcpXf6F3ktFygxJq0frhRSq5cFmFrBRl.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1RcpXf6F3ktFygxJq0frhRSq5cFmFrBRl.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/1sJ0S6y0IAlELwnmNwMT8sA3AfwfIrKpQ.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/12xnnKkaY6bnm-84vDU2NZ8Syf_Uggppv.jpg",
+                            "thumb": "/assets/images/sheet-gallery/12xnnKkaY6bnm-84vDU2NZ8Syf_Uggppv.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/15FBiK7MxhQPIRqV05fEeOpHgt_cPrlz2.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/13oDlnlOco_ntb3-gyOsKvRG-Xd5l4nMR.jpg",
+                            "thumb": "/assets/images/sheet-gallery/13oDlnlOco_ntb3-gyOsKvRG-Xd5l4nMR.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/1BxtClmjIrZaW-P_H8XlzKKbL6EHfx7_U.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1CZnzXbaIzmJTzspLLtcnr9SDAbMLprBr.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1CZnzXbaIzmJTzspLLtcnr9SDAbMLprBr.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/1FGR42FVsmIf0c7n0bSY33AW85caxx2_n.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/decor/openwork-filigree-brass-leaf-sculptures.jpg",
+                "desktopSrc": "/assets/images/decor/openwork-filigree-brass-leaf-sculptures-desktop.jpg",
+                "title": "OPENWORK FILIGREE BRASS BOTANICAL LEAVES",
+                "desc": "A set of four sculptural brass leaves featuring openwork vein filigree and polished contours, casting intricate shadow patterns across walls.",
+                "id": "decor-item-5",
+                "sheetProductId": "TUR-WAL-008",
+                "gallery": [
+                      {
+                            "src": "/assets/images/decor/openwork-filigree-brass-leaf-sculptures.jpg",
+                            "thumb": "/assets/images/decor/openwork-filigree-brass-leaf-sculptures.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/decor/openwork-filigree-brass-leaf-sculptures-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1wTnJ7RiGsUFgQUvz8PL1UpudD0YKMjNt.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1wTnJ7RiGsUFgQUvz8PL1UpudD0YKMjNt.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/15S0jFOHZ46qmSB__e6PGwrQBOLOJo8kg.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1epkVeqQvv4ZA69Zz8Dz6euxcUx7FMK50.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1epkVeqQvv4ZA69Zz8Dz6euxcUx7FMK50.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1rYBCgTe7wPVbH930N6BZETvyHmsF1oFk.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1rYBCgTe7wPVbH930N6BZETvyHmsF1oFk.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1lqMNzF2TnlrmFjgPTFr4lwg9mVoGKSkv.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1lqMNzF2TnlrmFjgPTFr4lwg9mVoGKSkv.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/decor/decor-01.jpg",
+                "desktopSrc": "/assets/images/decor/decor-01-desktop.jpg",
+                "title": "HAMMERED SOLID BRASS VESSEL",
+                "desc": "A monumental handcrafted brass decorative basin shaped with thousands of precise hand-hammered facets.",
+                "id": "decor-item-6",
+                "sheetProductId": "TUR-DEC-013",
+                "gallery": [
+                      {
+                            "src": "/assets/images/decor/decor-01.jpg",
+                            "thumb": "/assets/images/decor/decor-01.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/decor/decor-01-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1ps2jEUleiH8ZhABpAkoyKF6bal5QPRoC.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1ps2jEUleiH8ZhABpAkoyKF6bal5QPRoC.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1YSoqOShZ8w2EkVOQ93wIXkhjmTk4et3i.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1M3ipmKsjr841-UrPn8MD8PYc59ChGdSA.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1M3ipmKsjr841-UrPn8MD8PYc59ChGdSA.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1vvEtFNIYBFqproZUhzXm74besANnV8QM.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1fQRKmX5fmewxI-Glq-aJXlvoQ0jNTKao.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1fQRKmX5fmewxI-Glq-aJXlvoQ0jNTKao.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1vJH2KghZCUjsM0nwE0jSqbWy3tSUtGgd.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1vJH2KghZCUjsM0nwE0jSqbWy3tSUtGgd.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/decor/decor-02.jpg",
+                "desktopSrc": "/assets/images/decor/decor-02-desktop.jpg",
+                "title": "ORGANIC CAST ANTIQUED BRASS PLATTER",
+                "desc": "A multi-compartment artisanal tray hand-cast in brass with an earthy, hand-rubbed antique patina.",
+                "id": "decor-item-7",
+                "sheetProductId": "TUR-DEC-019",
+                "gallery": [
+                      {
+                            "src": "/assets/images/decor/decor-02.jpg",
+                            "thumb": "/assets/images/decor/decor-02.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/decor/decor-02-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1L8hY7tO4M5r_yV8N5NqulBQc9u0_HJb9.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1L8hY7tO4M5r_yV8N5NqulBQc9u0_HJb9.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1K6Cs0Uj6Fgiuj8CnC_zRHbvNLd0WcsSA.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1YNxLlbLOyc_m_9c92hCnd857ww3up41A.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1YNxLlbLOyc_m_9c92hCnd857ww3up41A.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1b1fLrz9x-ft6TrwMQIYFudGBvDEadcmh.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1jaXEHIqk0b34bkiH5DqAc0nBY89yZyz2.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1jaXEHIqk0b34bkiH5DqAc0nBY89yZyz2.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1OdHc0U_lDCZIelww02k5ffwHuU6Vzo0C.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1wMuukf4YGEK7IgS4cOJimtVq9_U90Lds.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1wMuukf4YGEK7IgS4cOJimtVq9_U90Lds.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/tableware/tableware-05-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/decor/decor-03.jpg",
+                "desktopSrc": "/assets/images/decor/decor-03-desktop.jpg",
+                "title": "SCULPTURAL BRASS DUO BOWLS",
+                "desc": "A pair of freeform decorative brass bowls with soft undulating rim contours and hand-buffed warm luster.",
+                "id": "decor-item-8",
+                "sheetProductId": "TUR-DEC-012",
+                "gallery": [
+                      {
+                            "src": "/assets/images/decor/decor-03.jpg",
+                            "thumb": "/assets/images/decor/decor-03.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/decor/decor-03-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/10ro-3lzZFqAryP47YqzC1p4eSeTnKX1W.jpg",
+                            "thumb": "/assets/images/sheet-gallery/10ro-3lzZFqAryP47YqzC1p4eSeTnKX1W.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/10YLHv-z_AXloZDCSNhJ4Fl50OFMSUEoq.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1qNdE6LtVkNayu2ZDuidJAqZjPmROfWkX.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1qNdE6LtVkNayu2ZDuidJAqZjPmROfWkX.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/152LHJiCUbvJe2QRAJMU4rGqlaVKgsDGj.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1b2dYYPjgUFWuQcSNp8WjCf_0xK8-DmbA.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1b2dYYPjgUFWuQcSNp8WjCf_0xK8-DmbA.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1JY6IsOYZl6crdsh9_RoW770mzKCJVeVh.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1uklEiNJwAfAdJ3Cadn9vc4xlVBAvz0R0.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1uklEiNJwAfAdJ3Cadn9vc4xlVBAvz0R0.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1hoG1CqDfTSP4klucImZHy735wPovoLdt.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/decor/decor-05.jpg",
+                "desktopSrc": "/assets/images/decor/decor-05-desktop.jpg",
+                "title": "FILIGREE BRASS MEDALLION SHELF",
+                "desc": "An ornate hand-finished brass wall medallion featuring intricate lattice fretwork and classical symmetrical flourishes.",
+                "id": "decor-item-10",
+                "sheetProductId": "TUR-DEC-010",
+                "gallery": [
+                      {
+                            "src": "/assets/images/decor/decor-05.jpg",
+                            "thumb": "/assets/images/decor/decor-05.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/decor/decor-05-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1EllGXckS3yRlTiWrKOvbhRzLFxEHypgv.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1EllGXckS3yRlTiWrKOvbhRzLFxEHypgv.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1G3BABKirfra26YgB6DBwCRhO69ukQOQt.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/11G4ela7ZFzqLHOaefVM5H3hfC0MCwXL2.jpg",
+                            "thumb": "/assets/images/sheet-gallery/11G4ela7ZFzqLHOaefVM5H3hfC0MCwXL2.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1MWl-Uotg6gQLjkvI51Y9ZOC6ToXhtp1L.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1JBp38_fDaSr1uDqIMBvQrTQtOhW0CFRw.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1JBp38_fDaSr1uDqIMBvQrTQtOhW0CFRw.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1eeTqqltkbIvbPx9Qk-f790wqLHy3Vevf.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/decor/decor-04.jpg",
+                            "thumb": "/assets/images/decor/decor-04.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/decor/decor-04-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "desktopSrc": "/assets/images/sheet-gallery/1EPVzvMWmT9FG-nqDErvbz9QBjMSRgXbq.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      }
+                ]
+          },
+          {
+                "id": "TUR-DEC-001",
+                "sheetProductId": "TUR-DEC-001",
+                "src": "/assets/images/sheet-gallery/1E93uj4_BVzGYI5QE5iteCPFCbj8jdF4p.jpg",
+                "desktopSrc": "/assets/images/sheet-gallery/1Zzf-eFNNZQz8gV2ry1xicon6Yu4xFmnh.jpg",
+                "title": "ANTIQUE PATINATED BRASS ROMAN NUMERAL WALL CLOCK",
+                "desc": "Oversized wall clock crafted from patinated pure brass featuring open frame and classic Roman numerals.",
+                "titleEn": "ANTIQUE PATINATED BRASS ROMAN NUMERAL WALL CLOCK",
+                "titleAr": "ساعة حائط نحاسية بتشطيب عتيق وأرقام رومانية بارزة",
+                "descEn": "Oversized wall clock crafted from patinated pure brass featuring open frame and classic Roman numerals.",
+                "descAr": "ساعة حائط كبيرة من النحاس المعالج بالباتينا العتيقة بإطار مفتوح وأرقام رومانية واضحة وعقارب ذهبية.",
+                "width": 1536,
+                "height": 2752,
+                "desktopWidth": 1376,
+                "desktopHeight": 768,
+                "gallery": [
+                      {
+                            "src": "/assets/images/sheet-gallery/1E93uj4_BVzGYI5QE5iteCPFCbj8jdF4p.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1E93uj4_BVzGYI5QE5iteCPFCbj8jdF4p.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1Zzf-eFNNZQz8gV2ry1xicon6Yu4xFmnh.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/154_JQNs4PC-B-l3a2P1RJYV-XmGzvkze.jpg",
+                            "thumb": "/assets/images/sheet-gallery/154_JQNs4PC-B-l3a2P1RJYV-XmGzvkze.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1ETFXzhyOI-FxX1r1xd9n2Zv8VipHsThk.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1VKt5o5ETi8rNjOdBXeyMirsxlt3c8EDi.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1VKt5o5ETi8rNjOdBXeyMirsxlt3c8EDi.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1FqkuIgsT7wcx-fTkLKjIC1OdN_vBQC3q.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1FqkuIgsT7wcx-fTkLKjIC1OdN_vBQC3q.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1N1iqoyFaM80kCoYExeR6kiezeoscwHq6.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1N1iqoyFaM80kCoYExeR6kiezeoscwHq6.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1o14Sy8ajBzmt8rigY8dyoTJEkf7XPXx4.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      }
+                ]
+          },
+          {
+                "id": "TUR-DEC-002",
+                "sheetProductId": "TUR-DEC-002",
+                "src": "/assets/images/sheet-gallery/1-jw0zS0hRcjTKyQEFXkEd7CjAnrWFsFM.jpg",
+                "desktopSrc": "/assets/images/sheet-gallery/1Ar3KHzy_PSz2i4qW4xCyA_4hj51Ig5E9.jpg",
+                "title": "MINIMALIST BLACK RING & BRUSHED BRASS ACCENT WALL CLOCK",
+                "desc": "Sleek minimalist round wall clock blending dark matte ring framing with brushed brass markers and hands.",
+                "titleEn": "MINIMALIST BLACK RING & BRUSHED BRASS ACCENT WALL CLOCK",
+                "titleAr": "ساعة حائط دائرية بإطار معدني أسود ولمسات نحاسية عصرية",
+                "descEn": "Sleek minimalist round wall clock blending dark matte ring framing with brushed brass markers and hands.",
+                "descAr": "ساعة حائط عصرية خفيفة بإطار أسود مزدوج التدرج وعقارب ومفصلات وسطية من النحاس المصقول.",
+                "width": 1536,
+                "height": 2752,
+                "desktopWidth": 1376,
+                "desktopHeight": 768,
+                "gallery": [
+                      {
+                            "src": "/assets/images/sheet-gallery/1-jw0zS0hRcjTKyQEFXkEd7CjAnrWFsFM.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1-jw0zS0hRcjTKyQEFXkEd7CjAnrWFsFM.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1Ar3KHzy_PSz2i4qW4xCyA_4hj51Ig5E9.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1wU5VxzCO_g1OAv-W5VValEyORXeaIx89.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1wU5VxzCO_g1OAv-W5VValEyORXeaIx89.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1akvc-_mKeXboEifN07-NsmnkNqpg2hhv.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/19GjU1kFrbEHTEqPGqYSZ9pxorrLGopRu.jpg",
+                            "thumb": "/assets/images/sheet-gallery/19GjU1kFrbEHTEqPGqYSZ9pxorrLGopRu.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1XVoDcncxfeS8kpXbqapwpfoAN_p3-8Yz.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1Dr8lMmZ8s9L49jbf9tPFIXuLgGQNQQ1B.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1Dr8lMmZ8s9L49jbf9tPFIXuLgGQNQQ1B.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1VVKZEPVYePQfB1wUITtCz1PkAZXt78Om.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1VVKZEPVYePQfB1wUITtCz1PkAZXt78Om.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      }
+                ]
+          },
+          {
+                "id": "TUR-DEC-003",
+                "sheetProductId": "TUR-DEC-003",
+                "src": "/assets/images/sheet-gallery/1Vh6FOsxHiO296yoiAhQJ9fZTBDKTaZlQ.jpg",
+                "desktopSrc": "/assets/images/sheet-gallery/1biIN-wq2roBc7fpjNg6L0l67aufK5aeQ.jpg",
+                "title": "HAND-CHASED FLORAL REPOUSSÉ BRASS WALL CHARGER PLATTER",
+                "desc": "Wall-mounted circular charger plate hand-chased in golden brass featuring intricate floral relief medallions.",
+                "titleEn": "HAND-CHASED FLORAL REPOUSSÉ BRASS WALL CHARGER PLATTER",
+                "titleAr": "طبق وصينية جدارية نحاسية ذهبية منقوشة بالريبوسيه الكلاسيكي",
+                "descEn": "Wall-mounted circular charger plate hand-chased in golden brass featuring intricate floral relief medallions.",
+                "descAr": "صينية وطبق ديكور دائري من النحاس الأصفر اللامع محفور يدوياً بزخارف الورد والوريدات الإسلامية الكلاسيكية.",
+                "width": 1536,
+                "height": 2752,
+                "desktopWidth": 1376,
+                "desktopHeight": 768,
+                "gallery": [
+                      {
+                            "src": "/assets/images/sheet-gallery/1Vh6FOsxHiO296yoiAhQJ9fZTBDKTaZlQ.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1Vh6FOsxHiO296yoiAhQJ9fZTBDKTaZlQ.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1biIN-wq2roBc7fpjNg6L0l67aufK5aeQ.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1ReisvGj0KkJyIWx9yVSVrks5UDFUFMrn.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1ReisvGj0KkJyIWx9yVSVrks5UDFUFMrn.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1hiN-NNlQeVc6PqK-kwoMgneAF-jyLyNk.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1arO_PFlmzkeivNb-wz9ljHreSZMBQTUn.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1arO_PFlmzkeivNb-wz9ljHreSZMBQTUn.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1iFYMAWsQRWbyCu_KnEeBZuBdA_eA8DIy.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/17w25_Pwin6Xlr1Z3RjL_nbrn4YS6GrHC.jpg",
+                            "thumb": "/assets/images/sheet-gallery/17w25_Pwin6Xlr1Z3RjL_nbrn4YS6GrHC.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1TMK5ozQEnn-AX2ixzpSUUHGMmxyCy8Me.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1iFhdBAkWNdzZN-Hrt0qcpejahY8r-FmC.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1iFhdBAkWNdzZN-Hrt0qcpejahY8r-FmC.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1otFDj7gLFQertmzvJKIYqeQxUOTZoB1N.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      }
+                ]
+          },
+          {
+                "id": "TUR-DEC-005",
+                "sheetProductId": "TUR-DEC-005",
+                "src": "/assets/images/sheet-gallery/1G-mtY9lSrPDB2mian0Q02ve1KfIDESVV.jpg",
+                "desktopSrc": "/assets/images/sheet-gallery/19wlt5_pcLvldrFSakPr2znnMo9d4lVaE.jpg",
+                "title": "CONCENTRIC HAMMERED BRASS WALL PLATTER & DISH",
+                "desc": "Handcrafted circular brass platter decorated with concentric rings of meticulous artisan hammer dimples.",
+                "titleEn": "CONCENTRIC HAMMERED BRASS WALL PLATTER & DISH",
+                "titleAr": "طبق وصينية نحاسية مطروقة يدوياً بدوائر نقطية متداخلة",
+                "descEn": "Handcrafted circular brass platter decorated with concentric rings of meticulous artisan hammer dimples.",
+                "descAr": "طبق نحاسي غائر مكون من آلاف الطرقات اليدوية الدقيقة في دوائر متحدة المركز تعكس لمعان المعدن الدافئ.",
+                "width": 1536,
+                "height": 2752,
+                "desktopWidth": 1376,
+                "desktopHeight": 768,
+                "gallery": [
+                      {
+                            "src": "/assets/images/sheet-gallery/1G-mtY9lSrPDB2mian0Q02ve1KfIDESVV.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1G-mtY9lSrPDB2mian0Q02ve1KfIDESVV.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/19wlt5_pcLvldrFSakPr2znnMo9d4lVaE.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/173IuXQEe9sJZRIXza51pnGlWDLG97L7W.jpg",
+                            "thumb": "/assets/images/sheet-gallery/173IuXQEe9sJZRIXza51pnGlWDLG97L7W.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1i1fK2smeKmwm2o-Hx6I49NfGnhOHp2qr.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1-d3JtMJDpGJVoNTQCBYg0DtXUO2yJEKz.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1-d3JtMJDpGJVoNTQCBYg0DtXUO2yJEKz.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1zvyI540F-x6iPyiE9A6tEGChShB-niUo.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1AvIVIYJ3Zm4QqorQdl1pSYnkyaakNHQ2.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1AvIVIYJ3Zm4QqorQdl1pSYnkyaakNHQ2.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1g_2jJgWivaYtCITcHHM_KaMW-IX5cZ_Z.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1kXCspr9fVF_o3P6BAja3NYYCo91ohAMe.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1kXCspr9fVF_o3P6BAja3NYYCo91ohAMe.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1bd10e_IQxVDgL4OplXey9sjNLLNAuV5d.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      }
+                ]
+          },
+          {
+                "id": "TUR-DEC-006",
+                "sheetProductId": "TUR-DEC-006",
+                "src": "/assets/images/sheet-gallery/16-8z7kJ7mGeWmPcJmL5daQadmypSU6JG.jpg",
+                "desktopSrc": "/assets/images/sheet-gallery/1fsCIf69W-I4TmJNOVs-o3RB9s-2O__NU.jpg",
+                "title": "AGED BRONZE DEEP-DIMPLED HAMMERED WALL DISH",
+                "desc": "Artisan wall dish finished in warm aged bronze with deep irregular hand-hammered faceting.",
+                "titleEn": "AGED BRONZE DEEP-DIMPLED HAMMERED WALL DISH",
+                "titleAr": "طبق حائط برونزي معتق مطروق يدوياً بغمازات عميقة",
+                "descEn": "Artisan wall dish finished in warm aged bronze with deep irregular hand-hammered faceting.",
+                "descAr": "صينية ديكور جدارية بتعتيق برونزي دافئ مطروقة يدوياً بغمازات واضحة وملمس حرفي مميز.",
+                "width": 768,
+                "height": 1376,
+                "desktopWidth": 1376,
+                "desktopHeight": 768,
+                "gallery": [
+                      {
+                            "src": "/assets/images/sheet-gallery/16-8z7kJ7mGeWmPcJmL5daQadmypSU6JG.jpg",
+                            "thumb": "/assets/images/sheet-gallery/16-8z7kJ7mGeWmPcJmL5daQadmypSU6JG.jpg",
+                            "width": 768,
+                            "height": 1376,
+                            "desktopSrc": "/assets/images/sheet-gallery/1fsCIf69W-I4TmJNOVs-o3RB9s-2O__NU.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1S3PLrcW27IiNP8wlYdGAwz_xnE5qDJ54.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1S3PLrcW27IiNP8wlYdGAwz_xnE5qDJ54.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/1nUBI8wD15ST5mlozAkwwbPGu9OsHBitj.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1vwLGJ7rxFiV53SGEAUuc4Jh7zdUqBmfR.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1vwLGJ7rxFiV53SGEAUuc4Jh7zdUqBmfR.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/1J8d7elRgT2E8Jz7icfHmvllT96uPP7Y2.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      }
+                ]
+          },
+          {
+                "id": "TUR-DEC-007",
+                "sheetProductId": "TUR-DEC-007",
+                "src": "/assets/images/sheet-gallery/13H1R-TTj_bTNlZJfghHyPRFxMsX8FpRJ.jpg",
+                "desktopSrc": "/assets/images/sheet-gallery/1ZlTt8Jyx8UvgtI9u9p6e231ls7ZRyXMo.jpg",
+                "title": "ARABIC CALLIGRAPHY HAND-ETCHED HERITAGE BRASS WALL PLATE",
+                "desc": "Circular aged brass charger hand-etched with classic Arabic Thuluth calligraphy and patinated shading.",
+                "titleEn": "ARABIC CALLIGRAPHY HAND-ETCHED HERITAGE BRASS WALL PLATE",
+                "titleAr": "طبق نحاسي دائري محفور بالخط العربي وزخارف الباتينا",
+                "descEn": "Circular aged brass charger hand-etched with classic Arabic Thuluth calligraphy and patinated shading.",
+                "descAr": "لوحة دائرية من النحاس المعتق منقوشة بالخط العربي الثلث مع لمسات باتينا فنية عريقة.",
+                "width": 1536,
+                "height": 2752,
+                "desktopWidth": 1376,
+                "desktopHeight": 768,
+                "gallery": [
+                      {
+                            "src": "/assets/images/sheet-gallery/13H1R-TTj_bTNlZJfghHyPRFxMsX8FpRJ.jpg",
+                            "thumb": "/assets/images/sheet-gallery/13H1R-TTj_bTNlZJfghHyPRFxMsX8FpRJ.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1ZlTt8Jyx8UvgtI9u9p6e231ls7ZRyXMo.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1CC8rHcifSFZp8EwESwD3-7Yom0So6tzR.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1CC8rHcifSFZp8EwESwD3-7Yom0So6tzR.jpg",
+                            "width": 2160,
+                            "height": 3840
+                      }
+                ]
+          },
+          {
+                "id": "TUR-DEC-014",
+                "sheetProductId": "TUR-DEC-014",
+                "src": "/assets/images/sheet-gallery/19L-KfsxVDAeJevp_aeD9EKpYLGEJD_0u.jpg",
+                "desktopSrc": "/assets/images/sheet-gallery/1Flqamf_7I2Jw5T8I6_nj41M8dJpAicGx.jpg",
+                "title": "HAND-HAMMERED PURE BRASS TAPERED DECORATIVE VASE",
+                "desc": "Artisan ovoid brass vessel vase featuring fine hand-hammered texture and antique golden sheen.",
+                "titleEn": "HAND-HAMMERED PURE BRASS TAPERED DECORATIVE VASE",
+                "titleAr": "فازة نحاس أصفر طويلة مطروقة يدوياً بتصميم بيضاوي",
+                "descEn": "Artisan ovoid brass vessel vase featuring fine hand-hammered texture and antique golden sheen.",
+                "descAr": "مزهرية ثقيلة مصنوعة يدوياً من النحاس الأصفر بملمس مطروق ناعم وتشطيب دافئ ملائم لغرف الاستقبال.",
+                "width": 1536,
+                "height": 2752,
+                "gallery": [
+                      {
+                            "src": "/assets/images/sheet-gallery/19L-KfsxVDAeJevp_aeD9EKpYLGEJD_0u.jpg",
+                            "thumb": "/assets/images/sheet-gallery/19L-KfsxVDAeJevp_aeD9EKpYLGEJD_0u.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1rZ4CPrfwtF6XBim5tkA3FouQ0YXa4N0A.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1rZ4CPrfwtF6XBim5tkA3FouQ0YXa4N0A.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1Flqamf_7I2Jw5T8I6_nj41M8dJpAicGx.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1qnHEl7Ms0DqdPTwTa5Rb8v-01d0_X659.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1qnHEl7Ms0DqdPTwTa5Rb8v-01d0_X659.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1G4Nf9BUM7ub1YWM7iODzGJrKPxO7Wsxw.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1G4Nf9BUM7ub1YWM7iODzGJrKPxO7Wsxw.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1W050bQk7UDply4kjasFiqSvcq_C2Kya5.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1W050bQk7UDply4kjasFiqSvcq_C2Kya5.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      }
+                ]
+          },
+          {
+                "id": "TUR-DEC-022",
+                "sheetProductId": "TUR-DEC-022",
+                "src": "/assets/images/sheet-gallery/1bNYtjkdwRLAFIL33q-5jRCS90JdVTrDk.jpg",
+                "desktopSrc": "/assets/images/sheet-gallery/1p-4-jWMCL6wxVwxhmVHZlykYdBY2hfVN.jpg",
+                "title": "HAND-ENGRAVED RED COPPER ORNAMENTAL PITCHER / EWER",
+                "desc": "Collector decorative ewer in pure red copper, densely hand-etched with floral scrolls and domed lid.",
+                "titleEn": "HAND-ENGRAVED RED COPPER ORNAMENTAL PITCHER / EWER",
+                "titleAr": "إبريق ودورق نحاس أحمر منقوش يدوياً بيد معدنية",
+                "descEn": "Collector decorative ewer in pure red copper, densely hand-etched with floral scrolls and domed lid.",
+                "descAr": "تحفة تراثية من النحاس الأحمر المنقوش بالكامل بزخارف نباتية بارزة مع غطاء مقبب ومقبض يدوي متين.",
+                "width": 1536,
+                "height": 2752,
+                "desktopWidth": 1376,
+                "desktopHeight": 768,
+                "gallery": [
+                      {
+                            "src": "/assets/images/sheet-gallery/1bNYtjkdwRLAFIL33q-5jRCS90JdVTrDk.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1bNYtjkdwRLAFIL33q-5jRCS90JdVTrDk.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1p-4-jWMCL6wxVwxhmVHZlykYdBY2hfVN.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1Crg26rK2q7Snns-DBR83AeqY7xDNr1xy.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1Crg26rK2q7Snns-DBR83AeqY7xDNr1xy.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1-w3f1Bud3Lh7WhSssd87Yt0MAgGiFFuw.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1DHgBxtPs5qabjqa-dLfJ-ks9rGuznYR5.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1DHgBxtPs5qabjqa-dLfJ-ks9rGuznYR5.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1xniF51abYmYBKuTsz6NmD0I1sk6gLv_N.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1xAOaKMJ--Rkf_Dn9P0J5n3Uabf_jUncB.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1xAOaKMJ--Rkf_Dn9P0J5n3Uabf_jUncB.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1j6VjbRlWkMMUeNeLXa0EDYgd3s7Hm1QH.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1OxPp1_1488Mt91cP8eeKiCoKwI6loZLr.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1OxPp1_1488Mt91cP8eeKiCoKwI6loZLr.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      }
+                ]
+          },
+          {
+                "id": "TUR-DEC-023",
+                "sheetProductId": "TUR-DEC-023",
+                "src": "/assets/images/sheet-gallery/148lu82oR2Af43Yh0VcNzwijCYHtzMcHz.jpg",
+                "desktopSrc": "/assets/images/sheet-gallery/1Yi--j9uMjAMiew7DmyIu9jTjJZGTPaH0.jpg",
+                "title": "DOMED-LID PIERCED FILIGREE BRASS TREASURE CHEST BOX",
+                "desc": "Decorative storage trunk crafted in heavy pure brass featuring arched domed lid and openwork front medallion.",
+                "titleEn": "DOMED-LID PIERCED FILIGREE BRASS TREASURE CHEST BOX",
+                "titleAr": "صندوق كنوز ومقتنيات نحاسي بغطاء مقبب مخرم",
+                "descEn": "Decorative storage trunk crafted in heavy pure brass featuring arched domed lid and openwork front medallion.",
+                "descAr": "صندوق حفظ ديكوري بغطاء قوس مقبب من النحاس الأصفر المنقوش والمخرم يدوياً بميداليات زخرفية.",
+                "width": 1536,
+                "height": 2752,
+                "desktopWidth": 1376,
+                "desktopHeight": 768
+          }
+    ];
 
     // Read initial product from URL if present: ?product=...-item-2 or ?item=2
         const urlParams = new URLSearchParams(window.location.search);
         const productParam = urlParams.get('product') || urlParams.get('item');
         let initialIndex = 1;
         if (productParam) {
-          const match = productParam.match(/-item-(\d+)$/i);
-          const parsedIdx = match ? (parseInt(match[1], 10) - 1) : (parseInt(productParam, 10) - 1);
-          if (!isNaN(parsedIdx) && parsedIdx >= 0 && parsedIdx < sliderData.length) {
-            initialIndex = parsedIdx;
-          }
-        }
+      let parsedIdx = -1;
+      if (typeof sliderData !== 'undefined') {
+        parsedIdx = sliderData.findIndex(it => it && ((it.id && it.id.toLowerCase() === productParam.toLowerCase()) || (it.sheetProductId && it.sheetProductId.toLowerCase() === productParam.toLowerCase())));
+      }
+      if (parsedIdx < 0) {
+        const match = productParam.match(/-item-(\d+)$/i);
+        parsedIdx = match ? (parseInt(match[1], 10) - 1) : (parseInt(productParam, 10) - 1);
+      }
+      if (!isNaN(parsedIdx) && parsedIdx >= 0 && parsedIdx < sliderData.length) {
+        initialIndex = parsedIdx;
+      }
+    }
         let currentIndex = initialIndex;
     const titleEl = document.getElementById('slider-title');
     const descEl = document.getElementById('slider-desc');
@@ -596,6 +1791,260 @@
     const dashesContainer = document.getElementById('dashes-container');
     const prevBtn = document.getElementById('prev-btn');
     const nextBtn = document.getElementById('next-btn');
+    // TURATH Product Multi-Image Gallery Runtime
+    const galleryThumbsEl = document.getElementById('product-gallery-thumbs');
+    let activeGalleryIndex = 0;
+    let activeOrigGalleryIndex = 0;
+    let galleryFadeTimer = null;
+    let galleryFadeToken = 0;
+
+    if (galleryThumbsEl) {
+      ['touchstart', 'touchend', 'mousedown'].forEach((evtName) => {
+        galleryThumbsEl.addEventListener(evtName, (e) => { e.stopPropagation(); }, { passive: true });
+      });
+    }
+
+    const DESKTOP_MQ = '(min-width: 1024px) and (min-height: 601px) and (orientation: landscape)';
+    function isDesktopViewport() {
+      return window.matchMedia(DESKTOP_MQ).matches;
+    }
+
+    function getEffectiveSlides(item, isDesk) {
+      if (!item) return [];
+      var hasGal = Array.isArray(item.gallery) && item.gallery.length > 0;
+      var raw = hasGal ? item.gallery : [item];
+      var annotated = raw.map(function (m, idx) {
+        return Object.assign({}, m, { __origIdx: idx, __fromGallery: hasGal });
+      });
+      var picked;
+      if (isDesk) {
+        var deskList = annotated.filter(function (m) {
+          var ds = m.__fromGallery ? m.desktopSrc : (m.desktopSrc || item.desktopSrc);
+          if (!ds) return false;
+          var dw = m.desktopWidth || (ds === m.src ? m.width : 0) || (!m.__fromGallery ? item.desktopWidth : 0);
+          var dh = m.desktopHeight || (ds === m.src ? m.height : 0) || (!m.__fromGallery ? item.desktopHeight : 0);
+          if (dw && dh) return dw >= dh;
+          return true;
+        });
+        picked = deskList.length > 0 ? deskList : annotated;
+      } else {
+        var mobList = annotated.filter(function (m) {
+          var ms = m.src || m.video;
+          if (!ms) return false;
+          if (m.width && m.height) return m.height > m.width;
+          return !/_desktop|-desktop/i.test(ms);
+        });
+        picked = mobList.length > 0 ? mobList : annotated;
+      }
+      var seen = Object.create(null);
+      return picked.filter(function (m) {
+        var key = isDesk
+          ? (m.__fromGallery ? (m.desktopSrc || m.src) : (m.desktopSrc || item.desktopSrc || m.src))
+          : (m.src || m.video);
+        if (!key || seen[key]) return false;
+        seen[key] = true;
+        return true;
+      });
+    }
+
+    function getProductGalleryItems(item) {
+      var slides = getEffectiveSlides(item, isDesktopViewport());
+      return slides.length > 1 ? slides : [];
+    }
+
+    function updateImageContainClass(targetImg, activeMedia, isDesktop) {
+      if (!targetImg) return;
+      targetImg.classList.remove('gallery-portrait-contain', 'gallery-landscape-contain');
+      var w = isDesktop && activeMedia.desktopWidth ? activeMedia.desktopWidth : activeMedia.width;
+      var h = isDesktop && activeMedia.desktopHeight ? activeMedia.desktopHeight : activeMedia.height;
+      if (!w || !h) {
+        w = targetImg.naturalWidth;
+        h = targetImg.naturalHeight;
+      }
+      if (w && h) {
+        if (h > w) {
+          targetImg.classList.add('gallery-portrait-contain');
+        } else if (w > h) {
+          targetImg.classList.add('gallery-landscape-contain');
+        }
+      }
+    }
+
+    function applyMainImageMedia(item, media, galleryIdx) {
+      var isDesktop = isDesktopViewport();
+      var activeMedia = media || item;
+      var fromGal = Boolean(activeMedia && activeMedia.__fromGallery);
+      var mobileSrc = activeMedia.src || activeMedia.video || item.src || '';
+      var slideDesktop = fromGal ? activeMedia.desktopSrc : (activeMedia.desktopSrc || item.desktopSrc || '');
+      var hasSeparateDesktop = Boolean(slideDesktop && slideDesktop !== mobileSrc);
+      var desktopSrc = slideDesktop || mobileSrc;
+      if (sourceDesktopEl) {
+        sourceDesktopEl.media = DESKTOP_MQ;
+        if (desktopSrc) {
+          sourceDesktopEl.srcset = desktopSrc;
+        } else {
+          sourceDesktopEl.removeAttribute('srcset');
+        }
+      }
+      if (imgEl) {
+        if (!mobileSrc && !desktopSrc) {
+          imgEl.classList.remove('gallery-portrait-contain', 'gallery-landscape-contain');
+          imgEl.removeAttribute('src');
+          imgEl.style.opacity = '0';
+          imgEl.alt = (item.titleEn || item.title);
+          return;
+        }
+        imgEl.style.opacity = '1';
+        updateImageContainClass(imgEl, activeMedia, isDesktop && hasSeparateDesktop);
+        if (!activeMedia.width && !activeMedia.desktopWidth) {
+          imgEl.addEventListener('load', function onGalLoad() {
+            updateImageContainClass(imgEl, activeMedia, isDesktopViewport() && hasSeparateDesktop);
+          }, { once: true });
+        }
+        imgEl.src = mobileSrc || desktopSrc;
+        imgEl.alt = (item.titleEn || item.title) + (galleryIdx > 0 ? ' - View ' + (galleryIdx + 1) : '');
+      }
+    }
+
+    var desktopMqList = window.matchMedia(DESKTOP_MQ);
+    if (desktopMqList && typeof desktopMqList.addEventListener === 'function') {
+      desktopMqList.addEventListener('change', function () {
+        var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
+        var cur = data[currentIndex];
+        if (!cur) return;
+        var newSlides = getEffectiveSlides(cur, isDesktopViewport());
+        var targetIdx = 0;
+        if (typeof activeOrigGalleryIndex === 'number') {
+          var found = newSlides.findIndex(function (s) { return s.__origIdx === activeOrigGalleryIndex; });
+          if (found >= 0) targetIdx = found;
+        }
+        activeGalleryIndex = targetIdx;
+        var act = newSlides[activeGalleryIndex] || cur;
+        activeOrigGalleryIndex = (typeof act.__origIdx === 'number') ? act.__origIdx : 0;
+        applyMainImageMedia(cur, act, activeGalleryIndex);
+        renderProductGallery(cur);
+      });
+    }
+
+    function updateActiveGalleryThumbUI() {
+      if (!galleryThumbsEl) return;
+      const buttons = galleryThumbsEl.querySelectorAll('.turath-gallery-thumb');
+      buttons.forEach((btn, i) => {
+        const active = i === activeGalleryIndex;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    function selectGalleryImage(thumbIdx) {
+      var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
+      var currentItem = data[currentIndex];
+      var gallery = getProductGalleryItems(currentItem);
+      if (!gallery.length || thumbIdx < 0 || thumbIdx >= gallery.length || thumbIdx === activeGalleryIndex) return;
+
+      activeGalleryIndex = thumbIdx;
+      activeOrigGalleryIndex = (gallery[activeGalleryIndex] && typeof gallery[activeGalleryIndex].__origIdx === 'number') ? gallery[activeGalleryIndex].__origIdx : thumbIdx;
+      updateActiveGalleryThumbUI();
+
+      if (!imgEl) return;
+      clearTimeout(galleryFadeTimer);
+      var myToken = ++galleryFadeToken;
+      imgEl.style.opacity = '0.2';
+      galleryFadeTimer = setTimeout(() => {
+        if (myToken !== galleryFadeToken) return;
+        var targetMedia = gallery[activeGalleryIndex];
+        var restored = false;
+        var finalizeFade = () => {
+          if (restored || myToken !== galleryFadeToken) return;
+          restored = true;
+          var fromGal = Boolean(targetMedia && targetMedia.__fromGallery);
+          var hasDesk = fromGal ? Boolean(targetMedia.desktopSrc) : Boolean(targetMedia.desktopSrc || currentItem.desktopSrc);
+          updateImageContainClass(imgEl, targetMedia, isDesktopViewport() && hasDesk);
+          requestAnimationFrame(() => {
+            if (myToken === galleryFadeToken) imgEl.style.opacity = '1';
+          });
+        };
+        imgEl.onload = finalizeFade;
+        imgEl.onerror = finalizeFade;
+        applyMainImageMedia(currentItem, targetMedia, activeGalleryIndex);
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          finalizeFade();
+        } else {
+          setTimeout(finalizeFade, 4000);
+        }
+      }, 130);
+    }
+
+    function renderProductGallery(item) {
+      if (!galleryThumbsEl) return;
+      var isDesktop = isDesktopViewport();
+      var gallery = getProductGalleryItems(item);
+      galleryThumbsEl.innerHTML = '';
+      if (!gallery.length) {
+        galleryThumbsEl.classList.remove('is-visible');
+        galleryThumbsEl.setAttribute('aria-hidden', 'true');
+        return;
+      }
+      gallery.forEach((media, gIdx) => {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'turath-gallery-thumb' + (gIdx === activeGalleryIndex ? ' is-active' : '');
+        btn.setAttribute('aria-label', 'View image ' + (gIdx + 1) + ' of ' + gallery.length);
+        btn.setAttribute('aria-pressed', gIdx === activeGalleryIndex ? 'true' : 'false');
+
+        var fromGal = Boolean(media && media.__fromGallery);
+        var deskThumb = fromGal ? media.desktopSrc : (media.desktopSrc || item.desktopSrc);
+        var thumbSrc = (isDesktop && deskThumb) ? deskThumb : (media.thumb || media.src);
+
+        var thumbImg = document.createElement('img');
+        thumbImg.src = thumbSrc;
+        thumbImg.alt = (item.titleEn || item.title) + ' thumbnail ' + (gIdx + 1);
+        thumbImg.loading = 'eager';
+        thumbImg.decoding = 'sync';
+        thumbImg.draggable = false;
+
+        btn.appendChild(thumbImg);
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          selectGalleryImage(gIdx);
+        });
+        galleryThumbsEl.appendChild(btn);
+      });
+      gallery.forEach((media, gIdx) => {
+        var fromGal = Boolean(media && media.__fromGallery);
+        var mediaDesk = fromGal ? media.desktopSrc : (media.desktopSrc || item.desktopSrc);
+        var preSrc = (isDesktop && mediaDesk) ? mediaDesk : media.src;
+        if (preSrc) {
+          var preImg = new Image();
+          preImg.decoding = 'async';
+          preImg.src = preSrc;
+        }
+      });
+      galleryThumbsEl.classList.add('is-visible');
+      galleryThumbsEl.setAttribute('aria-hidden', 'false');
+    }
+
+    function syncSlide(idx) {
+      var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));
+      if (!data || !data[idx]) return;
+      var currentItem = data[idx];
+      clearTimeout(galleryFadeTimer);
+      galleryFadeToken++;
+      activeGalleryIndex = 0;
+      var slides = getEffectiveSlides(currentItem, isDesktopViewport());
+      var activeMedia = slides[0] || currentItem;
+      activeOrigGalleryIndex = (activeMedia && typeof activeMedia.__origIdx === 'number') ? activeMedia.__origIdx : 0;
+      applyMainImageMedia(currentItem, activeMedia, 0);
+      renderProductGallery(currentItem);
+      if (titleEl) {
+        titleEl.innerText = (currentItem.titleEn || currentItem.title);
+      }
+      if (descEl) {
+        descEl.innerText = (currentItem.descEn || currentItem.descriptionEn || currentItem.desc || currentItem.description);
+      }
+    }
+    // END TURATH Product Multi-Image Gallery Runtime
 
     // Build Dash indicators dynamically
     sliderData.forEach((_, idx) => {
@@ -604,18 +2053,9 @@
       dash.addEventListener('click', () => updateSlider(idx));
       dashesContainer.appendChild(dash);
         });
-    
-        if (currentIndex !== 0 && sliderData[currentIndex]) {
-          const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
-        const targetSrc = (isDesktop && sliderData[currentIndex].desktopSrc) ? sliderData[currentIndex].desktopSrc : sliderData[currentIndex].src;
-        imgEl.src = targetSrc;
-        if (sourceDesktopEl) {
-          sourceDesktopEl.srcset = targetSrc;
-        }
-          imgEl.alt = sliderData[currentIndex].title;
-          titleEl.innerText = sliderData[currentIndex].title;
-          descEl.innerText = sliderData[currentIndex].desc;
-        }
+
+
+    syncSlide(currentIndex);
 
     function updateSlider(index) {
 
@@ -650,15 +2090,7 @@
       descEl.style.opacity = '0.3';
 
       setTimeout(() => {
-        const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
-        const targetSrc = (isDesktop && sliderData[currentIndex].desktopSrc) ? sliderData[currentIndex].desktopSrc : sliderData[currentIndex].src;
-        imgEl.src = targetSrc;
-        if (sourceDesktopEl) {
-          sourceDesktopEl.srcset = targetSrc;
-        }
-        imgEl.alt = sliderData[currentIndex].title;
-        titleEl.innerText = sliderData[currentIndex].title;
-        descEl.innerText = sliderData[currentIndex].desc;
+        syncSlide(currentIndex);
 
         imgEl.style.opacity = '1';
         titleEl.style.opacity = '1';

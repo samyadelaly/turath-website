@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import vm from 'vm';
 import { fileURLToPath } from 'url';
+import { loadMergedCatalog } from './lib/product-catalog-loader.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -20,6 +21,34 @@ fs.mkdirSync(productsOutputDir, { recursive: true });
 if (fs.existsSync(distDir)) {
   fs.mkdirSync(distProductsOutputDir, { recursive: true });
 }
+
+// Extract actual compiled CSS asset path produced by Vite from dist/index.html
+const distIndexHtmlPath = path.join(distDir, 'index.html');
+if (!fs.existsSync(distIndexHtmlPath)) {
+  console.error('\n[FATAL ERROR] dist/index.html not found! Vite build must complete successfully before running generate-static.js.\n');
+  process.exit(1);
+}
+
+const distIndexHtml = fs.readFileSync(distIndexHtmlPath, 'utf8');
+const cssLinkMatch = distIndexHtml.match(/<link\s+[^>]*rel=["']stylesheet["'][^>]*href=["']([^"']*style-[^"']+\.css)["'][^>]*>/i)
+  || distIndexHtml.match(/<link\s+[^>]*href=["']([^"']*style-[^"']+\.css)["'][^>]*rel=["']stylesheet["'][^>]*>/i);
+
+if (!cssLinkMatch || !cssLinkMatch[1]) {
+  console.error('\n[FATAL ERROR] Could not find a valid compiled CSS stylesheet link (style-*.css) in dist/index.html!\n');
+  process.exit(1);
+}
+
+const rawCssHref = cssLinkMatch[1];
+const compiledCssFileName = path.basename(rawCssHref);
+const physicalCssPath = path.join(distDir, 'assets', compiledCssFileName);
+
+if (!fs.existsSync(physicalCssPath)) {
+  console.error(`\n[FATAL ERROR] Extracted CSS asset file "${compiledCssFileName}" does not exist in ${path.join(distDir, 'assets')}!\n`);
+  process.exit(1);
+}
+
+console.log(`[generate-static] Successfully resolved compiled CSS from dist/index.html: ${compiledCssFileName}`);
+
 
 function escapeHtml(str) {
   if (!str) return '';
@@ -137,7 +166,7 @@ if (!fs.existsSync(productsDataPath)) {
   process.exit(1);
 }
 
-const productsData = JSON.parse(fs.readFileSync(productsDataPath, 'utf8'));
+const productsData = loadMergedCatalog(rootDir);
 
 // Extract action videos and posters from action.html
 let actionFilms = [];
@@ -189,6 +218,21 @@ for (const cat of CATEGORIES) {
     if (!pageHtml.includes('<base href="/">')) {
       pageHtml = pageHtml.replace('<head>', '<head>\n  <base href="/">');
     }
+
+    // Ensure product page links to the verified compiled CSS asset
+    pageHtml = pageHtml.replace(
+      /<link\s+rel=["']stylesheet["']\s+crossorigin\s+href=["'][^"']*style-[^"']+\.css["']\s*\/?>/i,
+      `<link rel="stylesheet" crossorigin href="./assets/${compiledCssFileName}">`
+    ).replace(
+      /<link\s+rel=["']stylesheet["']\s+href=["'][^"']*(?:\.\/)?src\/style\.css["']\s*\/?>/i,
+      `<link rel="stylesheet" crossorigin href="./assets/${compiledCssFileName}">`
+    );
+
+    // Normalize Service Worker registration line to LF to prevent trailing carriage return whitespace in git diff
+    pageHtml = pageHtml.replace(
+      /([^\n\r]*navigator\.serviceWorker\.register[^\n\r]*)\r\n/g,
+      '$1\n'
+    );
 
     // 2. Remove inherited category-level hreflang tags from standalone product pages
     pageHtml = pageHtml.replace(/\s*<link\s+rel=["']alternate["']\s+hreflang=["'][^"']*["']\s+href=["'][^"']*["']\s*\/?>/gi, '');
@@ -298,7 +342,7 @@ for (const cat of CATEGORIES) {
     );
 
     const itemSrc = item.image || item.src || '';
-    const desktopSrc = item.desktopSrc || (itemSrc ? itemSrc.replace(/\.jpg$/, '-desktop.jpg') : '');
+    const desktopSrc = item._cmsManaged ? (item.desktopSrc || item.desktopImage || itemSrc) : (item.desktopSrc || (itemSrc ? itemSrc.replace(/\.jpg$/, '-desktop.jpg') : ''));
     const itemDesc = item.desc || item.description || '';
 
     // WhatsApp button with product-specific inquiry
@@ -438,6 +482,10 @@ for (const cat of CATEGORIES) {
       }`
     );
 
+    if (item._cmsManaged && productId === 'lighting-item-1') {
+
+    }
+
     // 1. Write file to public/products/${productId}/index.html AND public/products/${productId}.html
     const itemDir = path.join(productsOutputDir, productId);
     fs.mkdirSync(itemDir, { recursive: true });
@@ -453,6 +501,31 @@ for (const cat of CATEGORIES) {
     }
 
     totalGenerated++;
+  }
+}
+
+
+// Update Slide 0 (lighting-item-1) in built dist/lighting.html and dist/lighting-ar.html without touching source templates
+if (fs.existsSync(distDir)) {
+  const lightingItems = (productsData.categories.lighting && productsData.categories.lighting.items) || [];
+  const pocItem = lightingItems.find((it) => it && it._cmsManaged && it.id === 'lighting-item-1');
+  const pocGal = productsData.galleriesById && productsData.galleriesById['lighting-item-1'];
+  if (pocItem) {
+    for (const [distFile, isAr] of [['lighting.html', false], ['lighting-ar.html', true]]) {
+      const distPath = path.join(distDir, distFile);
+      if (!fs.existsSync(distPath)) continue;
+      let catHtml = fs.readFileSync(distPath, 'utf8');
+      const leadSrc = pocItem.image || pocItem.src || '';
+      const leadDesk = pocItem.desktopSrc || pocItem.desktopImage || leadSrc;
+      const leadTitle = isAr ? (pocItem.titleAr || pocItem.title) : pocItem.title;
+      const leadDesc = isAr ? (pocItem.descriptionAr || pocItem.descAr || pocItem.description || '') : (pocItem.description || pocItem.desc || '');
+      catHtml = catHtml.replace(/(<h1\s+id="slider-title"[^>]*>)[\s\S]*?(<\/h1>)/i, `$1${escapeHtml(leadTitle)}$2`);
+      catHtml = catHtml.replace(/(<p\s+id="slider-desc"[^>]*>)[\s\S]*?(<\/p>)/i, `$1${escapeHtml(leadDesc)}$2`);
+      catHtml = catHtml.replace(/(<source\s+id="slider-source-desktop"[^>]*srcset=")[^"]*(")/i, `$1${leadDesk}$2`);
+      catHtml = catHtml.replace(/(<img\s+id="slider-image"[^>]*src=")[^"]*(")/i, `$1${leadSrc}$2`);
+
+      fs.writeFileSync(distPath, catHtml, 'utf8');
+    }
   }
 }
 
@@ -511,11 +584,11 @@ const masterCatalogHtml = `<!DOCTYPE html>
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-  <!-- Google Fonts & Tailwind -->
+  <!-- Google Fonts & Stylesheet -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/assets/${compiledCssFileName}">
 
   <!-- CollectionPage JSON-LD -->
   <script type="application/ld+json">

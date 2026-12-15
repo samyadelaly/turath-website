@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { loadMergedCatalog } from './lib/product-catalog-loader.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -25,7 +26,7 @@ if (!fs.existsSync(productsDataPath)) {
   process.exit(1);
 }
 
-const data = JSON.parse(fs.readFileSync(productsDataPath, 'utf8'));
+const data = loadMergedCatalog(rootDir);
 
 const urls = [];
 
@@ -75,8 +76,9 @@ for (const catFile of categoryFiles) {
   });
 }
 
-// 3. Individual Product Pages (gathered from data/products.json)
+// 3. Individual Product Pages (gathered from merged catalog with duplicate prevention)
 let productCount = 0;
+const seenProductUrls = new Set();
 for (const [categoryKey, categoryData] of Object.entries(data.categories)) {
   const items = categoryData.items || [];
   for (const item of items) {
@@ -88,8 +90,12 @@ for (const [categoryKey, categoryData] of Object.entries(data.categories)) {
       continue;
     }
 
+    const loc = `${BASE_URL}/products/${productId}/`;
+    if (seenProductUrls.has(loc)) continue;
+    seenProductUrls.add(loc);
+
     urls.push({
-      loc: `${BASE_URL}/products/${productId}/`,
+      loc,
       lastmod: today,
       changefreq: 'weekly',
       priority: '0.8'

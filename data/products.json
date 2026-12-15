@@ -200,19 +200,6 @@
           "categoryFile": "lighting.html"
         },
         {
-          "id": "lighting-item-16",
-          "title": "TEARDROP FILIGREE BRASS PENDANT",
-          "titleAr": "دلاية نحاسية — TEARDROP FILIGREE BRASS PENDANT",
-          "description": "A voluptuous teardrop brass pendant intricately pierced with classical Islamic motifs, casting a radiant mandala shadow pattern below.",
-          "descriptionAr": "A voluptuous teardrop brass pendant intricately pierced with classical Islamic motifs, casting a radiant mandala shadow pattern below.",
-          "keywords": "نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي",
-          "image": "/assets/images/lighting/teardrop-filigree-brass-pendant.jpg",
-          "categorySlug": "lighting",
-          "categoryTitle": "Lighting Fixtures",
-          "categoryTitleAr": "وحدات إضاءة وثريات نحاسية فاخرة",
-          "categoryFile": "lighting.html"
-        },
-        {
           "id": "lighting-item-17",
           "title": "CASCADING BRASS DISC CHANDELIER",
           "titleAr": "CASCADING BRASS DISC CHANDELIER",
@@ -395,19 +382,6 @@
           "categoryFile": "lighting.html"
         },
         {
-          "id": "lighting-item-31",
-          "title": "ENGRAVED GEOMETRIC FILIGREE LANTERN",
-          "titleAr": "ENGRAVED ARABESQUE LANTERN",
-          "description": "A cylindrical pierced brass pendant meticulously hand-carved with traditional Islamic geometric and floral motifs.",
-          "descriptionAr": "A cylindrical pierced brass pendant meticulously hand-carved with traditional Islamic arabesque motifs.",
-          "keywords": "نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي",
-          "image": "/assets/images/lighting/lighting-arabesque-lantern.jpg",
-          "categorySlug": "lighting",
-          "categoryTitle": "Lighting Fixtures",
-          "categoryTitleAr": "وحدات إضاءة وثريات نحاسية فاخرة",
-          "categoryFile": "lighting.html"
-        },
-        {
           "id": "lighting-item-32",
           "title": "FLUTED BRASS PIPE SCONCE",
           "titleAr": "FLUTED BRASS PIPE SCONCE",
@@ -439,19 +413,6 @@
       "title": "Solid Brass Mirrors",
       "titleAr": "مرايا نحاس أصفر خالص عالي النقاء",
       "items": [
-        {
-          "id": "mirrors-item-1",
-          "title": "ISLAMIC STAR FILIGREE ROUND MIRROR",
-          "titleAr": "مرآة دائرية بنقوش النجوم الإسلامية المخرمة",
-          "description": "A monumental circular wall mirror encircled by a wide, hand-pierced solid brass frame adorned with interlaced Islamic star patterns and geometric and floral filigree.",
-          "descriptionAr": "مرآة جدارية دائرية ضخمة محاطة بإطار عريض من النحاس الأصفر الخالص المفرغ يدويًا بزخارف النجوم الإسلامية المعقدة وفنون المفرغ إسلامي الأصيلة.",
-          "keywords": "مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي",
-          "image": "/assets/images/mirrors/islamic-star-filigree-round-mirror.jpg",
-          "categorySlug": "mirrors",
-          "categoryTitle": "Solid Brass Mirrors",
-          "categoryTitleAr": "مرايا نحاس أصفر خالص عالي النقاء",
-          "categoryFile": "mirrors.html"
-        },
         {
           "id": "mirrors-item-2",
           "title": "ORGANIC FLUID BRASS MIRROR",
@@ -603,19 +564,6 @@
           "descriptionAr": "An artisanal round mirror surrounded by layered solid brass petals embellished with delicate hand-spun wire filigree scrollwork.",
           "keywords": "مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي",
           "image": "/assets/images/mirrors/mirror-08.jpg",
-          "categorySlug": "mirrors",
-          "categoryTitle": "Solid Brass Mirrors",
-          "categoryTitleAr": "مرايا نحاس أصفر خالص عالي النقاء",
-          "categoryFile": "mirrors.html"
-        },
-        {
-          "id": "mirrors-item-14",
-          "title": "TEXTURED BRASS STUDDED HALO MIRROR",
-          "titleAr": "TEXTURED BRASS STUDDED HALO MIRROR",
-          "description": "A circular convex halo mirror enveloped by a multi-tiered constellation of hand-hammered solid brass nailheads and tactile pins.",
-          "descriptionAr": "A circular convex halo mirror enveloped by a multi-tiered constellation of hand-hammered solid brass nailheads and tactile pins.",
-          "keywords": "مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي",
-          "image": "/assets/images/mirrors/mirror-09.jpg",
           "categorySlug": "mirrors",
           "categoryTitle": "Solid Brass Mirrors",
           "categoryTitleAr": "مرايا نحاس أصفر خالص عالي النقاء",
@@ -853,19 +801,6 @@
           "categoryTitle": "Architectural Handles",
           "categoryTitleAr": "مقابض أبواب نحاسية فاخرة",
           "categoryFile": "handles.html"
-        },
-        {
-          "id": "handles-item-9",
-          "title": "SYMMETRIC BRANCH PULL PAIR",
-          "titleAr": "SYMMETRIC BRANCH PULL PAIR",
-          "description": "A dramatic pair of branching solid brass door handles engineered for grand double doors and luxury entranceways.",
-          "descriptionAr": "A dramatic pair of branching solid brass door handles engineered for grand double doors and luxury entranceways.",
-          "keywords": "مقابض أبواب، مقابض نحاس، سبك نحاس، إكسسوارات فاخرة، نحاس خالص، تراث، Turath, Door Pulls, Brass Handles, Bespoke Hardware, Sand Casting, Luxury Villas, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي",
-          "image": "/assets/images/handles/handle-04.jpg",
-          "categorySlug": "handles",
-          "categoryTitle": "Architectural Handles",
-          "categoryTitleAr": "مقابض أبواب نحاسية فاخرة",
-          "categoryFile": "handles.html"
         }
       ]
     },
@@ -1004,19 +939,6 @@
           "descriptionAr": "A pair of freeform decorative brass bowls with soft undulating rim contours and hand-buffed warm luster.",
           "keywords": "أطباق نحاس، صواني معلقة، تحف نحاسية، حفر على النحاس، فنون إسلامية، خان الخليلي، تراث، Turath, Wall Charger, Brass Plate, Geometric Filigree Relief, Islamic Antiques, Egyptian Artisans, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي",
           "image": "/assets/images/decor/decor-03.jpg",
-          "categorySlug": "decor",
-          "categoryTitle": "Decorative Objects",
-          "categoryTitleAr": "تحف وصواني ديكور نحاسية",
-          "categoryFile": "decor.html"
-        },
-        {
-          "id": "decor-item-9",
-          "title": "GEOMETRIC FILIGREE BRASS WALL NICHE",
-          "titleAr": "ARABESQUE BRASS WALL NICHE",
-          "description": "An bespoke solid brass wall sculpture featuring flowing geometric and floral ribbon motifs and an integrated display ledge.",
-          "descriptionAr": "An architectural solid brass wall sculpture featuring flowing arabesque ribbon motifs and an integrated display ledge.",
-          "keywords": "أطباق نحاس، صواني معلقة، تحف نحاسية، حفر على النحاس، فنون إسلامية، خان الخليلي، تراث، Turath, Wall Charger, Brass Plate, Geometric Filigree Relief, Islamic Antiques, Egyptian Artisans, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي",
-          "image": "/assets/images/decor/decor-04.jpg",
           "categorySlug": "decor",
           "categoryTitle": "Decorative Objects",
           "categoryTitleAr": "تحف وصواني ديكور نحاسية",
@@ -1282,19 +1204,6 @@
           "descriptionAr": "A minimalist luxury drinking vessel hand-spun in solid pure copper, featuring a fine beaded rim detail and warm hand-brushed metallic luster.",
           "keywords": "أواني نحاسية، أدوات مائدة، صواني تقديم، نحاس أصفر وأحمر، سبك وفورجينج، تراث، Turath, Luxury Tableware, Brass Vessels, Hand-cast Hollowware, Artisanal Dining, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي",
           "image": "/assets/images/tableware/artisan-beaded-solid-copper-cup.jpg",
-          "categorySlug": "tableware",
-          "categoryTitle": "Luxury Tableware",
-          "categoryTitleAr": "أدوات مائدة وأواني ضيافة نحاسية",
-          "categoryFile": "tableware.html"
-        },
-        {
-          "id": "tableware-item-4",
-          "title": "ENGRAVED BRASS HOSPITALITY BRAZIER",
-          "titleAr": "ENGRAVED BRASS HOSPITALITY BRAZIER",
-          "description": "Handcrafted solid brass charcoal food warmer featuring bespoke Arabic calligraphic cartouches and Islamic geometric fretwork.",
-          "descriptionAr": "Handcrafted solid brass charcoal food warmer featuring bespoke Arabic calligraphic cartouches and Islamic geometric fretwork.",
-          "keywords": "أواني نحاسية، أدوات مائدة، صواني تقديم، نحاس أصفر وأحمر، سبك وفورجينج، تراث، Turath, Luxury Tableware, Brass Vessels, Hand-cast Hollowware, Artisanal Dining, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي",
-          "image": "/assets/images/tableware/tableware-01.jpg",
           "categorySlug": "tableware",
           "categoryTitle": "Luxury Tableware",
           "categoryTitleAr": "أدوات مائدة وأواني ضيافة نحاسية",

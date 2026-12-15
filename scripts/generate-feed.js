@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { loadMergedCatalog } from './lib/product-catalog-loader.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -24,8 +25,7 @@ async function generateFeed() {
     process.exit(1);
   }
 
-  const rawJson = fs.readFileSync(productsDataPath, 'utf8');
-  const catalog = JSON.parse(rawJson);
+  const catalog = loadMergedCatalog(rootDir);
 
   let itemCount = 0;
   const itemsXml = [];

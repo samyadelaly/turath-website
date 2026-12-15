@@ -215,20 +215,6 @@
       <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
     </item>
     <item>
-      <g:id>lighting-item-16</g:id>
-      <g:title><![CDATA[TEARDROP FILIGREE BRASS PENDANT | Turath Egypt]]></g:title>
-      <g:description><![CDATA[A voluptuous teardrop brass pendant intricately pierced with classical Islamic motifs, casting a radiant mandala shadow pattern below.]]></g:description>
-      <g:link>https://turath-egypt.vercel.app/products/lighting-item-16/</g:link>
-      <g:image_link>https://turath-egypt.vercel.app/assets/images/lighting/teardrop-filigree-brass-pendant.jpg</g:image_link>
-      <g:brand>Turath Egypt</g:brand>
-      <g:condition>new</g:condition>
-      <g:availability>in_stock</g:availability>
-      <g:price>0.00 EGP</g:price>
-      <g:product_type><![CDATA[Lighting Fixtures]]></g:product_type>
-      <g:custom_label_0>Bespoke Solid Brass</g:custom_label_0>
-      <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
-    </item>
-    <item>
       <g:id>lighting-item-17</g:id>
       <g:title><![CDATA[CASCADING BRASS DISC CHANDELIER | Turath Egypt]]></g:title>
       <g:description><![CDATA[A multi-tier statement chandelier featuring sunburst textured brass discs and ribbed blown glass lanterns suspended at sculpted heights.]]></g:description>
@@ -425,20 +411,6 @@
       <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
     </item>
     <item>
-      <g:id>lighting-item-31</g:id>
-      <g:title><![CDATA[ENGRAVED GEOMETRIC FILIGREE LANTERN | Turath Egypt]]></g:title>
-      <g:description><![CDATA[A cylindrical pierced brass pendant meticulously hand-carved with traditional Islamic geometric and floral motifs.]]></g:description>
-      <g:link>https://turath-egypt.vercel.app/products/lighting-item-31/</g:link>
-      <g:image_link>https://turath-egypt.vercel.app/assets/images/lighting/lighting-arabesque-lantern.jpg</g:image_link>
-      <g:brand>Turath Egypt</g:brand>
-      <g:condition>new</g:condition>
-      <g:availability>in_stock</g:availability>
-      <g:price>0.00 EGP</g:price>
-      <g:product_type><![CDATA[Lighting Fixtures]]></g:product_type>
-      <g:custom_label_0>Bespoke Solid Brass</g:custom_label_0>
-      <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
-    </item>
-    <item>
       <g:id>lighting-item-32</g:id>
       <g:title><![CDATA[FLUTED BRASS PIPE SCONCE | Turath Egypt]]></g:title>
       <g:description><![CDATA[A dramatic statement wall sconce crafted from staggered tubular brass pipes casting a sunburst halo of light.]]></g:description>
@@ -467,16 +439,16 @@
       <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
     </item>
     <item>
-      <g:id>mirrors-item-1</g:id>
-      <g:title><![CDATA[ISLAMIC STAR FILIGREE ROUND MIRROR | Turath Egypt]]></g:title>
-      <g:description><![CDATA[A monumental circular wall mirror encircled by a wide, hand-pierced solid brass frame adorned with interlaced Islamic star patterns and geometric and floral filigree.]]></g:description>
-      <g:link>https://turath-egypt.vercel.app/products/mirrors-item-1/</g:link>
-      <g:image_link>https://turath-egypt.vercel.app/assets/images/mirrors/islamic-star-filigree-round-mirror.jpg</g:image_link>
+      <g:id>TUR-LGT-007</g:id>
+      <g:title><![CDATA[BOLD GEOMETRIC LATTICE HALF-CYLINDER WALL SCONCE | Turath Egypt]]></g:title>
+      <g:description><![CDATA[Half-cylinder backlit wall sconce featuring bold dark geometric fretwork housing a glowing warm core.]]></g:description>
+      <g:link>https://turath-egypt.vercel.app/products/TUR-LGT-007/</g:link>
+      <g:image_link>https://turath-egypt.vercel.app/assets/images/sheet-gallery/1MhnAtq0883duKxU3zf5Ih5HIIuCqgtFV.jpg</g:image_link>
       <g:brand>Turath Egypt</g:brand>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
       <g:price>0.00 EGP</g:price>
-      <g:product_type><![CDATA[Solid Brass Mirrors]]></g:product_type>
+      <g:product_type><![CDATA[Lighting Fixtures]]></g:product_type>
       <g:custom_label_0>Bespoke Solid Brass</g:custom_label_0>
       <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
     </item>
@@ -649,11 +621,81 @@
       <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
     </item>
     <item>
-      <g:id>mirrors-item-14</g:id>
-      <g:title><![CDATA[TEXTURED BRASS STUDDED HALO MIRROR | Turath Egypt]]></g:title>
-      <g:description><![CDATA[A circular convex halo mirror enveloped by a multi-tiered constellation of hand-hammered solid brass nailheads and tactile pins.]]></g:description>
-      <g:link>https://turath-egypt.vercel.app/products/mirrors-item-14/</g:link>
-      <g:image_link>https://turath-egypt.vercel.app/assets/images/mirrors/mirror-09.jpg</g:image_link>
+      <g:id>TUR-MIR-003</g:id>
+      <g:title><![CDATA[OVAL BRASS MIRROR WITH PIERCED ISLAMIC STAR LATTICE FRAME | Turath Egypt]]></g:title>
+      <g:description><![CDATA[Oval wall mirror encased in thick pure brass rim hand-pierced with repeating Islamic eight-point stars.]]></g:description>
+      <g:link>https://turath-egypt.vercel.app/products/TUR-MIR-003/</g:link>
+      <g:image_link>https://turath-egypt.vercel.app/assets/images/sheet-gallery/16nBi66jWpDa2w4xA28qpBUxEbdgY8ADy.jpg</g:image_link>
+      <g:brand>Turath Egypt</g:brand>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>0.00 EGP</g:price>
+      <g:product_type><![CDATA[Solid Brass Mirrors]]></g:product_type>
+      <g:custom_label_0>Bespoke Solid Brass</g:custom_label_0>
+      <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
+    </item>
+    <item>
+      <g:id>TUR-MIR-005</g:id>
+      <g:title><![CDATA[INTERLOCKING BRASS CIRCLES & MIRRORS WALL COMPOSITION | Turath Egypt]]></g:title>
+      <g:description><![CDATA[Horizontally composed wall mirror installation uniting interlocking brushed brass rings, mirrors, and hammered medallions.]]></g:description>
+      <g:link>https://turath-egypt.vercel.app/products/TUR-MIR-005/</g:link>
+      <g:image_link>https://turath-egypt.vercel.app/assets/images/sheet-gallery/1EqFzNeBMQ2C-7KXpcMkBmzZIyUZXhykJ.jpg</g:image_link>
+      <g:brand>Turath Egypt</g:brand>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>0.00 EGP</g:price>
+      <g:product_type><![CDATA[Solid Brass Mirrors]]></g:product_type>
+      <g:custom_label_0>Bespoke Solid Brass</g:custom_label_0>
+      <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
+    </item>
+    <item>
+      <g:id>TUR-MIR-006</g:id>
+      <g:title><![CDATA[SCULPTED FLORAL PETAL RADIANCE BRASS WALL MIRROR | Turath Egypt]]></g:title>
+      <g:description><![CDATA[Statement wall mirror contoured with undulating hand-hammered fluted brass petals framing a round mirror.]]></g:description>
+      <g:link>https://turath-egypt.vercel.app/products/TUR-MIR-006/</g:link>
+      <g:image_link>https://turath-egypt.vercel.app/assets/images/sheet-gallery/1BYce2W7dVGq1nXK-Zvz4hp7izCjb5Oww.jpg</g:image_link>
+      <g:brand>Turath Egypt</g:brand>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>0.00 EGP</g:price>
+      <g:product_type><![CDATA[Solid Brass Mirrors]]></g:product_type>
+      <g:custom_label_0>Bespoke Solid Brass</g:custom_label_0>
+      <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
+    </item>
+    <item>
+      <g:id>TUR-MIR-008</g:id>
+      <g:title><![CDATA[TIERED GOLDEN BRASS COIN DISCS HALO MIRROR | Turath Egypt]]></g:title>
+      <g:description><![CDATA[Circular halo mirror enveloped in multi-layered radial rows of tapering polished brass coin discs.]]></g:description>
+      <g:link>https://turath-egypt.vercel.app/products/TUR-MIR-008/</g:link>
+      <g:image_link>https://turath-egypt.vercel.app/assets/images/sheet-gallery/19zOy27QeMLwzqTcw0jN_ibR0XmDdTk8Y.jpg</g:image_link>
+      <g:brand>Turath Egypt</g:brand>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>0.00 EGP</g:price>
+      <g:product_type><![CDATA[Solid Brass Mirrors]]></g:product_type>
+      <g:custom_label_0>Bespoke Solid Brass</g:custom_label_0>
+      <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
+    </item>
+    <item>
+      <g:id>TUR-MIR-011</g:id>
+      <g:title><![CDATA[WIDE BEVELED BRUSHED & ETCHED BRASS RIM ROUND MIRROR | Turath Egypt]]></g:title>
+      <g:description><![CDATA[Round mirror framed in wide beveled pure brass bezel subtly hand-engraved with linear geometric markings.]]></g:description>
+      <g:link>https://turath-egypt.vercel.app/products/TUR-MIR-011/</g:link>
+      <g:image_link>https://turath-egypt.vercel.app/assets/images/sheet-gallery/1JIHNiO9_pP4yelMKTGIQ4pC5asmaPDJB.jpg</g:image_link>
+      <g:brand>Turath Egypt</g:brand>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>0.00 EGP</g:price>
+      <g:product_type><![CDATA[Solid Brass Mirrors]]></g:product_type>
+      <g:custom_label_0>Bespoke Solid Brass</g:custom_label_0>
+      <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
+    </item>
+    <item>
+      <g:id>TUR-MIR-018</g:id>
+      <g:title><![CDATA[HANGING THIN-RIM ROUND MIRROR WITH TWIN HAMMERED BRASS LEAVES | Turath Egypt]]></g:title>
+      <g:description><![CDATA[Thin-bezel circular hanging brass mirror crowned at the top with twin hand-hammered brass leaves.]]></g:description>
+      <g:link>https://turath-egypt.vercel.app/products/TUR-MIR-018/</g:link>
+      <g:image_link>https://turath-egypt.vercel.app/assets/images/sheet-gallery/1_qMSO2ohvNlaknaRpHPKANWRy1GjJ3oQ.jpg</g:image_link>
       <g:brand>Turath Egypt</g:brand>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
@@ -789,6 +831,20 @@
       <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
     </item>
     <item>
+      <g:id>TUR-TBL-006</g:id>
+      <g:title><![CDATA[CAST & HAMMERED BRASS TREE-TRUNK FLUTED DRUM SIDE TABLES PAIR | Turath Egypt]]></g:title>
+      <g:description><![CDATA[Matched pair of sculptural drum tables handcrafted from pure brass with fluted bark texture and woodgrain tops.]]></g:description>
+      <g:link>https://turath-egypt.vercel.app/products/TUR-TBL-006/</g:link>
+      <g:image_link>https://turath-egypt.vercel.app/assets/images/sheet-gallery/1fC6ce8sd8f3HVFRL31vGrMGLXH4aGeMt.jpg</g:image_link>
+      <g:brand>Turath Egypt</g:brand>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>0.00 EGP</g:price>
+      <g:product_type><![CDATA[Tables & Consoles]]></g:product_type>
+      <g:custom_label_0>Bespoke Solid Brass</g:custom_label_0>
+      <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
+    </item>
+    <item>
       <g:id>handles-item-1</g:id>
       <g:title><![CDATA[CIRCULAR COBBLESTONE BRASS DOOR PULLS | Turath Egypt]]></g:title>
       <g:description><![CDATA[A monumental pair of semicircular entry door handles cast in solid brass, featuring deep organic cobblestone relief texturing.]]></g:description>
@@ -901,11 +957,39 @@
       <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
     </item>
     <item>
-      <g:id>handles-item-9</g:id>
-      <g:title><![CDATA[SYMMETRIC BRANCH PULL PAIR | Turath Egypt]]></g:title>
-      <g:description><![CDATA[A dramatic pair of branching solid brass door handles engineered for grand double doors and luxury entranceways.]]></g:description>
-      <g:link>https://turath-egypt.vercel.app/products/handles-item-9/</g:link>
-      <g:image_link>https://turath-egypt.vercel.app/assets/images/handles/handle-04.jpg</g:image_link>
+      <g:id>TUR-HND-002</g:id>
+      <g:title><![CDATA[SINGLE ORGANIC BOUGH FORKED CAST BRASS DOOR PULL | Turath Egypt]]></g:title>
+      <g:description><![CDATA[Vertical sand-cast pure brass door handle echoing an outstretched forked tree bough with standoff mounts.]]></g:description>
+      <g:link>https://turath-egypt.vercel.app/products/TUR-HND-002/</g:link>
+      <g:image_link>https://turath-egypt.vercel.app/assets/images/sheet-gallery/1UUwVpFUEBe9ITSIX-Whl4rCY0impJaTY.jpg</g:image_link>
+      <g:brand>Turath Egypt</g:brand>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>0.00 EGP</g:price>
+      <g:product_type><![CDATA[Architectural Handles]]></g:product_type>
+      <g:custom_label_0>Bespoke Solid Brass</g:custom_label_0>
+      <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
+    </item>
+    <item>
+      <g:id>TUR-HND-009</g:id>
+      <g:title><![CDATA[SPLIT SEMI-CIRCULAR SCULPTURAL WAVE RELIEF BRASS PULLS | Turath Egypt]]></g:title>
+      <g:description><![CDATA[Split and single semicircular cast brass pulls sculpted with deep flowing organic ridge channels.]]></g:description>
+      <g:link>https://turath-egypt.vercel.app/products/TUR-HND-009/</g:link>
+      <g:image_link>https://turath-egypt.vercel.app/assets/images/sheet-gallery/15N_v0menbadc0qzc_dwfEUsuz7NwZS8X.jpg</g:image_link>
+      <g:brand>Turath Egypt</g:brand>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>0.00 EGP</g:price>
+      <g:product_type><![CDATA[Architectural Handles]]></g:product_type>
+      <g:custom_label_0>Bespoke Solid Brass</g:custom_label_0>
+      <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
+    </item>
+    <item>
+      <g:id>TUR-HND-010</g:id>
+      <g:title><![CDATA[SPLIT OVAL SCULPTED CAST BRASS DOUBLE-LEAF DOOR HANDLE | Turath Egypt]]></g:title>
+      <g:description><![CDATA[Vertical pointed-oval brass door pull sculpted in two halves with central handgrip slot and textured relief.]]></g:description>
+      <g:link>https://turath-egypt.vercel.app/products/TUR-HND-010/</g:link>
+      <g:image_link>https://turath-egypt.vercel.app/assets/images/sheet-gallery/1iQpsKgTofyq9AdLjQqjMclI8d65Ir9Z6.jpg</g:image_link>
       <g:brand>Turath Egypt</g:brand>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
@@ -1055,11 +1139,11 @@
       <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
     </item>
     <item>
-      <g:id>decor-item-9</g:id>
-      <g:title><![CDATA[GEOMETRIC FILIGREE BRASS WALL NICHE | Turath Egypt]]></g:title>
-      <g:description><![CDATA[An bespoke solid brass wall sculpture featuring flowing geometric and floral ribbon motifs and an integrated display ledge.]]></g:description>
-      <g:link>https://turath-egypt.vercel.app/products/decor-item-9/</g:link>
-      <g:image_link>https://turath-egypt.vercel.app/assets/images/decor/decor-04.jpg</g:image_link>
+      <g:id>decor-item-10</g:id>
+      <g:title><![CDATA[FILIGREE BRASS MEDALLION SHELF | Turath Egypt]]></g:title>
+      <g:description><![CDATA[An ornate hand-finished brass wall medallion featuring intricate lattice fretwork and classical symmetrical flourishes.]]></g:description>
+      <g:link>https://turath-egypt.vercel.app/products/decor-item-10/</g:link>
+      <g:image_link>https://turath-egypt.vercel.app/assets/images/decor/decor-05.jpg</g:image_link>
       <g:brand>Turath Egypt</g:brand>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
@@ -1069,11 +1153,123 @@
       <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
     </item>
     <item>
-      <g:id>decor-item-10</g:id>
-      <g:title><![CDATA[FILIGREE BRASS MEDALLION SHELF | Turath Egypt]]></g:title>
-      <g:description><![CDATA[An ornate hand-finished brass wall medallion featuring intricate lattice fretwork and classical symmetrical flourishes.]]></g:description>
-      <g:link>https://turath-egypt.vercel.app/products/decor-item-10/</g:link>
-      <g:image_link>https://turath-egypt.vercel.app/assets/images/decor/decor-05.jpg</g:image_link>
+      <g:id>TUR-DEC-001</g:id>
+      <g:title><![CDATA[ANTIQUE PATINATED BRASS ROMAN NUMERAL WALL CLOCK | Turath Egypt]]></g:title>
+      <g:description><![CDATA[Oversized wall clock crafted from patinated pure brass featuring open frame and classic Roman numerals.]]></g:description>
+      <g:link>https://turath-egypt.vercel.app/products/TUR-DEC-001/</g:link>
+      <g:image_link>https://turath-egypt.vercel.app/assets/images/sheet-gallery/1E93uj4_BVzGYI5QE5iteCPFCbj8jdF4p.jpg</g:image_link>
+      <g:brand>Turath Egypt</g:brand>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>0.00 EGP</g:price>
+      <g:product_type><![CDATA[Decorative Objects]]></g:product_type>
+      <g:custom_label_0>Bespoke Solid Brass</g:custom_label_0>
+      <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
+    </item>
+    <item>
+      <g:id>TUR-DEC-002</g:id>
+      <g:title><![CDATA[MINIMALIST BLACK RING & BRUSHED BRASS ACCENT WALL CLOCK | Turath Egypt]]></g:title>
+      <g:description><![CDATA[Sleek minimalist round wall clock blending dark matte ring framing with brushed brass markers and hands.]]></g:description>
+      <g:link>https://turath-egypt.vercel.app/products/TUR-DEC-002/</g:link>
+      <g:image_link>https://turath-egypt.vercel.app/assets/images/sheet-gallery/1-jw0zS0hRcjTKyQEFXkEd7CjAnrWFsFM.jpg</g:image_link>
+      <g:brand>Turath Egypt</g:brand>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>0.00 EGP</g:price>
+      <g:product_type><![CDATA[Decorative Objects]]></g:product_type>
+      <g:custom_label_0>Bespoke Solid Brass</g:custom_label_0>
+      <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
+    </item>
+    <item>
+      <g:id>TUR-DEC-003</g:id>
+      <g:title><![CDATA[HAND-CHASED FLORAL REPOUSSÉ BRASS WALL CHARGER PLATTER | Turath Egypt]]></g:title>
+      <g:description><![CDATA[Wall-mounted circular charger plate hand-chased in golden brass featuring intricate floral relief medallions.]]></g:description>
+      <g:link>https://turath-egypt.vercel.app/products/TUR-DEC-003/</g:link>
+      <g:image_link>https://turath-egypt.vercel.app/assets/images/sheet-gallery/1Vh6FOsxHiO296yoiAhQJ9fZTBDKTaZlQ.jpg</g:image_link>
+      <g:brand>Turath Egypt</g:brand>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>0.00 EGP</g:price>
+      <g:product_type><![CDATA[Decorative Objects]]></g:product_type>
+      <g:custom_label_0>Bespoke Solid Brass</g:custom_label_0>
+      <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
+    </item>
+    <item>
+      <g:id>TUR-DEC-005</g:id>
+      <g:title><![CDATA[CONCENTRIC HAMMERED BRASS WALL PLATTER & DISH | Turath Egypt]]></g:title>
+      <g:description><![CDATA[Handcrafted circular brass platter decorated with concentric rings of meticulous artisan hammer dimples.]]></g:description>
+      <g:link>https://turath-egypt.vercel.app/products/TUR-DEC-005/</g:link>
+      <g:image_link>https://turath-egypt.vercel.app/assets/images/sheet-gallery/1G-mtY9lSrPDB2mian0Q02ve1KfIDESVV.jpg</g:image_link>
+      <g:brand>Turath Egypt</g:brand>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>0.00 EGP</g:price>
+      <g:product_type><![CDATA[Decorative Objects]]></g:product_type>
+      <g:custom_label_0>Bespoke Solid Brass</g:custom_label_0>
+      <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
+    </item>
+    <item>
+      <g:id>TUR-DEC-006</g:id>
+      <g:title><![CDATA[AGED BRONZE DEEP-DIMPLED HAMMERED WALL DISH | Turath Egypt]]></g:title>
+      <g:description><![CDATA[Artisan wall dish finished in warm aged bronze with deep irregular hand-hammered faceting.]]></g:description>
+      <g:link>https://turath-egypt.vercel.app/products/TUR-DEC-006/</g:link>
+      <g:image_link>https://turath-egypt.vercel.app/assets/images/sheet-gallery/16-8z7kJ7mGeWmPcJmL5daQadmypSU6JG.jpg</g:image_link>
+      <g:brand>Turath Egypt</g:brand>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>0.00 EGP</g:price>
+      <g:product_type><![CDATA[Decorative Objects]]></g:product_type>
+      <g:custom_label_0>Bespoke Solid Brass</g:custom_label_0>
+      <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
+    </item>
+    <item>
+      <g:id>TUR-DEC-007</g:id>
+      <g:title><![CDATA[ARABIC CALLIGRAPHY HAND-ETCHED HERITAGE BRASS WALL PLATE | Turath Egypt]]></g:title>
+      <g:description><![CDATA[Circular aged brass charger hand-etched with classic Arabic Thuluth calligraphy and patinated shading.]]></g:description>
+      <g:link>https://turath-egypt.vercel.app/products/TUR-DEC-007/</g:link>
+      <g:image_link>https://turath-egypt.vercel.app/assets/images/sheet-gallery/13H1R-TTj_bTNlZJfghHyPRFxMsX8FpRJ.jpg</g:image_link>
+      <g:brand>Turath Egypt</g:brand>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>0.00 EGP</g:price>
+      <g:product_type><![CDATA[Decorative Objects]]></g:product_type>
+      <g:custom_label_0>Bespoke Solid Brass</g:custom_label_0>
+      <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
+    </item>
+    <item>
+      <g:id>TUR-DEC-014</g:id>
+      <g:title><![CDATA[HAND-HAMMERED PURE BRASS TAPERED DECORATIVE VASE | Turath Egypt]]></g:title>
+      <g:description><![CDATA[Artisan ovoid brass vessel vase featuring fine hand-hammered texture and antique golden sheen.]]></g:description>
+      <g:link>https://turath-egypt.vercel.app/products/TUR-DEC-014/</g:link>
+      <g:image_link>https://turath-egypt.vercel.app/assets/images/sheet-gallery/19L-KfsxVDAeJevp_aeD9EKpYLGEJD_0u.jpg</g:image_link>
+      <g:brand>Turath Egypt</g:brand>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>0.00 EGP</g:price>
+      <g:product_type><![CDATA[Decorative Objects]]></g:product_type>
+      <g:custom_label_0>Bespoke Solid Brass</g:custom_label_0>
+      <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
+    </item>
+    <item>
+      <g:id>TUR-DEC-022</g:id>
+      <g:title><![CDATA[HAND-ENGRAVED RED COPPER ORNAMENTAL PITCHER / EWER | Turath Egypt]]></g:title>
+      <g:description><![CDATA[Collector decorative ewer in pure red copper, densely hand-etched with floral scrolls and domed lid.]]></g:description>
+      <g:link>https://turath-egypt.vercel.app/products/TUR-DEC-022/</g:link>
+      <g:image_link>https://turath-egypt.vercel.app/assets/images/sheet-gallery/1bNYtjkdwRLAFIL33q-5jRCS90JdVTrDk.jpg</g:image_link>
+      <g:brand>Turath Egypt</g:brand>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>0.00 EGP</g:price>
+      <g:product_type><![CDATA[Decorative Objects]]></g:product_type>
+      <g:custom_label_0>Bespoke Solid Brass</g:custom_label_0>
+      <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
+    </item>
+    <item>
+      <g:id>TUR-DEC-023</g:id>
+      <g:title><![CDATA[DOMED-LID PIERCED FILIGREE BRASS TREASURE CHEST BOX | Turath Egypt]]></g:title>
+      <g:description><![CDATA[Decorative storage trunk crafted in heavy pure brass featuring arched domed lid and openwork front medallion.]]></g:description>
+      <g:link>https://turath-egypt.vercel.app/products/TUR-DEC-023/</g:link>
+      <g:image_link>https://turath-egypt.vercel.app/assets/images/sheet-gallery/148lu82oR2Af43Yh0VcNzwijCYHtzMcHz.jpg</g:image_link>
       <g:brand>Turath Egypt</g:brand>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
@@ -1186,6 +1382,20 @@
       <g:description><![CDATA[A narrative hammered copper mural depicting folkloric maritime and nature motifs with an authentic antique patina.]]></g:description>
       <g:link>https://turath-egypt.vercel.app/products/wall-art-item-8/</g:link>
       <g:image_link>https://turath-egypt.vercel.app/assets/images/wall-art/wall-art-05.jpg</g:image_link>
+      <g:brand>Turath Egypt</g:brand>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>0.00 EGP</g:price>
+      <g:product_type><![CDATA[Brass & Copper Wall Art]]></g:product_type>
+      <g:custom_label_0>Bespoke Solid Brass</g:custom_label_0>
+      <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
+    </item>
+    <item>
+      <g:id>TUR-WAL-010</g:id>
+      <g:title><![CDATA[SCULPTURAL HAMMERED BRASS DISCS WALL ASSEMBLY | Turath Egypt]]></g:title>
+      <g:description><![CDATA[Wall sculpture uniting clustered hammered brass shallow dishes and concentric rings in warm antique tones.]]></g:description>
+      <g:link>https://turath-egypt.vercel.app/products/TUR-WAL-010/</g:link>
+      <g:image_link>https://turath-egypt.vercel.app/assets/images/sheet-gallery/1fdV0Kmv3_YhFXS0wdBW3rcelRneyimqo.jpg</g:image_link>
       <g:brand>Turath Egypt</g:brand>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
@@ -1326,20 +1536,6 @@
       <g:description><![CDATA[A minimalist luxury drinking vessel hand-spun in solid pure copper, featuring a fine beaded rim detail and warm hand-brushed metallic luster.]]></g:description>
       <g:link>https://turath-egypt.vercel.app/products/tableware-item-3/</g:link>
       <g:image_link>https://turath-egypt.vercel.app/assets/images/tableware/artisan-beaded-solid-copper-cup.jpg</g:image_link>
-      <g:brand>Turath Egypt</g:brand>
-      <g:condition>new</g:condition>
-      <g:availability>in_stock</g:availability>
-      <g:price>0.00 EGP</g:price>
-      <g:product_type><![CDATA[Luxury Tableware]]></g:product_type>
-      <g:custom_label_0>Bespoke Solid Brass</g:custom_label_0>
-      <g:custom_label_1>Cairo Heritage Metalwork</g:custom_label_1>
-    </item>
-    <item>
-      <g:id>tableware-item-4</g:id>
-      <g:title><![CDATA[ENGRAVED BRASS HOSPITALITY BRAZIER | Turath Egypt]]></g:title>
-      <g:description><![CDATA[Handcrafted solid brass charcoal food warmer featuring bespoke Arabic calligraphic cartouches and Islamic geometric fretwork.]]></g:description>
-      <g:link>https://turath-egypt.vercel.app/products/tableware-item-4/</g:link>
-      <g:image_link>https://turath-egypt.vercel.app/assets/images/tableware/tableware-01.jpg</g:image_link>
       <g:brand>Turath Egypt</g:brand>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>

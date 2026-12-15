@@ -65,9 +65,17 @@ export default async function handler(req, res) {
       });
     }
 
-    // Read environment variables
+    // Read environment variables (never fall back to hardcoded credentials)
     const contactEmail = process.env.CONTACT_EMAIL || 'Turath.egypt@gmail.com';
-    const emailApiKey = (process.env.EMAIL_SERVICE_API_KEY || 'oppk uaix hsso fwup').replace(/\s+/g, '');
+    const emailApiKey = (process.env.EMAIL_SERVICE_API_KEY || '').replace(/\s+/g, '');
+
+    if (!emailApiKey) {
+      console.error('[CONFIG ERROR]: EMAIL_SERVICE_API_KEY environment variable is not set.');
+      return sendJson(500, {
+        success: false,
+        error: 'Email service is temporarily unavailable. Please contact us directly at Turath.egypt@gmail.com.'
+      });
+    }
 
     // Setup Nodemailer transporter with Gmail
     const transporter = nodemailer.createTransport({
