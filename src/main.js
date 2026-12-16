@@ -1232,7 +1232,7 @@ function initCollectionsHorizontalScroll() {
   const dashes = document.querySelectorAll('#scene-03 .dash-indicator');
 
   if (collectionsTrack && collectionsSection) {
-    // Architectural Layered Scrolling (Scene 03 slides OVER Scene 02 smoothly without jumping)
+    // custom Layered Scrolling (Scene 03 slides OVER Scene 02 smoothly without jumping)
     ScrollTrigger.create({
       trigger: "#scene-02",
       start: "top top",
@@ -2078,7 +2078,7 @@ function initFaqSection() {
   }
 }
 
-// 11. SECTION 08: CONTACT TURATH (ARCHITECTURAL 2-STEP GEOMETRIC SCROLLING MORPHING ASCENDING OVER FAQ)
+// 11. SECTION 08: CONTACT TURATH (custom 2-STEP GEOMETRIC SCROLLING MORPHING ASCENDING OVER FAQ)
 function initContactSection() {
   const contact = document.querySelector("#contact");
   const faqSection = document.querySelector("#faq");
@@ -2104,7 +2104,7 @@ function initContactSection() {
     });
   }
 
-  // Signature Architectural Geometric 2-step Staircase Reveal matching Scenes 05 & 06
+  // Signature custom Geometric 2-step Staircase Reveal matching Scenes 05 & 06
   const isRTL = document.documentElement.dir === 'rtl' || document.documentElement.lang === 'ar';
   const startPoly = isRTL
     ? "polygon(0% 100%, 0% 0%, 33% 0%, 33% 33%, 66% 33%, 66% 66%, 100% 66%, 100% 100%)"
@@ -2973,7 +2973,7 @@ const TURATH_I18N = {
     heroBottomDesc: 'تراث هي ورشة مصرية متخصصة في التشكيل اليدوي للنحاس الأصفر والأحمر والقطع الفنية الفاخرة المصممة حسب الطلب في القاهرة التاريخية منذ 2012.',
     // Scene 02 About
     about1Title: 'عن تراث',
-    about1Desc: 'تراث هي ورشة مصرية متخصصة في التشكيل اليدوي للنحاس الأصفر والأحمر والقطع الفنية المصممة حسب الطلب. تأسست عام 2012 على يد سامي عادل، ويقع مقرها في القاهرة التاريخية بالقرب من باب النصر في حي الجمالية.',
+    about1Desc: 'تراث هي ورشة مصرية متخصصة في التشكيل اليدوي للنحاس الأصفر والأحمر والقطع الفنية المصممة حسب الطلب. تأسست عام 2012 على يد سامي عادل، ويقع مقرها في الجمالية بالقرب من باب النصر في حي الجمالية.',
     about2Title: 'حرفتنا',
     about2Desc: 'نجمع بين الحرفية المصرية الأصيلة والتصميم المعاصر لابتكار قطع مميزة تناسب المساحات السكنية والفندقية والتجارية، تُنفّذ يدوياً بأيدي أمهر الحرفيين بأساليب متوارثة عبر الأجيال.',
     about3Title: 'رؤيتنا',
@@ -3027,12 +3027,12 @@ const TURATH_I18N = {
     // Scene 07 Founder
     founderTitle: 'المؤسس | سامي عادل',
     founderSubhead: 'من التصميم الجرافيكي والتسويق البصري إلى حرفية تشكيل النحاس',
-    founderBio: 'تأسست ورشة تراث عام 2012 لتتوج مسيرة سامي عادل وانتقاله من التصميم الجرافيكي والتسويق البصري إلى فنون تشكيل المعادن اليدوية، حيث يجمع اليوم بين دقة التصميم الحديث وأصالة الحرفية المصرية في النحاس الأصفر والأحمر بالقاهرة التاريخية.',
+    founderBio: 'تأسست ورشة تراث عام 2012 لتتوج مسيرة سامي عادل وانتقاله من التصميم الجرافيكي والتسويق البصري إلى فنون تشكيل المعادن اليدوية، حيث يجمع اليوم بين دقة التصميم الحديث وأصالة الحرفية المصرية في النحاس الأصفر والأحمر بالجمالية.',
     // Contact
     contactTitle: 'تواصل مع تراث',
     contactSubtitle: 'طلبات تصنيع النحاس حسب الطلب والاستشارات الخاصة.',
     contactAddressLabel: 'عنوان الورشة',
-    contactAddress: 'عمارة كحلة، باب النصر، حي الجمالية، القاهرة التاريخية، مصر.',
+    contactAddress: 'مبنى كحلا، باب النصر، باب النصر، الجمالية، مبنى كحلا، القاهرة، مصر.',
     footerCopy: 'موقع تراث مصر 2026 — تطوير سامي عادل'
   },
   en: {
@@ -3053,10 +3053,10 @@ const TURATH_I18N = {
     heroHeadline1: 'DEVOTED',
     heroHeadline2: 'TO CREATIVITY ..',
     heroBottomTitle: 'Handcrafted Brass & Copper Excellence from Egypt',
-    heroBottomDesc: 'Premium handcrafted brass, copper and decorative metal products, made in Cairo, Egypt for luxury homes, hotels, restaurants, palaces and commercial projects worldwide. Gamaliya Street, Historic Cairo, Egypt.',
+    heroBottomDesc: 'Premium handcrafted brass, copper and decorative metal products, made in Cairo, Egypt for luxury homes, hotels, restaurants, palaces and commercial projects worldwide. Bab El-Nasr, El-Gamaliya, Cairo, Egypt.',
     // Scene 02 About
     about1Title: 'ABOUT TURATH',
-    about1Desc: 'TURATH is an Egyptian workshop specializing in handcrafted brass, copper, and custom decorative pieces. Founded in 2012 by Samy Adel, the workshop is located in Historic Cairo, near Bab El-Nasr in El-Gamaliya.',
+    about1Desc: 'TURATH is an Egyptian workshop specializing in handcrafted brass, copper, and custom decorative pieces. Founded in 2012 by Samy Adel, the workshop is located in El-Gamaliya, Cairo, near Bab El-Nasr in El-Gamaliya.',
     about2Title: 'OUR CRAFT',
     about2Desc: 'We combine traditional Egyptian craftsmanship with contemporary design to create distinctive pieces for residential, hospitality, and commercial spaces. Each piece is handcrafted by skilled artisans using techniques passed down through generations.',
     about3Title: 'OUR VISION',
@@ -3110,12 +3110,12 @@ const TURATH_I18N = {
     // Scene 07 Founder
     founderTitle: 'FOUNDER | SAMY ADEL',
     founderSubhead: 'FROM GRAPHIC DESIGN & MARKETING TO BRASS & COPPER CRAFTSMANSHIP',
-    founderBio: 'Founded in 2012, Turath is the culmination of Samy Adel’s transition from graphic design and visual marketing to handcrafted metalwork. Today, he merges modern design precision with authentic Egyptian brass and copper craftsmanship in Historic Cairo.',
+    founderBio: 'Founded in 2012, Turath is the culmination of Samy Adel’s transition from graphic design and visual marketing to handcrafted metalwork. Today, he merges modern design precision with authentic Egyptian brass and copper craftsmanship in El-Gamaliya, Cairo.',
     // Contact
     contactTitle: 'CONNECT WITH TURATH',
     contactSubtitle: 'Bespoke brass & copper commissions and private consultations.',
     contactAddressLabel: 'Workshop Address',
-    contactAddress: 'Bab El-Nasr, El-Gamaliya, Kahla Building, Historic Cairo, Egypt.',
+    contactAddress: 'Bab El-Nasr, El-Gamaliya, Kahla Building, El-Gamaliya, Cairo, Egypt.',
     footerCopy: 'Turath Egypt 2026 website — Developed by Samy Adel'
   }
 };
