@@ -3620,3 +3620,51 @@ html[lang="ar"] #faq * {
     padding-bottom: clamp(6rem, 15vh, 9rem) !important;
   }
 }
+
+
+/* ==========================================================================
+   TURATH PWA ONLY: PRODUCT / COLLECTION GALLERY BOTTOM ALIGNMENT
+   This block is intentionally limited to standalone PWA gallery pages.
+   It does not apply to the normal website in browser mode.
+   ========================================================================== */
+@media (display-mode: standalone) and (max-width: 1024px) and (orientation: portrait) {
+  body:has(#product-gallery-thumbs) main > div > div.bottom-0 {
+    box-sizing: border-box !important;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 8px !important;
+  }
+
+  body:has(#product-gallery-thumbs) main > div #slider-desc {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    line-height: 1.38 !important;
+  }
+
+  body:has(#product-gallery-thumbs) main > div #dashes-container {
+    box-sizing: border-box !important;
+    flex: 0 0 14px !important;
+    height: 14px !important;
+    min-height: 14px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+  }
+
+  body:has(#product-gallery-thumbs) main > div #product-gallery-thumbs {
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+@media (display-mode: standalone) and (max-width: 767px) and (orientation: portrait) {
+  body:has(#product-gallery-thumbs) main > div > div.bottom-0 {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    padding-top: 8px !important;
+  }
+
+  body:has(#product-gallery-thumbs) main > div #slider-desc {
+    font-size: 12.5px !important;
+  }
+}
