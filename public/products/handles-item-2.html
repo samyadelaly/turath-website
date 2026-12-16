@@ -70,8 +70,8 @@
   <meta name="geo.placename" content="Cairo, Bab El-Nasr, El-Gamaliya">
   <meta name="geo.position" content="30.0511;31.2622">
   <meta name="ICBM" content="30.0511, 31.2622">
-  <title>HAMMERED HONEYCOMB BRASS PULL | HAMMERED HONEYCOMB BRASS PULL | TURATH — Bespoke Solid Brass &amp; Copper</title>
-  <meta name="description" content="A rectilinear bespoke door pull in solid brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core. — A rectilinear architectural door pull in solid brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core.">
+  <title>HAMMERED HONEYCOMB BRASS PULL | TURATH</title>
+  <meta name="description" content="A rectilinear bespoke door pull in solid brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core.">
   <meta name="keywords" content="مقابض أبواب، مقابض نحاس، سبك نحاس، إكسسوارات فاخرة، نحاس خالص، تراث، Turath, Door Pulls, Brass Handles, Bespoke Hardware, Sand Casting, Luxury Villas, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي">
 
     <!-- Favicon & Icons -->
@@ -82,7 +82,7 @@
   <link rel="manifest" href="./manifest.json">
   <script>
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js'); });
+      window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(function() {}); });
     }
   </script>
 
@@ -90,8 +90,8 @@
   <meta property="og:type" content="product">
   <meta property="og:site_name" content="TURATH Egypt — تراث لتصنيع النحاس">
   <meta property="og:url" content="https://turath-egypt.vercel.app/products/handles-item-2/">
-  <meta property="og:title" content="HAMMERED HONEYCOMB BRASS PULL | HAMMERED HONEYCOMB BRASS PULL | TURATH — Bespoke Solid Brass &amp; Copper">
-  <meta property="og:description" content="A rectilinear bespoke door pull in solid brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core. — A rectilinear architectural door pull in solid brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core.">
+  <meta property="og:title" content="HAMMERED HONEYCOMB BRASS PULL | TURATH">
+  <meta property="og:description" content="A rectilinear bespoke door pull in solid brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core.">
   <meta property="og:image" content="https://turath-egypt.vercel.app/assets/images/handles/hammered-honeycomb-brass-pull.jpg">
   <meta property="og:image:secure_url" content="https://turath-egypt.vercel.app/assets/images/handles/hammered-honeycomb-brass-pull.jpg">
   <meta property="og:image:width" content="1200">
@@ -106,8 +106,8 @@
   <meta name="twitter:site" content="@turath_egypt">
   <meta name="twitter:creator" content="@turath_egypt">
   <meta name="twitter:url" content="https://turath-egypt.vercel.app/products/handles-item-2/">
-  <meta name="twitter:title" content="HAMMERED HONEYCOMB BRASS PULL | HAMMERED HONEYCOMB BRASS PULL | TURATH — Bespoke Solid Brass &amp; Copper">
-  <meta name="twitter:description" content="A rectilinear bespoke door pull in solid brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core. — A rectilinear architectural door pull in solid brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core.">
+  <meta name="twitter:title" content="HAMMERED HONEYCOMB BRASS PULL | TURATH">
+  <meta name="twitter:description" content="A rectilinear bespoke door pull in solid brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core.">
   <meta name="twitter:image" content="https://turath-egypt.vercel.app/assets/images/handles/hammered-honeycomb-brass-pull.jpg">
   <meta name="twitter:image:alt" content="HAMMERED HONEYCOMB BRASS PULL - HAMMERED HONEYCOMB BRASS PULL | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر">
 
@@ -117,8 +117,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Space+Mono:wght@700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com" defer></script>
-
+
   <!-- Critical Anti-FOUC & Strict Sizing Styles -->
   <style>
     #preloader, #luxury-preloader, .preloader {
@@ -213,7 +212,8 @@
       left: 0 !important;
       width: 100% !important;
       height: 100% !important;
-      object-fit: cover !important;
+      -o-object-fit: cover !important;
+         object-fit: cover !important;
     }
   </style>
   <style> 
@@ -269,65 +269,91 @@
   <!-- Product & Manufacturer JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TURATH Home",
+          "item": "https://turath-egypt.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bespoke Brass Handles",
+          "item": "https://turath-egypt.vercel.app/handles"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "HAMMERED HONEYCOMB BRASS PULL",
+          "item": "https://turath-egypt.vercel.app/products/handles-item-2/"
+        }
+      ]
+    },
+    {
+      "@type": "Product",
+      "@id": "https://turath-egypt.vercel.app/products/handles-item-2/",
+      "name": "HAMMERED HONEYCOMB BRASS PULL",
+      "description": "A rectilinear bespoke door pull in solid brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core. — A rectilinear architectural door pull in solid brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core.",
+      "image": "https://turath-egypt.vercel.app/assets/images/handles/hammered-honeycomb-brass-pull.jpg",
+      "url": "https://turath-egypt.vercel.app/products/handles-item-2/",
+      "sku": "handles-item-2",
+      "category": "Bespoke Brass Handles",
+      "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
+      "brand": {
+        "@type": "Brand",
+        "name": "TURATH EGYPT"
+      },
+      "countryOfOrigin": {
+        "@type": "Country",
+        "name": "Egypt"
+      },
+      "manufacturer": {
+        "@type": "Organization",
+        "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
+        "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
+        "url": "https://turath-egypt.vercel.app/",
+        "foundingDate": "2012",
+        "areaServed": [
           {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "TURATH Home",
-            "item": "https://turath-egypt.vercel.app/"
+            "@type": "Country",
+            "name": "Egypt"
           },
           {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Bespoke Brass Handles",
-            "item": "https://turath-egypt.vercel.app/handles.html"
+            "@type": "Country",
+            "name": "Saudi Arabia"
           },
           {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "HAMMERED HONEYCOMB BRASS PULL",
-            "item": "https://turath-egypt.vercel.app/products/handles-item-2/"
+            "@type": "Country",
+            "name": "United Arab Emirates"
+          },
+          {
+            "@type": "Country",
+            "name": "Kuwait"
+          },
+          {
+            "@type": "Country",
+            "name": "Qatar"
+          },
+          {
+            "@type": "Country",
+            "name": "United States"
+          },
+          {
+            "@type": "Country",
+            "name": "United Kingdom"
           }
         ]
       },
-      {
-        "@type": "Product",
-        "@id": "https://turath-egypt.vercel.app/products/handles-item-2/",
-        "name": "HAMMERED HONEYCOMB BRASS PULL",
-        "alternateName": "HAMMERED HONEYCOMB BRASS PULL",
-        "description": "A rectilinear bespoke door pull in solid brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core. — A rectilinear architectural door pull in solid brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core.",
-        "image": "https://turath-egypt.vercel.app/assets/images/handles/hammered-honeycomb-brass-pull.jpg",
-        "url": "https://turath-egypt.vercel.app/products/handles-item-2/",
-        "category": "Bespoke Brass Handles",
-        "material": "Solid Brass & Copper (نحاس أصفر وأحمر خالص عالي النقاء)",
-        "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
-        "brand": {
-          "@type": "Brand",
-          "name": "TURATH EGYPT"
-        },
-        "manufacturer": {
-          "@type": "Organization",
-          "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
-          "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
-          "url": "https://turath-egypt.vercel.app/",
-          "foundingDate": "2012",
-          "areaServed": [
-            { "@type": "Country", "name": "Egypt" },
-            { "@type": "Country", "name": "Saudi Arabia" },
-            { "@type": "Country", "name": "United Arab Emirates" },
-            { "@type": "Country", "name": "Kuwait" },
-            { "@type": "Country", "name": "Qatar" },
-            { "@type": "Country", "name": "United States" },
-            { "@type": "Country", "name": "United Kingdom" }
-          ]
-        }
-      }
-    ]
-  }
+      "alternateName": "HAMMERED HONEYCOMB BRASS PULL",
+      "material": "Yellow Brass (النحاس الأصفر)"
+    }
+  ]
+}
   </script>
 
   <script type="speculationrules">
@@ -376,7 +402,300 @@
       display: none !important;
     }
   </style>
-  <link rel="stylesheet" crossorigin href="./assets/style-CXPpjeLS.css">
+
+  <style id="turath-product-gallery-css">
+    main {
+      height: 100dvh !important;
+      min-height: 100dvh !important;
+      max-height: 100dvh !important;
+      overflow: hidden !important;
+      background-color: #050505 !important;
+    }
+    main > div {
+      position: relative !important;
+      width: 100% !important;
+      max-width: none !important;
+      height: 100dvh !important;
+      aspect-ratio: auto !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      background-color: #050505 !important;
+      overflow: hidden !important;
+    }
+    #slider-picture,
+    main > div > picture {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      padding: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+      background-color: #050505;
+      pointer-events: none;
+    }
+    #slider-picture #slider-image,
+    main > div > picture #slider-image,
+    #slider-image {
+      position: relative !important;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      left: auto !important;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
+      -o-object-fit: contain !important;
+         object-fit: contain !important;
+      -o-object-position: center center !important;
+         object-position: center center !important;
+      display: block !important;
+      pointer-events: auto;
+    }
+    main > div > div[class*="top-1/2"] {
+      z-index: 52 !important;
+      pointer-events: none !important;
+    }
+    main > div > div.bottom-0 {
+      pointer-events: none !important;
+    }
+    main > div > div.bottom-0 * {
+      pointer-events: auto;
+    }
+    #product-gallery-thumbs {
+      position: absolute;
+      top: 50%;
+      bottom: auto;
+      left: 84px;
+      right: auto;
+      transform: translateY(-50%);
+      z-index: 55;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 7px;
+      max-height: calc(100dvh - 240px);
+      overflow: visible;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      border-radius: 12px;
+      background: rgba(8, 8, 8, 0.56);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      pointer-events: auto;
+    }
+    #product-gallery-thumbs::-webkit-scrollbar {
+      display: none;
+    }
+    #product-gallery-thumbs.is-visible {
+      display: flex;
+    }
+    html[dir="rtl"] #product-gallery-thumbs {
+      left: auto;
+      right: 84px;
+    }
+    .turath-gallery-thumb {
+      position: relative;
+      width: clamp(32px, calc((100dvh - 260px) / 10.5), 54px);
+      height: clamp(32px, calc((100dvh - 260px) / 10.5), 54px);
+      padding: 2px;
+      margin: 0;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      background: #0b0b0b;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: border-color 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+      flex-shrink: 0;
+      box-sizing: border-box;
+    }
+    .turath-gallery-thumb:hover {
+      opacity: 1;
+      border-color: rgba(215, 199, 151, 0.65);
+    }
+    .turath-gallery-thumb:focus-visible {
+      outline: 2px solid #D7C797;
+      outline-offset: 2px;
+    }
+    .turath-gallery-thumb.is-active {
+      opacity: 1;
+      border-color: #D7C797;
+      box-shadow: 0 0 0 1px rgba(215, 199, 151, 0.45), 0 6px 16px rgba(0, 0, 0, 0.65);
+    }
+    .turath-gallery-thumb img {
+      position: static !important;
+      width: 100% !important;
+      height: 100% !important;
+      -o-object-fit: contain !important;
+         object-fit: contain !important;
+      -o-object-position: center center !important;
+         object-position: center center !important;
+      background-color: transparent !important;
+      display: block !important;
+      pointer-events: none;
+      -webkit-user-select: none;
+         -moz-user-select: none;
+              user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Portrait Tablet & Portrait Screens (768x1024, 1024x1366): full-height/full-width main image + slim floating bottom thumb strip */
+    @media (orientation: portrait) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 10% !important;
+        padding-inline: 24px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 10px 24px 18px 24px !important;
+        gap: 8px !important;
+      }
+      main > div #slider-desc {
+        min-height: 0 !important;
+      }
+      #product-gallery-thumbs,
+      html[dir="rtl"] #product-gallery-thumbs {
+        top: auto;
+        bottom: 108px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        flex-direction: row;
+        flex-wrap: nowrap;
+        width: -moz-max-content;
+        width: max-content;
+        max-width: calc(100vw - 24px);
+        max-height: none;
+        gap: 6px;
+        padding: 5px 7px;
+        border-radius: 10px;
+      }
+      html[dir="rtl"] #product-gallery-thumbs.is-visible {
+        direction: rtl;
+      }
+      .turath-gallery-thumb {
+        width: clamp(32px, calc((100vw - 120px) / 9), 44px);
+        height: clamp(32px, calc((100vw - 120px) / 9), 44px);
+        border-radius: 6px;
+      }
+    }
+
+    /* Mobile Portrait & Small Mobile (<= 767px portrait): full-width large image + compact bottom strip above desc */
+    @media (max-width: 767px) and (orientation: portrait) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 56px !important;
+        padding-inline: 16px !important;
+      }
+      main > div #slider-title {
+        font-size: clamp(0.86rem, 3.6vw, 1.08rem) !important;
+        line-height: 1.3 !important;
+        letter-spacing: 0.14em !important;
+      }
+      main > div > div[class*="top-1/2"] {
+        padding-inline: 10px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 8px 14px 14px 14px !important;
+        gap: 6px !important;
+      }
+      main > div #slider-desc {
+        font-size: 12.5px !important;
+        line-height: 1.38 !important;
+        min-height: 0 !important;
+      }
+      #product-gallery-thumbs,
+      html[dir="rtl"] #product-gallery-thumbs {
+        bottom: 92px;
+        gap: 4px;
+        padding: 4px 5px;
+        border-radius: 9px;
+      }
+      .turath-gallery-thumb {
+        width: clamp(28px, calc((100vw - 74px) / 9), 36px);
+        height: clamp(28px, calc((100vw - 74px) / 9), 36px);
+        border-radius: 5px;
+      }
+    }
+
+    /* Mobile Landscape (844x390 etc.): full-height large image + edge-docked non-overflowing thumb strip */
+    @media (max-height: 600px) and (orientation: landscape) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="grid-cols-3"] {
+        padding: 8px 20px !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 38px !important;
+        padding-inline: 72px !important;
+      }
+      main > div #slider-title {
+        font-size: 13px !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0.14em !important;
+      }
+      main > div > div[class*="top-1/2"] {
+        padding-inline: 14px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 4px 72px 8px 72px !important;
+        gap: 3px !important;
+      }
+      main > div #slider-desc {
+        font-size: 11.5px !important;
+        line-height: 1.28 !important;
+        min-height: 0 !important;
+        max-width: 640px !important;
+      }
+      #product-gallery-thumbs {
+        top: 50%;
+        bottom: auto;
+        left: 48px;
+        right: auto;
+        transform: translateY(-50%);
+        max-height: none;
+        max-width: none;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 9px;
+      }
+      #product-gallery-thumbs.is-visible {
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(5, auto);
+        align-items: center;
+        justify-items: center;
+      }
+      html[dir="rtl"] #product-gallery-thumbs {
+        left: auto;
+        right: 48px;
+      }
+      .turath-gallery-thumb {
+        width: 32px;
+        height: 32px;
+        border-radius: 5px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" crossorigin href="./assets/style-CSoolo3v.css">
 </head>
 <body class="bg-[#050505] text-white antialiased overflow-hidden selection:bg-[#D7C797] selection:text-black loading-lock">
   <!-- Meta Pixel noscript fallback -->
@@ -458,6 +777,7 @@
         <source id="slider-source-desktop" media="(min-width: 1024px)" srcset="/assets/images/handles/hammered-honeycomb-brass-pull-desktop.jpg">
         <img id="slider-image" src="/assets/images/handles/hammered-honeycomb-brass-pull.jpg" alt="HAMMERED HONEYCOMB BRASS PULL - HAMMERED HONEYCOMB BRASS PULL | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
       </picture>
+      <div id="product-gallery-thumbs" role="group" aria-label="Product image gallery" aria-hidden="true"></div>
       
       <!-- Bottom Overlay: AI Description & Dashes -->
       <div class="absolute bottom-0 left-0 w-full p-6 pb-10 bg-gradient-to-t from-black/95 via-black/60 to-transparent z-50 flex flex-col items-center gap-6">
@@ -465,122 +785,654 @@
         <div id="dashes-container" class="flex justify-center items-center gap-2 sm:gap-2.5 w-full max-w-xs sm:max-w-sm px-4 overflow-hidden"></div>
       </div>
     </div>
-  
-  
-  <noscript>
-    <div class="sr-only">
-      <h1>HAMMERED HONEYCOMB BRASS PULL — HAMMERED HONEYCOMB BRASS PULL</h1>
-      <p>A rectilinear bespoke door pull in solid brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core. — A rectilinear architectural door pull in solid brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core.</p>
-      <p>Material: Solid Brass & Copper. Atelier: Historic Cairo, Egypt. Custom bespoke bespoke fabrication.</p>
-      <nav aria-label="Product Navigation">
-        <a href="/products/handles-item-1/">Previous: CIRCULAR COBBLESTONE BRASS DOOR PULLS</a>
-        <a href="/products/handles-item-3/">Next: SCULPTURAL FLUID MAGMA BRASS PULL</a>
-        <a href="/handles.html">Back to Bespoke Brass Handles</a>
-      </nav>
-    </div>
-  </noscript>
-
-  <!-- Semantic Crawlable Catalog Index (Discovered by Googlebot & AI Crawlers) -->
-  <nav aria-label="Bespoke Handles Products Index" class="sr-only" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
-    <h2>Bespoke Handles — مقابض أبواب نحاسية فاخرة</h2>
-    <ul>
-      <li><a href="/products/handles-item-1/">CIRCULAR COBBLESTONE BRASS DOOR PULLS — مقابض أبواب نحاسية دائرية بملمس الحصى البارز</a></li>
-      <li><a href="/products/handles-item-2/">HAMMERED HONEYCOMB BRASS PULL — HAMMERED HONEYCOMB BRASS PULL</a></li>
-      <li><a href="/products/handles-item-3/">SCULPTURAL FLUID MAGMA BRASS PULL — SCULPTURAL FLUID MAGMA BRASS PULL</a></li>
-      <li><a href="/products/handles-item-4/">PAIR CAST BRASS BRANCH PULLS — PAIR CAST BRASS BRANCH PULLS</a></li>
-      <li><a href="/products/handles-item-5/">MINIMALIST T-BAR ESCUTCHEON PULL — MINIMALIST T-BAR ESCUTCHEON PULL</a></li>
-      <li><a href="/products/handles-item-6/">ORGANIC BOUGH DOOR PULL — ORGANIC BOUGH DOOR PULL</a></li>
-      <li><a href="/products/handles-item-7/">TOPOGRAPHIC BRUTALIST HANDLES — TOPOGRAPHIC BRUTALIST HANDLES</a></li>
-      <li><a href="/products/handles-item-8/">SCULPTED TWIG VERTICAL PULL — SCULPTED TWIG VERTICAL PULL</a></li>
-      <li><a href="/products/handles-item-9/">SYMMETRIC BRANCH PULL PAIR — SYMMETRIC BRANCH PULL PAIR</a></li>
-    </ul>
-    <h3>All Collections / كافة التصنيفات</h3>
-    <ul>
-      <li><a href="/lighting.html">Lighting Collection (وحدات إضاءة وثريات نحاسية فاخرة)</a></li>
-      <li><a href="/mirrors.html">Solid Brass Mirrors (مرايا نحاس أصفر عالي النقاء)</a></li>
-      <li><a href="/tables.html">Tables & Consoles (طاولات وكونسول نحاسي فاخر)</a></li>
-      <li><a href="/handles.html">Bespoke Handles (مقابض أبواب نحاسية فاخرة)</a></li>
-      <li><a href="/handrails.html">Custom Handrails (درابزين وهندريل نحاس مخصص)</a></li>
-      <li><a href="/decor.html">Decorative Objects (تحف وصواني ديكور نحاسية)</a></li>
-      <li><a href="/wall-art.html">Brass & Copper Wall Art (لوحات جدارية نحاس)</a></li>
-      <li><a href="/partitions.html">Partitions & Screens (قواطع وفواصل نحاسية)</a></li>
-      <li><a href="/tableware.html">Luxury Tableware (أدوات مائدة وأواني ضيافة نحاسية)</a></li>
-      <li><a href="/masterpieces.html">Bespoke Masterpieces (روائع نحاسية نادرة)</a></li>
-      <li><a href="/action.html">Turath in Action (حرفية النحاس في الورش التاريخية)</a></li>
-    </ul>
-  </nav>
 
   </main>
 
   <script>
     const sliderData = [
-      {
-            "src": "/assets/images/handles/circular-cobblestone-brass-door-pulls.jpg",
-            "desktopSrc": "/assets/images/handles/circular-cobblestone-brass-door-pulls-desktop.jpg",
-            "title": "CIRCULAR RELIEF TEXTURED BRASS DOOR PULLS",
-            "desc": "A monumental pair of semicircular entry door handles cast in solid brass, featuring deep organic relief texturing."
-      },
-      {
-            "src": "/assets/images/handles/hammered-honeycomb-brass-pull.jpg",
-            "desktopSrc": "/assets/images/handles/hammered-honeycomb-brass-pull-desktop.jpg",
-            "title": "HAMMERED HONEYCOMB BRASS PULL",
-            "desc": "A rectilinear door pull in solid brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core."
-      },
-      {
-            "src": "/assets/images/handles/sculptural-fluid-magma-brass-pull.jpg",
-            "desktopSrc": "/assets/images/handles/sculptural-fluid-magma-brass-pull-desktop.jpg",
-            "title": "SCULPTURAL MOLTEN CAST BRASS PULL",
-            "desc": "A full-height entry door pull hand-cast in solid brass, capturing fluid metallic ripples and rich organic textures."
-      },
-      {
-            "src": "/assets/images/handles/pair-cast-brass-branch-pulls.jpg",
-            "desktopSrc": "/assets/images/handles/pair-cast-brass-branch-pulls-desktop.jpg",
-            "title": "PAIR CAST BRASS BRANCH PULLS",
-            "desc": "A dramatic pair of branching solid brass door handles crafted for grand double doors and luxury entranceways."
-      },
-      {
-            "src": "/assets/images/handles/minimalist-tbar-escutcheon-pull.jpg",
-            "desktopSrc": "/assets/images/handles/minimalist-tbar-escutcheon-pull-desktop.jpg",
-            "title": "MINIMALIST T-BAR ESCUTCHEON PULL",
-            "desc": "A precision-turned solid brass T-bar handle mounted to a softly radiused square backplate escutcheon in polished golden brass."
-      },
-      {
-            "src": "/assets/images/handles/handle-01.jpg",
-            "desktopSrc": "/assets/images/handles/handle-01-desktop.jpg",
-            "title": "ORGANIC BOUGH DOOR PULL",
-            "desc": "A monumental entrance door pull hand-cast in solid brass, echoing the graceful form of an outstretched tree bough."
-      },
-      {
-            "src": "/assets/images/handles/handle-02.jpg",
-            "desktopSrc": "/assets/images/handles/handle-02-desktop.jpg",
-            "title": "RELIEF TEXTURED SEMICIRCULAR BRASS PULLS",
-            "desc": "A sculptural pair of semicircular door pulls featuring deep molten solid brass casting and rich tactile relief texture."
-      },
-      {
-            "src": "/assets/images/handles/handle-03.jpg",
-            "desktopSrc": "/assets/images/handles/handle-03-desktop.jpg",
-            "title": "SCULPTED TWIG VERTICAL PULL",
-            "desc": "An elongated solid brass door pull with undulating organic contours and hand-finished warm antique patina."
-      },
-      {
-            "src": "/assets/images/handles/handle-04.jpg",
-            "desktopSrc": "/assets/images/handles/handle-04-desktop.jpg",
-            "title": "SYMMETRIC BRANCH PULL PAIR",
-            "desc": "A symmetrical pair of branching solid brass door handles hand-cast and finished for grand double entrance doors."
-      }
-];
+          {
+                "src": "/assets/images/handles/circular-cobblestone-brass-door-pulls.jpg",
+                "desktopSrc": "/assets/images/handles/circular-cobblestone-brass-door-pulls-desktop.jpg",
+                "title": "CIRCULAR RELIEF TEXTURED BRASS DOOR PULLS",
+                "desc": "A monumental pair of semicircular entry door handles cast in solid brass, featuring deep organic relief texturing.",
+                "id": "handles-item-1",
+                "sheetProductId": "TUR-HND-008",
+                "gallery": [
+                      {
+                            "src": "/assets/images/handles/circular-cobblestone-brass-door-pulls.jpg",
+                            "thumb": "/assets/images/handles/circular-cobblestone-brass-door-pulls.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/handles/circular-cobblestone-brass-door-pulls-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1C2SBm0OjlNA4GWUYC2uBCq2HFsISmnii.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1C2SBm0OjlNA4GWUYC2uBCq2HFsISmnii.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/10uY-nUpzU97PfW0qxAaODEidnd4fdqdH.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/192RZQ4zm0eY1xHzDnJOoCt2lHypFHlgj.jpg",
+                            "thumb": "/assets/images/sheet-gallery/192RZQ4zm0eY1xHzDnJOoCt2lHypFHlgj.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/1xmllVtTgj1zJ7jrcKijD0FvIg9WPXev_.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/17lLiBs7pnpgFoOQdSpevyjbz9kmn5vR9.jpg",
+                            "thumb": "/assets/images/sheet-gallery/17lLiBs7pnpgFoOQdSpevyjbz9kmn5vR9.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/1krkTQoXSXRwPbsdA3E8VxwbETyd03OVv.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1DeInaZiN5Ot8iNCrBbDGpW-KUqxzgl3h.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1DeInaZiN5Ot8iNCrBbDGpW-KUqxzgl3h.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/1p1uVRQxjalo2r-7Oa1Uo-awVt0JrwwsP.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/handles/hammered-honeycomb-brass-pull.jpg",
+                "desktopSrc": "/assets/images/handles/hammered-honeycomb-brass-pull-desktop.jpg",
+                "title": "HAMMERED HONEYCOMB BRASS PULL",
+                "desc": "A rectilinear door pull in solid brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core.",
+                "id": "handles-item-2",
+                "sheetProductId": "TUR-HND-005",
+                "gallery": [
+                      {
+                            "src": "/assets/images/handles/hammered-honeycomb-brass-pull.jpg",
+                            "thumb": "/assets/images/handles/hammered-honeycomb-brass-pull.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/handles/hammered-honeycomb-brass-pull-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1iOn6_T7R8K8CAp5zUMVvCK4vVfkXJqFI.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1iOn6_T7R8K8CAp5zUMVvCK4vVfkXJqFI.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1BsHljhj7xuyKrpnqTKIo23bgIOaG9q-C.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1otcgmEKiArUmopFmiAVvmDJLyw9vs1T-.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1otcgmEKiArUmopFmiAVvmDJLyw9vs1T-.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1Emo7Nk4N5bSvk9O89OS_C7ccmDTVMTJn.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/18hQ9mZhmig0UEtX0GzgK-DTRB5cpYXg-.jpg",
+                            "thumb": "/assets/images/sheet-gallery/18hQ9mZhmig0UEtX0GzgK-DTRB5cpYXg-.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1dH0h__AbvwWuZktHxDkcsTouX7yMZk9L.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/handles/sculptural-fluid-magma-brass-pull.jpg",
+                "desktopSrc": "/assets/images/handles/sculptural-fluid-magma-brass-pull-desktop.jpg",
+                "title": "SCULPTURAL MOLTEN CAST BRASS PULL",
+                "desc": "A full-height entry door pull hand-cast in solid brass, capturing fluid metallic ripples and rich organic textures.",
+                "id": "handles-item-3",
+                "sheetProductId": "TUR-HND-006",
+                "width": 571,
+                "height": 1024,
+                "desktopWidth": 1376,
+                "desktopHeight": 768,
+                "gallery": [
+                      {
+                            "src": "/assets/images/handles/sculptural-fluid-magma-brass-pull.jpg",
+                            "thumb": "/assets/images/handles/sculptural-fluid-magma-brass-pull.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/handles/sculptural-fluid-magma-brass-pull-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/13bQ8H_OpGLbb0l0tFioP9g38yxGuhagR.jpg",
+                            "thumb": "/assets/images/sheet-gallery/13bQ8H_OpGLbb0l0tFioP9g38yxGuhagR.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/1vCHPzXdR8zNAhgjZe1M6yOncA_4eFoPo.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/16uYoLegYKqHkxc7REEOxJ9oxk0KvAOwH.jpg",
+                            "thumb": "/assets/images/sheet-gallery/16uYoLegYKqHkxc7REEOxJ9oxk0KvAOwH.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/1EaYWPTeaH2r0XkMGhv4PYZ-2GiflrZpg.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/18l6TioSmuyeckAO4bIl_Fey2eioWSYzh.jpg",
+                            "thumb": "/assets/images/sheet-gallery/18l6TioSmuyeckAO4bIl_Fey2eioWSYzh.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/1PxlXg9_aOCPofFakqyG5pUDERlWjSHbI.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1AqkrKqLfPEWurrzXtQXyu-_zGsNmzOIA.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1AqkrKqLfPEWurrzXtQXyu-_zGsNmzOIA.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/11tpiCgfDEshspUc9GvYy3ks5OSkNQNgZ.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/handles/pair-cast-brass-branch-pulls.jpg",
+                "desktopSrc": "/assets/images/handles/pair-cast-brass-branch-pulls-desktop.jpg",
+                "title": "PAIR CAST BRASS BRANCH PULLS",
+                "desc": "A dramatic pair of branching solid brass door handles crafted for grand double doors and luxury entranceways.",
+                "id": "handles-item-4",
+                "sheetProductId": "TUR-HND-004",
+                "gallery": [
+                      {
+                            "src": "/assets/images/handles/pair-cast-brass-branch-pulls.jpg",
+                            "thumb": "/assets/images/handles/pair-cast-brass-branch-pulls.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/handles/pair-cast-brass-branch-pulls-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1EwHrFDMsXoVyPdrsE-87BjGb1GzhhX6-.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1EwHrFDMsXoVyPdrsE-87BjGb1GzhhX6-.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1Fm7WcUzxdHvn4GXhu9oJg--LjeAOwgxF.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1YdSc5zrnul-8lfDfreB_1kqKCwC66vAA.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1YdSc5zrnul-8lfDfreB_1kqKCwC66vAA.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/handles/handle-04-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1ifwRHwXTuKkWeWNrfeL9JnRFMxe_cLMe.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1ifwRHwXTuKkWeWNrfeL9JnRFMxe_cLMe.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/masterpieces/pair-cast-brass-branch-handles-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/handles/minimalist-tbar-escutcheon-pull.jpg",
+                "desktopSrc": "/assets/images/handles/minimalist-tbar-escutcheon-pull-desktop.jpg",
+                "title": "MINIMALIST T-BAR ESCUTCHEON PULL",
+                "desc": "A precision-turned solid brass T-bar handle mounted to a softly radiused square backplate escutcheon in polished golden brass.",
+                "id": "handles-item-5",
+                "sheetProductId": "TUR-HND-007",
+                "width": 571,
+                "height": 1024,
+                "desktopWidth": 1376,
+                "desktopHeight": 768,
+                "gallery": [
+                      {
+                            "src": "/assets/images/handles/minimalist-tbar-escutcheon-pull.jpg",
+                            "thumb": "/assets/images/handles/minimalist-tbar-escutcheon-pull.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/handles/minimalist-tbar-escutcheon-pull-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1LjMb6_HciiBaM_Z6S1CjAaQjmNm37Eor.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1LjMb6_HciiBaM_Z6S1CjAaQjmNm37Eor.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/1ltH-DFNUsAm1_zsZglIT-3qLSYl1MWw0.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/15cMsNdPYkIDuYHCyJc07aR0DAeIIFuVg.jpg",
+                            "thumb": "/assets/images/sheet-gallery/15cMsNdPYkIDuYHCyJc07aR0DAeIIFuVg.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/11s3oHyUa7EzRjNUV1vWjc9ZdUSd3Y-mo.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1JVcjGye48LVKOu0IHMJHLRAH0W0jotYB.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1JVcjGye48LVKOu0IHMJHLRAH0W0jotYB.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/12ofaycQKQJj1OMn-BHknVh-undAlliVv.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1Pb_DdbWMffVY2qKLH8gdADnG5TPFpGPi.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1Pb_DdbWMffVY2qKLH8gdADnG5TPFpGPi.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/16mgZ87-HN-wbmSGRR2YckCkEbXgjAGv1.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/handles/handle-01.jpg",
+                "desktopSrc": "/assets/images/handles/handle-01-desktop.jpg",
+                "title": "ORGANIC BOUGH DOOR PULL",
+                "desc": "A monumental entrance door pull hand-cast in solid brass, echoing the graceful form of an outstretched tree bough.",
+                "id": "handles-item-6",
+                "sheetProductId": "TUR-HND-001",
+                "gallery": [
+                      {
+                            "src": "/assets/images/handles/handle-01.jpg",
+                            "thumb": "/assets/images/handles/handle-01.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/handles/handle-01-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1FcR17buuyc1RNVLAcanIxp3ou3B5BOhn.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1FcR17buuyc1RNVLAcanIxp3ou3B5BOhn.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1qZmQjGJx03N-j4T984wIWiYPyUq5pQSZ.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1gE3v5ZSMxZ1JCSCO1Z8lKPG1cX2Kh6sR.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1gE3v5ZSMxZ1JCSCO1Z8lKPG1cX2Kh6sR.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1squTbw44VdZRO1dUWgGE4RPx7JPPbzXz.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1B7D_ft6FEuDPPMWtj5n9TiKWVhlSQdx4.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1B7D_ft6FEuDPPMWtj5n9TiKWVhlSQdx4.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1gAU1YBXE7mWSxmMyUi_UiVYQT9W6-qUd.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1wco9TLdNcSrBi6d7qRbwijbzim8aCqPN.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1wco9TLdNcSrBi6d7qRbwijbzim8aCqPN.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/117rhCSdZwJuX3sBx1HJWaq4aJldw6fL4.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/handles/handle-02.jpg",
+                "desktopSrc": "/assets/images/handles/handle-02-desktop.jpg",
+                "title": "RELIEF TEXTURED SEMICIRCULAR BRASS PULLS",
+                "desc": "A sculptural pair of semicircular door pulls featuring deep molten solid brass casting and rich tactile relief texture.",
+                "id": "handles-item-7",
+                "sheetProductId": "TUR-DEC-024",
+                "gallery": [
+                      {
+                            "src": "/assets/images/handles/handle-02.jpg",
+                            "thumb": "/assets/images/handles/handle-02.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/handles/handle-02-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1J-Aqv65qZCtR2ys2oyUw0a-diRfIin9V.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1J-Aqv65qZCtR2ys2oyUw0a-diRfIin9V.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1bFmjX5iMDcgVFXvJHu1dAdDXkgaFV9eT.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1cEl0nSyUss6jDedwV3cm_ySaEhX_5ucl.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1cEl0nSyUss6jDedwV3cm_ySaEhX_5ucl.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1EAMn1omE45qvcjPErMUizDePEsD_J45B.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1nGRVcevloJSjRYbK7Yz4vaOHEB4lLkMP.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1nGRVcevloJSjRYbK7Yz4vaOHEB4lLkMP.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1BPi8hUJcEWeuJbOOTFrfX4xo1PFtAxfN.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1N-xn9o8_vinFZ7r_ABWkSlZHfFT-wBp5.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1N-xn9o8_vinFZ7r_ABWkSlZHfFT-wBp5.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/masterpieces/sculptural-cast-brass-bookends-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/handles/handle-03.jpg",
+                "desktopSrc": "/assets/images/handles/handle-03-desktop.jpg",
+                "title": "SCULPTED TWIG VERTICAL PULL",
+                "desc": "An elongated solid brass door pull with undulating organic contours and hand-finished warm antique patina.",
+                "id": "handles-item-8",
+                "sheetProductId": "TUR-HND-003",
+                "gallery": [
+                      {
+                            "src": "/assets/images/handles/handle-03.jpg",
+                            "thumb": "/assets/images/handles/handle-03.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/handles/handle-03-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1hXKoF_OjmseV-xQ9ZwtiMNGaLLxU_EN6.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1hXKoF_OjmseV-xQ9ZwtiMNGaLLxU_EN6.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1Qqk_Yiz1jw-UL4r2DQQp5MmUbSAuCRGl.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1ePxY57n9Sf3NfoWpC28uZom-JuY2J05y.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1ePxY57n9Sf3NfoWpC28uZom-JuY2J05y.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1-MSyupE2rs_kDPpP5G92V_AMu4zidxs8.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1lo2rZtpWEes0olgenark-HkouW31Oumv.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1lo2rZtpWEes0olgenark-HkouW31Oumv.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/masterpieces/sculptural-brass-branch-handle-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1nVo2nkheOo4o_5HqRl3Ec6vtsz34h0D4.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1nVo2nkheOo4o_5HqRl3Ec6vtsz34h0D4.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      }
+                ]
+          },
+          {
+                "id": "handles-item-10",
+                "src": "/assets/images/sheet-gallery/1H9au3204YTQP7xVp1fLJoQhZyjeWyacB.jpg",
+                "desktopSrc": "/assets/images/sheet-gallery/11fouBOO0eoZFsoWWmB1Z-UYR9QBgPHJe.jpg",
+                "title": "SNAKE BRASS HANDLE",
+                "desc": "A hand-forged brass handle shaped as a winding snake, with a hammered texture and an aged antique finish. Mounted on two round posts, made for doors and cabinets.",
+                "titleEn": "SNAKE BRASS HANDLE",
+                "titleAr": "مقبض نحاس على شكل ثعبان",
+                "descEn": "A hand-forged brass handle shaped as a winding snake, with a hammered texture and an aged antique finish. Mounted on two round posts, made for doors and cabinets.",
+                "descAr": "مقبض نحاس أصفر مطروق يدويًا على شكل ثعبان متموج، بملمس مطروق وتشطيب عتيق. بيركب على قاعدتين دائريتين، ومناسب للأبواب والدواليب.",
+                "width": 1530,
+                "height": 2720,
+                "desktopWidth": 2720,
+                "desktopHeight": 1530,
+                "gallery": [
+                      {
+                            "src": "/assets/images/sheet-gallery/1H9au3204YTQP7xVp1fLJoQhZyjeWyacB.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1H9au3204YTQP7xVp1fLJoQhZyjeWyacB.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/11fouBOO0eoZFsoWWmB1Z-UYR9QBgPHJe.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/10HCk7x5obkg8iyx4G_sG6hEuVwapfdqS.jpg",
+                            "thumb": "/assets/images/sheet-gallery/10HCk7x5obkg8iyx4G_sG6hEuVwapfdqS.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/1qmkDyhGEkqmUNKbesnIc0iJdpEmpksXk.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1J7pf1BWfetosnDcHspkaFwYRPD_rG49Z.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1J7pf1BWfetosnDcHspkaFwYRPD_rG49Z.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/1zKmKyR2g9T3pJ3097j55s8C6BcrN23qL.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1Ei-92hVcJc4iHuNNwi3s7Dja8y21xBi5.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1Ei-92hVcJc4iHuNNwi3s7Dja8y21xBi5.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/1MjIHY6mGD7mIPr4uZkOk8vINZGrUxnAM.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      }
+                ]
+          },
+          {
+                "id": "TUR-HND-002",
+                "src": "/assets/images/sheet-gallery/1UUwVpFUEBe9ITSIX-Whl4rCY0impJaTY.jpg",
+                "desktopSrc": "/assets/images/sheet-gallery/1Fd89RrzZH65wjP-H0Bd9gpQ-gPZx9QIL.jpg",
+                "title": "SINGLE ORGANIC BOUGH FORKED CAST BRASS DOOR PULL",
+                "desc": "Vertical sand-cast pure brass door handle echoing an outstretched forked tree bough with standoff mounts.",
+                "titleEn": "SINGLE ORGANIC BOUGH FORKED CAST BRASS DOOR PULL",
+                "titleAr": "مقبض باب رأسي مسبوك بتصميم غصن شجر متفرع (فردي)",
+                "descEn": "Vertical sand-cast pure brass door handle echoing an outstretched forked tree bough with standoff mounts.",
+                "descAr": "مقبض باب فاخر طويل مسبوك في الرمل من النحاس الخالص بتفرعات طبيعية ومثبتات أسطوانية متينة.",
+                "sheetProductId": "TUR-HND-002",
+                "width": 1536,
+                "height": 2752,
+                "desktopWidth": 2752,
+                "desktopHeight": 1536,
+                "gallery": [
+                      {
+                            "src": "/assets/images/sheet-gallery/1UUwVpFUEBe9ITSIX-Whl4rCY0impJaTY.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1UUwVpFUEBe9ITSIX-Whl4rCY0impJaTY.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1Fd89RrzZH65wjP-H0Bd9gpQ-gPZx9QIL.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1pGef9gV2Q_LzdW8FUmvz0U_TKhOc3RI9.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1pGef9gV2Q_LzdW8FUmvz0U_TKhOc3RI9.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/17xO84Sn4yxdGglerx1S36QwkveIM3cja.jpg",
+                            "thumb": "/assets/images/sheet-gallery/17xO84Sn4yxdGglerx1S36QwkveIM3cja.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/16geL6oz0eGlQXlhhLIjS8JH6NjoZ4XhD.jpg",
+                            "thumb": "/assets/images/sheet-gallery/16geL6oz0eGlQXlhhLIjS8JH6NjoZ4XhD.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      }
+                ]
+          },
+          {
+                "id": "TUR-HND-009",
+                "src": "/assets/images/sheet-gallery/15N_v0menbadc0qzc_dwfEUsuz7NwZS8X.jpg",
+                "desktopSrc": "/assets/images/sheet-gallery/1N6ORyYz46B8071PwJ9aZQaT97cW5-t6U.jpg",
+                "title": "SPLIT SEMI-CIRCULAR SCULPTURAL WAVE RELIEF BRASS PULLS",
+                "desc": "Split and single semicircular cast brass pulls sculpted with deep flowing organic ridge channels.",
+                "titleEn": "SPLIT SEMI-CIRCULAR SCULPTURAL WAVE RELIEF BRASS PULLS",
+                "titleAr": "مقابض أبواب نصف دائرية بتضاريس عضوية بارزة",
+                "descEn": "Split and single semicircular cast brass pulls sculpted with deep flowing organic ridge channels.",
+                "descAr": "مقابض أبواب نصف دائرية مفردة ومزدوجة مسبوكة من النحاس بتضاريس بارزة عميقة للأبواب الفاخرة.",
+                "sheetProductId": "TUR-HND-009",
+                "width": 768,
+                "height": 1376,
+                "desktopWidth": 1376,
+                "desktopHeight": 768,
+                "gallery": [
+                      {
+                            "src": "/assets/images/sheet-gallery/15N_v0menbadc0qzc_dwfEUsuz7NwZS8X.jpg",
+                            "thumb": "/assets/images/sheet-gallery/15N_v0menbadc0qzc_dwfEUsuz7NwZS8X.jpg",
+                            "width": 768,
+                            "height": 1376,
+                            "desktopSrc": "/assets/images/sheet-gallery/1N6ORyYz46B8071PwJ9aZQaT97cW5-t6U.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/120Q9nxRY8lPhwjtqsO1PFVkYWYaocPzj.jpg",
+                            "thumb": "/assets/images/sheet-gallery/120Q9nxRY8lPhwjtqsO1PFVkYWYaocPzj.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/10Xlva5vOS34CrTdEpJCsGLLXwtn0-nD-.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      }
+                ]
+          },
+          {
+                "id": "TUR-HND-010",
+                "src": "/assets/images/sheet-gallery/1iQpsKgTofyq9AdLjQqjMclI8d65Ir9Z6.jpg",
+                "desktopSrc": "/assets/images/sheet-gallery/1KHqKJlKLLL36hmuDI6J-PfI6LrxierSU.jpg",
+                "title": "SPLIT OVAL SCULPTED CAST BRASS DOUBLE-LEAF DOOR HANDLE",
+                "desc": "Vertical pointed-oval brass door pull sculpted in two halves with central handgrip slot and textured relief.",
+                "titleEn": "SPLIT OVAL SCULPTED CAST BRASS DOUBLE-LEAF DOOR HANDLE",
+                "titleAr": "مقبض باب بيضاوي مزدوج مشقوق من النحاس المنحوت",
+                "descEn": "Vertical pointed-oval brass door pull sculpted in two halves with central handgrip slot and textured relief.",
+                "descAr": "مقبض باب بيضاوي طولي مسبوك من نصفي نحاس متقابلين بفتحة وسطية وملمس صخري مطروق يدوي.",
+                "sheetProductId": "TUR-HND-010",
+                "width": 1536,
+                "height": 2752,
+                "desktopWidth": 1376,
+                "desktopHeight": 768,
+                "gallery": [
+                      {
+                            "src": "/assets/images/sheet-gallery/1iQpsKgTofyq9AdLjQqjMclI8d65Ir9Z6.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1iQpsKgTofyq9AdLjQqjMclI8d65Ir9Z6.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1KHqKJlKLLL36hmuDI6J-PfI6LrxierSU.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1Z-WLdsVvuAavdmC7DzQOfsHEdDRg-l3W.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1Z-WLdsVvuAavdmC7DzQOfsHEdDRg-l3W.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/1n76_5xaFqIKBHhb4Z_TZCdEwaTdxP2KV.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/11OpFci2tno9aqx0kghlvqTTPXiCjNCdt.jpg",
+                            "thumb": "/assets/images/sheet-gallery/11OpFci2tno9aqx0kghlvqTTPXiCjNCdt.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/1kzqId7TvnrGWf6K9j8YrxLIltETfns5O.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/14FpjbgW_wTfTJd2DOEKTxs7LHFayTqbK.jpg",
+                            "thumb": "/assets/images/sheet-gallery/14FpjbgW_wTfTJd2DOEKTxs7LHFayTqbK.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/1R8mNdKJ2GJCs207SD8e-_PFc_TOwMaEB.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1Qw06lbOgPEoymVt0Rk1scYib02n1gz2r.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1Qw06lbOgPEoymVt0Rk1scYib02n1gz2r.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/19pyxSQEBv3uX6JRfwKK7Yyan-4P1juzl.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      }
+                ]
+          }
+    ];
 
     // Read initial product from URL if present: ?product=...-item-2 or ?item=2
         const urlParams = new URLSearchParams(window.location.search);
         const productParam = urlParams.get('product') || urlParams.get('item');
         let initialIndex = 1;
         if (productParam) {
-          const match = productParam.match(/-item-(\d+)$/i);
-          const parsedIdx = match ? (parseInt(match[1], 10) - 1) : (parseInt(productParam, 10) - 1);
-          if (!isNaN(parsedIdx) && parsedIdx >= 0 && parsedIdx < sliderData.length) {
-            initialIndex = parsedIdx;
-          }
-        }
+      let parsedIdx = -1;
+      if (typeof sliderData !== 'undefined') {
+        parsedIdx = sliderData.findIndex(it => it && ((it.id && it.id.toLowerCase() === productParam.toLowerCase()) || (it.sheetProductId && it.sheetProductId.toLowerCase() === productParam.toLowerCase())));
+      }
+      if (parsedIdx < 0) {
+        const match = productParam.match(/-item-(\d+)$/i);
+        parsedIdx = match ? (parseInt(match[1], 10) - 1) : (parseInt(productParam, 10) - 1);
+      }
+      if (!isNaN(parsedIdx) && parsedIdx >= 0 && parsedIdx < sliderData.length) {
+        initialIndex = parsedIdx;
+      }
+    }
         let currentIndex = initialIndex;
     const titleEl = document.getElementById('slider-title');
     const descEl = document.getElementById('slider-desc');
@@ -589,6 +1441,260 @@
     const dashesContainer = document.getElementById('dashes-container');
     const prevBtn = document.getElementById('prev-btn');
     const nextBtn = document.getElementById('next-btn');
+    // TURATH Product Multi-Image Gallery Runtime
+    const galleryThumbsEl = document.getElementById('product-gallery-thumbs');
+    let activeGalleryIndex = 0;
+    let activeOrigGalleryIndex = 0;
+    let galleryFadeTimer = null;
+    let galleryFadeToken = 0;
+
+    if (galleryThumbsEl) {
+      ['touchstart', 'touchend', 'mousedown'].forEach((evtName) => {
+        galleryThumbsEl.addEventListener(evtName, (e) => { e.stopPropagation(); }, { passive: true });
+      });
+    }
+
+    const DESKTOP_MQ = '(min-width: 1024px) and (min-height: 601px) and (orientation: landscape)';
+    function isDesktopViewport() {
+      return window.matchMedia(DESKTOP_MQ).matches;
+    }
+
+    function getEffectiveSlides(item, isDesk) {
+      if (!item) return [];
+      var hasGal = Array.isArray(item.gallery) && item.gallery.length > 0;
+      var raw = hasGal ? item.gallery : [item];
+      var annotated = raw.map(function (m, idx) {
+        return Object.assign({}, m, { __origIdx: idx, __fromGallery: hasGal });
+      });
+      var picked;
+      if (isDesk) {
+        var deskList = annotated.filter(function (m) {
+          var ds = m.__fromGallery ? m.desktopSrc : (m.desktopSrc || item.desktopSrc);
+          if (!ds) return false;
+          var dw = m.desktopWidth || (ds === m.src ? m.width : 0) || (!m.__fromGallery ? item.desktopWidth : 0);
+          var dh = m.desktopHeight || (ds === m.src ? m.height : 0) || (!m.__fromGallery ? item.desktopHeight : 0);
+          if (dw && dh) return dw >= dh;
+          return true;
+        });
+        picked = deskList.length > 0 ? deskList : annotated;
+      } else {
+        var mobList = annotated.filter(function (m) {
+          var ms = m.src || m.video;
+          if (!ms) return false;
+          if (m.width && m.height) return m.height > m.width;
+          return !/_desktop|-desktop/i.test(ms);
+        });
+        picked = mobList.length > 0 ? mobList : annotated;
+      }
+      var seen = Object.create(null);
+      return picked.filter(function (m) {
+        var key = isDesk
+          ? (m.__fromGallery ? (m.desktopSrc || m.src) : (m.desktopSrc || item.desktopSrc || m.src))
+          : (m.src || m.video);
+        if (!key || seen[key]) return false;
+        seen[key] = true;
+        return true;
+      });
+    }
+
+    function getProductGalleryItems(item) {
+      var slides = getEffectiveSlides(item, isDesktopViewport());
+      return slides.length > 1 ? slides : [];
+    }
+
+    function updateImageContainClass(targetImg, activeMedia, isDesktop) {
+      if (!targetImg) return;
+      targetImg.classList.remove('gallery-portrait-contain', 'gallery-landscape-contain');
+      var w = isDesktop && activeMedia.desktopWidth ? activeMedia.desktopWidth : activeMedia.width;
+      var h = isDesktop && activeMedia.desktopHeight ? activeMedia.desktopHeight : activeMedia.height;
+      if (!w || !h) {
+        w = targetImg.naturalWidth;
+        h = targetImg.naturalHeight;
+      }
+      if (w && h) {
+        if (h > w) {
+          targetImg.classList.add('gallery-portrait-contain');
+        } else if (w > h) {
+          targetImg.classList.add('gallery-landscape-contain');
+        }
+      }
+    }
+
+    function applyMainImageMedia(item, media, galleryIdx) {
+      var isDesktop = isDesktopViewport();
+      var activeMedia = media || item;
+      var fromGal = Boolean(activeMedia && activeMedia.__fromGallery);
+      var mobileSrc = activeMedia.src || activeMedia.video || item.src || '';
+      var slideDesktop = fromGal ? activeMedia.desktopSrc : (activeMedia.desktopSrc || item.desktopSrc || '');
+      var hasSeparateDesktop = Boolean(slideDesktop && slideDesktop !== mobileSrc);
+      var desktopSrc = slideDesktop || mobileSrc;
+      if (sourceDesktopEl) {
+        sourceDesktopEl.media = DESKTOP_MQ;
+        if (desktopSrc) {
+          sourceDesktopEl.srcset = desktopSrc;
+        } else {
+          sourceDesktopEl.removeAttribute('srcset');
+        }
+      }
+      if (imgEl) {
+        if (!mobileSrc && !desktopSrc) {
+          imgEl.classList.remove('gallery-portrait-contain', 'gallery-landscape-contain');
+          imgEl.removeAttribute('src');
+          imgEl.style.opacity = '0';
+          imgEl.alt = (item.titleEn || item.title);
+          return;
+        }
+        imgEl.style.opacity = '1';
+        updateImageContainClass(imgEl, activeMedia, isDesktop && hasSeparateDesktop);
+        if (!activeMedia.width && !activeMedia.desktopWidth) {
+          imgEl.addEventListener('load', function onGalLoad() {
+            updateImageContainClass(imgEl, activeMedia, isDesktopViewport() && hasSeparateDesktop);
+          }, { once: true });
+        }
+        imgEl.src = mobileSrc || desktopSrc;
+        imgEl.alt = (item.titleEn || item.title) + (galleryIdx > 0 ? ' - View ' + (galleryIdx + 1) : '');
+      }
+    }
+
+    var desktopMqList = window.matchMedia(DESKTOP_MQ);
+    if (desktopMqList && typeof desktopMqList.addEventListener === 'function') {
+      desktopMqList.addEventListener('change', function () {
+        var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
+        var cur = data[currentIndex];
+        if (!cur) return;
+        var newSlides = getEffectiveSlides(cur, isDesktopViewport());
+        var targetIdx = 0;
+        if (typeof activeOrigGalleryIndex === 'number') {
+          var found = newSlides.findIndex(function (s) { return s.__origIdx === activeOrigGalleryIndex; });
+          if (found >= 0) targetIdx = found;
+        }
+        activeGalleryIndex = targetIdx;
+        var act = newSlides[activeGalleryIndex] || cur;
+        activeOrigGalleryIndex = (typeof act.__origIdx === 'number') ? act.__origIdx : 0;
+        applyMainImageMedia(cur, act, activeGalleryIndex);
+        renderProductGallery(cur);
+      });
+    }
+
+    function updateActiveGalleryThumbUI() {
+      if (!galleryThumbsEl) return;
+      const buttons = galleryThumbsEl.querySelectorAll('.turath-gallery-thumb');
+      buttons.forEach((btn, i) => {
+        const active = i === activeGalleryIndex;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    function selectGalleryImage(thumbIdx) {
+      var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
+      var currentItem = data[currentIndex];
+      var gallery = getProductGalleryItems(currentItem);
+      if (!gallery.length || thumbIdx < 0 || thumbIdx >= gallery.length || thumbIdx === activeGalleryIndex) return;
+
+      activeGalleryIndex = thumbIdx;
+      activeOrigGalleryIndex = (gallery[activeGalleryIndex] && typeof gallery[activeGalleryIndex].__origIdx === 'number') ? gallery[activeGalleryIndex].__origIdx : thumbIdx;
+      updateActiveGalleryThumbUI();
+
+      if (!imgEl) return;
+      clearTimeout(galleryFadeTimer);
+      var myToken = ++galleryFadeToken;
+      imgEl.style.opacity = '0.2';
+      galleryFadeTimer = setTimeout(() => {
+        if (myToken !== galleryFadeToken) return;
+        var targetMedia = gallery[activeGalleryIndex];
+        var restored = false;
+        var finalizeFade = () => {
+          if (restored || myToken !== galleryFadeToken) return;
+          restored = true;
+          var fromGal = Boolean(targetMedia && targetMedia.__fromGallery);
+          var hasDesk = fromGal ? Boolean(targetMedia.desktopSrc) : Boolean(targetMedia.desktopSrc || currentItem.desktopSrc);
+          updateImageContainClass(imgEl, targetMedia, isDesktopViewport() && hasDesk);
+          requestAnimationFrame(() => {
+            if (myToken === galleryFadeToken) imgEl.style.opacity = '1';
+          });
+        };
+        imgEl.onload = finalizeFade;
+        imgEl.onerror = finalizeFade;
+        applyMainImageMedia(currentItem, targetMedia, activeGalleryIndex);
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          finalizeFade();
+        } else {
+          setTimeout(finalizeFade, 4000);
+        }
+      }, 130);
+    }
+
+    function renderProductGallery(item) {
+      if (!galleryThumbsEl) return;
+      var isDesktop = isDesktopViewport();
+      var gallery = getProductGalleryItems(item);
+      galleryThumbsEl.innerHTML = '';
+      if (!gallery.length) {
+        galleryThumbsEl.classList.remove('is-visible');
+        galleryThumbsEl.setAttribute('aria-hidden', 'true');
+        return;
+      }
+      gallery.forEach((media, gIdx) => {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'turath-gallery-thumb' + (gIdx === activeGalleryIndex ? ' is-active' : '');
+        btn.setAttribute('aria-label', 'View image ' + (gIdx + 1) + ' of ' + gallery.length);
+        btn.setAttribute('aria-pressed', gIdx === activeGalleryIndex ? 'true' : 'false');
+
+        var fromGal = Boolean(media && media.__fromGallery);
+        var deskThumb = fromGal ? media.desktopSrc : (media.desktopSrc || item.desktopSrc);
+        var thumbSrc = (isDesktop && deskThumb) ? deskThumb : (media.thumb || media.src);
+
+        var thumbImg = document.createElement('img');
+        thumbImg.src = thumbSrc;
+        thumbImg.alt = (item.titleEn || item.title) + ' thumbnail ' + (gIdx + 1);
+        thumbImg.loading = 'eager';
+        thumbImg.decoding = 'sync';
+        thumbImg.draggable = false;
+
+        btn.appendChild(thumbImg);
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          selectGalleryImage(gIdx);
+        });
+        galleryThumbsEl.appendChild(btn);
+      });
+      gallery.forEach((media, gIdx) => {
+        var fromGal = Boolean(media && media.__fromGallery);
+        var mediaDesk = fromGal ? media.desktopSrc : (media.desktopSrc || item.desktopSrc);
+        var preSrc = (isDesktop && mediaDesk) ? mediaDesk : media.src;
+        if (preSrc) {
+          var preImg = new Image();
+          preImg.decoding = 'async';
+          preImg.src = preSrc;
+        }
+      });
+      galleryThumbsEl.classList.add('is-visible');
+      galleryThumbsEl.setAttribute('aria-hidden', 'false');
+    }
+
+    function syncSlide(idx) {
+      var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));
+      if (!data || !data[idx]) return;
+      var currentItem = data[idx];
+      clearTimeout(galleryFadeTimer);
+      galleryFadeToken++;
+      activeGalleryIndex = 0;
+      var slides = getEffectiveSlides(currentItem, isDesktopViewport());
+      var activeMedia = slides[0] || currentItem;
+      activeOrigGalleryIndex = (activeMedia && typeof activeMedia.__origIdx === 'number') ? activeMedia.__origIdx : 0;
+      applyMainImageMedia(currentItem, activeMedia, 0);
+      renderProductGallery(currentItem);
+      if (titleEl) {
+        titleEl.innerText = (currentItem.titleEn || currentItem.title);
+      }
+      if (descEl) {
+        descEl.innerText = (currentItem.descEn || currentItem.descriptionEn || currentItem.desc || currentItem.description);
+      }
+    }
+    // END TURATH Product Multi-Image Gallery Runtime
 
     // Build Dash indicators dynamically
     sliderData.forEach((_, idx) => {
@@ -597,18 +1703,9 @@
       dash.addEventListener('click', () => updateSlider(idx));
       dashesContainer.appendChild(dash);
         });
-    
-        if (currentIndex !== 0 && sliderData[currentIndex]) {
-          const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
-        const targetSrc = (isDesktop && sliderData[currentIndex].desktopSrc) ? sliderData[currentIndex].desktopSrc : sliderData[currentIndex].src;
-        imgEl.src = targetSrc;
-        if (sourceDesktopEl) {
-          sourceDesktopEl.srcset = targetSrc;
-        }
-          imgEl.alt = sliderData[currentIndex].title;
-          titleEl.innerText = sliderData[currentIndex].title;
-          descEl.innerText = sliderData[currentIndex].desc;
-        }
+
+
+    syncSlide(currentIndex);
 
     function updateSlider(index) {
 
@@ -643,15 +1740,7 @@
       descEl.style.opacity = '0.3';
 
       setTimeout(() => {
-        const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
-        const targetSrc = (isDesktop && sliderData[currentIndex].desktopSrc) ? sliderData[currentIndex].desktopSrc : sliderData[currentIndex].src;
-        imgEl.src = targetSrc;
-        if (sourceDesktopEl) {
-          sourceDesktopEl.srcset = targetSrc;
-        }
-        imgEl.alt = sliderData[currentIndex].title;
-        titleEl.innerText = sliderData[currentIndex].title;
-        descEl.innerText = sliderData[currentIndex].desc;
+        syncSlide(currentIndex);
 
         imgEl.style.opacity = '1';
         titleEl.style.opacity = '1';
@@ -1045,5 +2134,19 @@
       }
     }
   </script>
+
+  <noscript>
+    <div class="sr-only">
+      <h1>HAMMERED HONEYCOMB BRASS PULL — HAMMERED HONEYCOMB BRASS PULL</h1>
+      <p>A rectilinear bespoke door pull in solid brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core. — A rectilinear architectural door pull in solid brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core.</p>
+      <p>Material: Yellow Brass (النحاس الأصفر). Atelier: Historic Cairo, Egypt. Custom bespoke fabrication.</p>
+      <nav aria-label="Product Navigation">
+        <a href="/products/handles-item-1/">Previous: CIRCULAR COBBLESTONE BRASS DOOR PULLS</a>
+        <a href="/products/handles-item-3/">Next: SCULPTURAL FLUID MAGMA BRASS PULL</a>
+        <a href="/handles.html">Back to Bespoke Brass Handles</a>
+      </nav>
+    </div>
+  </noscript>
+
 </body>
 </html>

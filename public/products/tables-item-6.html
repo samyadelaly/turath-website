@@ -70,8 +70,8 @@
   <meta name="geo.placename" content="Cairo, Bab El-Nasr, El-Gamaliya">
   <meta name="geo.position" content="30.0511;31.2622">
   <meta name="ICBM" content="30.0511, 31.2622">
-  <title>BRANCH LEG ARTISAN CONSOLE | BRANCH LEG ARTISAN CONSOLE | TURATH — Bespoke Solid Brass &amp; Copper</title>
-  <meta name="description" content="Sleek dark timber console elevated by hand-cast solid brass branch legs featuring tactile textured detailing. — Sleek dark timber console elevated by hand-cast solid brass branch legs featuring tactile textured detailing.">
+  <title>BRANCH LEG ARTISAN CONSOLE | TURATH</title>
+  <meta name="description" content="Sleek dark timber console elevated by hand-cast solid brass branch legs featuring tactile textured detailing.">
   <meta name="keywords" content="طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي">
 
     <!-- Favicon & Icons -->
@@ -82,7 +82,7 @@
   <link rel="manifest" href="./manifest.json">
   <script>
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js'); });
+      window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(function() {}); });
     }
   </script>
 
@@ -90,8 +90,8 @@
   <meta property="og:type" content="product">
   <meta property="og:site_name" content="TURATH Egypt — تراث لتصنيع النحاس">
   <meta property="og:url" content="https://turath-egypt.vercel.app/products/tables-item-6/">
-  <meta property="og:title" content="BRANCH LEG ARTISAN CONSOLE | BRANCH LEG ARTISAN CONSOLE | TURATH — Bespoke Solid Brass &amp; Copper">
-  <meta property="og:description" content="Sleek dark timber console elevated by hand-cast solid brass branch legs featuring tactile textured detailing. — Sleek dark timber console elevated by hand-cast solid brass branch legs featuring tactile textured detailing.">
+  <meta property="og:title" content="BRANCH LEG ARTISAN CONSOLE | TURATH">
+  <meta property="og:description" content="Sleek dark timber console elevated by hand-cast solid brass branch legs featuring tactile textured detailing.">
   <meta property="og:image" content="https://turath-egypt.vercel.app/assets/images/tables/table-02.jpg">
   <meta property="og:image:secure_url" content="https://turath-egypt.vercel.app/assets/images/tables/table-02.jpg">
   <meta property="og:image:width" content="1200">
@@ -106,8 +106,8 @@
   <meta name="twitter:site" content="@turath_egypt">
   <meta name="twitter:creator" content="@turath_egypt">
   <meta name="twitter:url" content="https://turath-egypt.vercel.app/products/tables-item-6/">
-  <meta name="twitter:title" content="BRANCH LEG ARTISAN CONSOLE | BRANCH LEG ARTISAN CONSOLE | TURATH — Bespoke Solid Brass &amp; Copper">
-  <meta name="twitter:description" content="Sleek dark timber console elevated by hand-cast solid brass branch legs featuring tactile textured detailing. — Sleek dark timber console elevated by hand-cast solid brass branch legs featuring tactile textured detailing.">
+  <meta name="twitter:title" content="BRANCH LEG ARTISAN CONSOLE | TURATH">
+  <meta name="twitter:description" content="Sleek dark timber console elevated by hand-cast solid brass branch legs featuring tactile textured detailing.">
   <meta name="twitter:image" content="https://turath-egypt.vercel.app/assets/images/tables/table-02.jpg">
   <meta name="twitter:image:alt" content="BRANCH LEG ARTISAN CONSOLE - BRANCH LEG ARTISAN CONSOLE | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر">
 
@@ -117,8 +117,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Space+Mono:wght@700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com" defer></script>
-
+
   <!-- Critical Anti-FOUC & Strict Sizing Styles -->
   <style>
     #preloader, #luxury-preloader, .preloader {
@@ -213,7 +212,8 @@
       left: 0 !important;
       width: 100% !important;
       height: 100% !important;
-      object-fit: cover !important;
+      -o-object-fit: cover !important;
+         object-fit: cover !important;
     }
   </style>
   <style> 
@@ -269,65 +269,91 @@
   <!-- Product & Manufacturer JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TURATH Home",
+          "item": "https://turath-egypt.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tables & Consoles",
+          "item": "https://turath-egypt.vercel.app/tables"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "BRANCH LEG ARTISAN CONSOLE",
+          "item": "https://turath-egypt.vercel.app/products/tables-item-6/"
+        }
+      ]
+    },
+    {
+      "@type": "Product",
+      "@id": "https://turath-egypt.vercel.app/products/tables-item-6/",
+      "name": "BRANCH LEG ARTISAN CONSOLE",
+      "description": "Sleek dark timber console elevated by hand-cast solid brass branch legs featuring tactile textured detailing. — Sleek dark timber console elevated by hand-cast solid brass branch legs featuring tactile textured detailing.",
+      "image": "https://turath-egypt.vercel.app/assets/images/tables/table-02.jpg",
+      "url": "https://turath-egypt.vercel.app/products/tables-item-6/",
+      "sku": "tables-item-6",
+      "category": "Tables & Consoles",
+      "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
+      "brand": {
+        "@type": "Brand",
+        "name": "TURATH EGYPT"
+      },
+      "countryOfOrigin": {
+        "@type": "Country",
+        "name": "Egypt"
+      },
+      "manufacturer": {
+        "@type": "Organization",
+        "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
+        "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
+        "url": "https://turath-egypt.vercel.app/",
+        "foundingDate": "2012",
+        "areaServed": [
           {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "TURATH Home",
-            "item": "https://turath-egypt.vercel.app/"
+            "@type": "Country",
+            "name": "Egypt"
           },
           {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Tables & Consoles",
-            "item": "https://turath-egypt.vercel.app/tables.html"
+            "@type": "Country",
+            "name": "Saudi Arabia"
           },
           {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "BRANCH LEG ARTISAN CONSOLE",
-            "item": "https://turath-egypt.vercel.app/products/tables-item-6/"
+            "@type": "Country",
+            "name": "United Arab Emirates"
+          },
+          {
+            "@type": "Country",
+            "name": "Kuwait"
+          },
+          {
+            "@type": "Country",
+            "name": "Qatar"
+          },
+          {
+            "@type": "Country",
+            "name": "United States"
+          },
+          {
+            "@type": "Country",
+            "name": "United Kingdom"
           }
         ]
       },
-      {
-        "@type": "Product",
-        "@id": "https://turath-egypt.vercel.app/products/tables-item-6/",
-        "name": "BRANCH LEG ARTISAN CONSOLE",
-        "alternateName": "BRANCH LEG ARTISAN CONSOLE",
-        "description": "Sleek dark timber console elevated by hand-cast solid brass branch legs featuring tactile textured detailing. — Sleek dark timber console elevated by hand-cast solid brass branch legs featuring tactile textured detailing.",
-        "image": "https://turath-egypt.vercel.app/assets/images/tables/table-02.jpg",
-        "url": "https://turath-egypt.vercel.app/products/tables-item-6/",
-        "category": "Tables & Consoles",
-        "material": "Solid Brass & Copper (نحاس أصفر وأحمر خالص عالي النقاء)",
-        "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
-        "brand": {
-          "@type": "Brand",
-          "name": "TURATH EGYPT"
-        },
-        "manufacturer": {
-          "@type": "Organization",
-          "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
-          "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
-          "url": "https://turath-egypt.vercel.app/",
-          "foundingDate": "2012",
-          "areaServed": [
-            { "@type": "Country", "name": "Egypt" },
-            { "@type": "Country", "name": "Saudi Arabia" },
-            { "@type": "Country", "name": "United Arab Emirates" },
-            { "@type": "Country", "name": "Kuwait" },
-            { "@type": "Country", "name": "Qatar" },
-            { "@type": "Country", "name": "United States" },
-            { "@type": "Country", "name": "United Kingdom" }
-          ]
-        }
-      }
-    ]
-  }
+      "alternateName": "BRANCH LEG ARTISAN CONSOLE",
+      "material": "Yellow Brass (النحاس الأصفر)"
+    }
+  ]
+}
   </script>
 
   <script type="speculationrules">
@@ -376,7 +402,300 @@
       display: none !important;
     }
   </style>
-  <link rel="stylesheet" crossorigin href="./assets/style-CXPpjeLS.css">
+
+  <style id="turath-product-gallery-css">
+    main {
+      height: 100dvh !important;
+      min-height: 100dvh !important;
+      max-height: 100dvh !important;
+      overflow: hidden !important;
+      background-color: #050505 !important;
+    }
+    main > div {
+      position: relative !important;
+      width: 100% !important;
+      max-width: none !important;
+      height: 100dvh !important;
+      aspect-ratio: auto !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      background-color: #050505 !important;
+      overflow: hidden !important;
+    }
+    #slider-picture,
+    main > div > picture {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      padding: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+      background-color: #050505;
+      pointer-events: none;
+    }
+    #slider-picture #slider-image,
+    main > div > picture #slider-image,
+    #slider-image {
+      position: relative !important;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      left: auto !important;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
+      -o-object-fit: contain !important;
+         object-fit: contain !important;
+      -o-object-position: center center !important;
+         object-position: center center !important;
+      display: block !important;
+      pointer-events: auto;
+    }
+    main > div > div[class*="top-1/2"] {
+      z-index: 52 !important;
+      pointer-events: none !important;
+    }
+    main > div > div.bottom-0 {
+      pointer-events: none !important;
+    }
+    main > div > div.bottom-0 * {
+      pointer-events: auto;
+    }
+    #product-gallery-thumbs {
+      position: absolute;
+      top: 50%;
+      bottom: auto;
+      left: 84px;
+      right: auto;
+      transform: translateY(-50%);
+      z-index: 55;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 7px;
+      max-height: calc(100dvh - 240px);
+      overflow: visible;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      border-radius: 12px;
+      background: rgba(8, 8, 8, 0.56);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      pointer-events: auto;
+    }
+    #product-gallery-thumbs::-webkit-scrollbar {
+      display: none;
+    }
+    #product-gallery-thumbs.is-visible {
+      display: flex;
+    }
+    html[dir="rtl"] #product-gallery-thumbs {
+      left: auto;
+      right: 84px;
+    }
+    .turath-gallery-thumb {
+      position: relative;
+      width: clamp(32px, calc((100dvh - 260px) / 10.5), 54px);
+      height: clamp(32px, calc((100dvh - 260px) / 10.5), 54px);
+      padding: 2px;
+      margin: 0;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      background: #0b0b0b;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: border-color 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+      flex-shrink: 0;
+      box-sizing: border-box;
+    }
+    .turath-gallery-thumb:hover {
+      opacity: 1;
+      border-color: rgba(215, 199, 151, 0.65);
+    }
+    .turath-gallery-thumb:focus-visible {
+      outline: 2px solid #D7C797;
+      outline-offset: 2px;
+    }
+    .turath-gallery-thumb.is-active {
+      opacity: 1;
+      border-color: #D7C797;
+      box-shadow: 0 0 0 1px rgba(215, 199, 151, 0.45), 0 6px 16px rgba(0, 0, 0, 0.65);
+    }
+    .turath-gallery-thumb img {
+      position: static !important;
+      width: 100% !important;
+      height: 100% !important;
+      -o-object-fit: contain !important;
+         object-fit: contain !important;
+      -o-object-position: center center !important;
+         object-position: center center !important;
+      background-color: transparent !important;
+      display: block !important;
+      pointer-events: none;
+      -webkit-user-select: none;
+         -moz-user-select: none;
+              user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Portrait Tablet & Portrait Screens (768x1024, 1024x1366): full-height/full-width main image + slim floating bottom thumb strip */
+    @media (orientation: portrait) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 10% !important;
+        padding-inline: 24px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 10px 24px 18px 24px !important;
+        gap: 8px !important;
+      }
+      main > div #slider-desc {
+        min-height: 0 !important;
+      }
+      #product-gallery-thumbs,
+      html[dir="rtl"] #product-gallery-thumbs {
+        top: auto;
+        bottom: 108px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        flex-direction: row;
+        flex-wrap: nowrap;
+        width: -moz-max-content;
+        width: max-content;
+        max-width: calc(100vw - 24px);
+        max-height: none;
+        gap: 6px;
+        padding: 5px 7px;
+        border-radius: 10px;
+      }
+      html[dir="rtl"] #product-gallery-thumbs.is-visible {
+        direction: rtl;
+      }
+      .turath-gallery-thumb {
+        width: clamp(32px, calc((100vw - 120px) / 9), 44px);
+        height: clamp(32px, calc((100vw - 120px) / 9), 44px);
+        border-radius: 6px;
+      }
+    }
+
+    /* Mobile Portrait & Small Mobile (<= 767px portrait): full-width large image + compact bottom strip above desc */
+    @media (max-width: 767px) and (orientation: portrait) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 56px !important;
+        padding-inline: 16px !important;
+      }
+      main > div #slider-title {
+        font-size: clamp(0.86rem, 3.6vw, 1.08rem) !important;
+        line-height: 1.3 !important;
+        letter-spacing: 0.14em !important;
+      }
+      main > div > div[class*="top-1/2"] {
+        padding-inline: 10px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 8px 14px 14px 14px !important;
+        gap: 6px !important;
+      }
+      main > div #slider-desc {
+        font-size: 12.5px !important;
+        line-height: 1.38 !important;
+        min-height: 0 !important;
+      }
+      #product-gallery-thumbs,
+      html[dir="rtl"] #product-gallery-thumbs {
+        bottom: 92px;
+        gap: 4px;
+        padding: 4px 5px;
+        border-radius: 9px;
+      }
+      .turath-gallery-thumb {
+        width: clamp(28px, calc((100vw - 74px) / 9), 36px);
+        height: clamp(28px, calc((100vw - 74px) / 9), 36px);
+        border-radius: 5px;
+      }
+    }
+
+    /* Mobile Landscape (844x390 etc.): full-height large image + edge-docked non-overflowing thumb strip */
+    @media (max-height: 600px) and (orientation: landscape) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="grid-cols-3"] {
+        padding: 8px 20px !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 38px !important;
+        padding-inline: 72px !important;
+      }
+      main > div #slider-title {
+        font-size: 13px !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0.14em !important;
+      }
+      main > div > div[class*="top-1/2"] {
+        padding-inline: 14px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 4px 72px 8px 72px !important;
+        gap: 3px !important;
+      }
+      main > div #slider-desc {
+        font-size: 11.5px !important;
+        line-height: 1.28 !important;
+        min-height: 0 !important;
+        max-width: 640px !important;
+      }
+      #product-gallery-thumbs {
+        top: 50%;
+        bottom: auto;
+        left: 48px;
+        right: auto;
+        transform: translateY(-50%);
+        max-height: none;
+        max-width: none;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 9px;
+      }
+      #product-gallery-thumbs.is-visible {
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(5, auto);
+        align-items: center;
+        justify-items: center;
+      }
+      html[dir="rtl"] #product-gallery-thumbs {
+        left: auto;
+        right: 48px;
+      }
+      .turath-gallery-thumb {
+        width: 32px;
+        height: 32px;
+        border-radius: 5px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" crossorigin href="./assets/style-CSoolo3v.css">
 </head>
 <body class="bg-[#050505] text-white antialiased overflow-hidden selection:bg-[#D7C797] selection:text-black loading-lock">
   <!-- Meta Pixel noscript fallback -->
@@ -458,6 +777,7 @@
         <source id="slider-source-desktop" media="(min-width: 1024px)" srcset="/assets/images/tables/table-02-desktop.jpg">
         <img id="slider-image" src="/assets/images/tables/table-02.jpg" alt="BRANCH LEG ARTISAN CONSOLE - BRANCH LEG ARTISAN CONSOLE | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
       </picture>
+      <div id="product-gallery-thumbs" role="group" aria-label="Product image gallery" aria-hidden="true"></div>
       
       <!-- Bottom Overlay: AI Description & Dashes -->
       <div class="absolute bottom-0 left-0 w-full p-6 pb-10 bg-gradient-to-t from-black/95 via-black/60 to-transparent z-50 flex flex-col items-center gap-6">
@@ -465,122 +785,521 @@
         <div id="dashes-container" class="flex justify-center items-center gap-2 sm:gap-2.5 w-full max-w-xs sm:max-w-sm px-4 overflow-hidden"></div>
       </div>
     </div>
-  
-  
-  <noscript>
-    <div class="sr-only">
-      <h1>BRANCH LEG ARTISAN CONSOLE — BRANCH LEG ARTISAN CONSOLE</h1>
-      <p>Sleek dark timber console elevated by hand-cast solid brass branch legs featuring tactile textured detailing. — Sleek dark timber console elevated by hand-cast solid brass branch legs featuring tactile textured detailing.</p>
-      <p>Material: Solid Brass & Copper. Atelier: Historic Cairo, Egypt. Custom bespoke bespoke fabrication.</p>
-      <nav aria-label="Product Navigation">
-        <a href="/products/tables-item-5/">Previous: ORGANIC BRANCH BRASS CONSOLE</a>
-        <a href="/products/tables-item-7/">Next: FLUTED BRASS MARBLE GUÉRIDON</a>
-        <a href="/tables.html">Back to Tables &amp; Consoles</a>
-      </nav>
-    </div>
-  </noscript>
-
-  <!-- Semantic Crawlable Catalog Index (Discovered by Googlebot & AI Crawlers) -->
-  <nav aria-label="Tables & Consoles Products Index" class="sr-only" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
-    <h2>Tables & Consoles — طاولات وكونسول نحاسي فاخر</h2>
-    <ul>
-      <li><a href="/products/tables-item-1/">STAGGERED BRASS PLATE CYLINDER TABLE — طاولة أسطوانية بألواح نحاسية متدرجة</a></li>
-      <li><a href="/products/tables-item-2/">TIERED BRASS TUBULAR NESTING TABLES — TIERED BRASS TUBULAR NESTING TABLES</a></li>
-      <li><a href="/products/tables-item-3/">NESTING BRASS COFFEE TABLES — NESTING BRASS COFFEE TABLES</a></li>
-      <li><a href="/products/tables-item-4/">GEOMETRIC BRASS X-BASE TUFTED BENCH — GEOMETRIC BRASS X-BASE TUFTED BENCH</a></li>
-      <li><a href="/products/tables-item-5/">ORGANIC BRANCH BRASS CONSOLE — ORGANIC BRANCH BRASS CONSOLE</a></li>
-      <li><a href="/products/tables-item-6/">BRANCH LEG ARTISAN CONSOLE — BRANCH LEG ARTISAN CONSOLE</a></li>
-      <li><a href="/products/tables-item-7/">FLUTED BRASS MARBLE GUÉRIDON — FLUTED BRASS MARBLE GUÉRIDON</a></li>
-      <li><a href="/products/tables-item-8/">BRUTALIST BRASS DRUM TABLE — BRUTALIST BRASS DRUM TABLE</a></li>
-      <li><a href="/products/tables-item-9/">FLUTED COLUMN BRASS CONSOLE — FLUTED COLUMN BRASS CONSOLE</a></li>
-    </ul>
-    <h3>All Collections / كافة التصنيفات</h3>
-    <ul>
-      <li><a href="/lighting.html">Lighting Collection (وحدات إضاءة وثريات نحاسية فاخرة)</a></li>
-      <li><a href="/mirrors.html">Solid Brass Mirrors (مرايا نحاس أصفر عالي النقاء)</a></li>
-      <li><a href="/tables.html">Tables & Consoles (طاولات وكونسول نحاسي فاخر)</a></li>
-      <li><a href="/handles.html">Bespoke Handles (مقابض أبواب نحاسية فاخرة)</a></li>
-      <li><a href="/handrails.html">Custom Handrails (درابزين وهندريل نحاس مخصص)</a></li>
-      <li><a href="/decor.html">Decorative Objects (تحف وصواني ديكور نحاسية)</a></li>
-      <li><a href="/wall-art.html">Brass & Copper Wall Art (لوحات جدارية نحاس)</a></li>
-      <li><a href="/partitions.html">Partitions & Screens (قواطع وفواصل نحاسية)</a></li>
-      <li><a href="/tableware.html">Luxury Tableware (أدوات مائدة وأواني ضيافة نحاسية)</a></li>
-      <li><a href="/masterpieces.html">Bespoke Masterpieces (روائع نحاسية نادرة)</a></li>
-      <li><a href="/action.html">Turath in Action (حرفية النحاس في الورش التاريخية)</a></li>
-    </ul>
-  </nav>
 
   </main>
 
   <script>
     const sliderData = [
-      {
-            "src": "/assets/images/tables/staggered-brass-plate-cylinder-table.jpg",
-            "desktopSrc": "/assets/images/tables/staggered-brass-plate-cylinder-table-desktop.jpg",
-            "title": "STAGGERED BRASS PLATE CYLINDER TABLE",
-            "desc": "A sculptural drum side table base crafted from vertical brass rods and staggered patinated rectangular brass plates, designed to support a glass top."
-      },
-      {
-            "src": "/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg",
-            "desktopSrc": "/assets/images/tables/tiered-brass-tubular-nesting-tables-desktop.jpg",
-            "title": "TIERED BRASS TUBULAR NESTING TABLES",
-            "desc": "A refined pair of tiered accent tables featuring slender brushed brass columns and cross stretchers designed for clear glass tops."
-      },
-      {
-            "src": "/assets/images/tables/nesting-circular-brass-coffee-tables.jpg",
-            "desktopSrc": "/assets/images/tables/nesting-circular-brass-coffee-tables-desktop.jpg",
-            "title": "NESTING BRASS COFFEE TABLES",
-            "desc": "A sophisticated duo of nesting circular coffee table bases featuring slender triple-rod brass pillars and continuous circular ground rings."
-      },
-      {
-            "src": "/assets/images/tables/geometric-brass-x-base-tufted-bench.jpg",
-            "desktopSrc": "/assets/images/tables/geometric-brass-x-base-tufted-bench-desktop.jpg",
-            "title": "GEOMETRIC BRASS X-BASE BENCH FRAME",
-            "desc": "A luxury brass X-frame bench base custom-fabricated in heavy-gauge brushed brass, ready to be paired with custom upholstery."
-      },
-      {
-            "src": "/assets/images/tables/table-01.jpg",
-            "desktopSrc": "/assets/images/tables/table-01-desktop.jpg",
-            "title": "ORGANIC BRANCH BRASS CONSOLE BASE",
-            "desc": "A sculptural console base handcrafted in brass casting, capturing the organic silhouette of intertwining natural branches."
-      },
-      {
-            "src": "/assets/images/tables/table-02.jpg",
-            "desktopSrc": "/assets/images/tables/table-02-desktop.jpg",
-            "title": "BRANCH LEG ARTISAN CONSOLE BASE",
-            "desc": "Hand-cast brass branch console legs featuring tactile bark-like texturing, crafted to support custom wood or glass tabletops."
-      },
-      {
-            "src": "/assets/images/tables/table-03.jpg",
-            "desktopSrc": "/assets/images/tables/table-03-desktop.jpg",
-            "title": "FLUTED BRASS TRIPOD SIDE TABLE BASE",
-            "desc": "An elegant side table base crafted from slender fluted brass columns and a tripod footing, built to carry custom round tabletops."
-      },
-      {
-            "src": "/assets/images/tables/table-04.jpg",
-            "desktopSrc": "/assets/images/tables/table-04-desktop.jpg",
-            "title": "TEXTURED AGED BRASS DRUM TABLE",
-            "desc": "A circular coffee table base constructed from a hand-welded cylindrical cage of aged, textured brass panels."
-      },
-      {
-            "src": "/assets/images/tables/table-05.jpg",
-            "desktopSrc": "/assets/images/tables/table-05-desktop.jpg",
-            "title": "FLUTED COLUMN BRASS CONSOLE BASE",
-            "desc": "A luxury console base anchored by fluted brass uprights mounted to a solid polished brass plinth, designed for custom tabletops."
-      }
-];
+          {
+                "src": "/assets/images/tables/staggered-brass-plate-cylinder-table.jpg",
+                "desktopSrc": "/assets/images/tables/staggered-brass-plate-cylinder-table-desktop.jpg",
+                "title": "STAGGERED BRASS PLATE CYLINDER TABLE",
+                "desc": "A sculptural drum side table base crafted from vertical brass rods and staggered patinated rectangular brass plates, designed to support a glass top.",
+                "id": "tables-item-1",
+                "sheetProductId": "TUR-TBL-001",
+                "gallery": [
+                      {
+                            "src": "/assets/images/tables/staggered-brass-plate-cylinder-table.jpg",
+                            "thumb": "/assets/images/tables/staggered-brass-plate-cylinder-table.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/tables/staggered-brass-plate-cylinder-table-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1DtJ6qwOK7DRXOiEFOAOeuKMuZoms4nGI.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1DtJ6qwOK7DRXOiEFOAOeuKMuZoms4nGI.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1sWd3Wgwn4fr8dldTKkQs3VfqRVjF192X.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1sWd3Wgwn4fr8dldTKkQs3VfqRVjF192X.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/10v5kZBGkZ_SJxpbQqBmGuIwx1obOyrhu.jpg",
+                            "thumb": "/assets/images/sheet-gallery/10v5kZBGkZ_SJxpbQqBmGuIwx1obOyrhu.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1LShn_Zyb4Zd849uKQT7qpoMs0RUx9_Rv.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1D2zXumzL8ydFrM5EJxxgPdMGJ4KH0gYb.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1D2zXumzL8ydFrM5EJxxgPdMGJ4KH0gYb.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1Nkx6e--T5sLxQwX7PuID2-RQQTCKyRdp.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg",
+                "desktopSrc": "/assets/images/tables/tiered-brass-tubular-nesting-tables-desktop.jpg",
+                "title": "TIERED BRASS TUBULAR NESTING TABLES",
+                "desc": "A refined pair of tiered accent tables featuring slender brushed brass columns and cross stretchers designed for clear glass tops.",
+                "id": "tables-item-2",
+                "sheetProductId": "TUR-TBL-004",
+                "gallery": [
+                      {
+                            "src": "/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg",
+                            "thumb": "/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/tables/tiered-brass-tubular-nesting-tables-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1A7uZkXLh7Meui4c-nCl9mKjCZH_VC4vO.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1A7uZkXLh7Meui4c-nCl9mKjCZH_VC4vO.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1CoIZ3rwUb_nmAiQZthvUjpW0rhnQCR5J.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1q-8SeR1NDmdanIowoBjYd7kDvOTG_n32.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1q-8SeR1NDmdanIowoBjYd7kDvOTG_n32.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1hRy-Hy-McRdGJXubxWk3si5ma5LjGHu6.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1zOidO8xVXElWjLRUwc70JkIOxGkK0Nwb.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1zOidO8xVXElWjLRUwc70JkIOxGkK0Nwb.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1nt1r--DwVUpBmYc3jMAWUFl3x3_7u8ty.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "desktopSrc": "/assets/images/sheet-gallery/1NUck2yxdsSpUn6krCx5-qINzp9qKc69Y.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/tables/nesting-circular-brass-coffee-tables.jpg",
+                "desktopSrc": "/assets/images/tables/nesting-circular-brass-coffee-tables-desktop.jpg",
+                "title": "NESTING BRASS COFFEE TABLES",
+                "desc": "A sophisticated duo of nesting circular coffee table bases featuring slender triple-rod brass pillars and continuous circular ground rings.",
+                "id": "tables-item-3",
+                "sheetProductId": "TUR-TBL-003",
+                "gallery": [
+                      {
+                            "src": "/assets/images/tables/nesting-circular-brass-coffee-tables.jpg",
+                            "thumb": "/assets/images/tables/nesting-circular-brass-coffee-tables.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/tables/nesting-circular-brass-coffee-tables-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1wnKgOB_9WRUKO3JmRsgL0MlbiG8z7y_i.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1wnKgOB_9WRUKO3JmRsgL0MlbiG8z7y_i.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1rkYvmG5sEaoQiIka2sEEOMCz0HmxcbWc.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/12qMIOYWHqYr5QhEqOSX6Zx2Vyo2A8fgE.jpg",
+                            "thumb": "/assets/images/sheet-gallery/12qMIOYWHqYr5QhEqOSX6Zx2Vyo2A8fgE.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1hx6Hz3MDpsKOyzxC6ANGjEz_Vx1ILtN5.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1bcWq5dNrU2sVqRFwSO5VHUYYzPIKvnjs.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1bcWq5dNrU2sVqRFwSO5VHUYYzPIKvnjs.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1J4q6iYOv6CIIJuwmnhT4fjP4S5astQW1.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1pl2znC5B3wIDwQH1YRTcbT_Y7DxesOxj.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1pl2znC5B3wIDwQH1YRTcbT_Y7DxesOxj.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/tables/geometric-brass-x-base-tufted-bench.jpg",
+                "desktopSrc": "/assets/images/tables/geometric-brass-x-base-tufted-bench-desktop.jpg",
+                "title": "GEOMETRIC BRASS X-BASE BENCH FRAME",
+                "desc": "A luxury brass X-frame bench base custom-fabricated in heavy-gauge brushed brass, ready to be paired with custom upholstery.",
+                "id": "tables-item-4",
+                "sheetProductId": "TUR-TBL-007",
+                "gallery": [
+                      {
+                            "src": "/assets/images/tables/geometric-brass-x-base-tufted-bench.jpg",
+                            "thumb": "/assets/images/tables/geometric-brass-x-base-tufted-bench.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/tables/geometric-brass-x-base-tufted-bench-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1pwfBqlnAHvoZpy5rdwU1jXLqZ0yjbOBt.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1pwfBqlnAHvoZpy5rdwU1jXLqZ0yjbOBt.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1QwpGVWeN_8LR51Phd2hxHRIl1CwdY-pq.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1vhuf92W37knfIbSs1ptSr_cyssyFlyhJ.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1vhuf92W37knfIbSs1ptSr_cyssyFlyhJ.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1Hce-XIi8vYA8SYn6KgLG8f5BDjt0SWNC.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1VNQBMnE3CnHPi_vOxS-aU96Qm_4Gsyao.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1VNQBMnE3CnHPi_vOxS-aU96Qm_4Gsyao.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1aP-oSyHbbNhkML9445pLRedDRX_xeNeK.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1yJ9O2uUQqv2gspV0IjVn8_WFucI_hFob.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1yJ9O2uUQqv2gspV0IjVn8_WFucI_hFob.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/tables/table-01.jpg",
+                "desktopSrc": "/assets/images/tables/table-01-desktop.jpg",
+                "title": "ORGANIC BRANCH BRASS CONSOLE BASE",
+                "desc": "A sculptural console base handcrafted in brass casting, capturing the organic silhouette of intertwining natural branches.",
+                "id": "tables-item-5",
+                "sheetProductId": "TUR-TBL-012",
+                "gallery": [
+                      {
+                            "src": "/assets/images/tables/table-01.jpg",
+                            "thumb": "/assets/images/tables/table-01.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/tables/table-01-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1R4vy3OfP6-lXlAMF0XwnSJ18ulqpzw2-.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1R4vy3OfP6-lXlAMF0XwnSJ18ulqpzw2-.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/108dkeC976I1jlT2-DmOaVhv--2hVChQU.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1hhqOqwNeRTfWUqjKq3Ax_jtX5aeH-6Jf.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1hhqOqwNeRTfWUqjKq3Ax_jtX5aeH-6Jf.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1UmxzikGoS6zHZDdmGP-VGc6VjR0KoG5q.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1UmxzikGoS6zHZDdmGP-VGc6VjR0KoG5q.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/14zhk2QvrS7Ui-C4SDetNuvicrAIufrA3.jpg",
+                            "thumb": "/assets/images/sheet-gallery/14zhk2QvrS7Ui-C4SDetNuvicrAIufrA3.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1E6_HHzRtkrpZLgpxwY3eYOXyvvFWbO1l.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/tables/table-02.jpg",
+                "desktopSrc": "/assets/images/tables/table-02-desktop.jpg",
+                "title": "BRANCH LEG ARTISAN CONSOLE BASE",
+                "desc": "Hand-cast brass branch console legs featuring tactile bark-like texturing, crafted to support custom wood or glass tabletops.",
+                "id": "tables-item-6",
+                "sheetProductId": "TUR-TBL-010",
+                "gallery": [
+                      {
+                            "src": "/assets/images/tables/table-02.jpg",
+                            "thumb": "/assets/images/tables/table-02.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/tables/table-02-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1JMd1Z13Ojww6JpdPUhObKdadaQGYJUtN.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1JMd1Z13Ojww6JpdPUhObKdadaQGYJUtN.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1XR2lAl_mOT4LhylizSjVODLhdKfiWLgh.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1XR2lAl_mOT4LhylizSjVODLhdKfiWLgh.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1qHDMRWb0jzxtcFxmk0N-EA-bUsV9iweW.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1qHDMRWb0jzxtcFxmk0N-EA-bUsV9iweW.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1ei7TcG7fX4H8gbbG4HFm2HBEJd0QmecX.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/tables/table-03.jpg",
+                "desktopSrc": "/assets/images/tables/table-03-desktop.jpg",
+                "title": "FLUTED BRASS TRIPOD SIDE TABLE BASE",
+                "desc": "An elegant side table base crafted from slender fluted brass columns and a tripod footing, built to carry custom round tabletops.",
+                "id": "tables-item-7",
+                "sheetProductId": "TUR-TBL-005",
+                "gallery": [
+                      {
+                            "src": "/assets/images/tables/table-03.jpg",
+                            "thumb": "/assets/images/tables/table-03.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/tables/table-03-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/13YqNG-7SenxSwoTOq5UwbxEIDJKtguAv.jpg",
+                            "thumb": "/assets/images/sheet-gallery/13YqNG-7SenxSwoTOq5UwbxEIDJKtguAv.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1WmtHEcavl8TZ0A1WewdlkfDzZr44oK_n.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1kE8s35uEMMilldOswdqhjdMbeCElhKVF.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1kE8s35uEMMilldOswdqhjdMbeCElhKVF.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1Ey55PkBW2kWqgJS_aDALd4BHu7hnavMD.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/10HswYMsLwaRxP6jrLZl-gvg1PtKop5zS.jpg",
+                            "thumb": "/assets/images/sheet-gallery/10HswYMsLwaRxP6jrLZl-gvg1PtKop5zS.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1HVJGjKPYQKhEKgo8hV9x-15TUannAV6Y.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1-N_YsFaYSxJf9_T7kP9ebJsP_gzQSoK_.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1-N_YsFaYSxJf9_T7kP9ebJsP_gzQSoK_.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/10SIvQV4FfRYwcn-Y2o4YCsR-1ux62rQu.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/tables/table-04.jpg",
+                "desktopSrc": "/assets/images/tables/table-04-desktop.jpg",
+                "title": "TEXTURED AGED BRASS DRUM TABLE",
+                "desc": "A circular coffee table base constructed from a hand-welded cylindrical cage of aged, textured brass panels.",
+                "id": "tables-item-8",
+                "sheetProductId": "TUR-TBL-002",
+                "gallery": [
+                      {
+                            "src": "/assets/images/tables/table-04.jpg",
+                            "thumb": "/assets/images/tables/table-04.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/tables/table-04-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/11LlMhwbIOKiG69DFWJhSewiWjkDpbsZy.jpg",
+                            "thumb": "/assets/images/sheet-gallery/11LlMhwbIOKiG69DFWJhSewiWjkDpbsZy.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1VMflfcBtSTIWd45jNUmu-0QEYbTYIiJg.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/18v-NkzwoHBw1A06DLXwKXC8WAdpKN8NC.jpg",
+                            "thumb": "/assets/images/sheet-gallery/18v-NkzwoHBw1A06DLXwKXC8WAdpKN8NC.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1NlYqC2EATm6d64UWkhg5CABqkSTB2Jnl.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1GNwz6m5lYy_rkGJfOr1G2MPs4ZmGKOiw.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1GNwz6m5lYy_rkGJfOr1G2MPs4ZmGKOiw.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/11fZaAZBM-07o-WwDdQOOLMOBlrazIqGv.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/tables/table-05.jpg",
+                "desktopSrc": "/assets/images/tables/table-05-desktop.jpg",
+                "title": "FLUTED COLUMN BRASS CONSOLE BASE",
+                "desc": "A luxury console base anchored by fluted brass uprights mounted to a solid polished brass plinth, designed for custom tabletops.",
+                "id": "tables-item-9",
+                "sheetProductId": "TUR-TBL-008",
+                "gallery": [
+                      {
+                            "src": "/assets/images/tables/table-05.jpg",
+                            "thumb": "/assets/images/tables/table-05.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/tables/table-05-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1LSzcvT6B3Q-J92TB3O4t4u_DcnGwX34N.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1LSzcvT6B3Q-J92TB3O4t4u_DcnGwX34N.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1HkwBTHp-a6XjucM_xBVwEk1DSt-2Owtd.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1GiJs9DWmtt-Eh1kAm9sOa70EkVT-13_l.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1GiJs9DWmtt-Eh1kAm9sOa70EkVT-13_l.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1QYH5avMayK3qK6sf5Essq1YQBfJHbcJf.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1tiBVy_R2V-AaV6rht0imb03_G120mA7b.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1tiBVy_R2V-AaV6rht0imb03_G120mA7b.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1NqvHHOADH2Dqkbt99IP3v_EozhiL314p.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      }
+                ]
+          },
+          {
+                "id": "TUR-TBL-006",
+                "src": "/assets/images/sheet-gallery/1fC6ce8sd8f3HVFRL31vGrMGLXH4aGeMt.jpg",
+                "desktopSrc": "/assets/images/sheet-gallery/1A6t9uNiJU1uNSRnj_9nckrwPWAY0jbtD.jpg",
+                "title": "CAST & HAMMERED BRASS TREE-TRUNK FLUTED DRUM SIDE TABLES PAIR",
+                "desc": "Matched pair of sculptural drum tables handcrafted from pure brass with fluted bark texture and woodgrain tops.",
+                "titleEn": "CAST & HAMMERED BRASS TREE-TRUNK FLUTED DRUM SIDE TABLES PAIR",
+                "titleAr": "طقم طاولتين جانبيتين نحاسيتين بتصميم جذوع الشجر المموجة",
+                "descEn": "Matched pair of sculptural drum tables handcrafted from pure brass with fluted bark texture and woodgrain tops.",
+                "descAr": "طاولتان جانبيتان أو مقاعد خدمة منحوتة بالكامل من النحاس الأصفر بملمس لحاء الشجر وحلقات النمو العلوية.",
+                "sheetProductId": "TUR-TBL-006",
+                "width": 1536,
+                "height": 2752,
+                "desktopWidth": 2752,
+                "desktopHeight": 1536,
+                "gallery": [
+                      {
+                            "src": "/assets/images/sheet-gallery/1fC6ce8sd8f3HVFRL31vGrMGLXH4aGeMt.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1fC6ce8sd8f3HVFRL31vGrMGLXH4aGeMt.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1A6t9uNiJU1uNSRnj_9nckrwPWAY0jbtD.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1vPzV7jqVYE1mVeuxw5L0Dtq2vr4ZTEB-.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1vPzV7jqVYE1mVeuxw5L0Dtq2vr4ZTEB-.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/17NIl5RDYMC22kySrk_Epiy4tcY7y92h9.jpg",
+                            "thumb": "/assets/images/sheet-gallery/17NIl5RDYMC22kySrk_Epiy4tcY7y92h9.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1xR-HRaPPnDtee88ex6rx6OP5IuBt7qeG.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1s3ROsWRb4LWkZeNMqHEdRChmM2zk8O1w.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1s3ROsWRb4LWkZeNMqHEdRChmM2zk8O1w.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1e8fVBw-zipUn0L3akT0iZAOCkHfYqAth.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      }
+                ]
+          }
+    ];
 
     // Read initial product from URL if present: ?product=...-item-2 or ?item=2
         const urlParams = new URLSearchParams(window.location.search);
         const productParam = urlParams.get('product') || urlParams.get('item');
         let initialIndex = 5;
         if (productParam) {
-          const match = productParam.match(/-item-(\d+)$/i);
-          const parsedIdx = match ? (parseInt(match[1], 10) - 1) : (parseInt(productParam, 10) - 1);
-          if (!isNaN(parsedIdx) && parsedIdx >= 0 && parsedIdx < sliderData.length) {
-            initialIndex = parsedIdx;
-          }
-        }
+      let parsedIdx = -1;
+      if (typeof sliderData !== 'undefined') {
+        parsedIdx = sliderData.findIndex(it => it && ((it.id && it.id.toLowerCase() === productParam.toLowerCase()) || (it.sheetProductId && it.sheetProductId.toLowerCase() === productParam.toLowerCase())));
+      }
+      if (parsedIdx < 0) {
+        const match = productParam.match(/-item-(\d+)$/i);
+        parsedIdx = match ? (parseInt(match[1], 10) - 1) : (parseInt(productParam, 10) - 1);
+      }
+      if (!isNaN(parsedIdx) && parsedIdx >= 0 && parsedIdx < sliderData.length) {
+        initialIndex = parsedIdx;
+      }
+    }
         let currentIndex = initialIndex;
         const titleEl = document.getElementById('slider-title');
     const descEl = document.getElementById('slider-desc');
@@ -589,28 +1308,260 @@
     const dashesContainer = document.getElementById('dashes-container');
     const prevBtn = document.getElementById('prev-btn');
     const nextBtn = document.getElementById('next-btn');
+    // TURATH Product Multi-Image Gallery Runtime
+    const galleryThumbsEl = document.getElementById('product-gallery-thumbs');
+    let activeGalleryIndex = 0;
+    let activeOrigGalleryIndex = 0;
+    let galleryFadeTimer = null;
+    let galleryFadeToken = 0;
 
-    
+    if (galleryThumbsEl) {
+      ['touchstart', 'touchend', 'mousedown'].forEach((evtName) => {
+        galleryThumbsEl.addEventListener(evtName, (e) => { e.stopPropagation(); }, { passive: true });
+      });
+    }
+
+    const DESKTOP_MQ = '(min-width: 1024px) and (min-height: 601px) and (orientation: landscape)';
+    function isDesktopViewport() {
+      return window.matchMedia(DESKTOP_MQ).matches;
+    }
+
+    function getEffectiveSlides(item, isDesk) {
+      if (!item) return [];
+      var hasGal = Array.isArray(item.gallery) && item.gallery.length > 0;
+      var raw = hasGal ? item.gallery : [item];
+      var annotated = raw.map(function (m, idx) {
+        return Object.assign({}, m, { __origIdx: idx, __fromGallery: hasGal });
+      });
+      var picked;
+      if (isDesk) {
+        var deskList = annotated.filter(function (m) {
+          var ds = m.__fromGallery ? m.desktopSrc : (m.desktopSrc || item.desktopSrc);
+          if (!ds) return false;
+          var dw = m.desktopWidth || (ds === m.src ? m.width : 0) || (!m.__fromGallery ? item.desktopWidth : 0);
+          var dh = m.desktopHeight || (ds === m.src ? m.height : 0) || (!m.__fromGallery ? item.desktopHeight : 0);
+          if (dw && dh) return dw >= dh;
+          return true;
+        });
+        picked = deskList.length > 0 ? deskList : annotated;
+      } else {
+        var mobList = annotated.filter(function (m) {
+          var ms = m.src || m.video;
+          if (!ms) return false;
+          if (m.width && m.height) return m.height > m.width;
+          return !/_desktop|-desktop/i.test(ms);
+        });
+        picked = mobList.length > 0 ? mobList : annotated;
+      }
+      var seen = Object.create(null);
+      return picked.filter(function (m) {
+        var key = isDesk
+          ? (m.__fromGallery ? (m.desktopSrc || m.src) : (m.desktopSrc || item.desktopSrc || m.src))
+          : (m.src || m.video);
+        if (!key || seen[key]) return false;
+        seen[key] = true;
+        return true;
+      });
+    }
+
+    function getProductGalleryItems(item) {
+      var slides = getEffectiveSlides(item, isDesktopViewport());
+      return slides.length > 1 ? slides : [];
+    }
+
+    function updateImageContainClass(targetImg, activeMedia, isDesktop) {
+      if (!targetImg) return;
+      targetImg.classList.remove('gallery-portrait-contain', 'gallery-landscape-contain');
+      var w = isDesktop && activeMedia.desktopWidth ? activeMedia.desktopWidth : activeMedia.width;
+      var h = isDesktop && activeMedia.desktopHeight ? activeMedia.desktopHeight : activeMedia.height;
+      if (!w || !h) {
+        w = targetImg.naturalWidth;
+        h = targetImg.naturalHeight;
+      }
+      if (w && h) {
+        if (h > w) {
+          targetImg.classList.add('gallery-portrait-contain');
+        } else if (w > h) {
+          targetImg.classList.add('gallery-landscape-contain');
+        }
+      }
+    }
+
+    function applyMainImageMedia(item, media, galleryIdx) {
+      var isDesktop = isDesktopViewport();
+      var activeMedia = media || item;
+      var fromGal = Boolean(activeMedia && activeMedia.__fromGallery);
+      var mobileSrc = activeMedia.src || activeMedia.video || item.src || '';
+      var slideDesktop = fromGal ? activeMedia.desktopSrc : (activeMedia.desktopSrc || item.desktopSrc || '');
+      var hasSeparateDesktop = Boolean(slideDesktop && slideDesktop !== mobileSrc);
+      var desktopSrc = slideDesktop || mobileSrc;
+      if (sourceDesktopEl) {
+        sourceDesktopEl.media = DESKTOP_MQ;
+        if (desktopSrc) {
+          sourceDesktopEl.srcset = desktopSrc;
+        } else {
+          sourceDesktopEl.removeAttribute('srcset');
+        }
+      }
+      if (imgEl) {
+        if (!mobileSrc && !desktopSrc) {
+          imgEl.classList.remove('gallery-portrait-contain', 'gallery-landscape-contain');
+          imgEl.removeAttribute('src');
+          imgEl.style.opacity = '0';
+          imgEl.alt = (item.titleEn || item.title);
+          return;
+        }
+        imgEl.style.opacity = '1';
+        updateImageContainClass(imgEl, activeMedia, isDesktop && hasSeparateDesktop);
+        if (!activeMedia.width && !activeMedia.desktopWidth) {
+          imgEl.addEventListener('load', function onGalLoad() {
+            updateImageContainClass(imgEl, activeMedia, isDesktopViewport() && hasSeparateDesktop);
+          }, { once: true });
+        }
+        imgEl.src = mobileSrc || desktopSrc;
+        imgEl.alt = (item.titleEn || item.title) + (galleryIdx > 0 ? ' - View ' + (galleryIdx + 1) : '');
+      }
+    }
+
+    var desktopMqList = window.matchMedia(DESKTOP_MQ);
+    if (desktopMqList && typeof desktopMqList.addEventListener === 'function') {
+      desktopMqList.addEventListener('change', function () {
+        var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
+        var cur = data[currentIndex];
+        if (!cur) return;
+        var newSlides = getEffectiveSlides(cur, isDesktopViewport());
+        var targetIdx = 0;
+        if (typeof activeOrigGalleryIndex === 'number') {
+          var found = newSlides.findIndex(function (s) { return s.__origIdx === activeOrigGalleryIndex; });
+          if (found >= 0) targetIdx = found;
+        }
+        activeGalleryIndex = targetIdx;
+        var act = newSlides[activeGalleryIndex] || cur;
+        activeOrigGalleryIndex = (typeof act.__origIdx === 'number') ? act.__origIdx : 0;
+        applyMainImageMedia(cur, act, activeGalleryIndex);
+        renderProductGallery(cur);
+      });
+    }
+
+    function updateActiveGalleryThumbUI() {
+      if (!galleryThumbsEl) return;
+      const buttons = galleryThumbsEl.querySelectorAll('.turath-gallery-thumb');
+      buttons.forEach((btn, i) => {
+        const active = i === activeGalleryIndex;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    function selectGalleryImage(thumbIdx) {
+      var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
+      var currentItem = data[currentIndex];
+      var gallery = getProductGalleryItems(currentItem);
+      if (!gallery.length || thumbIdx < 0 || thumbIdx >= gallery.length || thumbIdx === activeGalleryIndex) return;
+
+      activeGalleryIndex = thumbIdx;
+      activeOrigGalleryIndex = (gallery[activeGalleryIndex] && typeof gallery[activeGalleryIndex].__origIdx === 'number') ? gallery[activeGalleryIndex].__origIdx : thumbIdx;
+      updateActiveGalleryThumbUI();
+
+      if (!imgEl) return;
+      clearTimeout(galleryFadeTimer);
+      var myToken = ++galleryFadeToken;
+      imgEl.style.opacity = '0.2';
+      galleryFadeTimer = setTimeout(() => {
+        if (myToken !== galleryFadeToken) return;
+        var targetMedia = gallery[activeGalleryIndex];
+        var restored = false;
+        var finalizeFade = () => {
+          if (restored || myToken !== galleryFadeToken) return;
+          restored = true;
+          var fromGal = Boolean(targetMedia && targetMedia.__fromGallery);
+          var hasDesk = fromGal ? Boolean(targetMedia.desktopSrc) : Boolean(targetMedia.desktopSrc || currentItem.desktopSrc);
+          updateImageContainClass(imgEl, targetMedia, isDesktopViewport() && hasDesk);
+          requestAnimationFrame(() => {
+            if (myToken === galleryFadeToken) imgEl.style.opacity = '1';
+          });
+        };
+        imgEl.onload = finalizeFade;
+        imgEl.onerror = finalizeFade;
+        applyMainImageMedia(currentItem, targetMedia, activeGalleryIndex);
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          finalizeFade();
+        } else {
+          setTimeout(finalizeFade, 4000);
+        }
+      }, 130);
+    }
+
+    function renderProductGallery(item) {
+      if (!galleryThumbsEl) return;
+      var isDesktop = isDesktopViewport();
+      var gallery = getProductGalleryItems(item);
+      galleryThumbsEl.innerHTML = '';
+      if (!gallery.length) {
+        galleryThumbsEl.classList.remove('is-visible');
+        galleryThumbsEl.setAttribute('aria-hidden', 'true');
+        return;
+      }
+      gallery.forEach((media, gIdx) => {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'turath-gallery-thumb' + (gIdx === activeGalleryIndex ? ' is-active' : '');
+        btn.setAttribute('aria-label', 'View image ' + (gIdx + 1) + ' of ' + gallery.length);
+        btn.setAttribute('aria-pressed', gIdx === activeGalleryIndex ? 'true' : 'false');
+
+        var fromGal = Boolean(media && media.__fromGallery);
+        var deskThumb = fromGal ? media.desktopSrc : (media.desktopSrc || item.desktopSrc);
+        var thumbSrc = (isDesktop && deskThumb) ? deskThumb : (media.thumb || media.src);
+
+        var thumbImg = document.createElement('img');
+        thumbImg.src = thumbSrc;
+        thumbImg.alt = (item.titleEn || item.title) + ' thumbnail ' + (gIdx + 1);
+        thumbImg.loading = 'eager';
+        thumbImg.decoding = 'sync';
+        thumbImg.draggable = false;
+
+        btn.appendChild(thumbImg);
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          selectGalleryImage(gIdx);
+        });
+        galleryThumbsEl.appendChild(btn);
+      });
+      gallery.forEach((media, gIdx) => {
+        var fromGal = Boolean(media && media.__fromGallery);
+        var mediaDesk = fromGal ? media.desktopSrc : (media.desktopSrc || item.desktopSrc);
+        var preSrc = (isDesktop && mediaDesk) ? mediaDesk : media.src;
+        if (preSrc) {
+          var preImg = new Image();
+          preImg.decoding = 'async';
+          preImg.src = preSrc;
+        }
+      });
+      galleryThumbsEl.classList.add('is-visible');
+      galleryThumbsEl.setAttribute('aria-hidden', 'false');
+    }
+
     function syncSlide(idx) {
       var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));
       if (!data || !data[idx]) return;
       var currentItem = data[idx];
-      var isDesktop = window.matchMedia('(min-width: 1024px)').matches;
-      var targetSrc = (isDesktop && currentItem.desktopSrc) ? currentItem.desktopSrc : (currentItem.src || currentItem.video);
-      if (sourceDesktopEl && currentItem.desktopSrc) {
-        sourceDesktopEl.srcset = targetSrc;
-      }
-      if (imgEl) {
-        imgEl.src = targetSrc;
-        imgEl.alt = currentItem.titleEn || currentItem.title;
-      }
+      clearTimeout(galleryFadeTimer);
+      galleryFadeToken++;
+      activeGalleryIndex = 0;
+      var slides = getEffectiveSlides(currentItem, isDesktopViewport());
+      var activeMedia = slides[0] || currentItem;
+      activeOrigGalleryIndex = (activeMedia && typeof activeMedia.__origIdx === 'number') ? activeMedia.__origIdx : 0;
+      applyMainImageMedia(currentItem, activeMedia, 0);
+      renderProductGallery(currentItem);
       if (titleEl) {
-        titleEl.innerText = currentItem.titleEn || currentItem.title;
+        titleEl.innerText = (currentItem.titleEn || currentItem.title);
       }
       if (descEl) {
-        descEl.innerText = currentItem.descEn || currentItem.descriptionEn || currentItem.desc || currentItem.description;
+        descEl.innerText = (currentItem.descEn || currentItem.descriptionEn || currentItem.desc || currentItem.description);
       }
     }
+    // END TURATH Product Multi-Image Gallery Runtime
 
     // Build Dash indicators dynamically
     sliderData.forEach((_, idx) => {
@@ -655,9 +1606,9 @@
       descEl.style.opacity = '0.3';
 
       setTimeout(() => {
-          syncSlide(currentIndex);
+        syncSlide(currentIndex);
 
-          imgEl.style.opacity = '1';
+        imgEl.style.opacity = '1';
         titleEl.style.opacity = '1';
         descEl.style.opacity = '1';
 
@@ -1049,5 +2000,19 @@
       }
     }
   </script>
+
+  <noscript>
+    <div class="sr-only">
+      <h1>BRANCH LEG ARTISAN CONSOLE — BRANCH LEG ARTISAN CONSOLE</h1>
+      <p>Sleek dark timber console elevated by hand-cast solid brass branch legs featuring tactile textured detailing. — Sleek dark timber console elevated by hand-cast solid brass branch legs featuring tactile textured detailing.</p>
+      <p>Material: Yellow Brass (النحاس الأصفر). Atelier: Historic Cairo, Egypt. Custom bespoke fabrication.</p>
+      <nav aria-label="Product Navigation">
+        <a href="/products/tables-item-5/">Previous: ORGANIC BRANCH BRASS CONSOLE</a>
+        <a href="/products/tables-item-7/">Next: FLUTED BRASS MARBLE GUÉRIDON</a>
+        <a href="/tables.html">Back to Tables &amp; Consoles</a>
+      </nav>
+    </div>
+  </noscript>
+
 </body>
 </html>

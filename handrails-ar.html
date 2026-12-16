@@ -65,14 +65,17 @@
   <!-- End Meta Pixel Code -->
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow">
+    <!-- Geographic & Local Search Meta Tags -->
+
   <title>درابزين سلالم نحاسي | تراث — تشكيل نحاس يدوي</title>
 
-  <link rel="canonical" href="https://turath-egypt.vercel.app/handrails-ar.html">
-  <link rel="alternate" hreflang="ar" href="https://turath-egypt.vercel.app/handrails-ar.html">
-  <link rel="alternate" hreflang="en" href="https://turath-egypt.vercel.app/handrails.html">
-  <link rel="alternate" hreflang="x-default" href="https://turath-egypt.vercel.app/handrails.html">
+  <link rel="canonical" href="https://turath-egypt.vercel.app/handrails-ar">
+  <link rel="alternate" hreflang="ar" href="https://turath-egypt.vercel.app/handrails-ar">
+  <link rel="alternate" hreflang="en" href="https://turath-egypt.vercel.app/handrails">
+  <link rel="alternate" hreflang="x-default" href="https://turath-egypt.vercel.app/handrails">
   <meta name="description" content="درابزين وبرامق سلالم نحاسية تُنفّذ حسب المقاسات والتصميمات المطلوبة في ورشة تراث بالقاهرة.">
-  <!-- Favicon & Icons -->
+
+    <!-- Favicon & Icons -->
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
@@ -80,14 +83,14 @@
   <link rel="manifest" href="/manifest.json">
   <script>
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js'); });
+      window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(function() {}); });
     }
   </script>
 
   <!-- Open Graph / Facebook / WhatsApp -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TURATH Egypt — تراث لتصنيع النحاس">
-  <meta property="og:url" content="https://turath-egypt.vercel.app/handrails-ar.html">
+  <meta property="og:url" content="https://turath-egypt.vercel.app/handrails-ar">
   <meta property="og:title" content="درابزين سلالم نحاسي | تراث — تشكيل نحاس يدوي">
   <meta property="og:description" content="درابزين وبرامق سلالم نحاسية تُنفّذ حسب المقاسات والتصميمات المطلوبة في ورشة تراث بالقاهرة.">
   <meta property="og:image" content="https://turath-egypt.vercel.app/assets/images/handrails/handrail-01.jpg">
@@ -95,7 +98,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="درابزين سلالم وكوبستات نحاس معماري للفلل — ورشة تراث بالقاهرة">
+  <meta property="og:image:alt" content="درابزين سلالم وكوبستات نحاس معماري للفلل — ورشة تراث بالقاهرة التاريخية">
   <meta property="og:locale" content="ar_EG">
   <meta property="og:locale:alternate" content="en_US">
 
@@ -103,11 +106,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@turath_egypt">
   <meta name="twitter:creator" content="@turath_egypt">
-  <meta name="twitter:url" content="https://turath-egypt.vercel.app/handrails-ar.html">
+  <meta name="twitter:url" content="https://turath-egypt.vercel.app/handrails-ar">
   <meta name="twitter:title" content="درابزين سلالم نحاسي | تراث — تشكيل نحاس يدوي">
   <meta name="twitter:description" content="درابزين وبرامق سلالم نحاسية تُنفّذ حسب المقاسات والتصميمات المطلوبة في ورشة تراث بالقاهرة.">
   <meta name="twitter:image" content="https://turath-egypt.vercel.app/assets/images/handrails/handrail-01.jpg">
-  <meta name="twitter:image:alt" content="درابزين سلالم وكوبستات نحاس معماري للفلل — ورشة تراث بالقاهرة">
+  <meta name="twitter:image:alt" content="درابزين سلالم وكوبستات نحاس معماري للفلل — ورشة تراث بالقاهرة التاريخية">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -115,7 +118,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Space+Mono:wght@700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com" defer></script>
 
   <link rel="stylesheet" href="./src/style.css">
   <!-- Critical Anti-FOUC & Strict Sizing Styles -->
@@ -275,13 +277,13 @@
           "@type": "ListItem",
           "position": 1,
           "name": "الرئيسية | تراث مصر",
-          "item": "https://turath-egypt.vercel.app/ar.html"
+          "item": "https://turath-egypt.vercel.app/ar"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "درابزين سلالم وكوبستات نحاس",
-          "item": "https://turath-egypt.vercel.app/handrails-ar.html"
+          "item": "https://turath-egypt.vercel.app/handrails-ar"
         }
       ]
     },
@@ -289,13 +291,43 @@
       "@type": "CollectionPage",
       "name": "Handrails & Balustrades | هندريل ودرابزين سلالم نحاس | TURATH",
       "description": "درابزين وبرامق سلالم نحاسية تُصمم حسب أبعاد المشروع وتُنفذ في القاهرة. تعمل تراث بالنحاس الأصفر والأحمر، وتحدد الخامة لكل تصميم.",
-      "url": "https://turath-egypt.vercel.app/handrails.html",
+      "url": "https://turath-egypt.vercel.app/handrails",
       "keywords": "درابزين نحاس, هاندريل, درابزين سلالم, أعمال معدنية معمارية, درابزين حسب الطلب, نحاسيات, نحاسيات مصر, brass handrails, brass balustrades, stair railings, custom architectural metalwork, brassware, copperware, Yellow Brass, Red Copper",
       "publisher": {
         "@type": "Organization",
         "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
         "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
-        "url": "https://turath-egypt.vercel.app/"
+        "url": "https://turath-egypt.vercel.app/",
+        "areaServed": [
+          {
+            "@type": "Country",
+            "name": "Egypt"
+          },
+          {
+            "@type": "Country",
+            "name": "Saudi Arabia"
+          },
+          {
+            "@type": "Country",
+            "name": "United Arab Emirates"
+          },
+          {
+            "@type": "Country",
+            "name": "Kuwait"
+          },
+          {
+            "@type": "Country",
+            "name": "Qatar"
+          },
+          {
+            "@type": "Country",
+            "name": "United States"
+          },
+          {
+            "@type": "Country",
+            "name": "United Kingdom"
+          }
+        ]
       },
       "mainEntity": {
         "@type": "ItemList",
@@ -307,14 +339,74 @@
             "position": 1,
             "name": "درابزين سلالم نحاس مخرم بزخارف نباتية",
             "url": "https://turath-egypt.vercel.app/products/handrails-item-1/",
-            "image": "https://turath-egypt.vercel.app/assets/images/handrails/handrail-01.jpg"
+            "image": "https://turath-egypt.vercel.app/assets/images/handrails/handrail-01.jpg",
+            "item": {
+              "@type": "Product",
+              "name": "درابزين سلالم نحاس مخرم بزخارف نباتية",
+              "image": "https://turath-egypt.vercel.app/assets/images/handrails/handrail-01.jpg",
+              "description": "درابزين سلالم فاخر يتميز بألواح من النحاس الأصفر المخرمة يدوياً بزخارف أوراق الشجر النباتية مع مقبض نحاسي متصل.",
+              "material": "نحاس أصفر مصمت عالي النقاء (CuZn40) ونحاس أحمر نقي (99.9%) — سباكة رملية وطرق يدوي وتعتيق أنتيك",
+              "brand": {
+                "@type": "Brand",
+                "name": "TURATH"
+              },
+              "manufacturer": {
+                "@type": "Organization",
+                "name": "ورشة تراث لتصنيع النحاس بالقاهرة التاريخية",
+                "url": "https://turath-egypt.vercel.app/"
+              },
+              "countryOfOrigin": {
+                "@type": "Country",
+                "name": "Egypt"
+              },
+              "offers": {
+                "@type": "Offer",
+                "priceCurrency": "EGP",
+                "availability": "https://schema.org/PreOrder",
+                "itemCondition": "https://schema.org/NewCondition",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "TURATH Egypt"
+                }
+              }
+            }
           },
           {
             "@type": "ListItem",
             "position": 2,
-            "name": "درابزين سلالم ببرامق نحاس أصفر مشطوفة",
+            "name": "درابزين سلالم ببرامق نحاس خالص مشطوفة",
             "url": "https://turath-egypt.vercel.app/products/handrails-item-2/",
-            "image": "https://turath-egypt.vercel.app/assets/images/handrails/handrail-02.jpg"
+            "image": "https://turath-egypt.vercel.app/assets/images/handrails/handrail-02.jpg",
+            "item": {
+              "@type": "Product",
+              "name": "درابزين سلالم ببرامق نحاس خالص مشطوفة",
+              "image": "https://turath-egypt.vercel.app/assets/images/handrails/handrail-02.jpg",
+              "description": "درابزين سلالم مخصص من النحاس الأصفر يضم برامق مشطوفة بدقة مع مقبض علوي متصل عالي اللمعان.",
+              "material": "نحاس أصفر مصمت عالي النقاء (CuZn40) ونحاس أحمر نقي (99.9%) — سباكة رملية وطرق يدوي وتعتيق أنتيك",
+              "brand": {
+                "@type": "Brand",
+                "name": "TURATH"
+              },
+              "manufacturer": {
+                "@type": "Organization",
+                "name": "ورشة تراث لتصنيع النحاس بالقاهرة التاريخية",
+                "url": "https://turath-egypt.vercel.app/"
+              },
+              "countryOfOrigin": {
+                "@type": "Country",
+                "name": "Egypt"
+              },
+              "offers": {
+                "@type": "Offer",
+                "priceCurrency": "EGP",
+                "availability": "https://schema.org/PreOrder",
+                "itemCondition": "https://schema.org/NewCondition",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "TURATH Egypt"
+                }
+              }
+            }
           }
         ]
       }
@@ -327,7 +419,7 @@
           "name": "هل تصنع ورشة تراث درابزين سلالم وكوبستات نحاس معمارية مفرغة للفلل؟",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "نعم، نصنع درابزين السلالم والبالوسترات من النحاس الأصفر، مع إمكانية تنفيذ الزخارف والتفاصيل المخرمة والمشكّلة يدوياً وفق التصميم."
+            "text": "نعم، نصنع درابزين السلالم والبالوسترات من قطاعات النحاس الأصفر المصمت مع الزخارف المخرمة والمطروقة يدوياً."
           }
         }
       ]
@@ -383,6 +475,292 @@
       visibility: hidden !important;
       pointer-events: none !important;
       display: none !important;
+    }
+  </style>
+
+  <style id="turath-product-gallery-css">
+    main {
+      height: 100dvh !important;
+      min-height: 100dvh !important;
+      max-height: 100dvh !important;
+      overflow: hidden !important;
+      background-color: #050505 !important;
+    }
+    main > div {
+      position: relative !important;
+      width: 100% !important;
+      max-width: none !important;
+      height: 100dvh !important;
+      aspect-ratio: auto !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      background-color: #050505 !important;
+      overflow: hidden !important;
+    }
+    #slider-picture,
+    main > div > picture {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      padding: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+      background-color: #050505;
+      pointer-events: none;
+    }
+    #slider-picture #slider-image,
+    main > div > picture #slider-image,
+    #slider-image {
+      position: relative !important;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      left: auto !important;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
+      object-fit: contain !important;
+      object-position: center center !important;
+      display: block !important;
+      pointer-events: auto;
+    }
+    main > div > div[class*="top-1/2"] {
+      z-index: 52 !important;
+      pointer-events: none !important;
+    }
+    main > div > div.bottom-0 {
+      pointer-events: none !important;
+    }
+    main > div > div.bottom-0 * {
+      pointer-events: auto;
+    }
+    #product-gallery-thumbs {
+      position: absolute;
+      top: 50%;
+      bottom: auto;
+      left: 84px;
+      right: auto;
+      transform: translateY(-50%);
+      z-index: 55;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 7px;
+      max-height: calc(100dvh - 240px);
+      overflow: visible;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      border-radius: 12px;
+      background: rgba(8, 8, 8, 0.56);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      pointer-events: auto;
+    }
+    #product-gallery-thumbs::-webkit-scrollbar {
+      display: none;
+    }
+    #product-gallery-thumbs.is-visible {
+      display: flex;
+    }
+    html[dir="rtl"] #product-gallery-thumbs {
+      left: auto;
+      right: 84px;
+    }
+    .turath-gallery-thumb {
+      position: relative;
+      width: clamp(32px, calc((100dvh - 260px) / 10.5), 54px);
+      height: clamp(32px, calc((100dvh - 260px) / 10.5), 54px);
+      padding: 2px;
+      margin: 0;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      background: #0b0b0b;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: border-color 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+      flex-shrink: 0;
+      box-sizing: border-box;
+    }
+    .turath-gallery-thumb:hover {
+      opacity: 1;
+      border-color: rgba(215, 199, 151, 0.65);
+    }
+    .turath-gallery-thumb:focus-visible {
+      outline: 2px solid #D7C797;
+      outline-offset: 2px;
+    }
+    .turath-gallery-thumb.is-active {
+      opacity: 1;
+      border-color: #D7C797;
+      box-shadow: 0 0 0 1px rgba(215, 199, 151, 0.45), 0 6px 16px rgba(0, 0, 0, 0.65);
+    }
+    .turath-gallery-thumb img {
+      position: static !important;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain !important;
+      object-position: center center !important;
+      background-color: transparent !important;
+      display: block !important;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Portrait Tablet & Portrait Screens (768x1024, 1024x1366): full-height/full-width main image + slim floating bottom thumb strip */
+    @media (orientation: portrait) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 10% !important;
+        padding-inline: 24px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 10px 24px 18px 24px !important;
+        gap: 8px !important;
+      }
+      main > div #slider-desc {
+        min-height: 0 !important;
+      }
+      #product-gallery-thumbs,
+      html[dir="rtl"] #product-gallery-thumbs {
+        top: auto;
+        bottom: 108px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        flex-direction: row;
+        flex-wrap: nowrap;
+        width: max-content;
+        max-width: calc(100vw - 24px);
+        max-height: none;
+        gap: 6px;
+        padding: 5px 7px;
+        border-radius: 10px;
+      }
+      html[dir="rtl"] #product-gallery-thumbs.is-visible {
+        direction: rtl;
+      }
+      .turath-gallery-thumb {
+        width: clamp(32px, calc((100vw - 120px) / 9), 44px);
+        height: clamp(32px, calc((100vw - 120px) / 9), 44px);
+        border-radius: 6px;
+      }
+    }
+
+    /* Mobile Portrait & Small Mobile (<= 767px portrait): full-width large image + compact bottom strip above desc */
+    @media (max-width: 767px) and (orientation: portrait) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 56px !important;
+        padding-inline: 16px !important;
+      }
+      main > div #slider-title {
+        font-size: clamp(0.86rem, 3.6vw, 1.08rem) !important;
+        line-height: 1.3 !important;
+        letter-spacing: 0.14em !important;
+      }
+      main > div > div[class*="top-1/2"] {
+        padding-inline: 10px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 8px 14px 14px 14px !important;
+        gap: 6px !important;
+      }
+      main > div #slider-desc {
+        font-size: 12.5px !important;
+        line-height: 1.38 !important;
+        min-height: 0 !important;
+      }
+      #product-gallery-thumbs,
+      html[dir="rtl"] #product-gallery-thumbs {
+        bottom: 92px;
+        gap: 4px;
+        padding: 4px 5px;
+        border-radius: 9px;
+      }
+      .turath-gallery-thumb {
+        width: clamp(28px, calc((100vw - 74px) / 9), 36px);
+        height: clamp(28px, calc((100vw - 74px) / 9), 36px);
+        border-radius: 5px;
+      }
+    }
+
+    /* Mobile Landscape (844x390 etc.): full-height large image + edge-docked non-overflowing thumb strip */
+    @media (max-height: 600px) and (orientation: landscape) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="grid-cols-3"] {
+        padding: 8px 20px !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 38px !important;
+        padding-inline: 72px !important;
+      }
+      main > div #slider-title {
+        font-size: 13px !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0.14em !important;
+      }
+      main > div > div[class*="top-1/2"] {
+        padding-inline: 14px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 4px 72px 8px 72px !important;
+        gap: 3px !important;
+      }
+      main > div #slider-desc {
+        font-size: 11.5px !important;
+        line-height: 1.28 !important;
+        min-height: 0 !important;
+        max-width: 640px !important;
+      }
+      #product-gallery-thumbs {
+        top: 50%;
+        bottom: auto;
+        left: 48px;
+        right: auto;
+        transform: translateY(-50%);
+        max-height: none;
+        max-width: none;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 9px;
+      }
+      #product-gallery-thumbs.is-visible {
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(5, auto);
+        align-items: center;
+        justify-items: center;
+      }
+      html[dir="rtl"] #product-gallery-thumbs {
+        left: auto;
+        right: 48px;
+      }
+      .turath-gallery-thumb {
+        width: 32px;
+        height: 32px;
+        border-radius: 5px;
+      }
     }
   </style>
 </head>
@@ -452,7 +830,7 @@
 
       <!-- Centered Product Title -->
       <div class="absolute top-[15%] md:top-[20%] left-0 w-full flex justify-center items-center z-40 px-4 pointer-events-none">
-        <h1 id="slider-title" class="text-lg md:text-xl lg:text-3xl xl:text-4xl font-bold tracking-normal text-white uppercase text-center drop-shadow-md" style="font-family: 'Cairo', sans-serif;">درابزين سلالم نحاس مخرم بزخارف نباتية</h1>
+        <h1 id="slider-title" class="text-lg md:text-xl lg:text-[21px] xl:text-[22px] font-bold tracking-normal text-white uppercase text-center drop-shadow-md" style="font-family: 'Cairo', sans-serif;">درابزين سلالم نحاس مخرم بزخارف نباتية</h1>
       </div>
 
       <!-- Center Navigation Arrows -->
@@ -463,13 +841,14 @@
 
       <!-- Main Product Image -->
       <picture id="slider-picture">
-        <source id="slider-source-desktop" media="(min-width: 1024px)" srcset="/assets/images/handrails/handrail-01-desktop.jpg">
-        <img id="slider-image" src="/assets/images/handrails/handrail-01.jpg" alt="Bespoke Yellow Brass Stair Handrail &amp; Balustrade | TURATH" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
+        <source id="slider-source-desktop" media="(min-width: 1024px) and (min-height: 601px) and (orientation: landscape)" srcset="/assets/images/handrails/handrail-01-desktop.jpg">
+        <img id="slider-image" src="/assets/images/handrails/handrail-01.jpg" alt="Solid Brass Bespoke Handrail &amp; Balustrade | TURATH" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
       </picture>
+      <div id="product-gallery-thumbs" role="group" aria-label="معرض صور المنتج" aria-hidden="true"></div>
 
       <!-- Bottom Overlay: AI Description & Dashes -->
       <div class="absolute bottom-0 left-0 w-full p-6 pb-10 bg-gradient-to-t from-black/95 via-black/60 to-transparent z-50 flex flex-col items-center gap-6">
-        <p id="slider-desc" class="text-white/90 text-sm md:text-base lg:text-lg font-light tracking-wide text-right max-w-md lg:max-w-2xl drop-shadow-md leading-relaxed min-h-[3rem]" style="font-family: 'Cairo', sans-serif !important;">درابزين سلالم فاخر يتميز بألواح من النحاس الأصفر المخرمة يدوياً بزخارف أوراق الشجر النباتية مع مقبض نحاسي متصل.</p>
+        <p id="slider-desc" class="text-white/90 text-sm md:text-base lg:text-[15px] font-light tracking-wide text-right max-w-md lg:max-w-2xl drop-shadow-md leading-relaxed min-h-[3rem]" style="font-family: 'Cairo', sans-serif !important;">درابزين سلالم فاخر يتميز بألواح من النحاس الأصفر المخرمة يدوياً بزخارف أوراق الشجر النباتية مع مقبض نحاسي متصل.</p>
         <div id="dashes-container" class="flex justify-center items-center gap-3">
           <span class="dash-dot w-8 h-[2px] bg-[#D7C797] rounded-full transition-all duration-300 cursor-pointer"></span>
           <span class="dash-dot w-8 h-[2px] bg-[#D7C797]/30 rounded-full transition-all duration-300 cursor-pointer"></span>
@@ -477,34 +856,6 @@
       </div>
     </div>
   
-  <section aria-labelledby="handrails-guide-title" dir="rtl" lang="ar" class="bg-[#0A0A0A] text-white px-6 py-16 md:py-20">
-    <div class="mx-auto max-w-5xl">
-      <p class="mb-3 text-xs tracking-wide text-[#D7C797]">تراث · تصنيع حسب الطلب في القاهرة</p>
-      <h2 id="handrails-guide-title" class="mb-6 text-2xl md:text-3xl font-semibold text-[#D7C797]">درابزين وهاندريل سلالم من النحاس الأصفر حسب الطلب</h2>
-      <p class="mb-5 max-w-4xl text-sm md:text-base leading-8 text-white/80">تصنع ورشة تراث بالقاهرة درابزين وهاندريل السلالم من النحاس الأصفر حسب تصميم وأبعاد كل مشروع. تضم المجموعة نماذج بألواح نحاسية مخرمة بزخارف نباتية، وأخرى ببرامق نحاسية مشطوفة. ويُدرس كل تصميم وفق شكل السلم ومقاساته والطابع المعماري للمكان.</p>
-      <p class="mb-8 max-w-4xl text-sm md:text-base leading-8 text-white/80">النماذج المعروضة أمثلة يمكن الاستلهام منها وليست مقاسات ثابتة. يمكن إرسال أبعاد السلم وصوره أو الرسومات المعمارية والصور المرجعية لمراجعة التصميم ومتطلبات التنفيذ قبل تأكيد تفاصيل العمل. كما يمكن مناقشة شكل مقبض اليد وتوزيع البرامق والزخارف والتشطيب وفق متطلبات المشروع.</p>
-      <div class="grid gap-8 border-t border-[#D7C797]/25 pt-8 md:grid-cols-2">
-        <div>
-          <h3 class="mb-3 text-lg font-medium text-[#D7C797]">تصميم مناسب لأبعاد السلم</h3>
-          <p class="text-sm leading-7 text-white/75">يبدأ تنفيذ درابزين مخصص بفهم أبعاد السلم وشكله. يمكن لفريق تراث مراجعة الرسومات والصور المتاحة ومناقشة توزيع المقبض والبرامق والتفاصيل الزخرفية بما يتناسب مع التصميم المطلوب.</p>
-        </div>
-        <div>
-          <h3 class="mb-3 text-lg font-medium text-[#D7C797]">الخامات والحرفية</h3>
-          <p class="text-sm leading-7 text-white/75">تركز هذه المجموعة على درابزين وتفاصيل معمارية من النحاس الأصفر. وتعمل تراث في مشغولاتها اليدوية الأخرى أيضاً بالنحاس الأحمر. وتُناقش الخامة والتشطيب وفق طبيعة التصميم، دون افتراضهما من الصورة وحدها.</p>
-        </div>
-        <div>
-          <h3 class="mb-3 text-lg font-medium text-[#D7C797]">هل يمكن تنفيذ تصميم من رسمة أو صورة؟</h3>
-          <p class="text-sm leading-7 text-white/75">نعم. أرسل الرسمة أو الصورة المرجعية مع المقاسات المتاحة، لتتم مراجعة الفكرة ومناقشة إمكانية تكييف تفاصيلها مع السلم.</p>
-        </div>
-        <div>
-          <h3 class="mb-3 text-lg font-medium text-[#D7C797]">ما المطلوب لإرسال استفسار؟</h3>
-          <p class="text-sm leading-7 text-white/75">يفضل إرسال الأبعاد التقريبية وصور السلم وأي رسومات أو نماذج للتصميم المطلوب. تساعد هذه المعلومات في فهم نطاق المشروع ومناقشة الخطوات التالية.</p>
-        </div>
-      </div>
-      <a href="https://wa.me/201016771010?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%AA%D8%B1%D8%A7%D8%AB%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D9%86%D8%A7%D9%82%D8%B4%D8%A9%20%D8%AA%D9%81%D8%B5%D9%8A%D9%84%20%D8%AF%D8%B1%D8%A7%D8%A8%D8%B2%D9%8A%D9%86%20%D8%B3%D9%84%D8%A7%D9%84%D9%85%20%D9%85%D9%86%20%D8%A7%D9%84%D9%86%D8%AD%D8%A7%D8%B3%20%D8%A7%D9%84%D8%A3%D8%B5%D9%81%D8%B1." class="mt-9 inline-flex border border-[#D7C797]/60 px-6 py-3 text-sm text-[#D7C797] transition-colors hover:bg-[#D7C797] hover:text-black">ناقش تصميم درابزين مخصص</a>
-    </div>
-  </section>
-
   <!-- Semantic Crawlable Catalog Index (Discovered by Googlebot & AI Crawlers) -->
   <nav aria-label="Custom Handrails Products Index" class="sr-only" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
     <h2>Custom Handrails — درابزين وهندريل نحاس مخصص</h2>
@@ -515,7 +866,7 @@
     <h3>All Collections / كافة التصنيفات</h3>
     <ul>
       <li><a href="/lighting-ar.html">Lighting Collection (وحدات إضاءة نحاسية)</a></li>
-      <li><a href="/mirrors-ar.html">Solid Brass Mirrors (مرايا نحاس أصفر)</a></li>
+      <li><a href="/mirrors-ar.html">Brass & Copper Mirrors (مرايا من النحاس الأصفر والأحمر)</a></li>
       <li><a href="/tables-ar.html">Tables & Consoles (طاولات وكونسول نحاسي فاخر)</a></li>
       <li><a href="/handles-ar.html">Bespoke Handles (مقابض أبواب نحاسية)</a></li>
       <li><a href="/handrails-ar.html">Custom Handrails (درابزين وهندريل نحاس مخصص)</a></li>
@@ -532,41 +883,89 @@
 
   <script>
     const sliderData = [
-  {
-    "id": "handrails-item-1",
-    "src": "/assets/images/handrails/handrail-01.jpg",
-    "desktopSrc": "/assets/images/handrails/handrail-01-desktop.jpg",
-    "title": "درابزين سلالم نحاس مخرم بزخارف نباتية",
-    "desc": "درابزين سلالم فاخر يتميز بألواح من النحاس الأصفر المخرمة يدوياً بزخارف أوراق الشجر النباتية مع مقبض نحاسي متصل.",
-    "titleEn": "BOTANICAL PIERCED BRASS BALUSTRADE",
-    "descEn": "A luxury staircase balustrade featuring intricate hand-pierced brass leaf screens and a continuous polished brass handrail.",
-    "titleAr": "درابزين سلالم نحاس مخرم بزخارف نباتية",
-    "descAr": "درابزين سلالم فاخر يتميز بألواح من النحاس الأصفر المخرمة يدوياً بزخارف أوراق الشجر النباتية مع مقبض نحاسي متصل."
-  },
-  {
-    "id": "handrails-item-2",
-    "src": "/assets/images/handrails/handrail-02.jpg",
-    "desktopSrc": "/assets/images/handrails/handrail-02-desktop.jpg",
-    "title": "درابزين سلالم ببرامق نحاس خالص مشطوفة",
-    "desc": "درابزين سلالم مخصص من النحاس الأصفر يضم برامق مشطوفة بدقة مع مقبض علوي متصل عالي اللمعان.",
-    "titleEn": "FACETED BRASS SPINDLE BALUSTRADE",
-    "descEn": "A custom brass balustrade showcasing articulated faceted spindles and a mirror-polished continuous brass handrail.",
-    "titleAr": "درابزين سلالم ببرامق نحاس خالص مشطوفة",
-    "descAr": "درابزين سلالم مخصص من النحاس الأصفر يضم برامق مشطوفة بدقة مع مقبض علوي متصل عالي اللمعان."
-  }
-];
+          {
+                "id": "handrails-item-1",
+                "src": "/assets/images/handrails/handrail-01.jpg",
+                "desktopSrc": "/assets/images/handrails/handrail-01-desktop.jpg",
+                "title": "درابزين سلالم نحاس مخرم بزخارف نباتية",
+                "desc": "درابزين سلالم فاخر يتميز بألواح من النحاس الأصفر المخرمة يدوياً بزخارف أوراق الشجر النباتية مع مقبض نحاسي متصل.",
+                "titleEn": "BOTANICAL PIERCED BRASS BALUSTRADE",
+                "descEn": "A luxury staircase balustrade featuring intricate hand-pierced brass leaf screens and a continuous polished brass handrail.",
+                "titleAr": "درابزين سلالم نحاس مخرم بزخارف نباتية",
+                "descAr": "درابزين سلالم فاخر يتميز بألواح من النحاس الأصفر المخرمة يدوياً بزخارف أوراق الشجر النباتية مع مقبض نحاسي متصل.",
+                "sheetProductId": "TUR-RLL-001",
+                "width": 571,
+                "height": 1024,
+                "desktopWidth": 1376,
+                "desktopHeight": 768,
+                "gallery": [
+                      {
+                            "src": "/assets/images/handrails/handrail-01.jpg",
+                            "thumb": "/assets/images/handrails/handrail-01.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/handrails/handrail-01-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "desktopSrc": "/assets/images/sheet-gallery/1goRTnkqpB3teiOjGQQoaTi2sUYK6GD16.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      }
+                ]
+          },
+          {
+                "id": "handrails-item-2",
+                "src": "/assets/images/handrails/handrail-02.jpg",
+                "desktopSrc": "/assets/images/handrails/handrail-02-desktop.jpg",
+                "title": "درابزين سلالم ببرامق نحاس خالص مشطوفة",
+                "desc": "درابزين سلالم مخصص من النحاس الأصفر يضم برامق مشطوفة بدقة مع مقبض علوي متصل عالي اللمعان.",
+                "titleEn": "FACETED BRASS SPINDLE BALUSTRADE",
+                "descEn": "A custom brass balustrade showcasing articulated faceted spindles and a mirror-polished continuous brass handrail.",
+                "titleAr": "درابزين سلالم ببرامق نحاس خالص مشطوفة",
+                "descAr": "درابزين سلالم مخصص من النحاس الأصفر يضم برامق مشطوفة بدقة مع مقبض علوي متصل عالي اللمعان.",
+                "sheetProductId": "TUR-RLL-002",
+                "width": 571,
+                "height": 1024,
+                "desktopWidth": 1376,
+                "desktopHeight": 768,
+                "gallery": [
+                      {
+                            "src": "/assets/images/handrails/handrail-02.jpg",
+                            "thumb": "/assets/images/handrails/handrail-02.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/handrails/handrail-02-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "desktopSrc": "/assets/images/sheet-gallery/1BYBO6NiAANk8CDrcRSqgVF2re-6Kp28x.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      }
+                ]
+          }
+    ];
 
     // Read initial product from URL if present: ?product=...-item-2 or ?item=2
         const urlParams = new URLSearchParams(window.location.search);
         const productParam = urlParams.get('product') || urlParams.get('item');
         let initialIndex = 0;
         if (productParam) {
-          const match = productParam.match(/-item-(\d+)$/i);
-          const parsedIdx = match ? (parseInt(match[1], 10) - 1) : (parseInt(productParam, 10) - 1);
-          if (!isNaN(parsedIdx) && parsedIdx >= 0 && parsedIdx < sliderData.length) {
-            initialIndex = parsedIdx;
-          }
-        }
+      let parsedIdx = -1;
+      if (typeof sliderData !== 'undefined') {
+        parsedIdx = sliderData.findIndex(it => it && ((it.id && it.id.toLowerCase() === productParam.toLowerCase()) || (it.sheetProductId && it.sheetProductId.toLowerCase() === productParam.toLowerCase())));
+      }
+      if (parsedIdx < 0) {
+        const match = productParam.match(/-item-(\d+)$/i);
+        parsedIdx = match ? (parseInt(match[1], 10) - 1) : (parseInt(productParam, 10) - 1);
+      }
+      if (!isNaN(parsedIdx) && parsedIdx >= 0 && parsedIdx < sliderData.length) {
+        initialIndex = parsedIdx;
+      }
+    }
         let currentIndex = initialIndex;
 
     const titleEl = document.getElementById('slider-title');
@@ -577,17 +976,261 @@
     const prevBtn = document.getElementById('prev-btn');
     const nextBtn = document.getElementById('next-btn');
 
-    if (currentIndex !== 0 && sliderData[currentIndex]) {
-      const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
-        const targetSrc = (isDesktop && sliderData[currentIndex].desktopSrc) ? sliderData[currentIndex].desktopSrc : sliderData[currentIndex].src;
-        imgEl.src = targetSrc;
-        if (sourceDesktopEl) {
-          sourceDesktopEl.srcset = targetSrc;
-        }
-      imgEl.alt = sliderData[currentIndex].title;
-      titleEl.innerText = sliderData[currentIndex].title;
-      descEl.innerText = sliderData[currentIndex].desc;
+    // TURATH Product Multi-Image Gallery Runtime
+    const galleryThumbsEl = document.getElementById('product-gallery-thumbs');
+    let activeGalleryIndex = 0;
+    let activeOrigGalleryIndex = 0;
+    let galleryFadeTimer = null;
+    let galleryFadeToken = 0;
+
+    if (galleryThumbsEl) {
+      ['touchstart', 'touchend', 'mousedown'].forEach((evtName) => {
+        galleryThumbsEl.addEventListener(evtName, (e) => { e.stopPropagation(); }, { passive: true });
+      });
     }
+
+    const DESKTOP_MQ = '(min-width: 1024px) and (min-height: 601px) and (orientation: landscape)';
+    function isDesktopViewport() {
+      return window.matchMedia(DESKTOP_MQ).matches;
+    }
+
+    function getEffectiveSlides(item, isDesk) {
+      if (!item) return [];
+      var hasGal = Array.isArray(item.gallery) && item.gallery.length > 0;
+      var raw = hasGal ? item.gallery : [item];
+      var annotated = raw.map(function (m, idx) {
+        return Object.assign({}, m, { __origIdx: idx, __fromGallery: hasGal });
+      });
+      var picked;
+      if (isDesk) {
+        var deskList = annotated.filter(function (m) {
+          var ds = m.__fromGallery ? m.desktopSrc : (m.desktopSrc || item.desktopSrc);
+          if (!ds) return false;
+          var dw = m.desktopWidth || (ds === m.src ? m.width : 0) || (!m.__fromGallery ? item.desktopWidth : 0);
+          var dh = m.desktopHeight || (ds === m.src ? m.height : 0) || (!m.__fromGallery ? item.desktopHeight : 0);
+          if (dw && dh) return dw >= dh;
+          return true;
+        });
+        picked = deskList.length > 0 ? deskList : annotated;
+      } else {
+        var mobList = annotated.filter(function (m) {
+          var ms = m.src || m.video;
+          if (!ms) return false;
+          if (m.width && m.height) return m.height > m.width;
+          return !/_desktop|-desktop/i.test(ms);
+        });
+        picked = mobList.length > 0 ? mobList : annotated;
+      }
+      var seen = Object.create(null);
+      return picked.filter(function (m) {
+        var key = isDesk
+          ? (m.__fromGallery ? (m.desktopSrc || m.src) : (m.desktopSrc || item.desktopSrc || m.src))
+          : (m.src || m.video);
+        if (!key || seen[key]) return false;
+        seen[key] = true;
+        return true;
+      });
+    }
+
+    function getProductGalleryItems(item) {
+      var slides = getEffectiveSlides(item, isDesktopViewport());
+      return slides.length > 1 ? slides : [];
+    }
+
+    function updateImageContainClass(targetImg, activeMedia, isDesktop) {
+      if (!targetImg) return;
+      targetImg.classList.remove('gallery-portrait-contain', 'gallery-landscape-contain');
+      var w = isDesktop && activeMedia.desktopWidth ? activeMedia.desktopWidth : activeMedia.width;
+      var h = isDesktop && activeMedia.desktopHeight ? activeMedia.desktopHeight : activeMedia.height;
+      if (!w || !h) {
+        w = targetImg.naturalWidth;
+        h = targetImg.naturalHeight;
+      }
+      if (w && h) {
+        if (h > w) {
+          targetImg.classList.add('gallery-portrait-contain');
+        } else if (w > h) {
+          targetImg.classList.add('gallery-landscape-contain');
+        }
+      }
+    }
+
+    function applyMainImageMedia(item, media, galleryIdx) {
+      var isDesktop = isDesktopViewport();
+      var activeMedia = media || item;
+      var fromGal = Boolean(activeMedia && activeMedia.__fromGallery);
+      var mobileSrc = activeMedia.src || activeMedia.video || item.src || '';
+      var slideDesktop = fromGal ? activeMedia.desktopSrc : (activeMedia.desktopSrc || item.desktopSrc || '');
+      var hasSeparateDesktop = Boolean(slideDesktop && slideDesktop !== mobileSrc);
+      var desktopSrc = slideDesktop || mobileSrc;
+      if (sourceDesktopEl) {
+        sourceDesktopEl.media = DESKTOP_MQ;
+        if (desktopSrc) {
+          sourceDesktopEl.srcset = desktopSrc;
+        } else {
+          sourceDesktopEl.removeAttribute('srcset');
+        }
+      }
+      if (imgEl) {
+        if (!mobileSrc && !desktopSrc) {
+          imgEl.classList.remove('gallery-portrait-contain', 'gallery-landscape-contain');
+          imgEl.removeAttribute('src');
+          imgEl.style.opacity = '0';
+          imgEl.alt = (item.titleAr || item.title);
+          return;
+        }
+        imgEl.style.opacity = '1';
+        updateImageContainClass(imgEl, activeMedia, isDesktop && hasSeparateDesktop);
+        if (!activeMedia.width && !activeMedia.desktopWidth) {
+          imgEl.addEventListener('load', function onGalLoad() {
+            updateImageContainClass(imgEl, activeMedia, isDesktopViewport() && hasSeparateDesktop);
+          }, { once: true });
+        }
+        imgEl.src = mobileSrc || desktopSrc;
+        imgEl.alt = (item.titleAr || item.title) + (galleryIdx > 0 ? ' - View ' + (galleryIdx + 1) : '');
+      }
+    }
+
+    var desktopMqList = window.matchMedia(DESKTOP_MQ);
+    if (desktopMqList && typeof desktopMqList.addEventListener === 'function') {
+      desktopMqList.addEventListener('change', function () {
+        var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
+        var cur = data[currentIndex];
+        if (!cur) return;
+        var newSlides = getEffectiveSlides(cur, isDesktopViewport());
+        var targetIdx = 0;
+        if (typeof activeOrigGalleryIndex === 'number') {
+          var found = newSlides.findIndex(function (s) { return s.__origIdx === activeOrigGalleryIndex; });
+          if (found >= 0) targetIdx = found;
+        }
+        activeGalleryIndex = targetIdx;
+        var act = newSlides[activeGalleryIndex] || cur;
+        activeOrigGalleryIndex = (typeof act.__origIdx === 'number') ? act.__origIdx : 0;
+        applyMainImageMedia(cur, act, activeGalleryIndex);
+        renderProductGallery(cur);
+      });
+    }
+
+    function updateActiveGalleryThumbUI() {
+      if (!galleryThumbsEl) return;
+      const buttons = galleryThumbsEl.querySelectorAll('.turath-gallery-thumb');
+      buttons.forEach((btn, i) => {
+        const active = i === activeGalleryIndex;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    function selectGalleryImage(thumbIdx) {
+      var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
+      var currentItem = data[currentIndex];
+      var gallery = getProductGalleryItems(currentItem);
+      if (!gallery.length || thumbIdx < 0 || thumbIdx >= gallery.length || thumbIdx === activeGalleryIndex) return;
+
+      activeGalleryIndex = thumbIdx;
+      activeOrigGalleryIndex = (gallery[activeGalleryIndex] && typeof gallery[activeGalleryIndex].__origIdx === 'number') ? gallery[activeGalleryIndex].__origIdx : thumbIdx;
+      updateActiveGalleryThumbUI();
+
+      if (!imgEl) return;
+      clearTimeout(galleryFadeTimer);
+      var myToken = ++galleryFadeToken;
+      imgEl.style.opacity = '0.2';
+      galleryFadeTimer = setTimeout(() => {
+        if (myToken !== galleryFadeToken) return;
+        var targetMedia = gallery[activeGalleryIndex];
+        var restored = false;
+        var finalizeFade = () => {
+          if (restored || myToken !== galleryFadeToken) return;
+          restored = true;
+          var fromGal = Boolean(targetMedia && targetMedia.__fromGallery);
+          var hasDesk = fromGal ? Boolean(targetMedia.desktopSrc) : Boolean(targetMedia.desktopSrc || currentItem.desktopSrc);
+          updateImageContainClass(imgEl, targetMedia, isDesktopViewport() && hasDesk);
+          requestAnimationFrame(() => {
+            if (myToken === galleryFadeToken) imgEl.style.opacity = '1';
+          });
+        };
+        imgEl.onload = finalizeFade;
+        imgEl.onerror = finalizeFade;
+        applyMainImageMedia(currentItem, targetMedia, activeGalleryIndex);
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          finalizeFade();
+        } else {
+          setTimeout(finalizeFade, 4000);
+        }
+      }, 130);
+    }
+
+    function renderProductGallery(item) {
+      if (!galleryThumbsEl) return;
+      var isDesktop = isDesktopViewport();
+      var gallery = getProductGalleryItems(item);
+      galleryThumbsEl.innerHTML = '';
+      if (!gallery.length) {
+        galleryThumbsEl.classList.remove('is-visible');
+        galleryThumbsEl.setAttribute('aria-hidden', 'true');
+        return;
+      }
+      gallery.forEach((media, gIdx) => {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'turath-gallery-thumb' + (gIdx === activeGalleryIndex ? ' is-active' : '');
+        btn.setAttribute('aria-label', 'عرض صورة ' + (gIdx + 1) + ' من ' + gallery.length);
+        btn.setAttribute('aria-pressed', gIdx === activeGalleryIndex ? 'true' : 'false');
+
+        var fromGal = Boolean(media && media.__fromGallery);
+        var deskThumb = fromGal ? media.desktopSrc : (media.desktopSrc || item.desktopSrc);
+        var thumbSrc = (isDesktop && deskThumb) ? deskThumb : (media.thumb || media.src);
+
+        var thumbImg = document.createElement('img');
+        thumbImg.src = thumbSrc;
+        thumbImg.alt = (item.titleAr || item.title) + ' thumbnail ' + (gIdx + 1);
+        thumbImg.loading = 'eager';
+        thumbImg.decoding = 'sync';
+        thumbImg.draggable = false;
+
+        btn.appendChild(thumbImg);
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          selectGalleryImage(gIdx);
+        });
+        galleryThumbsEl.appendChild(btn);
+      });
+      gallery.forEach((media, gIdx) => {
+        var fromGal = Boolean(media && media.__fromGallery);
+        var mediaDesk = fromGal ? media.desktopSrc : (media.desktopSrc || item.desktopSrc);
+        var preSrc = (isDesktop && mediaDesk) ? mediaDesk : media.src;
+        if (preSrc) {
+          var preImg = new Image();
+          preImg.decoding = 'async';
+          preImg.src = preSrc;
+        }
+      });
+      galleryThumbsEl.classList.add('is-visible');
+      galleryThumbsEl.setAttribute('aria-hidden', 'false');
+    }
+
+    function syncSlide(idx) {
+      var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));
+      if (!data || !data[idx]) return;
+      var currentItem = data[idx];
+      clearTimeout(galleryFadeTimer);
+      galleryFadeToken++;
+      activeGalleryIndex = 0;
+      var slides = getEffectiveSlides(currentItem, isDesktopViewport());
+      var activeMedia = slides[0] || currentItem;
+      activeOrigGalleryIndex = (activeMedia && typeof activeMedia.__origIdx === 'number') ? activeMedia.__origIdx : 0;
+      applyMainImageMedia(currentItem, activeMedia, 0);
+      renderProductGallery(currentItem);
+      if (titleEl) {
+        titleEl.innerText = (currentItem.titleAr || currentItem.title);
+      }
+      if (descEl) {
+        descEl.innerText = (currentItem.descAr || currentItem.descriptionAr || currentItem.desc || currentItem.description);
+      }
+    }
+    // END TURATH Product Multi-Image Gallery Runtime
+    syncSlide(currentIndex);
 
     function updateSlider(index) {
 
@@ -622,14 +1265,7 @@
       descEl.style.opacity = '0.3';
 
       setTimeout(() => {
-        const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
-        const targetSrc = (isDesktop && sliderData[currentIndex].desktopSrc) ? sliderData[currentIndex].desktopSrc : sliderData[currentIndex].src;
-        imgEl.src = targetSrc;
-        if (sourceDesktopEl) {
-          sourceDesktopEl.srcset = targetSrc;
-        }
-        titleEl.innerText = sliderData[currentIndex].title;
-        descEl.innerText = sliderData[currentIndex].desc;
+        syncSlide(currentIndex);
 
         imgEl.style.opacity = '1';
         titleEl.style.opacity = '1';
@@ -715,11 +1351,11 @@
           : `${categorySlug}-item-${(typeof currentIndex !== 'undefined' ? currentIndex : 0) + 1}`;
         
         const title = (currentItem && currentItem.title) || (typeof titleEl !== 'undefined' && titleEl ? titleEl.innerText : document.title);
-        const desc = (currentItem && currentItem.desc) || ('قطعة فنية مشغولة يدوياً من النحاس الأصفر أو الأحمر من ورشة تراث مصر.');
+        const desc = (currentItem && currentItem.desc) || ('تحفة فنية فريدة مشغولة يدوياً من النحاس الخالص من ورشة تراث مصر.');
         
         const shareUrl = `https://turath-egypt.vercel.app/products/${activeProductId}/`;
         const shareTitle = title + ' | Turath Egypt';
-        const shareText = `${title}\n${desc}\n\nاستكشف تفاصيل القطعة وصورها وتفاصيلها المشغولة يدوياً:`;
+        const shareText = `${title}\n${desc}\n\nاستكشف تفاصيل القطعة وصورها المشغولة يدوياً من النحاس الخالص:`;
 
         // Capture product image as File for native share
         let fileToShare = null;
@@ -1009,7 +1645,7 @@
     "titleAr": "درابزين سلالم نحاس مخرم بزخارف نباتية",
     "description": "A luxury staircase balustrade featuring intricate hand-pierced brass leaf screens and a continuous polished brass handrail.",
     "descriptionAr": "درابزين سلالم فاخر يتميز بألواح من النحاس الأصفر المخرمة يدوياً بزخارف أوراق الشجر النباتية مع مقبض نحاسي متصل.",
-    "keywords": "درابزين نحاس, هاندريل نحاس خالص, درابزين سلالم نحاس, برامق نحاس, ورشة تراث, سامي عادل, القاهرة, Turath Egypt, Solid Brass Handrail, Custom Brass Balustrade, تفصيل درابزين نحاس",
+    "keywords": "درابزين نحاس, هاندريل نحاس خالص, درابزين سلالم نحاس, برامق نحاس, ورشة تراث, سامي عادل, القاهرة التاريخية, Turath Egypt, Solid Brass Handrail, Custom Brass Balustrade, تفصيل درابزين نحاس",
     "image": "/assets/images/handrails/handrail-01.jpg",
     "categorySlug": "handrails",
     "categoryTitle": "Custom Handrails",
@@ -1017,7 +1653,7 @@
     "categoryFile": "handrails.html",
     "desc": "A luxury staircase balustrade featuring intricate hand-pierced brass leaf screens and a continuous polished brass handrail.",
     "descAr": "درابزين سلالم فاخر يتميز بألواح من النحاس الأصفر المخرمة يدوياً بزخارف أوراق الشجر النباتية مع مقبض نحاسي متصل.",
-    "specifications": "Brass Balusters & Handrail — Custom-fabricated to site dimensions in TURATH's Cairo workshop, Egypt (قوائم وهاندريل من النحاس الأصفر — تفصيل خاص حسب المقاسات في القاهرة)"
+    "specifications": "100% Solid Brass Balusters & Handrail — Custom-fabricated to site dimensions in Historic Cairo, Egypt (قوائم وهاندريل نحاس أصفر عالي النقاء 100% — تفصيل خاص حسب المقاسات في القاهرة التاريخية)"
   },
   {
     "id": "handrails-item-2",
@@ -1025,7 +1661,7 @@
     "titleAr": "درابزين سلالم ببرامق نحاس خالص مشطوفة",
     "description": "A custom brass balustrade showcasing articulated faceted spindles and a mirror-polished continuous brass handrail.",
     "descriptionAr": "درابزين سلالم مخصص من النحاس الأصفر يضم برامق مشطوفة بدقة مع مقبض علوي متصل عالي اللمعان.",
-    "keywords": "درابزين نحاس, هاندريل نحاس خالص, درابزين سلالم نحاس, برامق نحاس, ورشة تراث, سامي عادل, القاهرة, Turath Egypt, Solid Brass Handrail, Custom Brass Balustrade, تفصيل درابزين نحاس",
+    "keywords": "درابزين نحاس, هاندريل نحاس خالص, درابزين سلالم نحاس, برامق نحاس, ورشة تراث, سامي عادل, القاهرة التاريخية, Turath Egypt, Solid Brass Handrail, Custom Brass Balustrade, تفصيل درابزين نحاس",
     "image": "/assets/images/handrails/handrail-02.jpg",
     "categorySlug": "handrails",
     "categoryTitle": "Custom Handrails",
@@ -1033,7 +1669,7 @@
     "categoryFile": "handrails.html",
     "desc": "A custom brass balustrade showcasing articulated faceted spindles and a mirror-polished continuous brass handrail.",
     "descAr": "درابزين سلالم مخصص من النحاس الأصفر يضم برامق مشطوفة بدقة مع مقبض علوي متصل عالي اللمعان.",
-    "specifications": "Brass Balusters & Handrail — Custom-fabricated to site dimensions in TURATH's Cairo workshop, Egypt (قوائم وهاندريل من النحاس الأصفر — تفصيل خاص حسب المقاسات في القاهرة)"
+    "specifications": "100% Solid Brass Balusters & Handrail — Custom-fabricated to site dimensions in Historic Cairo, Egypt (قوائم وهاندريل نحاس أصفر عالي النقاء 100% — تفصيل خاص حسب المقاسات في القاهرة التاريخية)"
   }
 ];
     var __dataArray = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));
@@ -1046,13 +1682,19 @@
           if (!item.descAr && !item.descriptionAr) item.descAr = match.descriptionAr;
         }
       });
+      // Initial dynamic metadata update
+      if (typeof currentIndex !== 'undefined' && __dataArray[currentIndex]) {
+        updateTurathDynamicMeta(__dataArray[currentIndex]);
+      } else if (__dataArray[0]) {
+        updateTurathDynamicMeta(__dataArray[0]);
+      }
     }
   </script>
 
   <noscript>
     <div class="sr-only">
       <h1>Custom Handrails — درابزين سلالم نحاسي مخصص | TURATH Egypt</h1>
-      <p>Handcrafted solid brass and copper bespoke collections forged in TURATH's Cairo workshop for Egypt, GCC, US, and UK.</p>
+      <p>Handcrafted solid brass and copper bespoke collections forged in Historic Cairo for Egypt, GCC, US, and UK.</p>
     </div>
   </noscript>
 </body>

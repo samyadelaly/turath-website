@@ -70,8 +70,8 @@
   <meta name="geo.placename" content="Cairo, Bab El-Nasr, El-Gamaliya">
   <meta name="geo.position" content="30.0511;31.2622">
   <meta name="ICBM" content="30.0511, 31.2622">
-  <title>GRAND CHANDELIER STRUCTURAL ASSEMBLY | GRAND CHANDELIER STRUCTURAL ASSEMBLY | TURATH — Bespoke Solid Brass &amp; Copper</title>
-  <meta name="description" content="Full-scale workshop assembly, structural joinery, and balancing of monumental hand-forged bespoke lighting installations engineered for luxury palaces and grand ballrooms. — Full-scale workshop assembly, structural joinery, and balancing of monumental hand-forged architectural lighting installations engineered for luxury palaces and grand ballrooms.">
+  <title>GRAND CHANDELIER STRUCTURAL ASSEMBLY | TURATH</title>
+  <meta name="description" content="Full-scale workshop assembly, structural joinery, and balancing of monumental hand-forged bespoke lighting installations engineered for luxury palaces…">
   <meta name="keywords" content="ورشة تراث، تصنيع نحاس يدوي، تشكيل معادن، فن الريبوسيه، تخريم يدوي، باتينا، القاهرة التاريخية، Turath in Action, Egyptian Metalcraft, Artisans at Work, Handcrafted Metalwork, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي">
 
     <!-- Favicon & Icons -->
@@ -82,16 +82,16 @@
   <link rel="manifest" href="./manifest.json">
   <script>
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js'); });
+      window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(function() {}); });
     }
   </script>
 
   <!-- Open Graph / Facebook / WhatsApp -->
-  <meta property="og:type" content="product">
+  <meta property="og:type" content="video.other">
   <meta property="og:site_name" content="TURATH Egypt — تراث لتصنيع النحاس">
   <meta property="og:url" content="https://turath-egypt.vercel.app/products/action-item-8/">
-  <meta property="og:title" content="GRAND CHANDELIER STRUCTURAL ASSEMBLY | GRAND CHANDELIER STRUCTURAL ASSEMBLY | TURATH — Bespoke Solid Brass &amp; Copper">
-  <meta property="og:description" content="Full-scale workshop assembly, structural joinery, and balancing of monumental hand-forged bespoke lighting installations engineered for luxury palaces and grand ballrooms. — Full-scale workshop assembly, structural joinery, and balancing of monumental hand-forged architectural lighting installations engineered for luxury palaces and grand ballrooms.">
+  <meta property="og:title" content="GRAND CHANDELIER STRUCTURAL ASSEMBLY | TURATH">
+  <meta property="og:description" content="Full-scale workshop assembly, structural joinery, and balancing of monumental hand-forged bespoke lighting installations engineered for luxury palaces…">
   <meta property="og:image" content="https://turath-egypt.vercel.app/assets/images/action-poster-8.jpg">
   <meta property="og:image:secure_url" content="https://turath-egypt.vercel.app/assets/images/action-poster-8.jpg">
   <meta property="og:image:width" content="1200">
@@ -106,8 +106,8 @@
   <meta name="twitter:site" content="@turath_egypt">
   <meta name="twitter:creator" content="@turath_egypt">
   <meta name="twitter:url" content="https://turath-egypt.vercel.app/products/action-item-8/">
-  <meta name="twitter:title" content="GRAND CHANDELIER STRUCTURAL ASSEMBLY | GRAND CHANDELIER STRUCTURAL ASSEMBLY | TURATH — Bespoke Solid Brass &amp; Copper">
-  <meta name="twitter:description" content="Full-scale workshop assembly, structural joinery, and balancing of monumental hand-forged bespoke lighting installations engineered for luxury palaces and grand ballrooms. — Full-scale workshop assembly, structural joinery, and balancing of monumental hand-forged architectural lighting installations engineered for luxury palaces and grand ballrooms.">
+  <meta name="twitter:title" content="GRAND CHANDELIER STRUCTURAL ASSEMBLY | TURATH">
+  <meta name="twitter:description" content="Full-scale workshop assembly, structural joinery, and balancing of monumental hand-forged bespoke lighting installations engineered for luxury palaces…">
   <meta name="twitter:image" content="https://turath-egypt.vercel.app/assets/images/action-poster-8.jpg">
   <meta name="twitter:image:alt" content="GRAND CHANDELIER STRUCTURAL ASSEMBLY - GRAND CHANDELIER STRUCTURAL ASSEMBLY | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر">
 
@@ -117,8 +117,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Space+Mono:wght@700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com" defer></script>
-
+
   <!-- Critical Anti-FOUC & Strict Sizing Styles -->
   <style>
     #preloader, #luxury-preloader, .preloader {
@@ -242,7 +241,8 @@
       aspect-ratio: 9/16 !important;
       width: auto !important;
       max-width: 100vw !important;
-      object-fit: cover !important;
+      -o-object-fit: cover !important;
+         object-fit: cover !important;
       margin: 0 auto !important;
     }
     @media (min-width: 1024px) {
@@ -252,7 +252,8 @@
         aspect-ratio: 9/16 !important;
         width: auto !important;
         max-width: calc(100dvh * 9 / 16) !important;
-        object-fit: cover !important;
+        -o-object-fit: cover !important;
+           object-fit: cover !important;
       }
     }
   </style>
@@ -309,65 +310,51 @@
   <!-- Product & Manufacturer JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "TURATH Home",
-            "item": "https://turath-egypt.vercel.app/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Turath in Action",
-            "item": "https://turath-egypt.vercel.app/action.html"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "GRAND CHANDELIER STRUCTURAL ASSEMBLY",
-            "item": "https://turath-egypt.vercel.app/products/action-item-8/"
-          }
-        ]
-      },
-      {
-        "@type": "Product",
-        "@id": "https://turath-egypt.vercel.app/products/action-item-8/",
-        "name": "GRAND CHANDELIER STRUCTURAL ASSEMBLY",
-        "alternateName": "GRAND CHANDELIER STRUCTURAL ASSEMBLY",
-        "description": "Full-scale workshop assembly, structural joinery, and balancing of monumental hand-forged bespoke lighting installations engineered for luxury palaces and grand ballrooms. — Full-scale workshop assembly, structural joinery, and balancing of monumental hand-forged architectural lighting installations engineered for luxury palaces and grand ballrooms.",
-        "image": "https://turath-egypt.vercel.app/assets/images/action-poster-8.jpg",
-        "url": "https://turath-egypt.vercel.app/products/action-item-8/",
-        "category": "Turath in Action",
-        "material": "Solid Brass & Copper (نحاس أصفر وأحمر خالص عالي النقاء)",
-        "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
-        "brand": {
-          "@type": "Brand",
-          "name": "TURATH EGYPT"
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TURATH Home",
+          "item": "https://turath-egypt.vercel.app/"
         },
-        "manufacturer": {
-          "@type": "Organization",
-          "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
-          "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
-          "url": "https://turath-egypt.vercel.app/",
-          "foundingDate": "2012",
-          "areaServed": [
-            { "@type": "Country", "name": "Egypt" },
-            { "@type": "Country", "name": "Saudi Arabia" },
-            { "@type": "Country", "name": "United Arab Emirates" },
-            { "@type": "Country", "name": "Kuwait" },
-            { "@type": "Country", "name": "Qatar" },
-            { "@type": "Country", "name": "United States" },
-            { "@type": "Country", "name": "United Kingdom" }
-          ]
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Turath in Action",
+          "item": "https://turath-egypt.vercel.app/action"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "GRAND CHANDELIER STRUCTURAL ASSEMBLY",
+          "item": "https://turath-egypt.vercel.app/products/action-item-8/"
         }
-      }
-    ]
-  }
+      ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://turath-egypt.vercel.app/products/action-item-8/#video",
+      "name": "GRAND CHANDELIER STRUCTURAL ASSEMBLY",
+      "description": "Full-scale workshop assembly, structural joinery, and balancing of monumental hand-forged bespoke lighting installations engineered for luxury palaces and grand ballrooms. — Full-scale workshop assembly, structural joinery, and balancing of monumental hand-forged architectural lighting installations engineered for luxury palaces and grand ballrooms.",
+      "thumbnailUrl": [
+        "https://turath-egypt.vercel.app/assets/images/action-poster-8.jpg"
+      ],
+      "contentUrl": "",
+      "url": "https://turath-egypt.vercel.app/products/action-item-8/",
+      "publisher": {
+        "@type": "Organization",
+        "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
+        "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
+        "url": "https://turath-egypt.vercel.app/"
+      },
+      "alternateName": "GRAND CHANDELIER STRUCTURAL ASSEMBLY"
+    }
+  ]
+}
   </script>
 
   <script type="speculationrules">
@@ -416,7 +403,7 @@
       display: none !important;
     }
   </style>
-  <link rel="stylesheet" crossorigin href="./assets/style-CXPpjeLS.css">
+  <link rel="stylesheet" crossorigin href="./assets/style-CSoolo3v.css">
 </head>
 <body class="bg-[#050505] text-white antialiased overflow-hidden selection:bg-[#D7C797] selection:text-black loading-lock">
   <!-- Meta Pixel noscript fallback -->
@@ -525,50 +512,6 @@
         </div>
       </div>
     </div>
-  
-  
-  <noscript>
-    <div class="sr-only">
-      <h1>GRAND CHANDELIER STRUCTURAL ASSEMBLY — GRAND CHANDELIER STRUCTURAL ASSEMBLY</h1>
-      <p>Full-scale workshop assembly, structural joinery, and balancing of monumental hand-forged bespoke lighting installations engineered for luxury palaces and grand ballrooms. — Full-scale workshop assembly, structural joinery, and balancing of monumental hand-forged architectural lighting installations engineered for luxury palaces and grand ballrooms.</p>
-      <p>Material: Solid Brass & Copper. Atelier: Historic Cairo, Egypt. Custom bespoke bespoke fabrication.</p>
-      <nav aria-label="Product Navigation">
-        <a href="/products/action-item-7/">Previous: ARCHITECTURAL BRASS HANDRAIL &amp; BALUSTRADE</a>
-        <a href="/products/action-item-9/">Next: HISTORIC CALLIGRAPHY BRASS LANTERN</a>
-        <a href="/action.html">Back to Turath in Action</a>
-      </nav>
-    </div>
-  </noscript>
-
-  <!-- Semantic Crawlable Catalog Index (Discovered by Googlebot & AI Crawlers) -->
-  <nav aria-label="Turath in Action Products Index" class="sr-only" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
-    <h2>Turath in Action — حرفية النحاس في الورش التاريخية</h2>
-    <ul>
-      <li><a href="/products/action-item-1/">ORGANIC CAST BRASS BRANCH CONSOLE — ORGANIC CAST BRASS BRANCH CONSOLE</a></li>
-      <li><a href="/products/action-item-2/">THE ART OF REPOUSSÉ & HAND-CHISELING — THE ART OF REPOUSSÉ & HAND-CHISELING</a></li>
-      <li><a href="/products/action-item-3/">FILIGREE FLORAL BRASS MIRROR — FILIGREE FLORAL BRASS MIRROR</a></li>
-      <li><a href="/products/action-item-4/">PRECISION PIERCING & ARCHITECTURAL LATTICEWORK — PRECISION PIERCING & ARCHITECTURAL LATTICEWORK</a></li>
-      <li><a href="/products/action-item-5/">STUDDED BRASS HALO MIRROR CRAFTSMANSHIP — STUDDED BRASS HALO MIRROR CRAFTSMANSHIP</a></li>
-      <li><a href="/products/action-item-6/">ARTISAN PATINATION & LIQUID SATIN OXIDATION — ARTISAN PATINATION & LIQUID SATIN OXIDATION</a></li>
-      <li><a href="/products/action-item-7/">ARCHITECTURAL BRASS HANDRAIL & BALUSTRADE — ARCHITECTURAL BRASS HANDRAIL & BALUSTRADE</a></li>
-      <li><a href="/products/action-item-8/">GRAND CHANDELIER STRUCTURAL ASSEMBLY — GRAND CHANDELIER STRUCTURAL ASSEMBLY</a></li>
-      <li><a href="/products/action-item-9/">HISTORIC CALLIGRAPHY BRASS LANTERN — HISTORIC CALLIGRAPHY BRASS LANTERN</a></li>
-    </ul>
-    <h3>All Collections / كافة التصنيفات</h3>
-    <ul>
-      <li><a href="/lighting.html">Lighting Collection (وحدات إضاءة وثريات نحاسية فاخرة)</a></li>
-      <li><a href="/mirrors.html">Solid Brass Mirrors (مرايا نحاس أصفر عالي النقاء)</a></li>
-      <li><a href="/tables.html">Tables & Consoles (طاولات وكونسول نحاسي فاخر)</a></li>
-      <li><a href="/handles.html">Bespoke Handles (مقابض أبواب نحاسية فاخرة)</a></li>
-      <li><a href="/handrails.html">Custom Handrails (درابزين وهندريل نحاس مخصص)</a></li>
-      <li><a href="/decor.html">Decorative Objects (تحف وصواني ديكور نحاسية)</a></li>
-      <li><a href="/wall-art.html">Brass & Copper Wall Art (لوحات جدارية نحاس)</a></li>
-      <li><a href="/partitions.html">Partitions & Screens (قواطع وفواصل نحاسية)</a></li>
-      <li><a href="/tableware.html">Luxury Tableware (أدوات مائدة وأواني ضيافة نحاسية)</a></li>
-      <li><a href="/masterpieces.html">Bespoke Masterpieces (روائع نحاسية نادرة)</a></li>
-      <li><a href="/action.html">Turath in Action (حرفية النحاس في الورش التاريخية)</a></li>
-    </ul>
-  </nav>
 
   </main>
 
@@ -1092,5 +1035,19 @@
       }
     }
   </script>
+
+  <noscript>
+    <div class="sr-only">
+      <h1>GRAND CHANDELIER STRUCTURAL ASSEMBLY — GRAND CHANDELIER STRUCTURAL ASSEMBLY</h1>
+      <p>Full-scale workshop assembly, structural joinery, and balancing of monumental hand-forged bespoke lighting installations engineered for luxury palaces and grand ballrooms. — Full-scale workshop assembly, structural joinery, and balancing of monumental hand-forged architectural lighting installations engineered for luxury palaces and grand ballrooms.</p>
+      <p>Atelier: Historic Cairo, Egypt. Custom bespoke fabrication.</p>
+      <nav aria-label="Product Navigation">
+        <a href="/products/action-item-7/">Previous: ARCHITECTURAL BRASS HANDRAIL &amp; BALUSTRADE</a>
+        <a href="/products/action-item-9/">Next: HISTORIC CALLIGRAPHY BRASS LANTERN</a>
+        <a href="/action.html">Back to Turath in Action</a>
+      </nav>
+    </div>
+  </noscript>
+
 </body>
 </html>

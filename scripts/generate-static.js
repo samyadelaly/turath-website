@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import vm from 'vm';
 import { fileURLToPath } from 'url';
+import { loadMergedCatalog } from './lib/product-catalog-loader.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -20,6 +21,34 @@ fs.mkdirSync(productsOutputDir, { recursive: true });
 if (fs.existsSync(distDir)) {
   fs.mkdirSync(distProductsOutputDir, { recursive: true });
 }
+
+// Extract actual compiled CSS asset path produced by Vite from dist/index.html
+const distIndexHtmlPath = path.join(distDir, 'index.html');
+if (!fs.existsSync(distIndexHtmlPath)) {
+  console.error('\n[FATAL ERROR] dist/index.html not found! Vite build must complete successfully before running generate-static.js.\n');
+  process.exit(1);
+}
+
+const distIndexHtml = fs.readFileSync(distIndexHtmlPath, 'utf8');
+const cssLinkMatch = distIndexHtml.match(/<link\s+[^>]*rel=["']stylesheet["'][^>]*href=["']([^"']*style-[^"']+\.css)["'][^>]*>/i)
+  || distIndexHtml.match(/<link\s+[^>]*href=["']([^"']*style-[^"']+\.css)["'][^>]*rel=["']stylesheet["'][^>]*>/i);
+
+if (!cssLinkMatch || !cssLinkMatch[1]) {
+  console.error('\n[FATAL ERROR] Could not find a valid compiled CSS stylesheet link (style-*.css) in dist/index.html!\n');
+  process.exit(1);
+}
+
+const rawCssHref = cssLinkMatch[1];
+const compiledCssFileName = path.basename(rawCssHref);
+const physicalCssPath = path.join(distDir, 'assets', compiledCssFileName);
+
+if (!fs.existsSync(physicalCssPath)) {
+  console.error(`\n[FATAL ERROR] Extracted CSS asset file "${compiledCssFileName}" does not exist in ${path.join(distDir, 'assets')}!\n`);
+  process.exit(1);
+}
+
+console.log(`[generate-static] Successfully resolved compiled CSS from dist/index.html: ${compiledCssFileName}`);
+
 
 function escapeHtml(str) {
   if (!str) return '';
@@ -57,129 +86,76 @@ const CATEGORIES = [
     slug: 'lighting',
     file: 'lighting.html',
     title: 'Lighting Fixtures',
-    titleAr: 'وحدات إضاءة وثريات نحاسية فاخرة'
+    titleAr: 'وحدات إضاءة وثريات نحاسية فاخرة',
   },
   {
     slug: 'mirrors',
     file: 'mirrors.html',
-    title: 'Solid Brass Mirrors',
-    titleAr: 'مرايا نحاس أصفر فاخرة'
+    title: 'Brass & Copper Mirrors',
+    titleAr: 'مرايا من النحاس الأصفر والأحمر',
   },
   {
     slug: 'tables',
     file: 'tables.html',
     title: 'Tables & Consoles',
-    titleAr: 'طاولات وكونسول نحاسي فاخر'
+    titleAr: 'طاولات وكونسول نحاسي فاخر',
   },
   {
     slug: 'handles',
     file: 'handles.html',
     title: 'Bespoke Brass Handles',
-    titleAr: 'مقابض أبواب نحاسية فاخرة'
+    titleAr: 'مقابض أبواب نحاسية فاخرة',
   },
   {
     slug: 'handrails',
     file: 'handrails.html',
     title: 'Custom Handrails',
-    titleAr: 'درابزين سلالم نحاسي مخصص'
+    titleAr: 'درابزين سلالم نحاسي مخصص',
   },
   {
     slug: 'decor',
     file: 'decor.html',
     title: 'Decorative Objects',
-    titleAr: 'تحف وصواني ديكور نحاسية'
+    titleAr: 'تحف وصواني ديكور نحاسية',
   },
   {
     slug: 'wall-art',
     file: 'wall-art.html',
     title: 'Brass & Copper Wall Art',
-    titleAr: 'لوحات جدارية من النحاس الأصفر والأحمر'
+    titleAr: 'لوحات جدارية من النحاس الأصفر والأحمر',
   },
   {
     slug: 'partitions',
     file: 'partitions.html',
     title: 'Partitions & Bookcases',
-    titleAr: 'قواطع ومكتبات نحاسية'
+    titleAr: 'قواطع ومكتبات نحاسية',
   },
   {
     slug: 'tableware',
     file: 'tableware.html',
     title: 'Luxury Tableware',
-    titleAr: 'أدوات مائدة وأواني ضيافة نحاسية'
+    titleAr: 'أدوات مائدة وأواني ضيافة نحاسية',
   },
   {
     slug: 'masterpieces',
     file: 'masterpieces.html',
     title: 'Signature Masterpieces',
-    titleAr: 'روائع نحاسية فنية نادرة'
+    titleAr: 'روائع نحاسية فنية نادرة',
   },
   {
     slug: 'action',
     file: 'action.html',
     title: 'Turath in Action',
-    titleAr: 'حرفية النحاس في ورشة تراث'
+    titleAr: 'حرفية النحاس في ورشة تراث',
   }
 ];
-
-// Keep every category page's canonical URL aligned with Vercel cleanUrls.
-// Also prevent the collection slider's selected product from replacing the
-// collection page's canonical URL with a product URL.
-const cleanUrlSlugs = [...new Set([...CATEGORIES.map(cat => cat.slug), 'action'])];
-const cleanUrlReplacements = [
-  [`${BASE_URL}/ar.html`, `${BASE_URL}/ar`],
-  ...cleanUrlSlugs.flatMap(slug => [
-    [`${BASE_URL}/${slug}.html`, `${BASE_URL}/${slug}`],
-    [`${BASE_URL}/${slug}-ar.html`, `${BASE_URL}/${slug}-ar`]
-  ])
-];
-
-function normalizeCleanSeoUrls(filePath, arabicSlug = null) {
-  if (!fs.existsSync(filePath)) return;
-  let html = fs.readFileSync(filePath, 'utf8');
-
-  // Arabic collection schemas and breadcrumbs must identify the Arabic page,
-  // not the English page that the original templates referenced.
-  if (arabicSlug) {
-    html = html.split(`${BASE_URL}/${arabicSlug}.html`)
-      .join(`${BASE_URL}/${arabicSlug}-ar.html`);
-  }
-
-  for (const [from, to] of cleanUrlReplacements) {
-    html = html.split(from).join(to);
-  }
-
-  // Keep language alternates reciprocal after correcting the Arabic schema URL.
-  if (arabicSlug) {
-    const arabicCleanUrl = `${BASE_URL}/${arabicSlug}-ar`;
-    const englishCleanUrl = `${BASE_URL}/${arabicSlug}`;
-    html = html.split(`hreflang="en" href="${arabicCleanUrl}"`)
-      .join(`hreflang="en" href="${englishCleanUrl}"`);
-    html = html.split(`hreflang="x-default" href="${arabicCleanUrl}"`)
-      .join(`hreflang="x-default" href="${englishCleanUrl}"`);
-  }
-
-  const dynamicProductCanonical = "var canonical = item.id ? ('https://turath-egypt.vercel.app/products/' + item.id + '/') : window.location.href.split('?')[0];";
-  html = html.split(dynamicProductCanonical).join(
-    'var canonical = window.location.origin + window.location.pathname;'
-  );
-  fs.writeFileSync(filePath, html, 'utf8');
-}
-
-if (fs.existsSync(distDir)) {
-  normalizeCleanSeoUrls(path.join(distDir, 'index.html'));
-  normalizeCleanSeoUrls(path.join(distDir, 'ar.html'));
-  for (const slug of cleanUrlSlugs) {
-    normalizeCleanSeoUrls(path.join(distDir, `${slug}.html`));
-    normalizeCleanSeoUrls(path.join(distDir, `${slug}-ar.html`), slug);
-  }
-}
 
 if (!fs.existsSync(productsDataPath)) {
   console.error(`Error: Products data file not found at ${productsDataPath}`);
   process.exit(1);
 }
 
-const productsData = JSON.parse(fs.readFileSync(productsDataPath, 'utf8'));
+const productsData = loadMergedCatalog(rootDir);
 
 // Extract action videos and posters from action.html
 let actionFilms = [];
@@ -212,13 +188,12 @@ for (const cat of CATEGORIES) {
     const prevItem = catItems[(idx - 1 + catItems.length) % catItems.length];
     const nextItem = catItems[(idx + 1) % catItems.length];
 
+    const isActionVideo = cat.slug === 'action';
     const fullProductUrl = `${BASE_URL}/products/${productId}/`;
     const canonicalTargetUrl = item.isShowcaseOf || (item.canonicalUrl ? `${BASE_URL}${item.canonicalUrl}` : fullProductUrl);
-    const isActionVideo = cat.slug === 'action';
     const fullImageUrl = `${BASE_URL}${isActionVideo ? (item.videoPoster || item.image) : item.image}`;
     const fullVideoUrl = isActionVideo && item.videoUrl ? `${BASE_URL}${encodeURI(item.videoUrl)}` : '';
     const imageMimeType = getMimeType(isActionVideo ? (item.videoPoster || item.image) : item.image);
-    const bilingualTitle = `${item.title} | ${item.titleAr} | TURATH — Brass & Copper`;
     const bilingualDesc = `${item.desc || item.description || ''} — ${item.descAr || item.descriptionAr || ''}`.trim();
     const titleSuffix = ' | TURATH';
     let seoTitleBase = item.title.trim();
@@ -247,8 +222,7 @@ for (const cat of CATEGORIES) {
     // Start from the category baseHtml so it retains the exact full-screen luxury UI
     let pageHtml = baseHtml;
 
-    // Standalone product pages must not inherit the category-wide hidden catalog.
-    // That catalog repeats unrelated product names/descriptions and can confuse crawlers.
+    // Standalone product pages must not inherit the category-wide hidden catalog (from main PR #21).
     pageHtml = pageHtml.replace(
       /\s*<!-- Semantic Crawlable Catalog Index[\s\S]*?<\/nav>/i,
       ''
@@ -259,6 +233,21 @@ for (const cat of CATEGORIES) {
       pageHtml = pageHtml.replace('<head>', '<head>\n  <base href="/">');
     }
 
+    // Ensure product page links to the verified compiled CSS asset
+    pageHtml = pageHtml.replace(
+      /<link\s+rel=["']stylesheet["']\s+crossorigin\s+href=["'][^"']*style-[^"']+\.css["']\s*\/?>/i,
+      `<link rel="stylesheet" crossorigin href="./assets/${compiledCssFileName}">`
+    ).replace(
+      /<link\s+rel=["']stylesheet["']\s+href=["'][^"']*(?:\.\/)?src\/style\.css["']\s*\/?>/i,
+      `<link rel="stylesheet" crossorigin href="./assets/${compiledCssFileName}">`
+    );
+
+    // Normalize Service Worker registration line to LF to prevent trailing carriage return whitespace in git diff
+    pageHtml = pageHtml.replace(
+      /([^\n\r]*navigator\.serviceWorker\.register[^\n\r]*)\r\n/g,
+      '$1\n'
+    );
+
     // 2. Remove inherited category-level hreflang tags from standalone product pages
     pageHtml = pageHtml.replace(/\s*<link\s+rel=["']alternate["']\s+hreflang=["'][^"']*["']\s+href=["'][^"']*["']\s*\/?>/gi, '');
     pageHtml = pageHtml.replace(/\s*<link\s+rel=["']alternate["']\s+href=["'][^"']*["']\s+hreflang=["'][^"']*["']\s*\/?>/gi, '');
@@ -266,7 +255,7 @@ for (const cat of CATEGORIES) {
     // 3. Set Canonical URL (Self-Referencing or Primary Product Target for Showcase Duplicates)
     pageHtml = pageHtml.replace(/<link\s+rel="canonical"\s+href="[^"]*"/i, `<link rel="canonical" href="${canonicalTargetUrl}"`);
 
-    // 4. Set unique <title> and meta description
+    // 4. Set unique concise <title> (<=60 chars) and meta description (<=155 chars)
     pageHtml = pageHtml.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(seoTitle)}</title>`);
     pageHtml = pageHtml.replace(/<meta\s+name="description"\s+content="[^"]*"/i, `<meta name="description" content="${escapeHtml(seoDescription)}"`);
 
@@ -286,7 +275,7 @@ for (const cat of CATEGORIES) {
     pageHtml = pageHtml.replace(/<meta\s+name="twitter:image"\s+content="[^"]*"/i, `<meta name="twitter:image" content="${fullImageUrl}"`);
     pageHtml = pageHtml.replace(/<meta\s+name="twitter:image:alt"\s+content="[^"]*"/i, `<meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}"`);
 
-    // 6. Inject Product + Manufacturer JSON-LD Schema (No fabricated prices, valid Made-to-Order craftsmanship)
+    // 6. Inject Product or VideoObject + Manufacturer JSON-LD Schema (No fabricated prices, valid Made-to-Order craftsmanship)
     const breadcrumbSchema = {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -297,19 +286,25 @@ for (const cat of CATEGORIES) {
     };
     const productSchema = {
       "@type": "Product",
-      "@id": `${fullProductUrl}#product`,
+      "@id": canonicalTargetUrl,
       "name": item.title,
-      "description": bilingualDesc || item.description || item.descriptionAr || "",
-      "keywords": item.keywords || undefined,
-      "image": [fullImageUrl],
+      "description": bilingualDesc,
+      "image": fullImageUrl,
+      "url": canonicalTargetUrl,
       "sku": productId,
       "category": cat.title,
-      "brand": { "@type": "Brand", "name": "TURATH" },
-      "manufacturer": { "@id": `${BASE_URL}/#organization` },
-      "countryOfOrigin": { "@type": "Country", "name": "Egypt" },
-      "url": fullProductUrl
+      "keywords": item.keywords || undefined,
+      "brand": {
+        "@type": "Brand",
+        "name": "TURATH"
+      },
+      "countryOfOrigin": {
+        "@type": "Country",
+        "name": "Egypt"
+      },
+      "manufacturer": { "@id": `${BASE_URL}/#organization` }
     };
-    if (item.titleAr && /[؀-ۿ]/.test(item.titleAr)) {
+    if (item.titleAr) {
       productSchema.alternateName = item.titleAr;
     }
     if (item.material) {
@@ -320,36 +315,36 @@ for (const cat of CATEGORIES) {
       "@type": "VideoObject",
       "@id": `${fullProductUrl}#video`,
       "name": item.title,
-      "description": bilingualDesc || item.description || item.descriptionAr || "",
+      "description": bilingualDesc,
       "thumbnailUrl": [fullImageUrl],
       "contentUrl": fullVideoUrl,
       "url": fullProductUrl,
       "publisher": { "@id": `${BASE_URL}/#organization` },
       "creator": { "@id": `${BASE_URL}/#organization` }
     };
-    if (item.titleAr && /[؀-ۿ]/.test(item.titleAr)) {
+    if (item.titleAr) {
       videoSchema.alternateName = item.titleAr;
     }
 
     const pageContentSchema = isActionVideo ? videoSchema : productSchema;
-    const pageGraph = [breadcrumbSchema];
-    if (canonicalTargetUrl === fullProductUrl) pageGraph.push(pageContentSchema);
-    const pageJsonLd = `
-  <script type="application/ld+json">
-${JSON.stringify({
+    const jsonLdGraph = {
       "@context": "https://schema.org",
-      "@graph": pageGraph
-    }, null, 2)}
+      "@graph": [breadcrumbSchema, pageContentSchema]
+    };
+
+    const productJsonLd = `
+  <!-- Product & Manufacturer JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
+  <script type="application/ld+json">
+  ${JSON.stringify(jsonLdGraph, null, 2)}
   </script>
 `;
 
-    // Standalone pages must not inherit category-level CollectionPage or FAQPage schema.
-    pageHtml = pageHtml.replace(/<script\s+type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, '');
-
-    const socialVideoMeta = isActionVideo && fullVideoUrl
-      ? `<meta property="og:video" content="${fullVideoUrl}">\n<meta property="og:video:secure_url" content="${fullVideoUrl}">\n<meta property="og:video:type" content="video/mp4">\n`
-      : '';
-    pageHtml = pageHtml.replace('</head>', `${socialVideoMeta}${pageJsonLd}</head>`);
+    // Replace category CollectionPage schema with Product schema
+    if (/<!-- CollectionPage[\s\S]*?<\/script>/i.test(pageHtml)) {
+      pageHtml = pageHtml.replace(/<!-- CollectionPage[\s\S]*?<\/script>/i, productJsonLd.trim());
+    } else {
+      pageHtml = pageHtml.replace('</head>', `${productJsonLd}\n</head>`);
+    }
 
     // 6. Pre-render initial Product Content in the DOM:
     // Back button in Top Navbar points to category collection
@@ -359,7 +354,7 @@ ${JSON.stringify({
     );
 
     const itemSrc = item.image || item.src || '';
-    const desktopSrc = item.desktopSrc || (itemSrc ? itemSrc.replace(/\.jpg$/, '-desktop.jpg') : '');
+    const desktopSrc = item._cmsManaged ? (item.desktopSrc || item.desktopImage || itemSrc) : (item.desktopSrc || (itemSrc ? itemSrc.replace(/\.jpg$/, '-desktop.jpg') : ''));
     const itemDesc = item.desc || item.description || '';
 
     // WhatsApp button with product-specific inquiry
@@ -379,10 +374,10 @@ ${JSON.stringify({
     );
 
     // Initial Media (image / desktop source or video)
-    if (isActionVideo) {
+    if (cat.slug === 'action') {
       const film = actionFilms[idx] || {};
-      const videoSrc = item.videoUrl ? encodeURI(item.videoUrl) : (film.src || item.video || item.src || '');
-      const videoPoster = item.videoPoster || film.poster || item.poster || itemSrc || '';
+      const videoSrc = film.src || item.video || item.src || '';
+      const videoPoster = film.poster || item.poster || itemSrc || '';
       pageHtml = pageHtml.replace(
         /<video\s+id="slider-video"[^>]*>[\s\S]*?<\/video>/i,
         `<video id="slider-video" src="${videoSrc}" poster="${videoPoster}" playsinline loop autoplay muted class="w-full h-full object-cover lg:object-contain transition-opacity duration-300"></video>`
@@ -402,15 +397,14 @@ ${JSON.stringify({
       );
     }
 
-    // 7. Navigation Arrows: semantic links for products and action videos
-    const navigationNoun = isActionVideo ? 'video' : 'item';
+    // 7. Navigation Arrows: semantic <a> tags with exact previous & next product URLs and descriptive aria-label
     pageHtml = pageHtml.replace(
       /<a\s+id="prev-btn"[^>]*>([\s\S]*?)<\/a>/i,
-      `<a id="prev-btn" href="/products/${prevItem.id}/" class="nav-arrow-turath text-white/90 hover:text-[#D7C797] text-3xl md:text-4xl font-light transition-colors pointer-events-auto cursor-pointer" aria-label="Previous ${navigationNoun}: ${escapeHtml(prevItem.title)}">$1</a>`
+      `<a id="prev-btn" href="/products/${prevItem.id}/" class="nav-arrow-turath text-white/90 hover:text-[#D7C797] text-3xl md:text-4xl font-light transition-colors pointer-events-auto cursor-pointer" aria-label="Previous item: ${escapeHtml(prevItem.title)}">$1</a>`
     );
     pageHtml = pageHtml.replace(
       /<a\s+id="next-btn"[^>]*>([\s\S]*?)<\/a>/i,
-      `<a id="next-btn" href="/products/${nextItem.id}/" class="nav-arrow-turath text-white/90 hover:text-[#D7C797] text-3xl md:text-4xl font-light transition-colors pointer-events-auto cursor-pointer" aria-label="Next ${navigationNoun}: ${escapeHtml(nextItem.title)}">$1</a>`
+      `<a id="next-btn" href="/products/${nextItem.id}/" class="nav-arrow-turath text-white/90 hover:text-[#D7C797] text-3xl md:text-4xl font-light transition-colors pointer-events-auto cursor-pointer" aria-label="Next item: ${escapeHtml(nextItem.title)}">$1</a>`
     );
 
     // 8. Semantic fallback text inside <noscript> for crawlers
@@ -500,6 +494,10 @@ ${JSON.stringify({
       }`
     );
 
+    if (item._cmsManaged && productId === 'lighting-item-1') {
+
+    }
+
     // 1. Write file to public/products/${productId}/index.html AND public/products/${productId}.html
     const itemDir = path.join(productsOutputDir, productId);
     fs.mkdirSync(itemDir, { recursive: true });
@@ -515,6 +513,31 @@ ${JSON.stringify({
     }
 
     totalGenerated++;
+  }
+}
+
+
+// Update Slide 0 (lighting-item-1) in built dist/lighting.html and dist/lighting-ar.html without touching source templates
+if (fs.existsSync(distDir)) {
+  const lightingItems = (productsData.categories.lighting && productsData.categories.lighting.items) || [];
+  const pocItem = lightingItems.find((it) => it && it._cmsManaged && it.id === 'lighting-item-1');
+  const pocGal = productsData.galleriesById && productsData.galleriesById['lighting-item-1'];
+  if (pocItem) {
+    for (const [distFile, isAr] of [['lighting.html', false], ['lighting-ar.html', true]]) {
+      const distPath = path.join(distDir, distFile);
+      if (!fs.existsSync(distPath)) continue;
+      let catHtml = fs.readFileSync(distPath, 'utf8');
+      const leadSrc = pocItem.image || pocItem.src || '';
+      const leadDesk = pocItem.desktopSrc || pocItem.desktopImage || leadSrc;
+      const leadTitle = isAr ? (pocItem.titleAr || pocItem.title) : pocItem.title;
+      const leadDesc = isAr ? (pocItem.descriptionAr || pocItem.descAr || pocItem.description || '') : (pocItem.description || pocItem.desc || '');
+      catHtml = catHtml.replace(/(<h1\s+id="slider-title"[^>]*>)[\s\S]*?(<\/h1>)/i, `$1${escapeHtml(leadTitle)}$2`);
+      catHtml = catHtml.replace(/(<p\s+id="slider-desc"[^>]*>)[\s\S]*?(<\/p>)/i, `$1${escapeHtml(leadDesc)}$2`);
+      catHtml = catHtml.replace(/(<source\s+id="slider-source-desktop"[^>]*srcset=")[^"]*(")/i, `$1${leadDesk}$2`);
+      catHtml = catHtml.replace(/(<img\s+id="slider-image"[^>]*src=")[^"]*(")/i, `$1${leadSrc}$2`);
+
+      fs.writeFileSync(distPath, catHtml, 'utf8');
+    }
   }
 }
 
@@ -555,16 +578,16 @@ const masterCatalogHtml = `<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0A0A0A">
-  <title>TURATH Egypt | Brass &amp; Copper Collections</title>
-  <meta name="description" content="Browse TURATH's handcrafted brass and red copper lighting, mirrors, furniture and architectural metalwork, made to order in Cairo, Egypt.">
+  <title>TURATH Bespoke Brass &amp; Copper Collections | TURATH Egypt</title>
+  <meta name="description" content="Explore TURATH’s made-to-order handcrafted brass and red copper lighting, mirrors, furniture, architectural metalwork and decorative objects, made in Cairo, Egypt.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="${BASE_URL}/products/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="${BASE_URL}/products/">
-  <meta property="og:title" content="TURATH Egypt | Brass &amp; Copper Collections">
-  <meta property="og:description" content="Browse TURATH's handcrafted brass and red copper lighting, mirrors, furniture and architectural metalwork, made to order in Cairo, Egypt.">
+  <meta property="og:title" content="TURATH Bespoke Brass &amp; Copper Collections | TURATH Egypt">
+  <meta property="og:description" content="Made-to-order brass and red copper lighting, mirrors, furniture, architectural metalwork and decorative objects, handcrafted in Cairo, Egypt.">
   <meta property="og:image" content="${BASE_URL}/turath-brand-logo.jpg">
 
   <!-- Favicon & Icons -->
@@ -573,20 +596,20 @@ const masterCatalogHtml = `<!DOCTYPE html>
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
-  <!-- Google Fonts & Tailwind -->
+  <!-- Google Fonts & Stylesheet -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/assets/${compiledCssFileName}">
 
   <!-- CollectionPage JSON-LD -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "Turath Complete Bespoke Metalwork Catalog",
+    "name": "TURATH Bespoke Brass & Copper Collections",
     "url": "${BASE_URL}/products/",
-    "description": "Browse TURATH's handcrafted brass and red copper lighting, mirrors, furniture and architectural metalwork, made to order in Cairo, Egypt.",
+    "description": "Browse TURATH's made-to-order brass and red copper lighting, mirrors, furniture, architectural metalwork and decorative objects, handcrafted in Cairo, Egypt.",
     "publisher": {
       "@type": "Organization",
       "logo": "${BASE_URL}/turath-brand-logo.jpg",
@@ -595,7 +618,7 @@ const masterCatalogHtml = `<!DOCTYPE html>
     },
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
-      "name": "Turath Handcrafted Solid Brass & Copper Masterpieces",
+      "name": "TURATH Handcrafted Brass & Copper Collections",
       "numberOfItems": ${catalogItemsList.length}
     }
   }
@@ -618,7 +641,7 @@ const masterCatalogHtml = `<!DOCTYPE html>
 
   <main class="max-w-7xl mx-auto px-6 py-12 md:py-16">
     <div class="text-center max-w-3xl mx-auto mb-16">
-      <p class="text-xs md:text-sm font-semibold tracking-[0.3em] uppercase text-[#D7C797] mb-3">TURATH CAIRO WORKSHOP</p>
+      <p class="text-xs md:text-sm font-semibold tracking-[0.3em] uppercase text-[#D7C797] mb-3">CAIRO WORKSHOP</p>
       <h1 class="text-3xl md:text-5xl font-bold tracking-wider uppercase text-white mb-6">Complete Product Catalog</h1>
       <p class="text-white/70 text-sm md:text-base leading-relaxed">
         Browse TURATH's bespoke brass and red copper lighting, mirrors, furniture, partitions and tableware, made to order in Cairo, Egypt.
@@ -676,6 +699,6 @@ console.log(`Successfully generated ${totalGenerated} full-screen product SSG pa
 console.log(`- Exact minimalist full-screen luxury UI preserved.`);
 console.log(`- Self-referencing canonical tags, unique titles, and descriptions.`);
 console.log(`- Semantic <a href> anchor arrows with descriptive aria-label.`);
-console.log(`- BreadcrumbList-only JSON-LD; quotation-based products have no fabricated Offer data.`);
+console.log(`- Product + Manufacturer multi-market JSON-LD schema injected.`);
 console.log(`- Semantic fallback text inside <noscript>.`);
 console.log(`======================================================\n`);

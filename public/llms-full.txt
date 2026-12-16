@@ -2,6 +2,7 @@
 
 ## Identity
 - Brand: TURATH Egypt (ورشة تراث للصناعات النحاسية)
+- Slogan: Devoted to creativity.
 - Founded: 2012
 - Founder: Samy Adel
 - Base: Wekalet Kahla, Bab El-Nasr, El-Gamaliya, Cairo, Egypt
@@ -19,7 +20,7 @@ TURATH is an Egyptian workshop based in Cairo, founded in 2012 by Samy Adel. The
 1. **Lighting:** Brass chandeliers, pendants, lanterns, wall sconces and lamps.
    - English: https://turath-egypt.vercel.app/lighting
    - Arabic: https://turath-egypt.vercel.app/lighting-ar
-2. **Mirrors:** Bespoke brass mirror frames and decorative mirrors.
+2. **Brass & Copper Mirrors:** Bespoke brass mirror frames and decorative mirrors.
    - English: https://turath-egypt.vercel.app/mirrors
    - Arabic: https://turath-egypt.vercel.app/mirrors-ar
 3. **Tables & Consoles:** Custom brass tables, consoles and furniture details.
@@ -75,3 +76,19 @@ These are examples documented in TURATH's own workshop and project media; they a
 - Portfolio: https://turath.myportfolio.com
 - Facebook: https://www.facebook.com/Egyptian.Turath
 - Instagram: https://www.instagram.com/turath_egypt/
+
+## Current Catalog Summary
+- lighting: 32 items (https://turath-egypt.vercel.app/lighting)
+- mirrors: 18 items (https://turath-egypt.vercel.app/mirrors)
+- tables: 10 items (https://turath-egypt.vercel.app/tables)
+- handles: 11 items (https://turath-egypt.vercel.app/handles)
+- handrails: 2 items (https://turath-egypt.vercel.app/handrails)
+- decor: 18 items (https://turath-egypt.vercel.app/decor)
+- wall-art: 9 items (https://turath-egypt.vercel.app/wall-art)
+- partitions: 7 items (https://turath-egypt.vercel.app/partitions)
+- tableware: 7 items (https://turath-egypt.vercel.app/tableware)
+- masterpieces: 9 items (https://turath-egypt.vercel.app/masterpieces)
+- action: 9 items (https://turath-egypt.vercel.app/action)
+- Total physical product designs: 123
+- Total workshop action videos: 9
+- Total standalone SSG pages: 132

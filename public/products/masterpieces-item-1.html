@@ -70,8 +70,8 @@
   <meta name="geo.placename" content="Cairo, Bab El-Nasr, El-Gamaliya">
   <meta name="geo.position" content="30.0511;31.2622">
   <meta name="ICBM" content="30.0511, 31.2622">
-  <title>SCULPTURAL CAST BRASS BRANCH CONSOLE | SCULPTURAL CAST BRASS BRANCH CONSOLE | TURATH — Bespoke Solid Brass &amp; Copper</title>
-  <meta name="description" content="A signature bespoke console table featuring organic cast solid brass branch structure supporting a hand-honed black marble slab. — A signature architectural console table featuring organic cast solid brass branch structure supporting a hand-honed black marble slab.">
+  <title>SCULPTURAL CAST BRASS BRANCH CONSOLE | TURATH</title>
+  <meta name="description" content="A signature bespoke console table featuring organic cast solid brass branch structure supporting a hand-honed black marble slab.">
   <meta name="keywords" content="تحف نحاسية، أعمال فاخرة نادرة، كونسول نحاس منحوت، سبك نحاس عضوي، ورشة تراث، Turath, Masterpieces, Sculptural Brass, Luxury Atelier, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي">
 
     <!-- Favicon & Icons -->
@@ -82,7 +82,7 @@
   <link rel="manifest" href="./manifest.json">
   <script>
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js'); });
+      window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(function() {}); });
     }
   </script>
 
@@ -90,8 +90,8 @@
   <meta property="og:type" content="product">
   <meta property="og:site_name" content="TURATH Egypt — تراث لتصنيع النحاس">
   <meta property="og:url" content="https://turath-egypt.vercel.app/products/masterpieces-item-1/">
-  <meta property="og:title" content="SCULPTURAL CAST BRASS BRANCH CONSOLE | SCULPTURAL CAST BRASS BRANCH CONSOLE | TURATH — Bespoke Solid Brass &amp; Copper">
-  <meta property="og:description" content="A signature bespoke console table featuring organic cast solid brass branch structure supporting a hand-honed black marble slab. — A signature architectural console table featuring organic cast solid brass branch structure supporting a hand-honed black marble slab.">
+  <meta property="og:title" content="SCULPTURAL CAST BRASS BRANCH CONSOLE | TURATH">
+  <meta property="og:description" content="A signature bespoke console table featuring organic cast solid brass branch structure supporting a hand-honed black marble slab.">
   <meta property="og:image" content="https://turath-egypt.vercel.app/assets/images/masterpieces/sculptural-brass-branch-console.jpg">
   <meta property="og:image:secure_url" content="https://turath-egypt.vercel.app/assets/images/masterpieces/sculptural-brass-branch-console.jpg">
   <meta property="og:image:width" content="1200">
@@ -106,8 +106,8 @@
   <meta name="twitter:site" content="@turath_egypt">
   <meta name="twitter:creator" content="@turath_egypt">
   <meta name="twitter:url" content="https://turath-egypt.vercel.app/products/masterpieces-item-1/">
-  <meta name="twitter:title" content="SCULPTURAL CAST BRASS BRANCH CONSOLE | SCULPTURAL CAST BRASS BRANCH CONSOLE | TURATH — Bespoke Solid Brass &amp; Copper">
-  <meta name="twitter:description" content="A signature bespoke console table featuring organic cast solid brass branch structure supporting a hand-honed black marble slab. — A signature architectural console table featuring organic cast solid brass branch structure supporting a hand-honed black marble slab.">
+  <meta name="twitter:title" content="SCULPTURAL CAST BRASS BRANCH CONSOLE | TURATH">
+  <meta name="twitter:description" content="A signature bespoke console table featuring organic cast solid brass branch structure supporting a hand-honed black marble slab.">
   <meta name="twitter:image" content="https://turath-egypt.vercel.app/assets/images/masterpieces/sculptural-brass-branch-console.jpg">
   <meta name="twitter:image:alt" content="SCULPTURAL CAST BRASS BRANCH CONSOLE - SCULPTURAL CAST BRASS BRANCH CONSOLE | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر">
 
@@ -117,8 +117,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Space+Mono:wght@700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com" defer></script>
-
+
   <!-- Critical Anti-FOUC & Strict Sizing Styles -->
   <style>
     #preloader, #luxury-preloader, .preloader {
@@ -213,7 +212,8 @@
       left: 0 !important;
       width: 100% !important;
       height: 100% !important;
-      object-fit: cover !important;
+      -o-object-fit: cover !important;
+         object-fit: cover !important;
     }
   </style>
   <style> 
@@ -269,65 +269,91 @@
   <!-- Product & Manufacturer JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TURATH Home",
+          "item": "https://turath-egypt.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Signature Masterpieces",
+          "item": "https://turath-egypt.vercel.app/masterpieces"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SCULPTURAL CAST BRASS BRANCH CONSOLE",
+          "item": "https://turath-egypt.vercel.app/products/masterpieces-item-1/"
+        }
+      ]
+    },
+    {
+      "@type": "Product",
+      "@id": "https://turath-egypt.vercel.app/products/masterpieces-item-1/",
+      "name": "SCULPTURAL CAST BRASS BRANCH CONSOLE",
+      "description": "A signature bespoke console table featuring organic cast solid brass branch structure supporting a hand-honed black marble slab. — A signature architectural console table featuring organic cast solid brass branch structure supporting a hand-honed black marble slab.",
+      "image": "https://turath-egypt.vercel.app/assets/images/masterpieces/sculptural-brass-branch-console.jpg",
+      "url": "https://turath-egypt.vercel.app/products/masterpieces-item-1/",
+      "sku": "masterpieces-item-1",
+      "category": "Signature Masterpieces",
+      "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
+      "brand": {
+        "@type": "Brand",
+        "name": "TURATH EGYPT"
+      },
+      "countryOfOrigin": {
+        "@type": "Country",
+        "name": "Egypt"
+      },
+      "manufacturer": {
+        "@type": "Organization",
+        "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
+        "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
+        "url": "https://turath-egypt.vercel.app/",
+        "foundingDate": "2012",
+        "areaServed": [
           {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "TURATH Home",
-            "item": "https://turath-egypt.vercel.app/"
+            "@type": "Country",
+            "name": "Egypt"
           },
           {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Signature Masterpieces",
-            "item": "https://turath-egypt.vercel.app/masterpieces.html"
+            "@type": "Country",
+            "name": "Saudi Arabia"
           },
           {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "SCULPTURAL CAST BRASS BRANCH CONSOLE",
-            "item": "https://turath-egypt.vercel.app/products/masterpieces-item-1/"
+            "@type": "Country",
+            "name": "United Arab Emirates"
+          },
+          {
+            "@type": "Country",
+            "name": "Kuwait"
+          },
+          {
+            "@type": "Country",
+            "name": "Qatar"
+          },
+          {
+            "@type": "Country",
+            "name": "United States"
+          },
+          {
+            "@type": "Country",
+            "name": "United Kingdom"
           }
         ]
       },
-      {
-        "@type": "Product",
-        "@id": "https://turath-egypt.vercel.app/products/masterpieces-item-1/",
-        "name": "SCULPTURAL CAST BRASS BRANCH CONSOLE",
-        "alternateName": "SCULPTURAL CAST BRASS BRANCH CONSOLE",
-        "description": "A signature bespoke console table featuring organic cast solid brass branch structure supporting a hand-honed black marble slab. — A signature architectural console table featuring organic cast solid brass branch structure supporting a hand-honed black marble slab.",
-        "image": "https://turath-egypt.vercel.app/assets/images/masterpieces/sculptural-brass-branch-console.jpg",
-        "url": "https://turath-egypt.vercel.app/products/masterpieces-item-1/",
-        "category": "Signature Masterpieces",
-        "material": "Solid Brass & Copper (نحاس أصفر وأحمر خالص عالي النقاء)",
-        "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
-        "brand": {
-          "@type": "Brand",
-          "name": "TURATH EGYPT"
-        },
-        "manufacturer": {
-          "@type": "Organization",
-          "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
-          "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
-          "url": "https://turath-egypt.vercel.app/",
-          "foundingDate": "2012",
-          "areaServed": [
-            { "@type": "Country", "name": "Egypt" },
-            { "@type": "Country", "name": "Saudi Arabia" },
-            { "@type": "Country", "name": "United Arab Emirates" },
-            { "@type": "Country", "name": "Kuwait" },
-            { "@type": "Country", "name": "Qatar" },
-            { "@type": "Country", "name": "United States" },
-            { "@type": "Country", "name": "United Kingdom" }
-          ]
-        }
-      }
-    ]
-  }
+      "alternateName": "SCULPTURAL CAST BRASS BRANCH CONSOLE",
+      "material": "Yellow Brass (النحاس الأصفر)"
+    }
+  ]
+}
   </script>
 
   <script type="speculationrules">
@@ -376,7 +402,300 @@
       display: none !important;
     }
   </style>
-  <link rel="stylesheet" crossorigin href="./assets/style-CXPpjeLS.css">
+
+  <style id="turath-product-gallery-css">
+    main {
+      height: 100dvh !important;
+      min-height: 100dvh !important;
+      max-height: 100dvh !important;
+      overflow: hidden !important;
+      background-color: #050505 !important;
+    }
+    main > div {
+      position: relative !important;
+      width: 100% !important;
+      max-width: none !important;
+      height: 100dvh !important;
+      aspect-ratio: auto !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      background-color: #050505 !important;
+      overflow: hidden !important;
+    }
+    #slider-picture,
+    main > div > picture {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      padding: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+      background-color: #050505;
+      pointer-events: none;
+    }
+    #slider-picture #slider-image,
+    main > div > picture #slider-image,
+    #slider-image {
+      position: relative !important;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      left: auto !important;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
+      -o-object-fit: contain !important;
+         object-fit: contain !important;
+      -o-object-position: center center !important;
+         object-position: center center !important;
+      display: block !important;
+      pointer-events: auto;
+    }
+    main > div > div[class*="top-1/2"] {
+      z-index: 52 !important;
+      pointer-events: none !important;
+    }
+    main > div > div.bottom-0 {
+      pointer-events: none !important;
+    }
+    main > div > div.bottom-0 * {
+      pointer-events: auto;
+    }
+    #product-gallery-thumbs {
+      position: absolute;
+      top: 50%;
+      bottom: auto;
+      left: 84px;
+      right: auto;
+      transform: translateY(-50%);
+      z-index: 55;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 7px;
+      max-height: calc(100dvh - 240px);
+      overflow: visible;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      border-radius: 12px;
+      background: rgba(8, 8, 8, 0.56);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      pointer-events: auto;
+    }
+    #product-gallery-thumbs::-webkit-scrollbar {
+      display: none;
+    }
+    #product-gallery-thumbs.is-visible {
+      display: flex;
+    }
+    html[dir="rtl"] #product-gallery-thumbs {
+      left: auto;
+      right: 84px;
+    }
+    .turath-gallery-thumb {
+      position: relative;
+      width: clamp(32px, calc((100dvh - 260px) / 10.5), 54px);
+      height: clamp(32px, calc((100dvh - 260px) / 10.5), 54px);
+      padding: 2px;
+      margin: 0;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      background: #0b0b0b;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: border-color 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+      flex-shrink: 0;
+      box-sizing: border-box;
+    }
+    .turath-gallery-thumb:hover {
+      opacity: 1;
+      border-color: rgba(215, 199, 151, 0.65);
+    }
+    .turath-gallery-thumb:focus-visible {
+      outline: 2px solid #D7C797;
+      outline-offset: 2px;
+    }
+    .turath-gallery-thumb.is-active {
+      opacity: 1;
+      border-color: #D7C797;
+      box-shadow: 0 0 0 1px rgba(215, 199, 151, 0.45), 0 6px 16px rgba(0, 0, 0, 0.65);
+    }
+    .turath-gallery-thumb img {
+      position: static !important;
+      width: 100% !important;
+      height: 100% !important;
+      -o-object-fit: contain !important;
+         object-fit: contain !important;
+      -o-object-position: center center !important;
+         object-position: center center !important;
+      background-color: transparent !important;
+      display: block !important;
+      pointer-events: none;
+      -webkit-user-select: none;
+         -moz-user-select: none;
+              user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Portrait Tablet & Portrait Screens (768x1024, 1024x1366): full-height/full-width main image + slim floating bottom thumb strip */
+    @media (orientation: portrait) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 10% !important;
+        padding-inline: 24px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 10px 24px 18px 24px !important;
+        gap: 8px !important;
+      }
+      main > div #slider-desc {
+        min-height: 0 !important;
+      }
+      #product-gallery-thumbs,
+      html[dir="rtl"] #product-gallery-thumbs {
+        top: auto;
+        bottom: 108px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        flex-direction: row;
+        flex-wrap: nowrap;
+        width: -moz-max-content;
+        width: max-content;
+        max-width: calc(100vw - 24px);
+        max-height: none;
+        gap: 6px;
+        padding: 5px 7px;
+        border-radius: 10px;
+      }
+      html[dir="rtl"] #product-gallery-thumbs.is-visible {
+        direction: rtl;
+      }
+      .turath-gallery-thumb {
+        width: clamp(32px, calc((100vw - 120px) / 9), 44px);
+        height: clamp(32px, calc((100vw - 120px) / 9), 44px);
+        border-radius: 6px;
+      }
+    }
+
+    /* Mobile Portrait & Small Mobile (<= 767px portrait): full-width large image + compact bottom strip above desc */
+    @media (max-width: 767px) and (orientation: portrait) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 56px !important;
+        padding-inline: 16px !important;
+      }
+      main > div #slider-title {
+        font-size: clamp(0.86rem, 3.6vw, 1.08rem) !important;
+        line-height: 1.3 !important;
+        letter-spacing: 0.14em !important;
+      }
+      main > div > div[class*="top-1/2"] {
+        padding-inline: 10px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 8px 14px 14px 14px !important;
+        gap: 6px !important;
+      }
+      main > div #slider-desc {
+        font-size: 12.5px !important;
+        line-height: 1.38 !important;
+        min-height: 0 !important;
+      }
+      #product-gallery-thumbs,
+      html[dir="rtl"] #product-gallery-thumbs {
+        bottom: 92px;
+        gap: 4px;
+        padding: 4px 5px;
+        border-radius: 9px;
+      }
+      .turath-gallery-thumb {
+        width: clamp(28px, calc((100vw - 74px) / 9), 36px);
+        height: clamp(28px, calc((100vw - 74px) / 9), 36px);
+        border-radius: 5px;
+      }
+    }
+
+    /* Mobile Landscape (844x390 etc.): full-height large image + edge-docked non-overflowing thumb strip */
+    @media (max-height: 600px) and (orientation: landscape) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="grid-cols-3"] {
+        padding: 8px 20px !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 38px !important;
+        padding-inline: 72px !important;
+      }
+      main > div #slider-title {
+        font-size: 13px !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0.14em !important;
+      }
+      main > div > div[class*="top-1/2"] {
+        padding-inline: 14px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 4px 72px 8px 72px !important;
+        gap: 3px !important;
+      }
+      main > div #slider-desc {
+        font-size: 11.5px !important;
+        line-height: 1.28 !important;
+        min-height: 0 !important;
+        max-width: 640px !important;
+      }
+      #product-gallery-thumbs {
+        top: 50%;
+        bottom: auto;
+        left: 48px;
+        right: auto;
+        transform: translateY(-50%);
+        max-height: none;
+        max-width: none;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 9px;
+      }
+      #product-gallery-thumbs.is-visible {
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(5, auto);
+        align-items: center;
+        justify-items: center;
+      }
+      html[dir="rtl"] #product-gallery-thumbs {
+        left: auto;
+        right: 48px;
+      }
+      .turath-gallery-thumb {
+        width: 32px;
+        height: 32px;
+        border-radius: 5px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" crossorigin href="./assets/style-CSoolo3v.css">
 </head>
 <body class="bg-[#050505] text-white antialiased overflow-hidden selection:bg-[#D7C797] selection:text-black loading-lock">
   <!-- Meta Pixel noscript fallback -->
@@ -459,6 +778,7 @@
         <source id="slider-source-desktop" media="(min-width: 1024px)" srcset="/assets/images/masterpieces/sculptural-brass-branch-console-desktop.jpg">
         <img id="slider-image" src="/assets/images/masterpieces/sculptural-brass-branch-console.jpg" alt="SCULPTURAL CAST BRASS BRANCH CONSOLE - SCULPTURAL CAST BRASS BRANCH CONSOLE | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
       </picture>
+      <div id="product-gallery-thumbs" role="group" aria-label="Product image gallery" aria-hidden="true"></div>
       
       <!-- Bottom Overlay: AI Description & Dashes -->
       <div class="absolute bottom-0 left-0 w-full p-6 pb-10 bg-gradient-to-t from-black/95 via-black/60 to-transparent z-50 flex flex-col items-center gap-6">
@@ -466,110 +786,452 @@
         <div id="dashes-container" class="flex justify-center items-center gap-2 sm:gap-2.5 w-full max-w-xs sm:max-w-sm px-4 overflow-hidden"></div>
       </div>
     </div>
-  
-  
-  <noscript>
-    <div class="sr-only">
-      <h1>SCULPTURAL CAST BRASS BRANCH CONSOLE — SCULPTURAL CAST BRASS BRANCH CONSOLE</h1>
-      <p>A signature bespoke console table featuring organic cast solid brass branch structure supporting a hand-honed black marble slab. — A signature architectural console table featuring organic cast solid brass branch structure supporting a hand-honed black marble slab.</p>
-      <p>Material: Solid Brass & Copper. Atelier: Historic Cairo, Egypt. Custom bespoke bespoke fabrication.</p>
-      <nav aria-label="Product Navigation">
-        <a href="/products/masterpieces-item-9/">Previous: SCULPTURAL CAST BRASS BRANCH HANDLE</a>
-        <a href="/products/masterpieces-item-2/">Next: ORGANIC CAST BRASS WEB MIRROR</a>
-        <a href="/masterpieces.html">Back to Signature Masterpieces</a>
-      </nav>
-    </div>
-  </noscript>
-
-  <!-- Semantic Crawlable Catalog Index (Discovered by Googlebot & AI Crawlers) -->
-  <nav aria-label="Bespoke Masterpieces Products Index" class="sr-only" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
-    <h2>Bespoke Masterpieces — روائع نحاسية نادرة</h2>
-    <ul>
-      <li><a href="/products/masterpieces-item-1/">SCULPTURAL CAST BRASS BRANCH CONSOLE — SCULPTURAL CAST BRASS BRANCH CONSOLE</a></li>
-      <li><a href="/products/masterpieces-item-2/">ORGANIC CAST BRASS WEB MIRROR — ORGANIC CAST BRASS WEB MIRROR</a></li>
-      <li><a href="/products/mirrors-item-13/">FILIGREE BRASS SCROLLWORK MIRROR — FILIGREE BRASS SCROLLWORK MIRROR (Showcase / mirrors)</a></li>
-      <li><a href="/products/mirrors-item-12/">RADIANT BRASS SUNBURST BRANCH MIRROR — RADIANT BRASS SUNBURST BRANCH MIRROR (Showcase / mirrors)</a></li>
-      <li><a href="/products/masterpieces-item-5/">STUDDED BRASS PIN HALO MIRROR — STUDDED BRASS PIN HALO MIRROR</a></li>
-      <li><a href="/products/handles-item-4/">PAIR CAST BRASS BRANCH PULLS — PAIR CAST BRASS BRANCH PULLS (Showcase / handles)</a></li>
-      <li><a href="/products/masterpieces-item-7/">HAMMERED BRASS CYLINDER APPLIQUE — HAMMERED BRASS CYLINDER APPLIQUE</a></li>
-      <li><a href="/products/masterpieces-item-8/">SCULPTURAL CAST BRASS BOOKENDS — SCULPTURAL CAST BRASS BOOKENDS</a></li>
-      <li><a href="/products/masterpieces-item-9/">SCULPTURAL CAST BRASS BRANCH HANDLE — SCULPTURAL CAST BRASS BRANCH HANDLE</a></li>
-    </ul>
-    <h3>All Collections / كافة التصنيفات</h3>
-    <ul>
-      <li><a href="/lighting.html">Lighting Collection (وحدات إضاءة وثريات نحاسية فاخرة)</a></li>
-      <li><a href="/mirrors.html">Solid Brass Mirrors (مرايا نحاس أصفر عالي النقاء)</a></li>
-      <li><a href="/tables.html">Tables & Consoles (طاولات وكونسول نحاسي فاخر)</a></li>
-      <li><a href="/handles.html">Bespoke Handles (مقابض أبواب نحاسية فاخرة)</a></li>
-      <li><a href="/handrails.html">Custom Handrails (درابزين وهندريل نحاس مخصص)</a></li>
-      <li><a href="/decor.html">Decorative Objects (تحف وصواني ديكور نحاسية)</a></li>
-      <li><a href="/wall-art.html">Brass & Copper Wall Art (لوحات جدارية نحاس)</a></li>
-      <li><a href="/partitions.html">Partitions & Screens (قواطع وفواصل نحاسية)</a></li>
-      <li><a href="/tableware.html">Luxury Tableware (أدوات مائدة وأواني ضيافة نحاسية)</a></li>
-      <li><a href="/masterpieces.html">Bespoke Masterpieces (روائع نحاسية نادرة)</a></li>
-      <li><a href="/action.html">Turath in Action (حرفية النحاس في الورش التاريخية)</a></li>
-    </ul>
-  </nav>
 
   </main>
 
   <script>
     const masterpiecesData = [
-      {
-            "src": "/assets/images/masterpieces/sculptural-brass-branch-console.jpg",
-            "desktopSrc": "/assets/images/masterpieces/sculptural-brass-branch-console-desktop.jpg",
-            "title": "SCULPTURAL CAST BRASS BRANCH CONSOLE",
-            "desc": "A signature console table featuring an organic hand-cast brass branch base structure crafted in Historic Cairo."
-      },
-      {
-            "src": "/assets/images/masterpieces/organic-cast-brass-web-mirror.jpg",
-            "desktopSrc": "/assets/images/masterpieces/organic-cast-brass-web-mirror-desktop.jpg",
-            "title": "ORGANIC CAST BRASS WEB MIRROR",
-            "desc": "A sculptural circular wall mirror framed by hand-cast brass branch web motifs with polished artisanal luster."
-      },
-      {
-            "src": "/assets/images/masterpieces/filigree-brass-floral-mirror.jpg",
-            "desktopSrc": "/assets/images/masterpieces/filigree-brass-floral-mirror-desktop.jpg",
-            "title": "FILIGREE BRASS SCROLLWORK MIRROR",
-            "desc": "A monumental circular mirror enveloped in multi-layered brass petals embellished with delicate hand-spun wire filigree scrollwork."
-      },
-      {
-            "src": "/assets/images/masterpieces/radiant-brass-sunburst-mirror.jpg",
-            "desktopSrc": "/assets/images/masterpieces/radiant-brass-sunburst-mirror-desktop.jpg",
-            "title": "RADIANT BRASS SUNBURST BRANCH MIRROR",
-            "desc": "A statement sunburst wall mirror featuring hand-forged brass branches radiating with sculptural energy."
-      },
-      {
-            "src": "/assets/images/masterpieces/studded-brass-halo-mirror.jpg",
-            "desktopSrc": "/assets/images/masterpieces/studded-brass-halo-mirror-desktop.jpg",
-            "title": "STUDDED BRASS PIN MIRROR",
-            "desc": "A monumental circular wall mirror surrounded by concentric radial rows of hand-turned brass pins, creating a rich textural border."
-      },
-      {
-            "src": "/assets/images/masterpieces/pair-cast-brass-branch-handles.jpg",
-            "desktopSrc": "/assets/images/masterpieces/pair-cast-brass-branch-handles-desktop.jpg",
-            "title": "PAIR CAST BRASS BRANCH PULLS",
-            "desc": "A magnificent pair of heavy-gauge door handles cast in brass, echoing natural organic tree branches."
-      },
-      {
-            "src": "/assets/images/masterpieces/hammered-brass-curved-applique.jpg",
-            "desktopSrc": "/assets/images/masterpieces/hammered-brass-curved-applique-desktop.jpg",
-            "title": "HAMMERED BRASS CYLINDER SCONCE (APPLIQUE)",
-            "desc": "A wall sconce hand-hammered from brass sheet with overlapping curve geometry, diffusing a warm golden ambiance."
-      },
-      {
-            "src": "/assets/images/masterpieces/sculptural-cast-brass-bookends.jpg",
-            "desktopSrc": "/assets/images/masterpieces/sculptural-cast-brass-bookends-desktop.jpg",
-            "title": "SCULPTURAL CAST BRASS BOOKENDS",
-            "desc": "A pair of heavy brass sculptural bookends featuring deep fluid ripples and organic natural texturing."
-      },
-      {
-            "src": "/assets/images/masterpieces/sculptural-brass-branch-handle.jpg",
-            "desktopSrc": "/assets/images/masterpieces/sculptural-brass-branch-handle-desktop.jpg",
-            "title": "SCULPTURAL CAST BRASS BRANCH HANDLE",
-            "desc": "A statement door pull hand-cast in brass with natural tree branch contours and hand-finished warm patina."
-      }
-];
+          {
+                "src": "/assets/images/masterpieces/sculptural-brass-branch-console.jpg",
+                "desktopSrc": "/assets/images/masterpieces/sculptural-brass-branch-console-desktop.jpg",
+                "title": "SCULPTURAL CAST BRASS BRANCH CONSOLE",
+                "desc": "A signature console table featuring an organic hand-cast brass branch base structure crafted in Historic Cairo.",
+                "id": "masterpieces-item-1",
+                "sheetProductId": "TUR-TBL-009",
+                "gallery": [
+                      {
+                            "src": "/assets/images/masterpieces/sculptural-brass-branch-console.jpg",
+                            "thumb": "/assets/images/masterpieces/sculptural-brass-branch-console.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/masterpieces/sculptural-brass-branch-console-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1GnlV1W18OmxP8xUN9_RPubWjhaOp22kh.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1GnlV1W18OmxP8xUN9_RPubWjhaOp22kh.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1QMImYdc_jeM-a0AA41oEc21aDF96TEWV.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1u1wwwB1IEJLyIaKB_CDu0dE19AJKnbNL.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1u1wwwB1IEJLyIaKB_CDu0dE19AJKnbNL.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1VaT22sS-mbyiPtsD3a6rhuzwaH45gyuA.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1VaT22sS-mbyiPtsD3a6rhuzwaH45gyuA.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1fgv8XvxWd8-rLAdtUHr7qnIf3eKk-Lpz.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1WftP5NoD-f8XnS3iFeApWftW0KyXtpIq.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1WftP5NoD-f8XnS3iFeApWftW0KyXtpIq.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/masterpieces/organic-cast-brass-web-mirror.jpg",
+                "desktopSrc": "/assets/images/masterpieces/organic-cast-brass-web-mirror-desktop.jpg",
+                "title": "ORGANIC CAST BRASS WEB MIRROR",
+                "desc": "A sculptural circular wall mirror framed by hand-cast brass branch web motifs with polished artisanal luster.",
+                "id": "masterpieces-item-2",
+                "sheetProductId": "TUR-MIR-021",
+                "gallery": [
+                      {
+                            "src": "/assets/images/masterpieces/organic-cast-brass-web-mirror.jpg",
+                            "thumb": "/assets/images/masterpieces/organic-cast-brass-web-mirror.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/masterpieces/organic-cast-brass-web-mirror-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1J-FcK5sU7eypBz80NjWXPLTs6IO5S_oQ.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1J-FcK5sU7eypBz80NjWXPLTs6IO5S_oQ.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1-zFEo-nTmHrbkZDK2Pwciyl041DV2YUS.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1EMgPQPIXmaKboSR_qei9IcGehMo8OMGS.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1EMgPQPIXmaKboSR_qei9IcGehMo8OMGS.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1CwJ9CFbPKY2QejW3mEp5kSPbKuHWRxtO.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1UeG7IxARcafpxkG-Xkqu6qWI6nMlbQ9v.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1UeG7IxARcafpxkG-Xkqu6qWI6nMlbQ9v.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/18iL0oSsO7zqicjPB4-OvRBkjhnSahebu.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/masterpieces/filigree-brass-floral-mirror.jpg",
+                "desktopSrc": "/assets/images/masterpieces/filigree-brass-floral-mirror-desktop.jpg",
+                "title": "FILIGREE BRASS SCROLLWORK MIRROR",
+                "desc": "A monumental circular mirror enveloped in multi-layered brass petals embellished with delicate hand-spun wire filigree scrollwork.",
+                "id": "masterpieces-item-3",
+                "sheetProductId": "TUR-MIR-007",
+                "gallery": [
+                      {
+                            "src": "/assets/images/masterpieces/filigree-brass-floral-mirror.jpg",
+                            "thumb": "/assets/images/masterpieces/filigree-brass-floral-mirror.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/masterpieces/filigree-brass-floral-mirror-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1KnlmcCSYvF8XPOIKnKKu8fWHUSJ_xpWl.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1KnlmcCSYvF8XPOIKnKKu8fWHUSJ_xpWl.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1xgZDDxVQM06TUnrvQ12vqab5L0mX8Ow1.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1bkAtGX_ujYs2Z1RSBibviFtOutBOEUv4.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1bkAtGX_ujYs2Z1RSBibviFtOutBOEUv4.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1Z8NGaawF2EQ1P81AWppV97pNYV4lLVXE.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/13qtgBXLZ5iXfHMhzctii6t2pn89i0twJ.jpg",
+                            "thumb": "/assets/images/sheet-gallery/13qtgBXLZ5iXfHMhzctii6t2pn89i0twJ.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/13QrEN1ES26DGvttvlWfInfucyU5jUHei.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1NMDGRTGPHRlu-wsktEo4GKsng_JeJUFt.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1NMDGRTGPHRlu-wsktEo4GKsng_JeJUFt.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/masterpieces/radiant-brass-sunburst-mirror.jpg",
+                "desktopSrc": "/assets/images/masterpieces/radiant-brass-sunburst-mirror-desktop.jpg",
+                "title": "RADIANT BRASS SUNBURST BRANCH MIRROR",
+                "desc": "A statement sunburst wall mirror featuring hand-forged brass branches radiating with sculptural energy.",
+                "id": "masterpieces-item-4",
+                "sheetProductId": "TUR-MIR-020",
+                "gallery": [
+                      {
+                            "src": "/assets/images/masterpieces/radiant-brass-sunburst-mirror.jpg",
+                            "thumb": "/assets/images/masterpieces/radiant-brass-sunburst-mirror.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/masterpieces/radiant-brass-sunburst-mirror-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1Ghj3NXeonB9oSXx4Gy5uexT-p2YcihcG.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1Ghj3NXeonB9oSXx4Gy5uexT-p2YcihcG.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1S2baemQFaWj8KxzcnGl5K1AcndnqWDRT.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1Ti69MCWM_bx-6kv9LzY8sImGmqKZcbZs.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1Ti69MCWM_bx-6kv9LzY8sImGmqKZcbZs.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1_ytOe6lV0aNt030q3omLVX1zeayQKAZN.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1mL0QjygI5AVHjloDWEfrcrPAOSM6gXbt.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1mL0QjygI5AVHjloDWEfrcrPAOSM6gXbt.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1IGXbmth0eqlTlpyXIxm1spNJIpEj95mg.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1iUb-tbXr022M6CTuK6T4PX6Bl4MeQFQD.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1iUb-tbXr022M6CTuK6T4PX6Bl4MeQFQD.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/masterpieces/studded-brass-halo-mirror.jpg",
+                "desktopSrc": "/assets/images/masterpieces/studded-brass-halo-mirror-desktop.jpg",
+                "title": "STUDDED BRASS PIN MIRROR",
+                "desc": "A monumental circular wall mirror surrounded by concentric radial rows of hand-turned brass pins, creating a rich textural border.",
+                "id": "masterpieces-item-5",
+                "sheetProductId": "TUR-MIR-010",
+                "width": 571,
+                "height": 1024,
+                "desktopWidth": 1376,
+                "desktopHeight": 768,
+                "gallery": [
+                      {
+                            "src": "/assets/images/masterpieces/studded-brass-halo-mirror.jpg",
+                            "thumb": "/assets/images/masterpieces/studded-brass-halo-mirror.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/masterpieces/studded-brass-halo-mirror-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "desktopSrc": "/assets/images/sheet-gallery/1xrncKyS_h_MpMOocv1kHkEufIS8LYokS.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "desktopSrc": "/assets/images/mirrors/mirror-09-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/masterpieces/pair-cast-brass-branch-handles.jpg",
+                "desktopSrc": "/assets/images/masterpieces/pair-cast-brass-branch-handles-desktop.jpg",
+                "title": "PAIR CAST BRASS BRANCH PULLS",
+                "desc": "A magnificent pair of heavy-gauge door handles cast in brass, echoing natural organic tree branches.",
+                "id": "masterpieces-item-6",
+                "sheetProductId": "TUR-HND-004",
+                "gallery": [
+                      {
+                            "src": "/assets/images/masterpieces/pair-cast-brass-branch-handles.jpg",
+                            "thumb": "/assets/images/masterpieces/pair-cast-brass-branch-handles.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/masterpieces/pair-cast-brass-branch-handles-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1EwHrFDMsXoVyPdrsE-87BjGb1GzhhX6-.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1EwHrFDMsXoVyPdrsE-87BjGb1GzhhX6-.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1Fm7WcUzxdHvn4GXhu9oJg--LjeAOwgxF.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1YdSc5zrnul-8lfDfreB_1kqKCwC66vAA.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1YdSc5zrnul-8lfDfreB_1kqKCwC66vAA.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/handles/handle-04-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1ifwRHwXTuKkWeWNrfeL9JnRFMxe_cLMe.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1ifwRHwXTuKkWeWNrfeL9JnRFMxe_cLMe.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/handles/pair-cast-brass-branch-pulls-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/masterpieces/hammered-brass-curved-applique.jpg",
+                "desktopSrc": "/assets/images/masterpieces/hammered-brass-curved-applique-desktop.jpg",
+                "title": "HAMMERED BRASS CYLINDER SCONCE (APPLIQUE)",
+                "desc": "A wall sconce hand-hammered from brass sheet with overlapping curve geometry, diffusing a warm golden ambiance.",
+                "id": "masterpieces-item-7",
+                "sheetProductId": "TUR-LGT-001",
+                "gallery": [
+                      {
+                            "src": "/assets/images/masterpieces/hammered-brass-curved-applique.jpg",
+                            "thumb": "/assets/images/masterpieces/hammered-brass-curved-applique.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/masterpieces/hammered-brass-curved-applique-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1c6SteBeuQ2lTiHNKW1NVM0Vsyfxgjt7G.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1c6SteBeuQ2lTiHNKW1NVM0Vsyfxgjt7G.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1ZK58jHXw-JOMtxlkqLtmNOil4MWZd8P5.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1B1FnYtoa-uGUAcvNHVGpKJhix_33BdLm.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1B1FnYtoa-uGUAcvNHVGpKJhix_33BdLm.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/14ZkCzirBjaVTubKzuOcRdEdhPj5kToJH.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1WwmnADaCAgu14M6Ekl2JahTUy9Rx2IjX.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1WwmnADaCAgu14M6Ekl2JahTUy9Rx2IjX.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/15ru7bpDmep32R3pcyMKA_NqAP4Lu5ZGs.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1Y0h2_RHvJJasmcIMoTMWeTCVvIoTIIFw.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1Y0h2_RHvJJasmcIMoTMWeTCVvIoTIIFw.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1yOt3g7HBvvw-HExFhA3lguR5FmDV09WF.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/masterpieces/sculptural-cast-brass-bookends.jpg",
+                "desktopSrc": "/assets/images/masterpieces/sculptural-cast-brass-bookends-desktop.jpg",
+                "title": "SCULPTURAL CAST BRASS BOOKENDS",
+                "desc": "A pair of heavy brass sculptural bookends featuring deep fluid ripples and organic natural texturing.",
+                "id": "masterpieces-item-8",
+                "sheetProductId": "TUR-DEC-024",
+                "gallery": [
+                      {
+                            "src": "/assets/images/masterpieces/sculptural-cast-brass-bookends.jpg",
+                            "thumb": "/assets/images/masterpieces/sculptural-cast-brass-bookends.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/masterpieces/sculptural-cast-brass-bookends-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1J-Aqv65qZCtR2ys2oyUw0a-diRfIin9V.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1J-Aqv65qZCtR2ys2oyUw0a-diRfIin9V.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1bFmjX5iMDcgVFXvJHu1dAdDXkgaFV9eT.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1cEl0nSyUss6jDedwV3cm_ySaEhX_5ucl.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1cEl0nSyUss6jDedwV3cm_ySaEhX_5ucl.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1EAMn1omE45qvcjPErMUizDePEsD_J45B.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1nGRVcevloJSjRYbK7Yz4vaOHEB4lLkMP.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1nGRVcevloJSjRYbK7Yz4vaOHEB4lLkMP.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1BPi8hUJcEWeuJbOOTFrfX4xo1PFtAxfN.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1N-xn9o8_vinFZ7r_ABWkSlZHfFT-wBp5.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1N-xn9o8_vinFZ7r_ABWkSlZHfFT-wBp5.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/handles/handle-02-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/masterpieces/sculptural-brass-branch-handle.jpg",
+                "desktopSrc": "/assets/images/masterpieces/sculptural-brass-branch-handle-desktop.jpg",
+                "title": "SCULPTURAL CAST BRASS BRANCH HANDLE",
+                "desc": "A statement door pull hand-cast in brass with natural tree branch contours and hand-finished warm patina.",
+                "id": "masterpieces-item-9",
+                "sheetProductId": "TUR-HND-003",
+                "gallery": [
+                      {
+                            "src": "/assets/images/masterpieces/sculptural-brass-branch-handle.jpg",
+                            "thumb": "/assets/images/masterpieces/sculptural-brass-branch-handle.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/masterpieces/sculptural-brass-branch-handle-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1hXKoF_OjmseV-xQ9ZwtiMNGaLLxU_EN6.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1hXKoF_OjmseV-xQ9ZwtiMNGaLLxU_EN6.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1Qqk_Yiz1jw-UL4r2DQQp5MmUbSAuCRGl.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1ePxY57n9Sf3NfoWpC28uZom-JuY2J05y.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1ePxY57n9Sf3NfoWpC28uZom-JuY2J05y.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1-MSyupE2rs_kDPpP5G92V_AMu4zidxs8.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1lo2rZtpWEes0olgenark-HkouW31Oumv.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1lo2rZtpWEes0olgenark-HkouW31Oumv.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/handles/handle-03-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1nVo2nkheOo4o_5HqRl3Ec6vtsz34h0D4.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1nVo2nkheOo4o_5HqRl3Ec6vtsz34h0D4.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      }
+                ]
+          }
+    ];
 
     const sliderData = masterpiecesData;
 
@@ -578,8 +1240,14 @@
     const productParam = urlParams.get('product') || urlParams.get('item');
     let initialIndex = 0;
     if (productParam) {
-      const match = productParam.match(/-item-(\d+)$/i);
-      const parsedIdx = match ? (parseInt(match[1], 10) - 1) : (parseInt(productParam, 10) - 1);
+      let parsedIdx = -1;
+      if (typeof sliderData !== 'undefined') {
+        parsedIdx = sliderData.findIndex(it => it && ((it.id && it.id.toLowerCase() === productParam.toLowerCase()) || (it.sheetProductId && it.sheetProductId.toLowerCase() === productParam.toLowerCase())));
+      }
+      if (parsedIdx < 0) {
+        const match = productParam.match(/-item-(\d+)$/i);
+        parsedIdx = match ? (parseInt(match[1], 10) - 1) : (parseInt(productParam, 10) - 1);
+      }
       if (!isNaN(parsedIdx) && parsedIdx >= 0 && parsedIdx < sliderData.length) {
         initialIndex = parsedIdx;
       }
@@ -592,28 +1260,260 @@
     const dashesContainer = document.getElementById('dashes-container');
     const prevBtn = document.getElementById('prev-btn');
     const nextBtn = document.getElementById('next-btn');
+    // TURATH Product Multi-Image Gallery Runtime
+    const galleryThumbsEl = document.getElementById('product-gallery-thumbs');
+    let activeGalleryIndex = 0;
+    let activeOrigGalleryIndex = 0;
+    let galleryFadeTimer = null;
+    let galleryFadeToken = 0;
 
-    
+    if (galleryThumbsEl) {
+      ['touchstart', 'touchend', 'mousedown'].forEach((evtName) => {
+        galleryThumbsEl.addEventListener(evtName, (e) => { e.stopPropagation(); }, { passive: true });
+      });
+    }
+
+    const DESKTOP_MQ = '(min-width: 1024px) and (min-height: 601px) and (orientation: landscape)';
+    function isDesktopViewport() {
+      return window.matchMedia(DESKTOP_MQ).matches;
+    }
+
+    function getEffectiveSlides(item, isDesk) {
+      if (!item) return [];
+      var hasGal = Array.isArray(item.gallery) && item.gallery.length > 0;
+      var raw = hasGal ? item.gallery : [item];
+      var annotated = raw.map(function (m, idx) {
+        return Object.assign({}, m, { __origIdx: idx, __fromGallery: hasGal });
+      });
+      var picked;
+      if (isDesk) {
+        var deskList = annotated.filter(function (m) {
+          var ds = m.__fromGallery ? m.desktopSrc : (m.desktopSrc || item.desktopSrc);
+          if (!ds) return false;
+          var dw = m.desktopWidth || (ds === m.src ? m.width : 0) || (!m.__fromGallery ? item.desktopWidth : 0);
+          var dh = m.desktopHeight || (ds === m.src ? m.height : 0) || (!m.__fromGallery ? item.desktopHeight : 0);
+          if (dw && dh) return dw >= dh;
+          return true;
+        });
+        picked = deskList.length > 0 ? deskList : annotated;
+      } else {
+        var mobList = annotated.filter(function (m) {
+          var ms = m.src || m.video;
+          if (!ms) return false;
+          if (m.width && m.height) return m.height > m.width;
+          return !/_desktop|-desktop/i.test(ms);
+        });
+        picked = mobList.length > 0 ? mobList : annotated;
+      }
+      var seen = Object.create(null);
+      return picked.filter(function (m) {
+        var key = isDesk
+          ? (m.__fromGallery ? (m.desktopSrc || m.src) : (m.desktopSrc || item.desktopSrc || m.src))
+          : (m.src || m.video);
+        if (!key || seen[key]) return false;
+        seen[key] = true;
+        return true;
+      });
+    }
+
+    function getProductGalleryItems(item) {
+      var slides = getEffectiveSlides(item, isDesktopViewport());
+      return slides.length > 1 ? slides : [];
+    }
+
+    function updateImageContainClass(targetImg, activeMedia, isDesktop) {
+      if (!targetImg) return;
+      targetImg.classList.remove('gallery-portrait-contain', 'gallery-landscape-contain');
+      var w = isDesktop && activeMedia.desktopWidth ? activeMedia.desktopWidth : activeMedia.width;
+      var h = isDesktop && activeMedia.desktopHeight ? activeMedia.desktopHeight : activeMedia.height;
+      if (!w || !h) {
+        w = targetImg.naturalWidth;
+        h = targetImg.naturalHeight;
+      }
+      if (w && h) {
+        if (h > w) {
+          targetImg.classList.add('gallery-portrait-contain');
+        } else if (w > h) {
+          targetImg.classList.add('gallery-landscape-contain');
+        }
+      }
+    }
+
+    function applyMainImageMedia(item, media, galleryIdx) {
+      var isDesktop = isDesktopViewport();
+      var activeMedia = media || item;
+      var fromGal = Boolean(activeMedia && activeMedia.__fromGallery);
+      var mobileSrc = activeMedia.src || activeMedia.video || item.src || '';
+      var slideDesktop = fromGal ? activeMedia.desktopSrc : (activeMedia.desktopSrc || item.desktopSrc || '');
+      var hasSeparateDesktop = Boolean(slideDesktop && slideDesktop !== mobileSrc);
+      var desktopSrc = slideDesktop || mobileSrc;
+      if (sourceDesktopEl) {
+        sourceDesktopEl.media = DESKTOP_MQ;
+        if (desktopSrc) {
+          sourceDesktopEl.srcset = desktopSrc;
+        } else {
+          sourceDesktopEl.removeAttribute('srcset');
+        }
+      }
+      if (imgEl) {
+        if (!mobileSrc && !desktopSrc) {
+          imgEl.classList.remove('gallery-portrait-contain', 'gallery-landscape-contain');
+          imgEl.removeAttribute('src');
+          imgEl.style.opacity = '0';
+          imgEl.alt = (item.titleEn || item.title);
+          return;
+        }
+        imgEl.style.opacity = '1';
+        updateImageContainClass(imgEl, activeMedia, isDesktop && hasSeparateDesktop);
+        if (!activeMedia.width && !activeMedia.desktopWidth) {
+          imgEl.addEventListener('load', function onGalLoad() {
+            updateImageContainClass(imgEl, activeMedia, isDesktopViewport() && hasSeparateDesktop);
+          }, { once: true });
+        }
+        imgEl.src = mobileSrc || desktopSrc;
+        imgEl.alt = (item.titleEn || item.title) + (galleryIdx > 0 ? ' - View ' + (galleryIdx + 1) : '');
+      }
+    }
+
+    var desktopMqList = window.matchMedia(DESKTOP_MQ);
+    if (desktopMqList && typeof desktopMqList.addEventListener === 'function') {
+      desktopMqList.addEventListener('change', function () {
+        var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
+        var cur = data[currentIndex];
+        if (!cur) return;
+        var newSlides = getEffectiveSlides(cur, isDesktopViewport());
+        var targetIdx = 0;
+        if (typeof activeOrigGalleryIndex === 'number') {
+          var found = newSlides.findIndex(function (s) { return s.__origIdx === activeOrigGalleryIndex; });
+          if (found >= 0) targetIdx = found;
+        }
+        activeGalleryIndex = targetIdx;
+        var act = newSlides[activeGalleryIndex] || cur;
+        activeOrigGalleryIndex = (typeof act.__origIdx === 'number') ? act.__origIdx : 0;
+        applyMainImageMedia(cur, act, activeGalleryIndex);
+        renderProductGallery(cur);
+      });
+    }
+
+    function updateActiveGalleryThumbUI() {
+      if (!galleryThumbsEl) return;
+      const buttons = galleryThumbsEl.querySelectorAll('.turath-gallery-thumb');
+      buttons.forEach((btn, i) => {
+        const active = i === activeGalleryIndex;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    function selectGalleryImage(thumbIdx) {
+      var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
+      var currentItem = data[currentIndex];
+      var gallery = getProductGalleryItems(currentItem);
+      if (!gallery.length || thumbIdx < 0 || thumbIdx >= gallery.length || thumbIdx === activeGalleryIndex) return;
+
+      activeGalleryIndex = thumbIdx;
+      activeOrigGalleryIndex = (gallery[activeGalleryIndex] && typeof gallery[activeGalleryIndex].__origIdx === 'number') ? gallery[activeGalleryIndex].__origIdx : thumbIdx;
+      updateActiveGalleryThumbUI();
+
+      if (!imgEl) return;
+      clearTimeout(galleryFadeTimer);
+      var myToken = ++galleryFadeToken;
+      imgEl.style.opacity = '0.2';
+      galleryFadeTimer = setTimeout(() => {
+        if (myToken !== galleryFadeToken) return;
+        var targetMedia = gallery[activeGalleryIndex];
+        var restored = false;
+        var finalizeFade = () => {
+          if (restored || myToken !== galleryFadeToken) return;
+          restored = true;
+          var fromGal = Boolean(targetMedia && targetMedia.__fromGallery);
+          var hasDesk = fromGal ? Boolean(targetMedia.desktopSrc) : Boolean(targetMedia.desktopSrc || currentItem.desktopSrc);
+          updateImageContainClass(imgEl, targetMedia, isDesktopViewport() && hasDesk);
+          requestAnimationFrame(() => {
+            if (myToken === galleryFadeToken) imgEl.style.opacity = '1';
+          });
+        };
+        imgEl.onload = finalizeFade;
+        imgEl.onerror = finalizeFade;
+        applyMainImageMedia(currentItem, targetMedia, activeGalleryIndex);
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          finalizeFade();
+        } else {
+          setTimeout(finalizeFade, 4000);
+        }
+      }, 130);
+    }
+
+    function renderProductGallery(item) {
+      if (!galleryThumbsEl) return;
+      var isDesktop = isDesktopViewport();
+      var gallery = getProductGalleryItems(item);
+      galleryThumbsEl.innerHTML = '';
+      if (!gallery.length) {
+        galleryThumbsEl.classList.remove('is-visible');
+        galleryThumbsEl.setAttribute('aria-hidden', 'true');
+        return;
+      }
+      gallery.forEach((media, gIdx) => {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'turath-gallery-thumb' + (gIdx === activeGalleryIndex ? ' is-active' : '');
+        btn.setAttribute('aria-label', 'View image ' + (gIdx + 1) + ' of ' + gallery.length);
+        btn.setAttribute('aria-pressed', gIdx === activeGalleryIndex ? 'true' : 'false');
+
+        var fromGal = Boolean(media && media.__fromGallery);
+        var deskThumb = fromGal ? media.desktopSrc : (media.desktopSrc || item.desktopSrc);
+        var thumbSrc = (isDesktop && deskThumb) ? deskThumb : (media.thumb || media.src);
+
+        var thumbImg = document.createElement('img');
+        thumbImg.src = thumbSrc;
+        thumbImg.alt = (item.titleEn || item.title) + ' thumbnail ' + (gIdx + 1);
+        thumbImg.loading = 'eager';
+        thumbImg.decoding = 'sync';
+        thumbImg.draggable = false;
+
+        btn.appendChild(thumbImg);
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          selectGalleryImage(gIdx);
+        });
+        galleryThumbsEl.appendChild(btn);
+      });
+      gallery.forEach((media, gIdx) => {
+        var fromGal = Boolean(media && media.__fromGallery);
+        var mediaDesk = fromGal ? media.desktopSrc : (media.desktopSrc || item.desktopSrc);
+        var preSrc = (isDesktop && mediaDesk) ? mediaDesk : media.src;
+        if (preSrc) {
+          var preImg = new Image();
+          preImg.decoding = 'async';
+          preImg.src = preSrc;
+        }
+      });
+      galleryThumbsEl.classList.add('is-visible');
+      galleryThumbsEl.setAttribute('aria-hidden', 'false');
+    }
+
     function syncSlide(idx) {
       var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));
       if (!data || !data[idx]) return;
       var currentItem = data[idx];
-      var isDesktop = window.matchMedia('(min-width: 1024px)').matches;
-      var targetSrc = (isDesktop && currentItem.desktopSrc) ? currentItem.desktopSrc : (currentItem.src || currentItem.video);
-      if (sourceDesktopEl && currentItem.desktopSrc) {
-        sourceDesktopEl.srcset = targetSrc;
-      }
-      if (imgEl) {
-        imgEl.src = targetSrc;
-        imgEl.alt = currentItem.titleEn || currentItem.title;
-      }
+      clearTimeout(galleryFadeTimer);
+      galleryFadeToken++;
+      activeGalleryIndex = 0;
+      var slides = getEffectiveSlides(currentItem, isDesktopViewport());
+      var activeMedia = slides[0] || currentItem;
+      activeOrigGalleryIndex = (activeMedia && typeof activeMedia.__origIdx === 'number') ? activeMedia.__origIdx : 0;
+      applyMainImageMedia(currentItem, activeMedia, 0);
+      renderProductGallery(currentItem);
       if (titleEl) {
-        titleEl.innerText = currentItem.titleEn || currentItem.title;
+        titleEl.innerText = (currentItem.titleEn || currentItem.title);
       }
       if (descEl) {
-        descEl.innerText = currentItem.descEn || currentItem.descriptionEn || currentItem.desc || currentItem.description;
+        descEl.innerText = (currentItem.descEn || currentItem.descriptionEn || currentItem.desc || currentItem.description);
       }
     }
+    // END TURATH Product Multi-Image Gallery Runtime
 
     // Build Dash indicators dynamically
     sliderData.forEach((_, idx) => {
@@ -1054,5 +1954,19 @@
       <p>Handcrafted solid brass and copper bespoke collections forged in Historic Cairo for Egypt, GCC, US, and UK.</p>
     </div>
   </noscript>
+
+  <noscript>
+    <div class="sr-only">
+      <h1>SCULPTURAL CAST BRASS BRANCH CONSOLE — SCULPTURAL CAST BRASS BRANCH CONSOLE</h1>
+      <p>A signature bespoke console table featuring organic cast solid brass branch structure supporting a hand-honed black marble slab. — A signature architectural console table featuring organic cast solid brass branch structure supporting a hand-honed black marble slab.</p>
+      <p>Material: Yellow Brass (النحاس الأصفر). Atelier: Historic Cairo, Egypt. Custom bespoke fabrication.</p>
+      <nav aria-label="Product Navigation">
+        <a href="/products/masterpieces-item-9/">Previous: SCULPTURAL CAST BRASS BRANCH HANDLE</a>
+        <a href="/products/masterpieces-item-2/">Next: ORGANIC CAST BRASS WEB MIRROR</a>
+        <a href="/masterpieces.html">Back to Signature Masterpieces</a>
+      </nav>
+    </div>
+  </noscript>
+
 </body>
 </html>

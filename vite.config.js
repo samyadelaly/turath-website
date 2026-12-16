@@ -48,7 +48,9 @@ export default defineConfig({
   base: './',
   plugins: [
     vercelApiDevPlugin(),
-    ViteImageOptimizer({
+    // Preview builds validate pages and SEO without the CPU-heavy public-image optimization pass.
+    ...(process.env.VERCEL_ENV === 'preview' ? [] : [
+      ViteImageOptimizer({
       test: /\.(jpe?g|png|gif|tiff|webp|svg|avif)$/i,
       includePublic: true,
       logStats: true,
@@ -91,7 +93,8 @@ export default defineConfig({
         quality: 70,
         effort: 4,
       },
-    })
+      })
+    ])
   ],
   build: {
     minify: 'esbuild',

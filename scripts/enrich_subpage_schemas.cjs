@@ -23,7 +23,7 @@ const subpages = [
   { file: 'masterpieces.html', isAr: false }
 ];
 
-let totalCollectionItemsUpdated = 0;
+let totalProductsEnriched = 0;
 
 subpages.forEach(({ file, isAr }) => {
   let content = fs.readFileSync(file, 'utf8');
@@ -96,14 +96,44 @@ subpages.forEach(({ file, isAr }) => {
       ? "نحاس أصفر مصمت عالي النقاء (CuZn40) ونحاس أحمر نقي (99.9%) — سباكة رملية وطرق يدوي وتعتيق أنتيك"
       : "Solid Brass (CuZn40) & Pure Red Copper (99.9%) — Sand-cast, hand-hammered & antique patinated";
 
-    totalCollectionItemsUpdated++;
+    totalProductsEnriched++;
 
     return {
       "@type": "ListItem",
       "position": listItem.position || (idx + 1),
       "name": prodName,
       "url": listItem.url,
-      "image": imgUrl
+      "image": imgUrl,
+      "item": {
+        "@type": "Product",
+        "name": prodName,
+        "image": imgUrl,
+        "description": prodDesc,
+        "material": materialDesc,
+        "brand": {
+          "@type": "Brand",
+          "name": "TURATH"
+        },
+        "manufacturer": {
+          "@type": "Organization",
+          "name": isAr ? "ورشة تراث لتصنيع النحاس بالقاهرة التاريخية" : "TURATH Egypt Bespoke Brass Atelier",
+          "url": "https://turath-egypt.vercel.app/"
+        },
+        "countryOfOrigin": {
+          "@type": "Country",
+          "name": "Egypt"
+        },
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "EGP",
+          "availability": "https://schema.org/PreOrder",
+          "itemCondition": "https://schema.org/NewCondition",
+          "seller": {
+            "@type": "Organization",
+            "name": "TURATH Egypt"
+          }
+        }
+      }
     };
   });
   
@@ -116,4 +146,4 @@ subpages.forEach(({ file, isAr }) => {
   console.log(`Enriched ${file} (${collection.mainEntity.itemListElement.length} products)`);
 });
 
-console.log(`\nSuccessfully updated ${totalCollectionItemsUpdated} collection items without Product/Offer markup across all 20 subpages!`);
+console.log(`\nSuccessfully enriched ${totalProductsEnriched} product items across all 20 subpages!`);

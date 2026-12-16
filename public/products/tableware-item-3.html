@@ -70,8 +70,8 @@
   <meta name="geo.placename" content="Cairo, Bab El-Nasr, El-Gamaliya">
   <meta name="geo.position" content="30.0511;31.2622">
   <meta name="ICBM" content="30.0511, 31.2622">
-  <title>ARTISAN BEADED SOLID COPPER CUP | ARTISAN BEADED SOLID COPPER CUP | TURATH — Bespoke Solid Brass &amp; Copper</title>
-  <meta name="description" content="A minimalist luxury drinking vessel hand-spun in solid pure copper, featuring a fine beaded rim detail and warm hand-brushed metallic luster. — A minimalist luxury drinking vessel hand-spun in solid pure copper, featuring a fine beaded rim detail and warm hand-brushed metallic luster.">
+  <title>ARTISAN BEADED SOLID COPPER CUP | TURATH</title>
+  <meta name="description" content="A minimalist luxury drinking vessel hand-spun in solid pure copper, featuring a fine beaded rim detail and warm hand-brushed metallic luster.">
   <meta name="keywords" content="أواني نحاسية، أدوات مائدة، صواني تقديم، نحاس أصفر وأحمر، سبك وفورجينج، تراث، Turath, Luxury Tableware, Brass Vessels, Hand-cast Hollowware, Artisanal Dining, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي">
 
     <!-- Favicon & Icons -->
@@ -82,7 +82,7 @@
   <link rel="manifest" href="./manifest.json">
   <script>
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js'); });
+      window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(function() {}); });
     }
   </script>
 
@@ -90,8 +90,8 @@
   <meta property="og:type" content="product">
   <meta property="og:site_name" content="TURATH Egypt — تراث لتصنيع النحاس">
   <meta property="og:url" content="https://turath-egypt.vercel.app/products/tableware-item-3/">
-  <meta property="og:title" content="ARTISAN BEADED SOLID COPPER CUP | ARTISAN BEADED SOLID COPPER CUP | TURATH — Bespoke Solid Brass &amp; Copper">
-  <meta property="og:description" content="A minimalist luxury drinking vessel hand-spun in solid pure copper, featuring a fine beaded rim detail and warm hand-brushed metallic luster. — A minimalist luxury drinking vessel hand-spun in solid pure copper, featuring a fine beaded rim detail and warm hand-brushed metallic luster.">
+  <meta property="og:title" content="ARTISAN BEADED SOLID COPPER CUP | TURATH">
+  <meta property="og:description" content="A minimalist luxury drinking vessel hand-spun in solid pure copper, featuring a fine beaded rim detail and warm hand-brushed metallic luster.">
   <meta property="og:image" content="https://turath-egypt.vercel.app/assets/images/tableware/artisan-beaded-solid-copper-cup.jpg">
   <meta property="og:image:secure_url" content="https://turath-egypt.vercel.app/assets/images/tableware/artisan-beaded-solid-copper-cup.jpg">
   <meta property="og:image:width" content="1200">
@@ -106,8 +106,8 @@
   <meta name="twitter:site" content="@turath_egypt">
   <meta name="twitter:creator" content="@turath_egypt">
   <meta name="twitter:url" content="https://turath-egypt.vercel.app/products/tableware-item-3/">
-  <meta name="twitter:title" content="ARTISAN BEADED SOLID COPPER CUP | ARTISAN BEADED SOLID COPPER CUP | TURATH — Bespoke Solid Brass &amp; Copper">
-  <meta name="twitter:description" content="A minimalist luxury drinking vessel hand-spun in solid pure copper, featuring a fine beaded rim detail and warm hand-brushed metallic luster. — A minimalist luxury drinking vessel hand-spun in solid pure copper, featuring a fine beaded rim detail and warm hand-brushed metallic luster.">
+  <meta name="twitter:title" content="ARTISAN BEADED SOLID COPPER CUP | TURATH">
+  <meta name="twitter:description" content="A minimalist luxury drinking vessel hand-spun in solid pure copper, featuring a fine beaded rim detail and warm hand-brushed metallic luster.">
   <meta name="twitter:image" content="https://turath-egypt.vercel.app/assets/images/tableware/artisan-beaded-solid-copper-cup.jpg">
   <meta name="twitter:image:alt" content="ARTISAN BEADED SOLID COPPER CUP - ARTISAN BEADED SOLID COPPER CUP | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر">
 
@@ -117,8 +117,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Space+Mono:wght@700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com" defer></script>
-
+
   <!-- Critical Anti-FOUC & Strict Sizing Styles -->
   <style>
     #preloader, #luxury-preloader, .preloader {
@@ -213,7 +212,8 @@
       left: 0 !important;
       width: 100% !important;
       height: 100% !important;
-      object-fit: cover !important;
+      -o-object-fit: cover !important;
+         object-fit: cover !important;
     }
   </style>
   <style> 
@@ -269,65 +269,91 @@
   <!-- Product & Manufacturer JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TURATH Home",
+          "item": "https://turath-egypt.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Luxury Tableware",
+          "item": "https://turath-egypt.vercel.app/tableware"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "ARTISAN BEADED SOLID COPPER CUP",
+          "item": "https://turath-egypt.vercel.app/products/tableware-item-3/"
+        }
+      ]
+    },
+    {
+      "@type": "Product",
+      "@id": "https://turath-egypt.vercel.app/products/tableware-item-3/",
+      "name": "ARTISAN BEADED SOLID COPPER CUP",
+      "description": "A minimalist luxury drinking vessel hand-spun in solid pure copper, featuring a fine beaded rim detail and warm hand-brushed metallic luster. — A minimalist luxury drinking vessel hand-spun in solid pure copper, featuring a fine beaded rim detail and warm hand-brushed metallic luster.",
+      "image": "https://turath-egypt.vercel.app/assets/images/tableware/artisan-beaded-solid-copper-cup.jpg",
+      "url": "https://turath-egypt.vercel.app/products/tableware-item-3/",
+      "sku": "tableware-item-3",
+      "category": "Luxury Tableware",
+      "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
+      "brand": {
+        "@type": "Brand",
+        "name": "TURATH EGYPT"
+      },
+      "countryOfOrigin": {
+        "@type": "Country",
+        "name": "Egypt"
+      },
+      "manufacturer": {
+        "@type": "Organization",
+        "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
+        "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
+        "url": "https://turath-egypt.vercel.app/",
+        "foundingDate": "2012",
+        "areaServed": [
           {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "TURATH Home",
-            "item": "https://turath-egypt.vercel.app/"
+            "@type": "Country",
+            "name": "Egypt"
           },
           {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Luxury Tableware",
-            "item": "https://turath-egypt.vercel.app/tableware.html"
+            "@type": "Country",
+            "name": "Saudi Arabia"
           },
           {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "ARTISAN BEADED SOLID COPPER CUP",
-            "item": "https://turath-egypt.vercel.app/products/tableware-item-3/"
+            "@type": "Country",
+            "name": "United Arab Emirates"
+          },
+          {
+            "@type": "Country",
+            "name": "Kuwait"
+          },
+          {
+            "@type": "Country",
+            "name": "Qatar"
+          },
+          {
+            "@type": "Country",
+            "name": "United States"
+          },
+          {
+            "@type": "Country",
+            "name": "United Kingdom"
           }
         ]
       },
-      {
-        "@type": "Product",
-        "@id": "https://turath-egypt.vercel.app/products/tableware-item-3/",
-        "name": "ARTISAN BEADED SOLID COPPER CUP",
-        "alternateName": "ARTISAN BEADED SOLID COPPER CUP",
-        "description": "A minimalist luxury drinking vessel hand-spun in solid pure copper, featuring a fine beaded rim detail and warm hand-brushed metallic luster. — A minimalist luxury drinking vessel hand-spun in solid pure copper, featuring a fine beaded rim detail and warm hand-brushed metallic luster.",
-        "image": "https://turath-egypt.vercel.app/assets/images/tableware/artisan-beaded-solid-copper-cup.jpg",
-        "url": "https://turath-egypt.vercel.app/products/tableware-item-3/",
-        "category": "Luxury Tableware",
-        "material": "Solid Brass & Copper (نحاس أصفر وأحمر خالص عالي النقاء)",
-        "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
-        "brand": {
-          "@type": "Brand",
-          "name": "TURATH EGYPT"
-        },
-        "manufacturer": {
-          "@type": "Organization",
-          "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
-          "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
-          "url": "https://turath-egypt.vercel.app/",
-          "foundingDate": "2012",
-          "areaServed": [
-            { "@type": "Country", "name": "Egypt" },
-            { "@type": "Country", "name": "Saudi Arabia" },
-            { "@type": "Country", "name": "United Arab Emirates" },
-            { "@type": "Country", "name": "Kuwait" },
-            { "@type": "Country", "name": "Qatar" },
-            { "@type": "Country", "name": "United States" },
-            { "@type": "Country", "name": "United Kingdom" }
-          ]
-        }
-      }
-    ]
-  }
+      "alternateName": "ARTISAN BEADED SOLID COPPER CUP",
+      "material": "Red Copper (النحاس الأحمر)"
+    }
+  ]
+}
   </script>
 
   <script type="speculationrules">
@@ -376,7 +402,300 @@
       display: none !important;
     }
   </style>
-  <link rel="stylesheet" crossorigin href="./assets/style-CXPpjeLS.css">
+
+  <style id="turath-product-gallery-css">
+    main {
+      height: 100dvh !important;
+      min-height: 100dvh !important;
+      max-height: 100dvh !important;
+      overflow: hidden !important;
+      background-color: #050505 !important;
+    }
+    main > div {
+      position: relative !important;
+      width: 100% !important;
+      max-width: none !important;
+      height: 100dvh !important;
+      aspect-ratio: auto !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      background-color: #050505 !important;
+      overflow: hidden !important;
+    }
+    #slider-picture,
+    main > div > picture {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      padding: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+      background-color: #050505;
+      pointer-events: none;
+    }
+    #slider-picture #slider-image,
+    main > div > picture #slider-image,
+    #slider-image {
+      position: relative !important;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      left: auto !important;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
+      -o-object-fit: contain !important;
+         object-fit: contain !important;
+      -o-object-position: center center !important;
+         object-position: center center !important;
+      display: block !important;
+      pointer-events: auto;
+    }
+    main > div > div[class*="top-1/2"] {
+      z-index: 52 !important;
+      pointer-events: none !important;
+    }
+    main > div > div.bottom-0 {
+      pointer-events: none !important;
+    }
+    main > div > div.bottom-0 * {
+      pointer-events: auto;
+    }
+    #product-gallery-thumbs {
+      position: absolute;
+      top: 50%;
+      bottom: auto;
+      left: 84px;
+      right: auto;
+      transform: translateY(-50%);
+      z-index: 55;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 7px;
+      max-height: calc(100dvh - 240px);
+      overflow: visible;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      border-radius: 12px;
+      background: rgba(8, 8, 8, 0.56);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      pointer-events: auto;
+    }
+    #product-gallery-thumbs::-webkit-scrollbar {
+      display: none;
+    }
+    #product-gallery-thumbs.is-visible {
+      display: flex;
+    }
+    html[dir="rtl"] #product-gallery-thumbs {
+      left: auto;
+      right: 84px;
+    }
+    .turath-gallery-thumb {
+      position: relative;
+      width: clamp(32px, calc((100dvh - 260px) / 10.5), 54px);
+      height: clamp(32px, calc((100dvh - 260px) / 10.5), 54px);
+      padding: 2px;
+      margin: 0;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      background: #0b0b0b;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: border-color 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+      flex-shrink: 0;
+      box-sizing: border-box;
+    }
+    .turath-gallery-thumb:hover {
+      opacity: 1;
+      border-color: rgba(215, 199, 151, 0.65);
+    }
+    .turath-gallery-thumb:focus-visible {
+      outline: 2px solid #D7C797;
+      outline-offset: 2px;
+    }
+    .turath-gallery-thumb.is-active {
+      opacity: 1;
+      border-color: #D7C797;
+      box-shadow: 0 0 0 1px rgba(215, 199, 151, 0.45), 0 6px 16px rgba(0, 0, 0, 0.65);
+    }
+    .turath-gallery-thumb img {
+      position: static !important;
+      width: 100% !important;
+      height: 100% !important;
+      -o-object-fit: contain !important;
+         object-fit: contain !important;
+      -o-object-position: center center !important;
+         object-position: center center !important;
+      background-color: transparent !important;
+      display: block !important;
+      pointer-events: none;
+      -webkit-user-select: none;
+         -moz-user-select: none;
+              user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Portrait Tablet & Portrait Screens (768x1024, 1024x1366): full-height/full-width main image + slim floating bottom thumb strip */
+    @media (orientation: portrait) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 10% !important;
+        padding-inline: 24px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 10px 24px 18px 24px !important;
+        gap: 8px !important;
+      }
+      main > div #slider-desc {
+        min-height: 0 !important;
+      }
+      #product-gallery-thumbs,
+      html[dir="rtl"] #product-gallery-thumbs {
+        top: auto;
+        bottom: 108px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        flex-direction: row;
+        flex-wrap: nowrap;
+        width: -moz-max-content;
+        width: max-content;
+        max-width: calc(100vw - 24px);
+        max-height: none;
+        gap: 6px;
+        padding: 5px 7px;
+        border-radius: 10px;
+      }
+      html[dir="rtl"] #product-gallery-thumbs.is-visible {
+        direction: rtl;
+      }
+      .turath-gallery-thumb {
+        width: clamp(32px, calc((100vw - 120px) / 9), 44px);
+        height: clamp(32px, calc((100vw - 120px) / 9), 44px);
+        border-radius: 6px;
+      }
+    }
+
+    /* Mobile Portrait & Small Mobile (<= 767px portrait): full-width large image + compact bottom strip above desc */
+    @media (max-width: 767px) and (orientation: portrait) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 56px !important;
+        padding-inline: 16px !important;
+      }
+      main > div #slider-title {
+        font-size: clamp(0.86rem, 3.6vw, 1.08rem) !important;
+        line-height: 1.3 !important;
+        letter-spacing: 0.14em !important;
+      }
+      main > div > div[class*="top-1/2"] {
+        padding-inline: 10px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 8px 14px 14px 14px !important;
+        gap: 6px !important;
+      }
+      main > div #slider-desc {
+        font-size: 12.5px !important;
+        line-height: 1.38 !important;
+        min-height: 0 !important;
+      }
+      #product-gallery-thumbs,
+      html[dir="rtl"] #product-gallery-thumbs {
+        bottom: 92px;
+        gap: 4px;
+        padding: 4px 5px;
+        border-radius: 9px;
+      }
+      .turath-gallery-thumb {
+        width: clamp(28px, calc((100vw - 74px) / 9), 36px);
+        height: clamp(28px, calc((100vw - 74px) / 9), 36px);
+        border-radius: 5px;
+      }
+    }
+
+    /* Mobile Landscape (844x390 etc.): full-height large image + edge-docked non-overflowing thumb strip */
+    @media (max-height: 600px) and (orientation: landscape) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="grid-cols-3"] {
+        padding: 8px 20px !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 38px !important;
+        padding-inline: 72px !important;
+      }
+      main > div #slider-title {
+        font-size: 13px !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0.14em !important;
+      }
+      main > div > div[class*="top-1/2"] {
+        padding-inline: 14px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 4px 72px 8px 72px !important;
+        gap: 3px !important;
+      }
+      main > div #slider-desc {
+        font-size: 11.5px !important;
+        line-height: 1.28 !important;
+        min-height: 0 !important;
+        max-width: 640px !important;
+      }
+      #product-gallery-thumbs {
+        top: 50%;
+        bottom: auto;
+        left: 48px;
+        right: auto;
+        transform: translateY(-50%);
+        max-height: none;
+        max-width: none;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 9px;
+      }
+      #product-gallery-thumbs.is-visible {
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(5, auto);
+        align-items: center;
+        justify-items: center;
+      }
+      html[dir="rtl"] #product-gallery-thumbs {
+        left: auto;
+        right: 48px;
+      }
+      .turath-gallery-thumb {
+        width: 32px;
+        height: 32px;
+        border-radius: 5px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" crossorigin href="./assets/style-CSoolo3v.css">
 </head>
 <body class="bg-[#050505] text-white antialiased overflow-hidden selection:bg-[#D7C797] selection:text-black loading-lock">
   <!-- Meta Pixel noscript fallback -->
@@ -450,7 +769,7 @@
       <!-- Center Navigation Arrows -->
       <div class="absolute top-1/2 left-0 w-full -translate-y-1/2 flex justify-between items-center px-4 md:px-6 z-40 pointer-events-none">
         <a id="prev-btn" href="/products/tableware-item-2/" class="nav-arrow-turath text-white/90 hover:text-[#D7C797] text-3xl md:text-4xl font-light transition-colors pointer-events-auto cursor-pointer" aria-label="Previous item: GEOMETRIC FILIGREE BRASS TEA SERVICE SET">&larr;</a>
-        <a id="next-btn" href="/products/tableware-item-4/" class="nav-arrow-turath text-white/90 hover:text-[#D7C797] text-3xl md:text-4xl font-light transition-colors pointer-events-auto cursor-pointer" aria-label="Next item: ENGRAVED BRASS HOSPITALITY BRAZIER">&rarr;</a>
+        <a id="next-btn" href="/products/tableware-item-5/" class="nav-arrow-turath text-white/90 hover:text-[#D7C797] text-3xl md:text-4xl font-light transition-colors pointer-events-auto cursor-pointer" aria-label="Next item: GEOMETRIC BRASS GRILL BRAZIER">&rarr;</a>
       </div>
 
       <!-- Main Product Image -->
@@ -458,6 +777,7 @@
         <source id="slider-source-desktop" media="(min-width: 1024px)" srcset="/assets/images/tableware/artisan-beaded-solid-copper-cup-desktop.jpg">
         <img id="slider-image" src="/assets/images/tableware/artisan-beaded-solid-copper-cup.jpg" alt="ARTISAN BEADED SOLID COPPER CUP - ARTISAN BEADED SOLID COPPER CUP | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
       </picture>
+      <div id="product-gallery-thumbs" role="group" aria-label="Product image gallery" aria-hidden="true"></div>
       
       <!-- Bottom Overlay: AI Description & Dashes -->
       <div class="absolute bottom-0 left-0 w-full p-6 pb-10 bg-gradient-to-t from-black/95 via-black/60 to-transparent z-50 flex flex-col items-center gap-6">
@@ -465,115 +785,424 @@
         <div id="dashes-container" class="flex justify-center items-center gap-2 sm:gap-2.5 w-full max-w-xs sm:max-w-sm px-4 overflow-hidden"></div>
       </div>
     </div>
-  
-  
-  <noscript>
-    <div class="sr-only">
-      <h1>ARTISAN BEADED SOLID COPPER CUP — ARTISAN BEADED SOLID COPPER CUP</h1>
-      <p>A minimalist luxury drinking vessel hand-spun in solid pure copper, featuring a fine beaded rim detail and warm hand-brushed metallic luster. — A minimalist luxury drinking vessel hand-spun in solid pure copper, featuring a fine beaded rim detail and warm hand-brushed metallic luster.</p>
-      <p>Material: Solid Brass & Copper. Atelier: Historic Cairo, Egypt. Custom bespoke bespoke fabrication.</p>
-      <nav aria-label="Product Navigation">
-        <a href="/products/tableware-item-2/">Previous: GEOMETRIC FILIGREE BRASS TEA SERVICE SET</a>
-        <a href="/products/tableware-item-4/">Next: ENGRAVED BRASS HOSPITALITY BRAZIER</a>
-        <a href="/tableware.html">Back to Luxury Tableware</a>
-      </nav>
-    </div>
-  </noscript>
-
-  <!-- Semantic Crawlable Catalog Index (Discovered by Googlebot & AI Crawlers) -->
-  <nav aria-label="Luxury Tableware Products Index" class="sr-only" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
-    <h2>Luxury Tableware — أدوات مائدة وأواني ضيافة نحاسية</h2>
-    <ul>
-      <li><a href="/products/tableware-item-1/">SCULPTURAL FLUID BRASS VESSEL PAIR — زوج أواني مائدة نحاسية انسيابية منحوتة</a></li>
-      <li><a href="/products/tableware-item-2/">ARABESQUE BRASS TEA SERVICE SET — ARABESQUE BRASS TEA SERVICE SET</a></li>
-      <li><a href="/products/tableware-item-3/">ARTISAN BEADED SOLID COPPER CUP — ARTISAN BEADED SOLID COPPER CUP</a></li>
-      <li><a href="/products/tableware-item-4/">ENGRAVED BRASS HOSPITALITY BRAZIER — ENGRAVED BRASS HOSPITALITY BRAZIER</a></li>
-      <li><a href="/products/tableware-item-5/">GEOMETRIC BRASS GRILL BRAZIER — GEOMETRIC BRASS GRILL BRAZIER</a></li>
-      <li><a href="/products/tableware-item-6/">HAMMERED COPPER SERVING CASSEROLE — HAMMERED COPPER SERVING CASSEROLE</a></li>
-      <li><a href="/products/tableware-item-7/">ARABESQUE BRASS FOOD WARMER — ARABESQUE BRASS FOOD WARMER</a></li>
-      <li><a href="/products/tableware-item-8/">ORGANIC CAST BRONZE SERVING DISH — ORGANIC CAST BRONZE SERVING DISH</a></li>
-    </ul>
-    <h3>All Collections / كافة التصنيفات</h3>
-    <ul>
-      <li><a href="/lighting.html">Lighting Collection (وحدات إضاءة وثريات نحاسية فاخرة)</a></li>
-      <li><a href="/mirrors.html">Solid Brass Mirrors (مرايا نحاس أصفر عالي النقاء)</a></li>
-      <li><a href="/tables.html">Tables & Consoles (طاولات وكونسول نحاسي فاخر)</a></li>
-      <li><a href="/handles.html">Bespoke Handles (مقابض أبواب نحاسية فاخرة)</a></li>
-      <li><a href="/handrails.html">Custom Handrails (درابزين وهندريل نحاس مخصص)</a></li>
-      <li><a href="/decor.html">Decorative Objects (تحف وصواني ديكور نحاسية)</a></li>
-      <li><a href="/wall-art.html">Brass & Copper Wall Art (لوحات جدارية نحاس)</a></li>
-      <li><a href="/partitions.html">Partitions & Screens (قواطع وفواصل نحاسية)</a></li>
-      <li><a href="/tableware.html">Luxury Tableware (أدوات مائدة وأواني ضيافة نحاسية)</a></li>
-      <li><a href="/masterpieces.html">Bespoke Masterpieces (روائع نحاسية نادرة)</a></li>
-      <li><a href="/action.html">Turath in Action (حرفية النحاس في الورش التاريخية)</a></li>
-    </ul>
-  </nav>
 
   </main>
 
   <script>
     const sliderData = [
-      {
-            "src": "/assets/images/tableware/sculptural-fluid-brass-vessel-pair.jpg",
-            "desktopSrc": "/assets/images/tableware/sculptural-fluid-brass-vessel-pair-desktop.jpg",
-            "title": "SCULPTURAL FLUID BRASS VESSEL PAIR",
-            "desc": "A pair of sculptural tabletop bowls hand-cast in brass, featuring freeform undulating rims and a warm hand-buffed antique patina."
-      },
-      {
-            "src": "/assets/images/tableware/royal-arabesque-brass-tea-service-set.jpg",
-            "desktopSrc": "/assets/images/tableware/royal-arabesque-brass-tea-service-set-desktop.jpg",
-            "title": "EGYPTIAN FILIGREE BRASS TEA SERVICE SET",
-            "desc": "An opulent Egyptian hospitality service featuring a hand-chased brass teapot pouring into filigree-sleeved glasses upon a circular etched brass tray."
-      },
-      {
-            "src": "/assets/images/tableware/artisan-beaded-solid-copper-cup.jpg",
-            "desktopSrc": "/assets/images/tableware/artisan-beaded-solid-copper-cup-desktop.jpg",
-            "title": "ARTISAN BEADED SOLID COPPER CUP",
-            "desc": "A luxury drinking vessel hand-spun in solid pure copper, featuring a fine beaded rim detail and warm hand-brushed metallic luster."
-      },
-      {
-            "src": "/assets/images/tableware/tableware-01.jpg",
-            "desktopSrc": "/assets/images/tableware/tableware-01-desktop.jpg",
-            "title": "ENGRAVED BRASS HOSPITALITY BRAZIER",
-            "desc": "Handcrafted brass charcoal food warmer featuring bespoke Arabic calligraphic cartouches and traditional geometric fretwork."
-      },
-      {
-            "src": "/assets/images/tableware/tableware-02.jpg",
-            "desktopSrc": "/assets/images/tableware/tableware-02-desktop.jpg",
-            "title": "GEOMETRIC BRASS TABLETOP BRAZIER",
-            "desc": "Artisan brass tabletop brazier with a heavy-gauge cooking grate and hand-engraved geometric side panels."
-      },
-      {
-            "src": "/assets/images/tableware/tableware-03.jpg",
-            "desktopSrc": "/assets/images/tableware/tableware-03-desktop.jpg",
-            "title": "HAMMERED SOLID COPPER SERVING DISH",
-            "desc": "Traditional round hammered solid pure copper culinary serving dish fitted with hand-cast brass handles."
-      },
-      {
-            "src": "/assets/images/tableware/tableware-04.jpg",
-            "desktopSrc": "/assets/images/tableware/tableware-04-desktop.jpg",
-            "title": "PIERCED HERITAGE BRASS FOOD WARMER",
-            "desc": "A rectangular low-profile brass serving brazier showcasing openwork hand-pierced Egyptian geometric motifs."
-      },
-      {
-            "src": "/assets/images/tableware/tableware-05.jpg",
-            "desktopSrc": "/assets/images/tableware/tableware-05-desktop.jpg",
-            "title": "ORGANIC CAST ANTIQUED BRASS SERVING DISH",
-            "desc": "Freeform compartmentalized brass platter with a rich dark antique patina for luxury dining presentation."
-      }
-];
+          {
+                "src": "/assets/images/tableware/sculptural-fluid-brass-vessel-pair.jpg",
+                "desktopSrc": "/assets/images/tableware/sculptural-fluid-brass-vessel-pair-desktop.jpg",
+                "title": "SCULPTURAL FLUID BRASS VESSEL PAIR",
+                "desc": "A pair of sculptural tabletop bowls hand-cast in brass, featuring freeform undulating rims and a warm hand-buffed antique patina.",
+                "id": "tableware-item-1",
+                "sheetProductId": "TUR-DEC-012",
+                "gallery": [
+                      {
+                            "src": "/assets/images/tableware/sculptural-fluid-brass-vessel-pair.jpg",
+                            "thumb": "/assets/images/tableware/sculptural-fluid-brass-vessel-pair.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/tableware/sculptural-fluid-brass-vessel-pair-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/10ro-3lzZFqAryP47YqzC1p4eSeTnKX1W.jpg",
+                            "thumb": "/assets/images/sheet-gallery/10ro-3lzZFqAryP47YqzC1p4eSeTnKX1W.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/10YLHv-z_AXloZDCSNhJ4Fl50OFMSUEoq.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1qNdE6LtVkNayu2ZDuidJAqZjPmROfWkX.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1qNdE6LtVkNayu2ZDuidJAqZjPmROfWkX.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/152LHJiCUbvJe2QRAJMU4rGqlaVKgsDGj.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1b2dYYPjgUFWuQcSNp8WjCf_0xK8-DmbA.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1b2dYYPjgUFWuQcSNp8WjCf_0xK8-DmbA.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1JY6IsOYZl6crdsh9_RoW770mzKCJVeVh.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1uklEiNJwAfAdJ3Cadn9vc4xlVBAvz0R0.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1uklEiNJwAfAdJ3Cadn9vc4xlVBAvz0R0.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1hoG1CqDfTSP4klucImZHy735wPovoLdt.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/tableware/royal-arabesque-brass-tea-service-set.jpg",
+                "desktopSrc": "/assets/images/tableware/royal-arabesque-brass-tea-service-set-desktop.jpg",
+                "title": "EGYPTIAN FILIGREE BRASS TEA SERVICE SET",
+                "desc": "An opulent Egyptian hospitality service featuring a hand-chased brass teapot pouring into filigree-sleeved glasses upon a circular etched brass tray.",
+                "id": "tableware-item-2",
+                "sheetProductId": "TUR-DEC-021",
+                "gallery": [
+                      {
+                            "src": "/assets/images/tableware/royal-arabesque-brass-tea-service-set.jpg",
+                            "thumb": "/assets/images/tableware/royal-arabesque-brass-tea-service-set.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/tableware/royal-arabesque-brass-tea-service-set-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1g1Tz_z29yheYCbojfD4-ykPeScYuxvhT.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1g1Tz_z29yheYCbojfD4-ykPeScYuxvhT.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1y9OSDS7yElMRfhX462ucc1wt3bO2pFyw.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/10FZGi2Vi5q9-eVFdLzpwIBtycuCUTZsV.jpg",
+                            "thumb": "/assets/images/sheet-gallery/10FZGi2Vi5q9-eVFdLzpwIBtycuCUTZsV.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/1Hxrk5DjLiiehrQFhE5IOUvMo6HSEzBwC.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1DrlVIop58f-WTCXnnFoXf0q_QCKAPfIF.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1DrlVIop58f-WTCXnnFoXf0q_QCKAPfIF.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/1DpafIzdJhAwWhRJYxntQ7n-MlxRbNDZh.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1EKdBoRX4xjFqL4iAqtATydthoDhe1aYG.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1EKdBoRX4xjFqL4iAqtATydthoDhe1aYG.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/1i9o1LOcGtRL_v4vVdCOGEhs1Fl6Nu5uf.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/tableware/artisan-beaded-solid-copper-cup.jpg",
+                "desktopSrc": "/assets/images/tableware/artisan-beaded-solid-copper-cup-desktop.jpg",
+                "title": "ARTISAN BEADED SOLID COPPER CUP",
+                "desc": "A luxury drinking vessel hand-spun in solid pure copper, featuring a fine beaded rim detail and warm hand-brushed metallic luster.",
+                "id": "tableware-item-3",
+                "sheetProductId": "TUR-DEC-015",
+                "gallery": [
+                      {
+                            "src": "/assets/images/tableware/artisan-beaded-solid-copper-cup.jpg",
+                            "thumb": "/assets/images/tableware/artisan-beaded-solid-copper-cup.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/tableware/artisan-beaded-solid-copper-cup-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/15HFv9ChHnCfDdx6zhZHXXLmVCUTWSQhx.jpg",
+                            "thumb": "/assets/images/sheet-gallery/15HFv9ChHnCfDdx6zhZHXXLmVCUTWSQhx.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1nEZd7q348w5LTYJBpAMRYZT8TIuvHN2w.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1cR7kcWi7Uw5p8X24ZYofr3D5R6o_sppC.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1cR7kcWi7Uw5p8X24ZYofr3D5R6o_sppC.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1S9uCvGpMMEWP9U5GSNNvLRngxkDRULSI.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/16Pn88NG-FDwcx6-273g_NgMND-vVIqLV.jpg",
+                            "thumb": "/assets/images/sheet-gallery/16Pn88NG-FDwcx6-273g_NgMND-vVIqLV.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1s_lfzH2UCVxLjUC2kbDt2HAJO9U2y4Sj.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1s_lfzH2UCVxLjUC2kbDt2HAJO9U2y4Sj.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/tableware/tableware-02.jpg",
+                "desktopSrc": "/assets/images/tableware/tableware-02-desktop.jpg",
+                "title": "GEOMETRIC BRASS TABLETOP BRAZIER",
+                "desc": "Artisan brass tabletop brazier with a heavy-gauge cooking grate and hand-engraved geometric side panels.",
+                "id": "tableware-item-5",
+                "sheetProductId": "TUR-DEC-017",
+                "gallery": [
+                      {
+                            "src": "/assets/images/tableware/tableware-02.jpg",
+                            "thumb": "/assets/images/tableware/tableware-02.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/tableware/tableware-02-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1C5SQyrnbsS1ZMuS9F679r_m5hxOyCajD.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1C5SQyrnbsS1ZMuS9F679r_m5hxOyCajD.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/17FUG4tMXnxVGiA44prXoHFUsuJQRQGvC.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1OyP8mquu2Oe1GeHpEKRBYmcpz196Kcum.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1OyP8mquu2Oe1GeHpEKRBYmcpz196Kcum.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1-yXqhFaP026uMonu-sADGPhKd-XEwnvu.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1-yXqhFaP026uMonu-sADGPhKd-XEwnvu.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/16el6PiC5NgNprfphzNPC6E_wFBUGYMJi.jpg",
+                            "thumb": "/assets/images/sheet-gallery/16el6PiC5NgNprfphzNPC6E_wFBUGYMJi.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/tableware/tableware-01.jpg",
+                            "thumb": "/assets/images/tableware/tableware-01.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/tableware/tableware-01-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1waROcdW8pXI13fNKJIuDjv5AvLdLpGJd.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1waROcdW8pXI13fNKJIuDjv5AvLdLpGJd.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1PIUNULw65pDKr_dttAYU_dLPoNRmpLBb.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "desktopSrc": "/assets/images/sheet-gallery/1-2ZmRcjsTikmvi50U4x_P6UAwO2sWeEu.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/tableware/tableware-03.jpg",
+                "desktopSrc": "/assets/images/tableware/tableware-03-desktop.jpg",
+                "title": "HAMMERED SOLID COPPER SERVING DISH",
+                "desc": "Traditional round hammered solid pure copper culinary serving dish fitted with hand-cast brass handles.",
+                "id": "tableware-item-6",
+                "sheetProductId": "TUR-DEC-020",
+                "width": 571,
+                "height": 1024,
+                "desktopWidth": 1376,
+                "desktopHeight": 768,
+                "gallery": [
+                      {
+                            "src": "/assets/images/tableware/tableware-03.jpg",
+                            "thumb": "/assets/images/tableware/tableware-03.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/tableware/tableware-03-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1BzNDJ7G2SOP3iwawoxVsonZXO2xMifLP.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1BzNDJ7G2SOP3iwawoxVsonZXO2xMifLP.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/1ijS0rU1ZRGwJw0zugq3AOC5RMgCn1CDs.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1ElOnruhucKcNQopgzDE5l6rzU1byH4Wj.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1ElOnruhucKcNQopgzDE5l6rzU1byH4Wj.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/1_ALM-3QNW98AxBnPlUfigJLC99G--AId.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1EtlXxNplkYISf8M5qV3bpaA9X0uvhFrH.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1EtlXxNplkYISf8M5qV3bpaA9X0uvhFrH.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/1r1dAbu5udCc60_aogo0jPp0Mgc308vWe.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1OVrNGJ3rVsrB7BlVCz7wdioc3wp_6xVV.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1OVrNGJ3rVsrB7BlVCz7wdioc3wp_6xVV.jpg",
+                            "width": 2160,
+                            "height": 3840,
+                            "desktopSrc": "/assets/images/sheet-gallery/11qZ6CYKAPUzL51lZWRuUvVCnHgFviDdP.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/tableware/tableware-04.jpg",
+                "desktopSrc": "/assets/images/tableware/tableware-04-desktop.jpg",
+                "title": "PIERCED HERITAGE BRASS FOOD WARMER",
+                "desc": "A rectangular low-profile brass serving brazier showcasing openwork hand-pierced Egyptian geometric motifs.",
+                "id": "tableware-item-7",
+                "sheetProductId": "TUR-DEC-016",
+                "gallery": [
+                      {
+                            "src": "/assets/images/tableware/tableware-04.jpg",
+                            "thumb": "/assets/images/tableware/tableware-04.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/tableware/tableware-04-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1qBW19O6cjiqQy3bpptNOOiDMxWtXkkRB.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1qBW19O6cjiqQy3bpptNOOiDMxWtXkkRB.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/12LITvrNzozP3xDWpHT-x1jWiQY7bUPJ0.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/14xfK1a9umyyeMldfe1lsKJtl9d1ZuVGE.jpg",
+                            "thumb": "/assets/images/sheet-gallery/14xfK1a9umyyeMldfe1lsKJtl9d1ZuVGE.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1E223tpETPNqFUjW0xnFgsisnYr3txl49.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1py4cZ3qOpDS4XWeUfKkldaQvLWqcnX5X.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1py4cZ3qOpDS4XWeUfKkldaQvLWqcnX5X.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1GN-85-wfDaZXl3wHJh1swVyxGeC4Q9mO.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1ZZU0BhqIgi-riK-JbusWkGY5NgH2qE0b.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1ZZU0BhqIgi-riK-JbusWkGY5NgH2qE0b.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      }
+                ]
+          },
+          {
+                "src": "/assets/images/tableware/tableware-05.jpg",
+                "desktopSrc": "/assets/images/tableware/tableware-05-desktop.jpg",
+                "title": "ORGANIC CAST ANTIQUED BRASS SERVING DISH",
+                "desc": "Freeform compartmentalized brass platter with a rich dark antique patina for luxury dining presentation.",
+                "id": "tableware-item-8",
+                "sheetProductId": "TUR-DEC-019",
+                "gallery": [
+                      {
+                            "src": "/assets/images/tableware/tableware-05.jpg",
+                            "thumb": "/assets/images/tableware/tableware-05.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/tableware/tableware-05-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1L8hY7tO4M5r_yV8N5NqulBQc9u0_HJb9.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1L8hY7tO4M5r_yV8N5NqulBQc9u0_HJb9.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1K6Cs0Uj6Fgiuj8CnC_zRHbvNLd0WcsSA.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1YNxLlbLOyc_m_9c92hCnd857ww3up41A.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1YNxLlbLOyc_m_9c92hCnd857ww3up41A.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1b1fLrz9x-ft6TrwMQIYFudGBvDEadcmh.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1jaXEHIqk0b34bkiH5DqAc0nBY89yZyz2.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1jaXEHIqk0b34bkiH5DqAc0nBY89yZyz2.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1OdHc0U_lDCZIelww02k5ffwHuU6Vzo0C.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1wMuukf4YGEK7IgS4cOJimtVq9_U90Lds.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1wMuukf4YGEK7IgS4cOJimtVq9_U90Lds.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/decor/decor-02-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      }
+                ]
+          }
+    ];
 
     // Read initial product from URL if present: ?product=...-item-2 or ?item=2
         const urlParams = new URLSearchParams(window.location.search);
         const productParam = urlParams.get('product') || urlParams.get('item');
         let initialIndex = 2;
         if (productParam) {
-          const match = productParam.match(/-item-(\d+)$/i);
-          const parsedIdx = match ? (parseInt(match[1], 10) - 1) : (parseInt(productParam, 10) - 1);
-          if (!isNaN(parsedIdx) && parsedIdx >= 0 && parsedIdx < sliderData.length) {
-            initialIndex = parsedIdx;
-          }
-        }
+      let parsedIdx = -1;
+      if (typeof sliderData !== 'undefined') {
+        parsedIdx = sliderData.findIndex(it => it && ((it.id && it.id.toLowerCase() === productParam.toLowerCase()) || (it.sheetProductId && it.sheetProductId.toLowerCase() === productParam.toLowerCase())));
+      }
+      if (parsedIdx < 0) {
+        const match = productParam.match(/-item-(\d+)$/i);
+        parsedIdx = match ? (parseInt(match[1], 10) - 1) : (parseInt(productParam, 10) - 1);
+      }
+      if (!isNaN(parsedIdx) && parsedIdx >= 0 && parsedIdx < sliderData.length) {
+        initialIndex = parsedIdx;
+      }
+    }
         let currentIndex = initialIndex;
     const titleEl = document.getElementById('slider-title');
     const descEl = document.getElementById('slider-desc');
@@ -582,6 +1211,260 @@
     const dashesContainer = document.getElementById('dashes-container');
     const prevBtn = document.getElementById('prev-btn');
     const nextBtn = document.getElementById('next-btn');
+    // TURATH Product Multi-Image Gallery Runtime
+    const galleryThumbsEl = document.getElementById('product-gallery-thumbs');
+    let activeGalleryIndex = 0;
+    let activeOrigGalleryIndex = 0;
+    let galleryFadeTimer = null;
+    let galleryFadeToken = 0;
+
+    if (galleryThumbsEl) {
+      ['touchstart', 'touchend', 'mousedown'].forEach((evtName) => {
+        galleryThumbsEl.addEventListener(evtName, (e) => { e.stopPropagation(); }, { passive: true });
+      });
+    }
+
+    const DESKTOP_MQ = '(min-width: 1024px) and (min-height: 601px) and (orientation: landscape)';
+    function isDesktopViewport() {
+      return window.matchMedia(DESKTOP_MQ).matches;
+    }
+
+    function getEffectiveSlides(item, isDesk) {
+      if (!item) return [];
+      var hasGal = Array.isArray(item.gallery) && item.gallery.length > 0;
+      var raw = hasGal ? item.gallery : [item];
+      var annotated = raw.map(function (m, idx) {
+        return Object.assign({}, m, { __origIdx: idx, __fromGallery: hasGal });
+      });
+      var picked;
+      if (isDesk) {
+        var deskList = annotated.filter(function (m) {
+          var ds = m.__fromGallery ? m.desktopSrc : (m.desktopSrc || item.desktopSrc);
+          if (!ds) return false;
+          var dw = m.desktopWidth || (ds === m.src ? m.width : 0) || (!m.__fromGallery ? item.desktopWidth : 0);
+          var dh = m.desktopHeight || (ds === m.src ? m.height : 0) || (!m.__fromGallery ? item.desktopHeight : 0);
+          if (dw && dh) return dw >= dh;
+          return true;
+        });
+        picked = deskList.length > 0 ? deskList : annotated;
+      } else {
+        var mobList = annotated.filter(function (m) {
+          var ms = m.src || m.video;
+          if (!ms) return false;
+          if (m.width && m.height) return m.height > m.width;
+          return !/_desktop|-desktop/i.test(ms);
+        });
+        picked = mobList.length > 0 ? mobList : annotated;
+      }
+      var seen = Object.create(null);
+      return picked.filter(function (m) {
+        var key = isDesk
+          ? (m.__fromGallery ? (m.desktopSrc || m.src) : (m.desktopSrc || item.desktopSrc || m.src))
+          : (m.src || m.video);
+        if (!key || seen[key]) return false;
+        seen[key] = true;
+        return true;
+      });
+    }
+
+    function getProductGalleryItems(item) {
+      var slides = getEffectiveSlides(item, isDesktopViewport());
+      return slides.length > 1 ? slides : [];
+    }
+
+    function updateImageContainClass(targetImg, activeMedia, isDesktop) {
+      if (!targetImg) return;
+      targetImg.classList.remove('gallery-portrait-contain', 'gallery-landscape-contain');
+      var w = isDesktop && activeMedia.desktopWidth ? activeMedia.desktopWidth : activeMedia.width;
+      var h = isDesktop && activeMedia.desktopHeight ? activeMedia.desktopHeight : activeMedia.height;
+      if (!w || !h) {
+        w = targetImg.naturalWidth;
+        h = targetImg.naturalHeight;
+      }
+      if (w && h) {
+        if (h > w) {
+          targetImg.classList.add('gallery-portrait-contain');
+        } else if (w > h) {
+          targetImg.classList.add('gallery-landscape-contain');
+        }
+      }
+    }
+
+    function applyMainImageMedia(item, media, galleryIdx) {
+      var isDesktop = isDesktopViewport();
+      var activeMedia = media || item;
+      var fromGal = Boolean(activeMedia && activeMedia.__fromGallery);
+      var mobileSrc = activeMedia.src || activeMedia.video || item.src || '';
+      var slideDesktop = fromGal ? activeMedia.desktopSrc : (activeMedia.desktopSrc || item.desktopSrc || '');
+      var hasSeparateDesktop = Boolean(slideDesktop && slideDesktop !== mobileSrc);
+      var desktopSrc = slideDesktop || mobileSrc;
+      if (sourceDesktopEl) {
+        sourceDesktopEl.media = DESKTOP_MQ;
+        if (desktopSrc) {
+          sourceDesktopEl.srcset = desktopSrc;
+        } else {
+          sourceDesktopEl.removeAttribute('srcset');
+        }
+      }
+      if (imgEl) {
+        if (!mobileSrc && !desktopSrc) {
+          imgEl.classList.remove('gallery-portrait-contain', 'gallery-landscape-contain');
+          imgEl.removeAttribute('src');
+          imgEl.style.opacity = '0';
+          imgEl.alt = (item.titleEn || item.title);
+          return;
+        }
+        imgEl.style.opacity = '1';
+        updateImageContainClass(imgEl, activeMedia, isDesktop && hasSeparateDesktop);
+        if (!activeMedia.width && !activeMedia.desktopWidth) {
+          imgEl.addEventListener('load', function onGalLoad() {
+            updateImageContainClass(imgEl, activeMedia, isDesktopViewport() && hasSeparateDesktop);
+          }, { once: true });
+        }
+        imgEl.src = mobileSrc || desktopSrc;
+        imgEl.alt = (item.titleEn || item.title) + (galleryIdx > 0 ? ' - View ' + (galleryIdx + 1) : '');
+      }
+    }
+
+    var desktopMqList = window.matchMedia(DESKTOP_MQ);
+    if (desktopMqList && typeof desktopMqList.addEventListener === 'function') {
+      desktopMqList.addEventListener('change', function () {
+        var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
+        var cur = data[currentIndex];
+        if (!cur) return;
+        var newSlides = getEffectiveSlides(cur, isDesktopViewport());
+        var targetIdx = 0;
+        if (typeof activeOrigGalleryIndex === 'number') {
+          var found = newSlides.findIndex(function (s) { return s.__origIdx === activeOrigGalleryIndex; });
+          if (found >= 0) targetIdx = found;
+        }
+        activeGalleryIndex = targetIdx;
+        var act = newSlides[activeGalleryIndex] || cur;
+        activeOrigGalleryIndex = (typeof act.__origIdx === 'number') ? act.__origIdx : 0;
+        applyMainImageMedia(cur, act, activeGalleryIndex);
+        renderProductGallery(cur);
+      });
+    }
+
+    function updateActiveGalleryThumbUI() {
+      if (!galleryThumbsEl) return;
+      const buttons = galleryThumbsEl.querySelectorAll('.turath-gallery-thumb');
+      buttons.forEach((btn, i) => {
+        const active = i === activeGalleryIndex;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    function selectGalleryImage(thumbIdx) {
+      var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
+      var currentItem = data[currentIndex];
+      var gallery = getProductGalleryItems(currentItem);
+      if (!gallery.length || thumbIdx < 0 || thumbIdx >= gallery.length || thumbIdx === activeGalleryIndex) return;
+
+      activeGalleryIndex = thumbIdx;
+      activeOrigGalleryIndex = (gallery[activeGalleryIndex] && typeof gallery[activeGalleryIndex].__origIdx === 'number') ? gallery[activeGalleryIndex].__origIdx : thumbIdx;
+      updateActiveGalleryThumbUI();
+
+      if (!imgEl) return;
+      clearTimeout(galleryFadeTimer);
+      var myToken = ++galleryFadeToken;
+      imgEl.style.opacity = '0.2';
+      galleryFadeTimer = setTimeout(() => {
+        if (myToken !== galleryFadeToken) return;
+        var targetMedia = gallery[activeGalleryIndex];
+        var restored = false;
+        var finalizeFade = () => {
+          if (restored || myToken !== galleryFadeToken) return;
+          restored = true;
+          var fromGal = Boolean(targetMedia && targetMedia.__fromGallery);
+          var hasDesk = fromGal ? Boolean(targetMedia.desktopSrc) : Boolean(targetMedia.desktopSrc || currentItem.desktopSrc);
+          updateImageContainClass(imgEl, targetMedia, isDesktopViewport() && hasDesk);
+          requestAnimationFrame(() => {
+            if (myToken === galleryFadeToken) imgEl.style.opacity = '1';
+          });
+        };
+        imgEl.onload = finalizeFade;
+        imgEl.onerror = finalizeFade;
+        applyMainImageMedia(currentItem, targetMedia, activeGalleryIndex);
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          finalizeFade();
+        } else {
+          setTimeout(finalizeFade, 4000);
+        }
+      }, 130);
+    }
+
+    function renderProductGallery(item) {
+      if (!galleryThumbsEl) return;
+      var isDesktop = isDesktopViewport();
+      var gallery = getProductGalleryItems(item);
+      galleryThumbsEl.innerHTML = '';
+      if (!gallery.length) {
+        galleryThumbsEl.classList.remove('is-visible');
+        galleryThumbsEl.setAttribute('aria-hidden', 'true');
+        return;
+      }
+      gallery.forEach((media, gIdx) => {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'turath-gallery-thumb' + (gIdx === activeGalleryIndex ? ' is-active' : '');
+        btn.setAttribute('aria-label', 'View image ' + (gIdx + 1) + ' of ' + gallery.length);
+        btn.setAttribute('aria-pressed', gIdx === activeGalleryIndex ? 'true' : 'false');
+
+        var fromGal = Boolean(media && media.__fromGallery);
+        var deskThumb = fromGal ? media.desktopSrc : (media.desktopSrc || item.desktopSrc);
+        var thumbSrc = (isDesktop && deskThumb) ? deskThumb : (media.thumb || media.src);
+
+        var thumbImg = document.createElement('img');
+        thumbImg.src = thumbSrc;
+        thumbImg.alt = (item.titleEn || item.title) + ' thumbnail ' + (gIdx + 1);
+        thumbImg.loading = 'eager';
+        thumbImg.decoding = 'sync';
+        thumbImg.draggable = false;
+
+        btn.appendChild(thumbImg);
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          selectGalleryImage(gIdx);
+        });
+        galleryThumbsEl.appendChild(btn);
+      });
+      gallery.forEach((media, gIdx) => {
+        var fromGal = Boolean(media && media.__fromGallery);
+        var mediaDesk = fromGal ? media.desktopSrc : (media.desktopSrc || item.desktopSrc);
+        var preSrc = (isDesktop && mediaDesk) ? mediaDesk : media.src;
+        if (preSrc) {
+          var preImg = new Image();
+          preImg.decoding = 'async';
+          preImg.src = preSrc;
+        }
+      });
+      galleryThumbsEl.classList.add('is-visible');
+      galleryThumbsEl.setAttribute('aria-hidden', 'false');
+    }
+
+    function syncSlide(idx) {
+      var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));
+      if (!data || !data[idx]) return;
+      var currentItem = data[idx];
+      clearTimeout(galleryFadeTimer);
+      galleryFadeToken++;
+      activeGalleryIndex = 0;
+      var slides = getEffectiveSlides(currentItem, isDesktopViewport());
+      var activeMedia = slides[0] || currentItem;
+      activeOrigGalleryIndex = (activeMedia && typeof activeMedia.__origIdx === 'number') ? activeMedia.__origIdx : 0;
+      applyMainImageMedia(currentItem, activeMedia, 0);
+      renderProductGallery(currentItem);
+      if (titleEl) {
+        titleEl.innerText = (currentItem.titleEn || currentItem.title);
+      }
+      if (descEl) {
+        descEl.innerText = (currentItem.descEn || currentItem.descriptionEn || currentItem.desc || currentItem.description);
+      }
+    }
+    // END TURATH Product Multi-Image Gallery Runtime
 
     // Build Dash indicators dynamically
     sliderData.forEach((_, idx) => {
@@ -590,18 +1473,9 @@
       dash.addEventListener('click', () => updateSlider(idx));
       dashesContainer.appendChild(dash);
         });
-    
-        if (currentIndex !== 0 && sliderData[currentIndex]) {
-          const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
-        const targetSrc = (isDesktop && sliderData[currentIndex].desktopSrc) ? sliderData[currentIndex].desktopSrc : sliderData[currentIndex].src;
-        imgEl.src = targetSrc;
-        if (sourceDesktopEl) {
-          sourceDesktopEl.srcset = targetSrc;
-        }
-          imgEl.alt = sliderData[currentIndex].title;
-          titleEl.innerText = sliderData[currentIndex].title;
-          descEl.innerText = sliderData[currentIndex].desc;
-        }
+
+
+    syncSlide(currentIndex);
 
     function updateSlider(index) {
 
@@ -636,15 +1510,7 @@
       descEl.style.opacity = '0.3';
 
       setTimeout(() => {
-        const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
-        const targetSrc = (isDesktop && sliderData[currentIndex].desktopSrc) ? sliderData[currentIndex].desktopSrc : sliderData[currentIndex].src;
-        imgEl.src = targetSrc;
-        if (sourceDesktopEl) {
-          sourceDesktopEl.srcset = targetSrc;
-        }
-        imgEl.alt = sliderData[currentIndex].title;
-        titleEl.innerText = sliderData[currentIndex].title;
-        descEl.innerText = sliderData[currentIndex].desc;
+        syncSlide(currentIndex);
 
         imgEl.style.opacity = '1';
         titleEl.style.opacity = '1';
@@ -1038,5 +1904,19 @@
       }
     }
   </script>
+
+  <noscript>
+    <div class="sr-only">
+      <h1>ARTISAN BEADED SOLID COPPER CUP — ARTISAN BEADED SOLID COPPER CUP</h1>
+      <p>A minimalist luxury drinking vessel hand-spun in solid pure copper, featuring a fine beaded rim detail and warm hand-brushed metallic luster. — A minimalist luxury drinking vessel hand-spun in solid pure copper, featuring a fine beaded rim detail and warm hand-brushed metallic luster.</p>
+      <p>Material: Red Copper (النحاس الأحمر). Atelier: Historic Cairo, Egypt. Custom bespoke fabrication.</p>
+      <nav aria-label="Product Navigation">
+        <a href="/products/tableware-item-2/">Previous: GEOMETRIC FILIGREE BRASS TEA SERVICE SET</a>
+        <a href="/products/tableware-item-5/">Next: GEOMETRIC BRASS GRILL BRAZIER</a>
+        <a href="/tableware.html">Back to Luxury Tableware</a>
+      </nav>
+    </div>
+  </noscript>
+
 </body>
 </html>

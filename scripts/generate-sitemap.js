@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { loadMergedCatalog } from './lib/product-catalog-loader.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -17,30 +18,36 @@ const sitemapDistPath = path.join(distDir, 'sitemap.xml');
 const robotsPublicPath = path.join(publicDir, 'robots.txt');
 const robotsDistPath = path.join(distDir, 'robots.txt');
 
+// Current date in YYYY-MM-DD format for lastmod
+const today = new Date().toISOString().split('T')[0];
+
 if (!fs.existsSync(productsDataPath)) {
   console.error(`Error: Products data file not found at ${productsDataPath}`);
   process.exit(1);
 }
 
-const data = JSON.parse(fs.readFileSync(productsDataPath, 'utf8'));
+const data = loadMergedCatalog(rootDir);
 
 const urls = [];
 
 // 1. Homepages (English & Arabic) & Catalog Hub
 urls.push({
   loc: `${BASE_URL}/`,
+  lastmod: today,
   changefreq: 'daily',
   priority: '1.0'
 });
 
 urls.push({
   loc: `${BASE_URL}/ar`,
+  lastmod: today,
   changefreq: 'daily',
   priority: '1.0'
 });
 
 urls.push({
   loc: `${BASE_URL}/products/`,
+  lastmod: today,
   changefreq: 'weekly',
   priority: '0.9'
 });
@@ -63,13 +70,15 @@ const categoryFiles = [
 for (const catFile of categoryFiles) {
   urls.push({
     loc: `${BASE_URL}/${catFile.replace(/\.html$/, '')}`,
+    lastmod: today,
     changefreq: 'weekly',
     priority: '0.9'
   });
 }
 
-// 3. Individual Product Pages (gathered from data/products.json)
+// 3. Individual Product Pages (gathered from merged catalog with duplicate prevention)
 let productCount = 0;
+const seenProductUrls = new Set();
 for (const [categoryKey, categoryData] of Object.entries(data.categories)) {
   const items = categoryData.items || [];
   for (const item of items) {
@@ -81,8 +90,13 @@ for (const [categoryKey, categoryData] of Object.entries(data.categories)) {
       continue;
     }
 
+    const loc = `${BASE_URL}/products/${productId}/`;
+    if (seenProductUrls.has(loc)) continue;
+    seenProductUrls.add(loc);
+
     urls.push({
-      loc: `${BASE_URL}/products/${productId}/`,
+      loc,
+      lastmod: today,
       changefreq: 'weekly',
       priority: '0.8'
     });
@@ -97,6 +111,7 @@ ${urls
   .map(
     url => `  <url>
     <loc>${url.loc}</loc>
+    <lastmod>${url.lastmod}</lastmod>
     <changefreq>${url.changefreq}</changefreq>
     <priority>${url.priority}</priority>
   </url>`
@@ -190,5 +205,5 @@ console.log(`\n======================================================`);
 console.log(`Sitemap generated successfully!`);
 console.log(`Saved to: ${sitemapPublicPath}${fs.existsSync(distDir) ? ' and ' + sitemapDistPath : ''}`);
 console.log(`Total URLs: ${urls.length} (2 homepages, ${categoryFiles.length} categories, ${productCount} products)`);
-console.log(`Robots.txt generated with the configured search crawler permissions.`);
+console.log(`Robots.txt verified with all AI search engine permissions.`);
 console.log(`======================================================\n`);
