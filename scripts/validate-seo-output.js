@@ -96,6 +96,8 @@ const categoryFiles = [
   'action.html', 'action-ar.html'
 ];
 
+const catalog = loadMergedCatalog(rootDir);
+
 for (const file of categoryFiles) {
   const html = readDist(file);
   const slug = file.replace(/\.html$/i, '');
@@ -109,10 +111,29 @@ for (const file of categoryFiles) {
   const nodes = getSchemas(html, file).flatMap(schema => schema['@graph'] || [schema]);
   const collectionPage = nodes.find(node => node && node['@type'] === 'CollectionPage');
   assert(Boolean(collectionPage), `Category ${file} has a CollectionPage schema`);
+
+  if (!slug.startsWith('action')) {
+    const categorySlug = slug.replace(/-ar$/i, '');
+    const isArabic = slug.endsWith('-ar');
+    const expectedItems = catalog.categories[categorySlug]?.items || [];
+    const itemList = collectionPage?.mainEntity;
+    assert(itemList?.['@type'] === 'ItemList', `Category ${file} uses ItemList as its mainEntity`);
+    assert(itemList?.numberOfItems === expectedItems.length, `Category ${file} ItemList count matches the active catalog`);
+    assert(Array.isArray(itemList?.itemListElement) && itemList.itemListElement.length === expectedItems.length, `Category ${file} ItemList entries match the active catalog`);
+    assert(!nodes.some(node => node && node['@type'] === 'Product'), `Category ${file} does not expose Product rich-result nodes`);
+    for (let index = 0; index < expectedItems.length; index++) {
+      const item = expectedItems[index];
+      const entry = itemList?.itemListElement?.[index];
+      const expectedUrl = item.isShowcaseOf || (item.canonicalUrl ? `${baseUrl}${item.canonicalUrl}` : `${baseUrl}/products/${item.id}/`);
+      assert(entry?.['@type'] === 'ListItem', `Category ${file} entry ${index + 1} is a ListItem`);
+      assert(entry?.name === (isArabic ? (item.titleAr || item.title) : item.title), `Category ${file} entry ${index + 1} name matches the catalog`);
+      assert(entry?.item === expectedUrl, `Category ${file} entry ${index + 1} URL matches the canonical product target`);
+      assert(typeof entry?.item === 'string', `Category ${file} entry ${index + 1} does not nest a Product object`);
+    }
+  }
 }
 
 // 3. Dynamic Catalog SSG pages (123 physical products + 9 action videos = 132)
-const catalog = loadMergedCatalog(rootDir);
 const allItems = Object.entries(catalog.categories || {}).flatMap(([catSlug, catObj]) =>
   (catObj.items || []).map(item => ({ ...item, _catSlug: catSlug }))
 );
