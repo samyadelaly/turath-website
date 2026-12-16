@@ -156,6 +156,50 @@ if (!fs.existsSync(productsDataPath)) {
 }
 
 const productsData = loadMergedCatalog(rootDir);
+function rebuildCategoryCollectionSchema(html, cat, catItems, isArabic = false) {
+  if (cat.slug === 'action') return html;
+
+  const schemaMatch = html.match(/<!-- CollectionPage[\s\S]*?<script type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/i);
+  if (!schemaMatch) {
+    throw new Error('[generate-static] Missing CollectionPage JSON-LD in ' + cat.file + (isArabic ? '-ar' : ''));
+  }
+
+  let schema;
+  try {
+    schema = JSON.parse(schemaMatch[1].trim());
+  } catch (error) {
+    throw new Error('[generate-static] Invalid category JSON-LD in ' + cat.file + ': ' + error.message);
+  }
+
+  const graph = Array.isArray(schema['@graph']) ? schema['@graph'] : [schema];
+  const collectionPage = graph.find(node => node && node['@type'] === 'CollectionPage');
+  if (!collectionPage) {
+    throw new Error('[generate-static] CollectionPage node missing in ' + cat.file);
+  }
+
+  collectionPage.mainEntity = {
+    '@type': 'ItemList',
+    name: (isArabic ? cat.titleAr : cat.title) + ' Collection',
+    numberOfItems: catItems.length,
+    itemListElement: catItems.map((item, index) => {
+      const productUrl = item.isShowcaseOf
+        || (item.canonicalUrl ? BASE_URL + item.canonicalUrl : BASE_URL + '/products/' + item.id + '/');
+      return {
+        '@type': 'ListItem',
+        position: index + 1,
+        name: isArabic ? (item.titleAr || item.title) : item.title,
+        item: productUrl
+      };
+    })
+  };
+
+  const updatedJson = JSON.stringify(schema, null, 2);
+  return html.replace(
+    /(<!-- CollectionPage[\s\S]*?<script type=["']application\/ld\+json["']>)[\s\S]*?(<\/script>)/i,
+    '$1\n' + updatedJson + '\n  $2'
+  );
+}
+
 
 // Extract action videos and posters from action.html
 let actionFilms = [];
@@ -179,8 +223,19 @@ for (const cat of CATEGORIES) {
   const categoryFilePath = fs.existsSync(distCatPath) ? distCatPath : rootCatPath;
   if (!fs.existsSync(categoryFilePath)) continue;
 
-  const baseHtml = fs.readFileSync(categoryFilePath, 'utf8');
+  let baseHtml = fs.readFileSync(categoryFilePath, 'utf8');
   const catItems = (productsData.categories[cat.slug] && productsData.categories[cat.slug].items) || [];
+
+  // Rebuild category ItemList from the active merged catalog; never embed Product/Offer nodes here.
+  if (cat.slug !== 'action') {
+    baseHtml = rebuildCategoryCollectionSchema(baseHtml, cat, catItems, false);
+    if (fs.existsSync(distCatPath)) fs.writeFileSync(distCatPath, baseHtml, 'utf8');
+    const arabicCategoryPath = path.join(distDir, cat.slug + '-ar.html');
+    if (fs.existsSync(arabicCategoryPath)) {
+      const arabicHtml = fs.readFileSync(arabicCategoryPath, 'utf8');
+      fs.writeFileSync(arabicCategoryPath, rebuildCategoryCollectionSchema(arabicHtml, cat, catItems, true), 'utf8');
+    }
+  }
 
   for (let idx = 0; idx < catItems.length; idx++) {
     const item = catItems[idx];
