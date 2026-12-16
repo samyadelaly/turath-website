@@ -87,77 +87,66 @@ const CATEGORIES = [
     file: 'lighting.html',
     title: 'Lighting Fixtures',
     titleAr: 'وحدات إضاءة وثريات نحاسية فاخرة',
-    defaultKeywords: 'نحاس، نجف، أبليك، إضاءة فاخرة، دلايات نحاس، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية, Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي'
   },
   {
     slug: 'mirrors',
     file: 'mirrors.html',
     title: 'Brass & Copper Mirrors',
     titleAr: 'مرايا من النحاس الأصفر والأحمر',
-    defaultKeywords: 'مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث, Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي'
   },
   {
     slug: 'tables',
     file: 'tables.html',
     title: 'Tables & Consoles',
     titleAr: 'طاولات وكونسول نحاسي فاخر',
-    defaultKeywords: 'طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث, Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي'
   },
   {
     slug: 'handles',
     file: 'handles.html',
     title: 'Bespoke Brass Handles',
     titleAr: 'مقابض أبواب نحاسية فاخرة',
-    defaultKeywords: 'مقابض أبواب، مقابض نحاس، سبك نحاس، إكسسوارات فاخرة، نحاس خالص، تراث, Turath, Door Pulls, Brass Handles, Luxury Hardware, Sand Casting, Luxury Villas, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي'
   },
   {
     slug: 'handrails',
     file: 'handrails.html',
     title: 'Custom Handrails',
     titleAr: 'درابزين سلالم نحاسي مخصص',
-    defaultKeywords: 'درابزين نحاس، هاندريل، سلالم قصور، رخام ونحاس، قواطع زخرفية، تراث, Turath, Handrail, Balustrade, Pierced Brass, Marble Architecture, Luxury Interiors, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي'
   },
   {
     slug: 'decor',
     file: 'decor.html',
     title: 'Decorative Objects',
     titleAr: 'تحف وصواني ديكور نحاسية',
-    defaultKeywords: 'أطباق نحاس، صواني معلقة، تحف نحاسية، حفر على النحاس، فنون إسلامية، خان الخليلي، تراث, Turath, Wall Charger, Brass Plate, Geometric & Floral Relief, Islamic Antiques, Egyptian Artisans, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي'
   },
   {
     slug: 'wall-art',
     file: 'wall-art.html',
     title: 'Brass & Copper Wall Art',
     titleAr: 'لوحات جدارية من النحاس الأصفر والأحمر',
-    defaultKeywords: 'لوحات نحاس، تجليد حوائط، نحاس بارز، فنون معدنية، ديكور جداري، تراث, Turath, Brass Wall Art, Metal Relief, Botanical Sculpture, Hand-hammered Copper, Wall Cladding, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي'
   },
   {
     slug: 'partitions',
     file: 'partitions.html',
-    title: 'Partitions & Screens',
-    titleAr: 'قواطع وفواصل ديكور نحاسية',
-    defaultKeywords: 'قواطع نحاسية، بارتشن، مشربية، زجاج عنبري، فواصل ديكور، تراث, Turath, Brass Partitions, Screens, Mashrabiya, Amber Glass, Space Dividers, Bespoke Metal, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي'
+    title: 'Partitions & Bookcases',
+    titleAr: 'قواطع ومكتبات نحاسية',
   },
   {
     slug: 'tableware',
     file: 'tableware.html',
     title: 'Luxury Tableware',
     titleAr: 'أدوات مائدة وأواني ضيافة نحاسية',
-    defaultKeywords: 'أواني نحاسية، أدوات مائدة، صواني تقديم، نحاس أصفر وأحمر، سبك وفورجينج، تراث, Turath, Luxury Tableware, Brass Vessels, Hand-cast Hollowware, Artisanal Dining, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي'
   },
   {
     slug: 'masterpieces',
     file: 'masterpieces.html',
     title: 'Signature Masterpieces',
     titleAr: 'روائع نحاسية فنية نادرة',
-    defaultKeywords: 'تحف نحاسية، أعمال فنية نادرة، كونسول نحاس منحوت، سبك نحاس عضوي، ورشة تراث, Turath, Masterpieces, Sculptural Brass, Luxury Atelier, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي'
   },
   {
     slug: 'action',
     file: 'action.html',
     title: 'Turath in Action',
-    titleAr: 'حرفية النحاس في ورش تراث التاريخية',
-    defaultKeywords: 'ورشة تراث، تصنيع نحاس يدوي، تشكيل معادن، فن الريبوسيه، تخريم يدوي، باتينا، القاهرة التاريخية, Turath in Action, Egyptian Metalcraft, Artisans at Work, Handcrafted Metalwork, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي'
+    titleAr: 'حرفية النحاس في ورشة تراث',
   }
 ];
 
@@ -205,7 +194,6 @@ for (const cat of CATEGORIES) {
     const fullImageUrl = `${BASE_URL}${isActionVideo ? (item.videoPoster || item.image) : item.image}`;
     const fullVideoUrl = isActionVideo && item.videoUrl ? `${BASE_URL}${encodeURI(item.videoUrl)}` : '';
     const imageMimeType = getMimeType(isActionVideo ? (item.videoPoster || item.image) : item.image);
-    const bilingualTitle = `${item.title} | ${item.titleAr} | TURATH — Bespoke Solid Brass & Copper`;
     const bilingualDesc = `${item.desc || item.description || ''} — ${item.descAr || item.descriptionAr || ''}`.trim();
     const titleSuffix = ' | TURATH';
     let seoTitleBase = item.title.trim();
@@ -225,7 +213,7 @@ for (const cat of CATEGORIES) {
     const seoDescription = rawSeoDescription.length <= 155
       ? rawSeoDescription
       : `${rawSeoDescription.slice(0, 152).replace(/\s+\S*$/, '').trimEnd()}…`;
-    const imageAlt = `${item.title} - ${item.titleAr} | Handcrafted Solid Brass & Copper | ورشة تراث مصر`;
+    const imageAlt = `${item.title} - ${item.titleAr} | Handcrafted metalwork by TURATH`;
 
     // WhatsApp pre-filled text
     const waText = encodeURIComponent(`مرحباً ورشة تراث مصر، أود الاستفسار عن: ${item.title} (${item.titleAr})\nالرابط: ${fullProductUrl}`);
@@ -308,28 +296,13 @@ for (const cat of CATEGORIES) {
       "keywords": item.keywords || undefined,
       "brand": {
         "@type": "Brand",
-        "name": "TURATH EGYPT"
+        "name": "TURATH"
       },
       "countryOfOrigin": {
         "@type": "Country",
         "name": "Egypt"
       },
-      "manufacturer": {
-        "@type": "Organization",
-        "logo": `${BASE_URL}/turath-brand-logo.jpg`,
-        "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
-        "url": `${BASE_URL}/`,
-        "foundingDate": "2012",
-        "areaServed": [
-          { "@type": "Country", "name": "Egypt" },
-          { "@type": "Country", "name": "Saudi Arabia" },
-          { "@type": "Country", "name": "United Arab Emirates" },
-          { "@type": "Country", "name": "Kuwait" },
-          { "@type": "Country", "name": "Qatar" },
-          { "@type": "Country", "name": "United States" },
-          { "@type": "Country", "name": "United Kingdom" }
-        ]
-      }
+      "manufacturer": { "@id": `${BASE_URL}/#organization` }
     };
     if (item.titleAr) {
       productSchema.alternateName = item.titleAr;
@@ -346,12 +319,8 @@ for (const cat of CATEGORIES) {
       "thumbnailUrl": [fullImageUrl],
       "contentUrl": fullVideoUrl,
       "url": fullProductUrl,
-      "publisher": {
-        "@type": "Organization",
-        "logo": `${BASE_URL}/turath-brand-logo.jpg`,
-        "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
-        "url": `${BASE_URL}/`
-      }
+      "publisher": { "@id": `${BASE_URL}/#organization` },
+      "creator": { "@id": `${BASE_URL}/#organization` }
     };
     if (item.titleAr) {
       videoSchema.alternateName = item.titleAr;
@@ -609,16 +578,16 @@ const masterCatalogHtml = `<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0A0A0A">
-  <title>Complete Bespoke Catalog | فهرس تحف ومنتجات النحاس | TURATH — Bespoke Solid Brass &amp; Copper</title>
-  <meta name="description" content="Explore the complete bespoke collection of handcrafted solid brass &amp; copper chandeliers, mirrors, consoles, handrails, partitions, and bespoke decor by Turath Egypt. — الدليل الكامل لمنتجات ورشة تراث مصر لتصنيع النحاس الأصفر والأحمر بالجمالية.">
+  <title>TURATH Bespoke Brass &amp; Copper Collections | TURATH Egypt</title>
+  <meta name="description" content="Explore TURATH’s made-to-order handcrafted brass and red copper lighting, mirrors, furniture, architectural metalwork and decorative objects, made in Cairo, Egypt.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="${BASE_URL}/products/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="${BASE_URL}/products/">
-  <meta property="og:title" content="Complete Bespoke Catalog | TURATH — Bespoke Solid Brass &amp; Copper">
-  <meta property="og:description" content="Handcrafted solid brass &amp; copper lighting, mirrors, furniture, and bespoke cladding crafted in Historic Cairo.">
+  <meta property="og:title" content="TURATH Bespoke Brass &amp; Copper Collections | TURATH Egypt">
+  <meta property="og:description" content="Made-to-order brass and red copper lighting, mirrors, furniture, architectural metalwork and decorative objects, handcrafted in Cairo, Egypt.">
   <meta property="og:image" content="${BASE_URL}/turath-brand-logo.jpg">
 
   <!-- Favicon & Icons -->
@@ -638,9 +607,9 @@ const masterCatalogHtml = `<!DOCTYPE html>
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "Turath Complete Bespoke Metalwork Catalog",
+    "name": "TURATH Bespoke Brass & Copper Collections",
     "url": "${BASE_URL}/products/",
-    "description": "Browse TURATH's handcrafted brass and red copper lighting, mirrors, furniture and architectural metalwork, made to order in Cairo, Egypt.",
+    "description": "Browse TURATH's made-to-order brass and red copper lighting, mirrors, furniture, architectural metalwork and decorative objects, handcrafted in Cairo, Egypt.",
     "publisher": {
       "@type": "Organization",
       "logo": "${BASE_URL}/turath-brand-logo.jpg",
@@ -649,7 +618,7 @@ const masterCatalogHtml = `<!DOCTYPE html>
     },
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
-      "name": "Turath Handcrafted Solid Brass & Copper Masterpieces",
+      "name": "TURATH Handcrafted Brass & Copper Collections",
       "numberOfItems": ${catalogItemsList.length}
     }
   }
@@ -672,7 +641,7 @@ const masterCatalogHtml = `<!DOCTYPE html>
 
   <main class="max-w-7xl mx-auto px-6 py-12 md:py-16">
     <div class="text-center max-w-3xl mx-auto mb-16">
-      <p class="text-xs md:text-sm font-semibold tracking-[0.3em] uppercase text-[#D7C797] mb-3">HISTORIC CAIRO ATELIER</p>
+      <p class="text-xs md:text-sm font-semibold tracking-[0.3em] uppercase text-[#D7C797] mb-3">CAIRO WORKSHOP</p>
       <h1 class="text-3xl md:text-5xl font-bold tracking-wider uppercase text-white mb-6">Complete Product Catalog</h1>
       <p class="text-white/70 text-sm md:text-base leading-relaxed">
         Browse TURATH's bespoke brass and red copper lighting, mirrors, furniture, partitions and tableware, made to order in Cairo, Egypt.
