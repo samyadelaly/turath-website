@@ -112,6 +112,7 @@ let verifiedMaterialCount = 0;
 
 for (const item of allItems) {
   const html = readDist(path.join('products', item.id, 'index.html'));
+  assert(!html.includes('<!-- Semantic Crawlable Catalog Index'), `Product page products/${item.id}/index.html does not inherit category catalog`);
   const nodes = getSchemas(html, `products/${item.id}/index.html`).flatMap(s => s['@graph'] || [s]);
   if (item._catSlug === 'action') {
     const video = nodes.find(n => n && n['@type'] === 'VideoObject');

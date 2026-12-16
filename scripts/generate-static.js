@@ -207,6 +207,24 @@ for (const cat of CATEGORIES) {
     const imageMimeType = getMimeType(isActionVideo ? (item.videoPoster || item.image) : item.image);
     const bilingualTitle = `${item.title} | ${item.titleAr} | TURATH — Bespoke Solid Brass & Copper`;
     const bilingualDesc = `${item.desc || item.description || ''} — ${item.descAr || item.descriptionAr || ''}`.trim();
+    const titleSuffix = ' | TURATH';
+    let seoTitleBase = item.title.trim();
+    if (escapeHtml(`${seoTitleBase}${titleSuffix}`).length > 60) {
+      const titleWords = seoTitleBase.split(/\s+/);
+      while (titleWords.length > 1) {
+        titleWords.pop();
+        const candidate = `${titleWords.join(' ')}…`;
+        if (escapeHtml(`${candidate}${titleSuffix}`).length <= 60) {
+          seoTitleBase = candidate;
+          break;
+        }
+      }
+    }
+    const seoTitle = `${seoTitleBase}${titleSuffix}`;
+    const rawSeoDescription = (item.desc || item.description || '').trim();
+    const seoDescription = rawSeoDescription.length <= 155
+      ? rawSeoDescription
+      : `${rawSeoDescription.slice(0, 152).replace(/\s+\S*$/, '').trimEnd()}…`;
     const imageAlt = `${item.title} - ${item.titleAr} | Handcrafted Solid Brass & Copper | ورشة تراث مصر`;
 
     // WhatsApp pre-filled text
@@ -215,6 +233,12 @@ for (const cat of CATEGORIES) {
 
     // Start from the category baseHtml so it retains the exact full-screen luxury UI
     let pageHtml = baseHtml;
+
+    // Standalone product pages must not inherit the category-wide hidden catalog (from main PR #21).
+    pageHtml = pageHtml.replace(
+      /\s*<!-- Semantic Crawlable Catalog Index[\s\S]*?<\/nav>/i,
+      ''
+    );
 
     // 1. Ensure <base href="/"> is in <head>
     if (!pageHtml.includes('<base href="/">')) {
@@ -243,22 +267,23 @@ for (const cat of CATEGORIES) {
     // 3. Set Canonical URL (Self-Referencing or Primary Product Target for Showcase Duplicates)
     pageHtml = pageHtml.replace(/<link\s+rel="canonical"\s+href="[^"]*"/i, `<link rel="canonical" href="${canonicalTargetUrl}"`);
 
-    // 4. Set unique <title> and meta description
-    pageHtml = pageHtml.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(bilingualTitle)}</title>`);
-    pageHtml = pageHtml.replace(/<meta\s+name="description"\s+content="[^"]*"/i, `<meta name="description" content="${escapeHtml(bilingualDesc)}"`);
+    // 4. Set unique concise <title> (<=60 chars) and meta description (<=155 chars)
+    pageHtml = pageHtml.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(seoTitle)}</title>`);
+    pageHtml = pageHtml.replace(/<meta\s+name="description"\s+content="[^"]*"/i, `<meta name="description" content="${escapeHtml(seoDescription)}"`);
 
     // 5. Update Open Graph and Twitter Card tags with product-specific image and alt
-    pageHtml = pageHtml.replace(/<meta\s+property="og:url"\s+content="[^"]*"/i, `<meta property="og:url" content="${fullProductUrl}"`);
-    pageHtml = pageHtml.replace(/<meta\s+property="og:title"\s+content="[^"]*"/i, `<meta property="og:title" content="${escapeHtml(bilingualTitle)}"`);
-    pageHtml = pageHtml.replace(/<meta\s+property="og:description"\s+content="[^"]*"/i, `<meta property="og:description" content="${escapeHtml(bilingualDesc)}"`);
+    pageHtml = pageHtml.replace(/<meta\s+property="og:url"\s+content="[^"]*"/i, `<meta property="og:url" content="${canonicalTargetUrl}"`);
+    pageHtml = pageHtml.replace(/<meta\s+property="og:title"\s+content="[^"]*"/i, `<meta property="og:title" content="${escapeHtml(seoTitle)}"`);
+    pageHtml = pageHtml.replace(/<meta\s+property="og:description"\s+content="[^"]*"/i, `<meta property="og:description" content="${escapeHtml(seoDescription)}"`);
     pageHtml = pageHtml.replace(/<meta\s+property="og:image"\s+content="[^"]*"/i, `<meta property="og:image" content="${fullImageUrl}"`);
     pageHtml = pageHtml.replace(/<meta\s+property="og:image:secure_url"\s+content="[^"]*"/i, `<meta property="og:image:secure_url" content="${fullImageUrl}"`);
     pageHtml = pageHtml.replace(/<meta\s+property="og:image:alt"\s+content="[^"]*"/i, `<meta property="og:image:alt" content="${escapeHtml(imageAlt)}"`);
-    pageHtml = pageHtml.replace(/<meta\s+property="og:type"\s+content="[^"]*"/i, `<meta property="og:type" content="product"`);
+    const ogType = isActionVideo ? 'video.other' : 'product';
+    pageHtml = pageHtml.replace(/<meta\s+property="og:type"\s+content="[^"]*"/i, `<meta property="og:type" content="${ogType}"`);
 
-    pageHtml = pageHtml.replace(/<meta\s+name="twitter:url"\s+content="[^"]*"/i, `<meta name="twitter:url" content="${fullProductUrl}"`);
-    pageHtml = pageHtml.replace(/<meta\s+name="twitter:title"\s+content="[^"]*"/i, `<meta name="twitter:title" content="${escapeHtml(bilingualTitle)}"`);
-    pageHtml = pageHtml.replace(/<meta\s+name="twitter:description"\s+content="[^"]*"/i, `<meta name="twitter:description" content="${escapeHtml(bilingualDesc)}"`);
+    pageHtml = pageHtml.replace(/<meta\s+name="twitter:url"\s+content="[^"]*"/i, `<meta name="twitter:url" content="${canonicalTargetUrl}"`);
+    pageHtml = pageHtml.replace(/<meta\s+name="twitter:title"\s+content="[^"]*"/i, `<meta name="twitter:title" content="${escapeHtml(seoTitle)}"`);
+    pageHtml = pageHtml.replace(/<meta\s+name="twitter:description"\s+content="[^"]*"/i, `<meta name="twitter:description" content="${escapeHtml(seoDescription)}"`);
     pageHtml = pageHtml.replace(/<meta\s+name="twitter:image"\s+content="[^"]*"/i, `<meta name="twitter:image" content="${fullImageUrl}"`);
     pageHtml = pageHtml.replace(/<meta\s+name="twitter:image:alt"\s+content="[^"]*"/i, `<meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}"`);
 
