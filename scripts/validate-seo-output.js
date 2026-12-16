@@ -68,7 +68,10 @@ for (const [label, html] of [['English homepage', englishHtml], ['Arabic homepag
   if (business) {
     assert(business.foundingDate === '2012', `${label} preserves TURATH founding year 2012`);
     assert(business.slogan === 'Devoted to creativity.', `${label} has official slogan "Devoted to creativity."`);
-    assert(business.address?.streetAddress === 'Wekalet Kahla, Bab El-Nasr', `${label} has unified streetAddress "Wekalet Kahla, Bab El-Nasr"`);
+    const expectedStreetAddress = label === 'Arabic homepage'
+      ? 'وكالة كحلا، باب النصر، حي الجمالية'
+      : 'Wekalet Kahla, Bab El-Nasr';
+    assert(business.address?.streetAddress === expectedStreetAddress, `${label} has the correct localized Kahla Building street address`);
     assert((business.sameAs || []).some(u => u.includes('facebook.com')), `${label} links the official Facebook profile`);
     assert((business.sameAs || []).some(u => u.includes('instagram.com/turath_egypt')), `${label} links the official Instagram profile`);
     assert(!business.priceRange && !business.currenciesAccepted && !business.paymentAccepted && !business.openingHoursSpecification, `${label} does not publish unverified pricing, payment, currency or opening hours`);
