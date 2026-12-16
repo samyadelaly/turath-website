@@ -305,7 +305,7 @@ for (const cat of CATEGORIES) {
       "url": canonicalTargetUrl,
       "sku": productId,
       "category": cat.title,
-      "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
+      "keywords": item.keywords || undefined,
       "brand": {
         "@type": "Brand",
         "name": "TURATH EGYPT"
@@ -444,7 +444,7 @@ for (const cat of CATEGORIES) {
     <div class="sr-only">
       <h1>${escapeHtml(item.title)} — ${escapeHtml(item.titleAr)}</h1>
       <p>${escapeHtml(bilingualDesc)}</p>
-      <p>${item.material ? `Material: ${escapeHtml(item.material)}. ` : ''}Atelier: Historic Cairo, Egypt. Custom bespoke fabrication.</p>
+      <p>Material: ${escapeHtml(item.material || 'Handcrafted brass and copper')}. Handcrafted at TURATH's workshop in Wekalet Kahla, Bab El-Nasr, El-Gamaliya, Cairo, Egypt. Custom bespoke fabrication.</p>
       <nav aria-label="Product Navigation">
         <a href="/products/${prevItem.id}/">Previous: ${escapeHtml(prevItem.title)}</a>
         <a href="/products/${nextItem.id}/">Next: ${escapeHtml(nextItem.title)}</a>

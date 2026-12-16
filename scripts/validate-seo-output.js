@@ -40,7 +40,6 @@ function getSchemas(html, fileLabel) {
 const englishHtml = readDist('index.html');
 const arabicHtml = readDist('ar.html');
 const sitemapXml = readDist('sitemap.xml');
-const feedXml = readDist('feed.xml');
 const llmsTxt = readDist('llms.txt');
 const llmsFullTxt = readDist('llms-full.txt');
 
@@ -144,8 +143,7 @@ assert(sitemapUrls.length === expectedSitemapCount, `Sitemap URL count (${sitema
 assert(new Set(sitemapUrls).size === sitemapUrls.length, 'Sitemap URLs are all unique');
 assert(!sitemapUrls.some(url => /\.html(?:$|[?#])/i.test(url)), 'Sitemap contains only clean URLs (no .html)');
 
-const feedItems = [...feedXml.matchAll(/<item>|<entry>/gi)];
-assert(feedItems.length === allItems.length, `Feed item count (${feedItems.length}) matches catalog (${allItems.length})`);
+assert(!fs.existsSync(path.join(distDir, 'feed.xml')), 'No misleading Merchant feed is generated for quotation-based products');
 
 // 5. llms.txt & llms-full.txt
 for (const [name, content] of [['llms.txt', llmsTxt], ['llms-full.txt', llmsFullTxt]]) {
@@ -159,7 +157,7 @@ if (failures === 0) {
   console.log(
     `SEO output validation PASSED: 2 homepages, ${categoryFiles.length} categories, ` +
     `${productSchemaCount} Product schemas (${verifiedMaterialCount} with verified material), ` +
-    `${videoSchemaCount} VideoObject schemas, ${sitemapUrls.length} sitemap URLs, ${feedItems.length} feed items.`
+    `${videoSchemaCount} VideoObject schemas, ${sitemapUrls.length} sitemap URLs; no misleading Merchant feed.`
   );
 } else {
   console.error(`SEO output validation FAILED with ${failures} error(s).`);
