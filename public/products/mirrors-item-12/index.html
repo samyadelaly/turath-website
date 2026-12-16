@@ -65,16 +65,9 @@
   <!-- End Meta Pixel Code -->
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow">
-    <!-- Geographic & Local Search Meta Tags -->
-  <meta name="geo.region" content="EG-C">
-  <meta name="geo.placename" content="Cairo, Bab El-Nasr, El-Gamaliya">
-  <meta name="geo.position" content="30.0511;31.2622">
-  <meta name="ICBM" content="30.0511, 31.2622">
-  <title>RADIANT BRASS SUNBURST BRANCH MIRROR | RADIANT BRASS SUNBURST BRANCH MIRROR | TURATH — Bespoke Solid Brass &amp; Copper</title>
-  <meta name="description" content="A statement sunburst wall mirror featuring hand-forged solid brass branches radiating with sculptural bespoke energy. — A statement sunburst wall mirror featuring hand-forged solid brass branches radiating with sculptural architectural energy.">
-  <meta name="keywords" content="مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي">
-
-    <!-- Favicon & Icons -->
+  <title>RADIANT BRASS SUNBURST BRANCH MIRROR | TURATH</title>
+  <meta name="description" content="A statement sunburst wall mirror featuring hand-forged brass branches radiating with sculptural bespoke energy.">
+  <!-- Favicon & Icons -->
   <link rel="icon" type="image/x-icon" href="./favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
@@ -90,14 +83,14 @@
   <meta property="og:type" content="product">
   <meta property="og:site_name" content="TURATH Egypt — تراث لتصنيع النحاس">
   <meta property="og:url" content="https://turath-egypt.vercel.app/products/mirrors-item-12/">
-  <meta property="og:title" content="RADIANT BRASS SUNBURST BRANCH MIRROR | RADIANT BRASS SUNBURST BRANCH MIRROR | TURATH — Bespoke Solid Brass &amp; Copper">
-  <meta property="og:description" content="A statement sunburst wall mirror featuring hand-forged solid brass branches radiating with sculptural bespoke energy. — A statement sunburst wall mirror featuring hand-forged solid brass branches radiating with sculptural architectural energy.">
+  <meta property="og:title" content="RADIANT BRASS SUNBURST BRANCH MIRROR | TURATH">
+  <meta property="og:description" content="A statement sunburst wall mirror featuring hand-forged brass branches radiating with sculptural bespoke energy.">
   <meta property="og:image" content="https://turath-egypt.vercel.app/assets/images/mirrors/mirror-07.jpg">
   <meta property="og:image:secure_url" content="https://turath-egypt.vercel.app/assets/images/mirrors/mirror-07.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="RADIANT BRASS SUNBURST BRANCH MIRROR - RADIANT BRASS SUNBURST BRANCH MIRROR | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر">
+  <meta property="og:image:alt" content="RADIANT BRASS SUNBURST BRANCH MIRROR - مرآة نحاسية بتصميم أشعة الشمس والأغصان | Handcrafted metalwork by TURATH">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ar_EG">
 
@@ -106,10 +99,10 @@
   <meta name="twitter:site" content="@turath_egypt">
   <meta name="twitter:creator" content="@turath_egypt">
   <meta name="twitter:url" content="https://turath-egypt.vercel.app/products/mirrors-item-12/">
-  <meta name="twitter:title" content="RADIANT BRASS SUNBURST BRANCH MIRROR | RADIANT BRASS SUNBURST BRANCH MIRROR | TURATH — Bespoke Solid Brass &amp; Copper">
-  <meta name="twitter:description" content="A statement sunburst wall mirror featuring hand-forged solid brass branches radiating with sculptural bespoke energy. — A statement sunburst wall mirror featuring hand-forged solid brass branches radiating with sculptural architectural energy.">
+  <meta name="twitter:title" content="RADIANT BRASS SUNBURST BRANCH MIRROR | TURATH">
+  <meta name="twitter:description" content="A statement sunburst wall mirror featuring hand-forged brass branches radiating with sculptural bespoke energy.">
   <meta name="twitter:image" content="https://turath-egypt.vercel.app/assets/images/mirrors/mirror-07.jpg">
-  <meta name="twitter:image:alt" content="RADIANT BRASS SUNBURST BRANCH MIRROR - RADIANT BRASS SUNBURST BRANCH MIRROR | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر">
+  <meta name="twitter:image:alt" content="RADIANT BRASS SUNBURST BRANCH MIRROR - مرآة نحاسية بتصميم أشعة الشمس والأغصان | Handcrafted metalwork by TURATH">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -213,7 +206,8 @@
       left: 0 !important;
       width: 100% !important;
       height: 100% !important;
-      object-fit: cover !important;
+      -o-object-fit: cover !important;
+         object-fit: cover !important;
     }
   </style>
   <style> 
@@ -233,7 +227,7 @@
       if (!item) return;
       var title = (item.title || '') + (item.titleAr ? ' | ' + item.titleAr : '') + ' | TURATH — Bespoke Solid Brass & Copper';
       var desc = ((item.desc || item.description || '') + (item.descAr || item.descriptionAr ? ' — ' + (item.descAr || item.descriptionAr) : '')).trim();
-      var canonical = item.id ? ('https://turath-egypt.vercel.app/products/' + item.id + '/') : window.location.href.split('?')[0];
+      var canonical = window.location.origin + window.location.pathname;
       var img = item.desktopSrc ? ('https://turath-egypt.vercel.app' + item.desktopSrc) : (item.src ? ('https://turath-egypt.vercel.app' + item.src) : (item.poster ? ('https://turath-egypt.vercel.app' + item.poster) : ''));
 
       document.title = title;
@@ -266,69 +260,8 @@
     }
   </script>
 
-  <!-- Product & Manufacturer JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "TURATH Home",
-            "item": "https://turath-egypt.vercel.app/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Solid Brass Mirrors",
-            "item": "https://turath-egypt.vercel.app/mirrors.html"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "RADIANT BRASS SUNBURST BRANCH MIRROR",
-            "item": "https://turath-egypt.vercel.app/products/mirrors-item-12/"
-          }
-        ]
-      },
-      {
-        "@type": "Product",
-        "@id": "https://turath-egypt.vercel.app/products/mirrors-item-12/",
-        "name": "RADIANT BRASS SUNBURST BRANCH MIRROR",
-        "alternateName": "RADIANT BRASS SUNBURST BRANCH MIRROR",
-        "description": "A statement sunburst wall mirror featuring hand-forged solid brass branches radiating with sculptural bespoke energy. — A statement sunburst wall mirror featuring hand-forged solid brass branches radiating with sculptural architectural energy.",
-        "image": "https://turath-egypt.vercel.app/assets/images/mirrors/mirror-07.jpg",
-        "url": "https://turath-egypt.vercel.app/products/mirrors-item-12/",
-        "category": "Solid Brass Mirrors",
-        "material": "Solid Brass & Copper (نحاس أصفر وأحمر خالص عالي النقاء)",
-        "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
-        "brand": {
-          "@type": "Brand",
-          "name": "TURATH EGYPT"
-        },
-        "manufacturer": {
-          "@type": "Organization",
-          "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
-          "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
-          "url": "https://turath-egypt.vercel.app/",
-          "foundingDate": "2012",
-          "areaServed": [
-            { "@type": "Country", "name": "Egypt" },
-            { "@type": "Country", "name": "Saudi Arabia" },
-            { "@type": "Country", "name": "United Arab Emirates" },
-            { "@type": "Country", "name": "Kuwait" },
-            { "@type": "Country", "name": "Qatar" },
-            { "@type": "Country", "name": "United States" },
-            { "@type": "Country", "name": "United Kingdom" }
-          ]
-        }
-      }
-    ]
-  }
-  </script>
+  <!-- CollectionPage & ItemList JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
+  
 
   <script type="speculationrules">
   {
@@ -376,7 +309,357 @@
       display: none !important;
     }
   </style>
-  <link rel="stylesheet" crossorigin href="./assets/style-CXPpjeLS.css">
+
+  <style id="turath-product-gallery-css">
+    main {
+      height: 100dvh !important;
+      min-height: 100dvh !important;
+      max-height: 100dvh !important;
+      overflow: hidden !important;
+      background-color: #050505 !important;
+    }
+    main > div {
+      position: relative !important;
+      width: 100% !important;
+      max-width: none !important;
+      height: 100dvh !important;
+      aspect-ratio: auto !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      background-color: #050505 !important;
+      overflow: hidden !important;
+    }
+    #slider-picture,
+    main > div > picture {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      padding: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+      background-color: #050505;
+      pointer-events: none;
+    }
+    #slider-picture #slider-image,
+    main > div > picture #slider-image,
+    #slider-image {
+      position: relative !important;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      left: auto !important;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
+      -o-object-fit: contain !important;
+         object-fit: contain !important;
+      -o-object-position: center center !important;
+         object-position: center center !important;
+      display: block !important;
+      pointer-events: auto;
+    }
+    main > div > div[class*="top-1/2"] {
+      z-index: 52 !important;
+      pointer-events: none !important;
+    }
+    main > div > div.bottom-0 {
+      pointer-events: none !important;
+    }
+    main > div > div.bottom-0 * {
+      pointer-events: auto;
+    }
+    #product-gallery-thumbs {
+      position: absolute;
+      top: 50%;
+      bottom: auto;
+      left: 84px;
+      right: auto;
+      transform: translateY(-50%);
+      z-index: 55;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 7px;
+      max-height: calc(100dvh - 240px);
+      overflow: visible;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      border-radius: 12px;
+      background: rgba(8, 8, 8, 0.56);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      pointer-events: auto;
+    }
+    #product-gallery-thumbs::-webkit-scrollbar {
+      display: none;
+    }
+    #product-gallery-thumbs.is-visible {
+      display: flex;
+    }
+    html[dir="rtl"] #product-gallery-thumbs {
+      left: auto;
+      right: 84px;
+    }
+    .turath-gallery-thumb {
+      position: relative;
+      width: clamp(32px, calc((100dvh - 260px) / 10.5), 54px);
+      height: clamp(32px, calc((100dvh - 260px) / 10.5), 54px);
+      padding: 2px;
+      margin: 0;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      background: #0b0b0b;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: border-color 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+      flex-shrink: 0;
+      box-sizing: border-box;
+    }
+    .turath-gallery-thumb:hover {
+      opacity: 1;
+      border-color: rgba(215, 199, 151, 0.65);
+    }
+    .turath-gallery-thumb:focus-visible {
+      outline: 2px solid #D7C797;
+      outline-offset: 2px;
+    }
+    .turath-gallery-thumb.is-active {
+      opacity: 1;
+      border-color: #D7C797;
+      box-shadow: 0 0 0 1px rgba(215, 199, 151, 0.45), 0 6px 16px rgba(0, 0, 0, 0.65);
+    }
+    .turath-gallery-thumb img {
+      position: static !important;
+      width: 100% !important;
+      height: 100% !important;
+      -o-object-fit: contain !important;
+         object-fit: contain !important;
+      -o-object-position: center center !important;
+         object-position: center center !important;
+      background-color: transparent !important;
+      display: block !important;
+      pointer-events: none;
+      -webkit-user-select: none;
+         -moz-user-select: none;
+              user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Portrait Tablet & Portrait Screens (768x1024, 1024x1366): full-height/full-width main image + slim floating bottom thumb strip */
+    @media (orientation: portrait) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 10% !important;
+        padding-inline: 24px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 10px 24px 18px 24px !important;
+        gap: 8px !important;
+      }
+      main > div #slider-desc {
+        min-height: 0 !important;
+      }
+      #product-gallery-thumbs,
+      html[dir="rtl"] #product-gallery-thumbs {
+        top: auto;
+        bottom: 108px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        flex-direction: row;
+        flex-wrap: nowrap;
+        width: -moz-max-content;
+        width: max-content;
+        max-width: calc(100vw - 24px);
+        max-height: none;
+        gap: 6px;
+        padding: 5px 7px;
+        border-radius: 10px;
+      }
+      html[dir="rtl"] #product-gallery-thumbs.is-visible {
+        direction: rtl;
+      }
+      .turath-gallery-thumb {
+        width: clamp(32px, calc((100vw - 120px) / 9), 44px);
+        height: clamp(32px, calc((100vw - 120px) / 9), 44px);
+        border-radius: 6px;
+      }
+    }
+
+    /* Mobile Portrait & Small Mobile (<= 767px portrait): full-width large image + compact bottom strip above desc */
+    @media (max-width: 767px) and (orientation: portrait) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 56px !important;
+        padding-inline: 16px !important;
+      }
+      main > div #slider-title {
+        font-size: clamp(0.86rem, 3.6vw, 1.08rem) !important;
+        line-height: 1.3 !important;
+        letter-spacing: 0.14em !important;
+      }
+      main > div > div[class*="top-1/2"] {
+        padding-inline: 10px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 8px 14px 14px 14px !important;
+        gap: 6px !important;
+      }
+      main > div #slider-desc {
+        font-size: 12.5px !important;
+        line-height: 1.38 !important;
+        min-height: 0 !important;
+      }
+      #product-gallery-thumbs,
+      html[dir="rtl"] #product-gallery-thumbs {
+        bottom: 92px;
+        gap: 4px;
+        padding: 4px 5px;
+        border-radius: 9px;
+      }
+      .turath-gallery-thumb {
+        width: clamp(28px, calc((100vw - 74px) / 9), 36px);
+        height: clamp(28px, calc((100vw - 74px) / 9), 36px);
+        border-radius: 5px;
+      }
+    }
+
+    /* Mobile Landscape (844x390 etc.): full-height large image + edge-docked non-overflowing thumb strip */
+    @media (max-height: 600px) and (orientation: landscape) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="grid-cols-3"] {
+        padding: 8px 20px !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 38px !important;
+        padding-inline: 72px !important;
+      }
+      main > div #slider-title {
+        font-size: 13px !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0.14em !important;
+      }
+      main > div > div[class*="top-1/2"] {
+        padding-inline: 14px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 4px 72px 8px 72px !important;
+        gap: 3px !important;
+      }
+      main > div #slider-desc {
+        font-size: 11.5px !important;
+        line-height: 1.28 !important;
+        min-height: 0 !important;
+        max-width: 640px !important;
+      }
+      #product-gallery-thumbs {
+        top: 50%;
+        bottom: auto;
+        left: 48px;
+        right: auto;
+        transform: translateY(-50%);
+        max-height: none;
+        max-width: none;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 9px;
+      }
+      #product-gallery-thumbs.is-visible {
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(5, auto);
+        align-items: center;
+        justify-items: center;
+      }
+      html[dir="rtl"] #product-gallery-thumbs {
+        left: auto;
+        right: 48px;
+      }
+      .turath-gallery-thumb {
+        width: 32px;
+        height: 32px;
+        border-radius: 5px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" crossorigin href="./assets/style-OXiCg6Mi.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TURATH Home",
+          "item": "https://turath-egypt.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Solid Brass Mirrors",
+          "item": "https://turath-egypt.vercel.app/mirrors"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "RADIANT BRASS SUNBURST BRANCH MIRROR",
+          "item": "https://turath-egypt.vercel.app/products/mirrors-item-12/"
+        }
+      ]
+    },
+    {
+      "@type": "Product",
+      "@id": "https://turath-egypt.vercel.app/products/mirrors-item-12/#product",
+      "name": "RADIANT BRASS SUNBURST BRANCH MIRROR",
+      "description": "A statement sunburst wall mirror featuring hand-forged brass branches radiating with sculptural bespoke energy. — مرآة جدارية بتصميم أشعة الشمس، تحيط بها فروع نحاسية مشكلة يدويًا بتكوين نحتي.",
+      "keywords": "مرايا نحاس, إطارات مرايا نحاسية, مرايا حسب الطلب, brass mirrors, custom mirror frames, handcrafted mirrors, decorative mirrors, Egyptian metalwork, مرآة نحاسية بتصميم أشعة الشمس والأغصان, RADIANT BRASS SUNBURST BRANCH MIRROR, yellow brass, red copper, brass products, copper products, النحاس الأصفر, النحاس الأحمر, مشغولات النحاس الأصفر, مشغولات النحاس الأحمر",
+      "image": [
+        "https://turath-egypt.vercel.app/assets/images/mirrors/mirror-07.jpg"
+      ],
+      "sku": "mirrors-item-12",
+      "category": "Solid Brass Mirrors",
+      "brand": {
+        "@type": "Brand",
+        "name": "TURATH"
+      },
+      "manufacturer": {
+        "@id": "https://turath-egypt.vercel.app/#organization"
+      },
+      "countryOfOrigin": {
+        "@type": "Country",
+        "name": "Egypt"
+      },
+      "url": "https://turath-egypt.vercel.app/products/mirrors-item-12/",
+      "alternateName": "مرآة نحاسية بتصميم أشعة الشمس والأغصان",
+      "material": "Yellow Brass (النحاس الأصفر)"
+    }
+  ]
+}
+  </script>
 </head>
 <body class="bg-[#050505] text-white antialiased overflow-hidden selection:bg-[#D7C797] selection:text-black loading-lock">
   <!-- Meta Pixel noscript fallback -->
@@ -433,7 +716,7 @@
         </div>
         <span class="justify-self-center page-title-turath text-center whitespace-nowrap text-xs md:text-sm font-light tracking-[0.2em] sm:tracking-[0.3em] uppercase text-white/90">BRASS MIRRORS</span>
         <div class="justify-self-end flex items-center gap-3" style="justify-self: end; display: flex; align-items: center; gap: 0.75rem;">
-        <a id="product-wa-btn" href="https://wa.me/201016771010?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%88%D8%B1%D8%B4%D8%A9%20%D8%AA%D8%B1%D8%A7%D8%AB%20%D9%85%D8%B5%D8%B1%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%3A%20RADIANT%20BRASS%20SUNBURST%20BRANCH%20MIRROR%20(RADIANT%20BRASS%20SUNBURST%20BRANCH%20MIRROR)%0A%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B7%3A%20https%3A%2F%2Fturath-egypt.vercel.app%2Fproducts%2Fmirrors-item-12%2F" target="_blank" rel="noopener noreferrer" style="width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;" class="w-6 h-6 icon-turath text-[#D7C797]/85 hover:text-[#D7C797] transition-colors cursor-pointer pointer-events-auto flex items-center justify-center shrink-0" aria-label="Inquire on WhatsApp" title="Inquire on WhatsApp">
+        <a id="product-wa-btn" href="https://wa.me/201016771010?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%88%D8%B1%D8%B4%D8%A9%20%D8%AA%D8%B1%D8%A7%D8%AB%20%D9%85%D8%B5%D8%B1%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%3A%20RADIANT%20BRASS%20SUNBURST%20BRANCH%20MIRROR%20(%D9%85%D8%B1%D8%A2%D8%A9%20%D9%86%D8%AD%D8%A7%D8%B3%D9%8A%D8%A9%20%D8%A8%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D8%A3%D8%B4%D8%B9%D8%A9%20%D8%A7%D9%84%D8%B4%D9%85%D8%B3%20%D9%88%D8%A7%D9%84%D8%A3%D8%BA%D8%B5%D8%A7%D9%86)%0A%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B7%3A%20https%3A%2F%2Fturath-egypt.vercel.app%2Fproducts%2Fmirrors-item-12%2F" target="_blank" rel="noopener noreferrer" style="width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;" class="w-6 h-6 icon-turath text-[#D7C797]/85 hover:text-[#D7C797] transition-colors cursor-pointer pointer-events-auto flex items-center justify-center shrink-0" aria-label="Inquire on WhatsApp" title="Inquire on WhatsApp">
           <svg width="20" height="20" style="width: 20px; height: 20px; max-width: 20px; max-height: 20px; display: block;" class="w-5 h-5 mx-auto" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
         </a>
         <button id="share-btn" type="button" style="width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;" class="w-6 h-6 icon-turath text-[#D7C797]/85 hover:text-[#D7C797] transition-colors cursor-pointer pointer-events-auto flex items-center justify-center shrink-0" aria-label="Share" title="Share">
@@ -456,166 +739,301 @@
       <!-- Main Product Image -->
       <picture class="w-full h-full block">
         <source id="slider-source-desktop" media="(min-width: 1024px)" srcset="/assets/images/mirrors/mirror-07-desktop.jpg">
-        <img id="slider-image" src="/assets/images/mirrors/mirror-07.jpg" alt="RADIANT BRASS SUNBURST BRANCH MIRROR - RADIANT BRASS SUNBURST BRANCH MIRROR | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
+        <img id="slider-image" src="/assets/images/mirrors/mirror-07.jpg" alt="RADIANT BRASS SUNBURST BRANCH MIRROR - مرآة نحاسية بتصميم أشعة الشمس والأغصان | Handcrafted metalwork by TURATH" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
       </picture>
+      <div id="product-gallery-thumbs" role="group" aria-label="Product image gallery" aria-hidden="true"></div>
       
       <!-- Bottom Overlay: AI Description & Dashes -->
       <div class="absolute bottom-0 left-0 w-full p-6 pb-10 bg-gradient-to-t from-black/95 via-black/60 to-transparent z-50 flex flex-col items-center gap-6">
-        <p id="slider-desc" class="text-white/90 text-sm md:text-base lg:text-lg font-light tracking-wide text-center max-w-md lg:max-w-2xl drop-shadow-md leading-relaxed min-h-[3rem]">A statement sunburst wall mirror featuring hand-forged solid brass branches radiating with sculptural bespoke energy.</p>
+        <p id="slider-desc" class="text-white/90 text-sm md:text-base lg:text-lg font-light tracking-wide text-center max-w-md lg:max-w-2xl drop-shadow-md leading-relaxed min-h-[3rem]">A statement sunburst wall mirror featuring hand-forged brass branches radiating with sculptural bespoke energy.</p>
         <div id="dashes-container" class="flex justify-center items-center gap-1.5 sm:gap-2 w-full max-w-sm sm:max-w-md px-4 overflow-hidden"></div>
       </div>
     </div>
-  
-  
-  <noscript>
-    <div class="sr-only">
-      <h1>RADIANT BRASS SUNBURST BRANCH MIRROR — RADIANT BRASS SUNBURST BRANCH MIRROR</h1>
-      <p>A statement sunburst wall mirror featuring hand-forged solid brass branches radiating with sculptural bespoke energy. — A statement sunburst wall mirror featuring hand-forged solid brass branches radiating with sculptural architectural energy.</p>
-      <p>Material: Solid Brass & Copper. Atelier: Historic Cairo, Egypt. Custom bespoke bespoke fabrication.</p>
-      <nav aria-label="Product Navigation">
-        <a href="/products/mirrors-item-11/">Previous: ORGANIC CAST BRASS BRANCH MIRROR</a>
-        <a href="/products/mirrors-item-13/">Next: FILIGREE BRASS SCROLLWORK MIRROR</a>
-        <a href="/mirrors.html">Back to Solid Brass Mirrors</a>
-      </nav>
-    </div>
-  </noscript>
-
-  <!-- Semantic Crawlable Catalog Index (Discovered by Googlebot & AI Crawlers) -->
-  <nav aria-label="Solid Brass Mirrors Products Index" class="sr-only" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
-    <h2>Solid Brass Mirrors — مرايا نحاس أصفر عالي النقاء</h2>
-    <ul>
-      <li><a href="/products/mirrors-item-1/">ISLAMIC STAR FILIGREE ROUND MIRROR — مرآة دائرية بنقوش النجوم الإسلامية المخرمة</a></li>
-      <li><a href="/products/mirrors-item-2/">ORGANIC FLUID BRASS MIRROR — ORGANIC FLUID BRASS MIRROR</a></li>
-      <li><a href="/products/mirrors-item-3/">FACETED OCTAGONAL BRASS MIRROR — FACETED OCTAGONAL BRASS MIRROR</a></li>
-      <li><a href="/products/mirrors-item-4/">BOTANICAL LAUREL BRANCH BRASS MIRROR — BOTANICAL LAUREL BRANCH BRASS MIRROR</a></li>
-      <li><a href="/products/mirrors-item-5/">MANDALA BRASS MIRROR GALLERY COLLECTION — MANDALA BRASS MIRROR GALLERY COLLECTION</a></li>
-      <li><a href="/products/mirrors-item-6/">ISLAMIC STAR GEOMETRIC BRASS MIRROR — ISLAMIC STAR GEOMETRIC BRASS MIRROR</a></li>
-      <li><a href="/products/mirrors-item-7/">SCALLOPED BRASS INLAY MIRROR — SCALLOPED BRASS INLAY MIRROR</a></li>
-      <li><a href="/products/mirrors-item-8/">TUBULAR OVAL BRASS MIRROR — TUBULAR OVAL BRASS MIRROR</a></li>
-      <li><a href="/products/mirrors-item-9/">PIERCED GEOMETRIC BRASS MIRROR — PIERCED GEOMETRIC BRASS MIRROR</a></li>
-      <li><a href="/products/mirrors-item-10/">SCULPTED BRASS LEAF MIRROR — SCULPTED BRASS LEAF MIRROR</a></li>
-      <li><a href="/products/mirrors-item-11/">ORGANIC CAST BRASS BRANCH MIRROR — ORGANIC CAST BRASS BRANCH MIRROR</a></li>
-      <li><a href="/products/mirrors-item-12/">RADIANT BRASS SUNBURST BRANCH MIRROR — RADIANT BRASS SUNBURST BRANCH MIRROR</a></li>
-      <li><a href="/products/mirrors-item-13/">FILIGREE BRASS SCROLLWORK MIRROR — FILIGREE BRASS SCROLLWORK MIRROR</a></li>
-      <li><a href="/products/mirrors-item-14/">TEXTURED BRASS STUDDED HALO MIRROR — TEXTURED BRASS STUDDED HALO MIRROR</a></li>
-    </ul>
-    <h3>All Collections / كافة التصنيفات</h3>
-    <ul>
-      <li><a href="/lighting.html">Lighting Collection (وحدات إضاءة وثريات نحاسية فاخرة)</a></li>
-      <li><a href="/mirrors.html">Solid Brass Mirrors (مرايا نحاس أصفر عالي النقاء)</a></li>
-      <li><a href="/tables.html">Tables & Consoles (طاولات وكونسول نحاسي فاخر)</a></li>
-      <li><a href="/handles.html">Bespoke Handles (مقابض أبواب نحاسية فاخرة)</a></li>
-      <li><a href="/handrails.html">Custom Handrails (درابزين وهندريل نحاس مخصص)</a></li>
-      <li><a href="/decor.html">Decorative Objects (تحف وصواني ديكور نحاسية)</a></li>
-      <li><a href="/wall-art.html">Brass & Copper Wall Art (لوحات جدارية نحاس)</a></li>
-      <li><a href="/partitions.html">Partitions & Screens (قواطع وفواصل نحاسية)</a></li>
-      <li><a href="/tableware.html">Luxury Tableware (أدوات مائدة وأواني ضيافة نحاسية)</a></li>
-      <li><a href="/masterpieces.html">Bespoke Masterpieces (روائع نحاسية نادرة)</a></li>
-      <li><a href="/action.html">Turath in Action (حرفية النحاس في الورش التاريخية)</a></li>
-    </ul>
-  </nav>
 
   </main>
 
   <script>
     const sliderData = [
-      {
-            "src": "/assets/images/mirrors/islamic-star-filigree-round-mirror.jpg",
-            "desktopSrc": "/assets/images/mirrors/islamic-star-filigree-round-mirror-desktop.jpg",
-            "title": "EGYPTIAN STAR FILIGREE ROUND MIRROR",
-            "desc": "A circular wall mirror encircled by a wide, hand-pierced brass frame adorned with interlaced Egyptian star patterns and filigree."
-      },
-      {
-            "src": "/assets/images/mirrors/organic-fluid-brass-mirror.jpg",
-            "desktopSrc": "/assets/images/mirrors/organic-fluid-brass-mirror-desktop.jpg",
-            "title": "ORGANIC FLUID BRASS MIRROR",
-            "desc": "A contemporary statement mirror sculpted in an organic, asymmetrical fluid silhouette with a minimalist brushed brass contour frame."
-      },
-      {
-            "src": "/assets/images/mirrors/faceted-octagonal-brass-mirror.jpg",
-            "desktopSrc": "/assets/images/mirrors/faceted-octagonal-brass-mirror-desktop.jpg",
-            "title": "FACETED OCTAGONAL BRASS MIRROR",
-            "desc": "A wall mirror set within a substantial, hand-finished brass frame featuring bold chamfered bevels and clean mitered geometry."
-      },
-      {
-            "src": "/assets/images/mirrors/botanical-laurel-branch-brass-mirror.jpg",
-            "desktopSrc": "/assets/images/mirrors/botanical-laurel-branch-brass-mirror-desktop.jpg",
-            "title": "BOTANICAL TREE BRANCH BRASS MIRROR",
-            "desc": "A circular decorative wall mirror embraced by a sculptural, hand-forged brass tree branch with delicate hand-carved leaves blossoming along the rim."
-      },
-      {
-            "src": "/assets/images/mirrors/mandala-brass-mirror-gallery-collection.jpg",
-            "desktopSrc": "/assets/images/mirrors/mandala-brass-mirror-gallery-collection-desktop.jpg",
-            "title": "HAND-ENGRAVED BRASS MIRROR GALLERY SET",
-            "desc": "A curated salon ensemble of seven hand-engraved circular brass mirrors, each showcasing distinct geometric mandalas and classical filigree motifs."
-      },
-      {
-            "src": "/assets/images/mirrors/mirror-01.jpg?v=2",
-            "desktopSrc": "/assets/images/mirrors/mirror-01-desktop.jpg",
-            "title": "EGYPTIAN STAR GEOMETRIC BRASS MIRROR",
-            "desc": "A circular mirror encompassed by an intricate hand-cut brass border featuring traditional eight-point star geometric fretwork."
-      },
-      {
-            "src": "/assets/images/mirrors/mirror-02.jpg",
-            "desktopSrc": "/assets/images/mirrors/mirror-02-desktop.jpg",
-            "title": "SCALLOPED BRASS INLAY MIRROR",
-            "desc": "A tall statement mirror framed in brass with handcrafted artisan fish-scale brass inlays and aged patina."
-      },
-      {
-            "src": "/assets/images/mirrors/mirror-03.jpg",
-            "desktopSrc": "/assets/images/mirrors/mirror-03-desktop.jpg",
-            "title": "TUBULAR OVAL BRASS MIRROR",
-            "desc": "An oval pill-shaped mirror encased in concentric brass tubular bands with a hand-brushed satin luster."
-      },
-      {
-            "src": "/assets/images/mirrors/mirror-04.jpg",
-            "desktopSrc": "/assets/images/mirrors/mirror-04-desktop.jpg",
-            "title": "PIERCED GEOMETRIC BRASS MIRROR",
-            "desc": "A square wall mirror enveloped by hand-pierced brass geometric latticework reflecting authentic Egyptian metalcraft."
-      },
-      {
-            "src": "/assets/images/mirrors/mirror-05.jpg",
-            "desktopSrc": "/assets/images/mirrors/mirror-05-desktop.jpg",
-            "title": "SCULPTED BRASS PALM LEAF MIRROR",
-            "desc": "An organic silhouette mirror adorned with a hand-cast and chased brass botanical palm leaf relief."
-      },
-      {
-            "src": "/assets/images/mirrors/mirror-06.jpg",
-            "desktopSrc": "/assets/images/mirrors/mirror-06-desktop.jpg",
-            "title": "ORGANIC CAST BRASS BRANCH MIRROR",
-            "desc": "A sculptural circular mirror enveloped by hand-chiseled organic branch web motifs in polished brass."
-      },
-      {
-            "src": "/assets/images/mirrors/mirror-07.jpg",
-            "desktopSrc": "/assets/images/mirrors/mirror-07-desktop.jpg",
-            "title": "RADIANT BRASS SUNBURST BRANCH MIRROR",
-            "desc": "A statement sunburst wall mirror featuring hand-forged brass branches radiating outward with dynamic energy."
-      },
-      {
-            "src": "/assets/images/mirrors/mirror-08.jpg",
-            "desktopSrc": "/assets/images/mirrors/mirror-08-desktop.jpg",
-            "title": "FILIGREE BRASS FLORAL SCROLLWORK MIRROR",
-            "desc": "An artisanal round mirror surrounded by layered brass petals embellished with delicate hand-spun wire filigree scrollwork."
-      },
-      {
-            "src": "/assets/images/mirrors/mirror-09.jpg",
-            "desktopSrc": "/assets/images/mirrors/mirror-09-desktop.jpg",
-            "title": "TEXTURED BRASS STUDDED MIRROR",
-            "desc": "A circular convex mirror framed by a multi-tiered constellation of hand-hammered brass nailheads and tactile pins."
-      }
-];
+          {
+                "src": "/assets/images/mirrors/islamic-star-filigree-round-mirror.jpg",
+                "desktopSrc": "/assets/images/mirrors/islamic-star-filigree-round-mirror-desktop.jpg",
+                "title": "EGYPTIAN STAR FILIGREE ROUND MIRROR",
+                "desc": "A circular wall mirror encircled by a wide, hand-pierced brass frame adorned with interlaced Egyptian star patterns and filigree.",
+                "id": "mirrors-item-1"
+          },
+          {
+                "src": "/assets/images/mirrors/organic-fluid-brass-mirror.jpg",
+                "desktopSrc": "/assets/images/mirrors/organic-fluid-brass-mirror-desktop.jpg",
+                "title": "ORGANIC FLUID BRASS MIRROR",
+                "desc": "A contemporary statement mirror sculpted in an organic, asymmetrical fluid silhouette with a minimalist brushed brass contour frame.",
+                "id": "mirrors-item-2"
+          },
+          {
+                "src": "/assets/images/mirrors/faceted-octagonal-brass-mirror.jpg",
+                "desktopSrc": "/assets/images/mirrors/faceted-octagonal-brass-mirror-desktop.jpg",
+                "title": "FACETED OCTAGONAL BRASS MIRROR",
+                "desc": "A wall mirror set within a substantial, hand-finished brass frame featuring bold chamfered bevels and clean mitered geometry.",
+                "id": "mirrors-item-3"
+          },
+          {
+                "src": "/assets/images/mirrors/botanical-laurel-branch-brass-mirror.jpg",
+                "desktopSrc": "/assets/images/mirrors/botanical-laurel-branch-brass-mirror-desktop.jpg",
+                "title": "BOTANICAL TREE BRANCH BRASS MIRROR",
+                "desc": "A circular decorative wall mirror embraced by a sculptural, hand-forged brass tree branch with delicate hand-carved leaves blossoming along the rim.",
+                "id": "mirrors-item-4"
+          },
+          {
+                "src": "/assets/images/mirrors/mandala-brass-mirror-gallery-collection.jpg",
+                "desktopSrc": "/assets/images/mirrors/mandala-brass-mirror-gallery-collection-desktop.jpg",
+                "title": "HAND-ENGRAVED BRASS MIRROR GALLERY SET",
+                "desc": "A curated salon ensemble of seven hand-engraved circular brass mirrors, each showcasing distinct geometric mandalas and classical filigree motifs.",
+                "id": "mirrors-item-5"
+          },
+          {
+                "id": "mirrors-item-6",
+                "src": "/assets/images/mirrors/mirror-01.jpg",
+                "desktopSrc": "/assets/images/mirrors/mirror-01.jpg",
+                "title": "ISLAMIC STAR GEOMETRIC BRASS MIRROR",
+                "desc": "A circular mirror encompassed by an intricate hand-cut brass border featuring Islamic eight-point star geometric fretwork.",
+                "titleEn": "ISLAMIC STAR GEOMETRIC BRASS MIRROR",
+                "titleAr": "مرآة نحاسية بنجمة هندسية إسلامية",
+                "descEn": "A circular mirror encompassed by an intricate hand-cut brass border featuring Islamic eight-point star geometric fretwork.",
+                "descAr": "مرآة دائرية يحيط بها إطار معقد من النحاس الأصفر، مقصوص يدويًا بزخارف هندسية إسلامية من النجوم الثمانية."
+          },
+          {
+                "src": "/assets/images/mirrors/mirror-02.jpg",
+                "desktopSrc": "/assets/images/mirrors/mirror-02-desktop.jpg",
+                "title": "SCALLOPED BRASS INLAY MIRROR",
+                "desc": "A tall statement mirror framed in brass with handcrafted artisan fish-scale brass inlays and aged patina.",
+                "id": "mirrors-item-7"
+          },
+          {
+                "src": "/assets/images/mirrors/mirror-03.jpg",
+                "desktopSrc": "/assets/images/mirrors/mirror-03-desktop.jpg",
+                "title": "TUBULAR OVAL BRASS MIRROR",
+                "desc": "An oval pill-shaped mirror encased in concentric brass tubular bands with a hand-brushed satin luster.",
+                "id": "mirrors-item-8"
+          },
+          {
+                "src": "/assets/images/mirrors/mirror-04.jpg",
+                "desktopSrc": "/assets/images/mirrors/mirror-04-desktop.jpg",
+                "title": "PIERCED GEOMETRIC BRASS MIRROR",
+                "desc": "A square wall mirror enveloped by hand-pierced brass geometric latticework reflecting authentic Egyptian metalcraft.",
+                "id": "mirrors-item-9"
+          },
+          {
+                "src": "/assets/images/mirrors/mirror-05.jpg",
+                "desktopSrc": "/assets/images/mirrors/mirror-05-desktop.jpg",
+                "title": "SCULPTED BRASS PALM LEAF MIRROR",
+                "desc": "An organic silhouette mirror adorned with a hand-cast and chased brass botanical palm leaf relief.",
+                "id": "mirrors-item-10"
+          },
+          {
+                "src": "/assets/images/mirrors/mirror-06.jpg",
+                "desktopSrc": "/assets/images/mirrors/mirror-06-desktop.jpg",
+                "title": "ORGANIC CAST BRASS BRANCH MIRROR",
+                "desc": "A sculptural circular mirror enveloped by hand-chiseled organic branch web motifs in polished brass.",
+                "id": "mirrors-item-11"
+          },
+          {
+                "src": "/assets/images/mirrors/mirror-07.jpg",
+                "desktopSrc": "/assets/images/mirrors/mirror-07-desktop.jpg",
+                "title": "RADIANT BRASS SUNBURST BRANCH MIRROR",
+                "desc": "A statement sunburst wall mirror featuring hand-forged brass branches radiating outward with dynamic energy.",
+                "id": "mirrors-item-12"
+          },
+          {
+                "src": "/assets/images/mirrors/mirror-08.jpg",
+                "desktopSrc": "/assets/images/mirrors/mirror-08-desktop.jpg",
+                "title": "FILIGREE BRASS FLORAL SCROLLWORK MIRROR",
+                "desc": "An artisanal round mirror surrounded by layered brass petals embellished with delicate hand-spun wire filigree scrollwork.",
+                "id": "mirrors-item-13"
+          },
+          {
+                "src": "/assets/images/mirrors/mirror-09.jpg",
+                "desktopSrc": "/assets/images/mirrors/mirror-09-desktop.jpg",
+                "title": "TEXTURED BRASS STUDDED MIRROR",
+                "desc": "A circular convex mirror framed by a multi-tiered constellation of hand-hammered brass nailheads and tactile pins.",
+                "id": "mirrors-item-14"
+          },
+          {
+                "id": "mirrors-item-15",
+                "src": "/assets/images/sheet-gallery/1WVzRPsh8y8csyVPCSFzzq0chi58ycQTh.jpg",
+                "desktopSrc": "/assets/images/sheet-gallery/1YI1ndtL1PoCSgS1lfrDwNTNCJKHDXsLX.jpg",
+                "title": "FREE-FORM OVAL HAND-HAMMERED BRASS MIRROR",
+                "desc": "A near-oval wall mirror with a thick brass frame, hand-hammered with a random, organic texture and an aged finish. No two pieces are exactly alike, made for entrances, bathrooms and living spaces.",
+                "titleEn": "FREE-FORM OVAL HAND-HAMMERED BRASS MIRROR",
+                "titleAr": "مرآة شبه بيضاوية نحاس دق وطرق يدوي عشوائي",
+                "descEn": "A near-oval wall mirror with a thick brass frame, hand-hammered with a random, organic texture and an aged finish. No two pieces are exactly alike, made for entrances, bathrooms and living spaces.",
+                "descAr": "مرآة حائط شبه بيضاوية بإطار نحاس أصفر سميك، مطروق يدويًا بملمس عشوائي طبيعي وتشطيب عتيق. مفيش قطعتين زي بعض بالظبط، ومناسبة للمداخل والحمامات وغرف المعيشة.",
+                "width": 1530,
+                "height": 2720,
+                "desktopWidth": 2720,
+                "desktopHeight": 1530,
+                "gallery": [
+                      {
+                            "src": "/assets/images/sheet-gallery/1WVzRPsh8y8csyVPCSFzzq0chi58ycQTh.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1WVzRPsh8y8csyVPCSFzzq0chi58ycQTh.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/1YI1ndtL1PoCSgS1lfrDwNTNCJKHDXsLX.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1DO_PpCmGnIAdZFDRXFAZQREji3w29n11.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1DO_PpCmGnIAdZFDRXFAZQREji3w29n11.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/18Sl0B7Cd9MQd7BF2lPt2aVcNKNaftnpY.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1_wTQHyQipA9ELoVrvvtvCJ9NTTBAtqyM.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1_wTQHyQipA9ELoVrvvtvCJ9NTTBAtqyM.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/1kjHKdRJg72Ru6bMsSuqhzb0bTk-9nHTH.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1nBLFWO4ZYd0W26ULq5g9e9ooAGVLzrov.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1nBLFWO4ZYd0W26ULq5g9e9ooAGVLzrov.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/1sRyg3WQqNITFP6QY4TyrWO5ml5sTMdqJ.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      }
+                ]
+          },
+          {
+                "id": "mirrors-item-16",
+                "src": "/assets/images/sheet-gallery/1EaHxdyMQcERLck4pz5HhmJYp7x3C-IBK.jpg",
+                "desktopSrc": "/assets/images/sheet-gallery/1JLl0Yezyd0WqSKT2dShDNKPg7k-gLEJA.jpg",
+                "title": "FREE-FORM HAND-HAMMERED BRASS MIRROR",
+                "desc": "A near-round wall mirror with a thick brass frame, hand-hammered with a random, organic texture. No two pieces are exactly alike, made for entrances, bathrooms and living spaces.",
+                "titleEn": "FREE-FORM HAND-HAMMERED BRASS MIRROR",
+                "titleAr": "مرآة شبه دائرية نحاس طرق ودق يدوي عشوائي",
+                "descEn": "A near-round wall mirror with a thick brass frame, hand-hammered with a random, organic texture. No two pieces are exactly alike, made for entrances, bathrooms and living spaces.",
+                "descAr": "مرآة حائط شبه دائرية بإطار نحاس أصفر سميك، مطروق يدويًا بملمس عشوائي طبيعي. مفيش قطعتين زي بعض بالظبط، ومناسبة للمداخل والحمامات وغرف المعيشة.",
+                "width": 1530,
+                "height": 2720,
+                "desktopWidth": 2720,
+                "desktopHeight": 1530,
+                "gallery": [
+                      {
+                            "src": "/assets/images/sheet-gallery/1EaHxdyMQcERLck4pz5HhmJYp7x3C-IBK.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1EaHxdyMQcERLck4pz5HhmJYp7x3C-IBK.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/1JLl0Yezyd0WqSKT2dShDNKPg7k-gLEJA.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/11KtFCK8V7xWtSib01dVko59AiuOcwnK4.jpg",
+                            "thumb": "/assets/images/sheet-gallery/11KtFCK8V7xWtSib01dVko59AiuOcwnK4.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/1erjdnWtCdNHnKZwYG-iHb-jwQJ30imDp.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1po3egAzdDrpyDbOLirDtSRk6zQC-3Id4.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1po3egAzdDrpyDbOLirDtSRk6zQC-3Id4.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/1e2HOvhxjZsFhvOE4TkjDA3WmdmR3DwYo.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/16daDIJoo_ND5s3sOgBjh-qgfwJOIAkH7.jpg",
+                            "thumb": "/assets/images/sheet-gallery/16daDIJoo_ND5s3sOgBjh-qgfwJOIAkH7.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/1cq451TK-Z2wq9nUSt1jn5nJl0EZB58zh.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      }
+                ]
+          },
+          {
+                "id": "mirrors-item-17",
+                "src": "/assets/images/sheet-gallery/1jIdX9HBehX4YjN9lC3evLKrXWPjaAcJe.jpg",
+                "desktopSrc": "/assets/images/sheet-gallery/13yZN0AG4MOdHnHq9XwAf708PGiPHRoEK.jpg",
+                "title": "HAND-HAMMERED BRASS MIRROR",
+                "desc": "A wall mirror with a wide, flowing brass frame, hand-hammered and shaped by hand. The soft waves of the frame give it a sculptural look, made for entrances and living spaces.",
+                "titleEn": "HAND-HAMMERED BRASS MIRROR",
+                "titleAr": "مرآة نحاس طرق ودق يدوي",
+                "descEn": "A wall mirror with a wide, flowing brass frame, hand-hammered and shaped by hand. The soft waves of the frame give it a sculptural look, made for entrances and living spaces.",
+                "descAr": "مرآة حائط بإطار نحاس أصفر عريض متموج، مطروق ومشكّل يدويًا بالكامل. موجات الإطار الناعمة بتديها شكل نحتي، ومناسبة للمداخل وغرف المعيشة.",
+                "width": 1530,
+                "height": 2720,
+                "desktopWidth": 2720,
+                "desktopHeight": 1530,
+                "gallery": [
+                      {
+                            "src": "/assets/images/sheet-gallery/1jIdX9HBehX4YjN9lC3evLKrXWPjaAcJe.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1jIdX9HBehX4YjN9lC3evLKrXWPjaAcJe.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/13yZN0AG4MOdHnHq9XwAf708PGiPHRoEK.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1vz-gte9BrBIan3i4wIEf21nMnLRPHCFO.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1vz-gte9BrBIan3i4wIEf21nMnLRPHCFO.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/1eT5gSCVIcZn3OzK_2FsXaPKv687AeFzs.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1gCnLaBac1OspMX5UJalfLUJXXdh38G_T.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1gCnLaBac1OspMX5UJalfLUJXXdh38G_T.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/1lK-4pZbWiQLN4SH05eknjUl9fpz9PHYA.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1qA4md9gK40jVDwvVFl7e1lOAvzbzkrTC.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1qA4md9gK40jVDwvVFl7e1lOAvzbzkrTC.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/1RhZ8iV545YJkU0_IkIKohUpbh0Xbfi3C.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      }
+                ]
+          }
+    ];
 
     // Read initial product from URL if present: ?product=...-item-2 or ?item=2
         const urlParams = new URLSearchParams(window.location.search);
         const productParam = urlParams.get('product') || urlParams.get('item');
         let initialIndex = 11;
         if (productParam) {
-          const match = productParam.match(/-item-(\d+)$/i);
-          const parsedIdx = match ? (parseInt(match[1], 10) - 1) : (parseInt(productParam, 10) - 1);
-          if (!isNaN(parsedIdx) && parsedIdx >= 0 && parsedIdx < sliderData.length) {
-            initialIndex = parsedIdx;
-          }
-        }
+      let parsedIdx = -1;
+      if (typeof sliderData !== 'undefined') {
+        parsedIdx = sliderData.findIndex(it => it && ((it.id && it.id.toLowerCase() === productParam.toLowerCase()) || (it.sheetProductId && it.sheetProductId.toLowerCase() === productParam.toLowerCase())));
+      }
+      if (parsedIdx < 0) {
+        const match = productParam.match(/-item-(\d+)$/i);
+        parsedIdx = match ? (parseInt(match[1], 10) - 1) : (parseInt(productParam, 10) - 1);
+      }
+      if (!isNaN(parsedIdx) && parsedIdx >= 0 && parsedIdx < sliderData.length) {
+        initialIndex = parsedIdx;
+      }
+    }
         let currentIndex = initialIndex;
     const titleEl = document.getElementById('slider-title');
     const descEl = document.getElementById('slider-desc');
@@ -625,6 +1043,261 @@
     const prevBtn = document.getElementById('prev-btn');
     const nextBtn = document.getElementById('next-btn');
 
+        // TURATH Product Multi-Image Gallery Runtime
+    const galleryThumbsEl = document.getElementById('product-gallery-thumbs');
+    let activeGalleryIndex = 0;
+    let activeOrigGalleryIndex = 0;
+    let galleryFadeTimer = null;
+    let galleryFadeToken = 0;
+
+    if (galleryThumbsEl) {
+      ['touchstart', 'touchend', 'mousedown'].forEach((evtName) => {
+        galleryThumbsEl.addEventListener(evtName, (e) => { e.stopPropagation(); }, { passive: true });
+      });
+    }
+
+    const DESKTOP_MQ = '(min-width: 1024px) and (min-height: 601px) and (orientation: landscape)';
+    function isDesktopViewport() {
+      return window.matchMedia(DESKTOP_MQ).matches;
+    }
+
+    function getEffectiveSlides(item, isDesk) {
+      if (!item) return [];
+      var hasGal = Array.isArray(item.gallery) && item.gallery.length > 0;
+      var raw = hasGal ? item.gallery : [item];
+      var annotated = raw.map(function (m, idx) {
+        return Object.assign({}, m, { __origIdx: idx, __fromGallery: hasGal });
+      });
+      var picked;
+      if (isDesk) {
+        var deskList = annotated.filter(function (m) {
+          var ds = m.__fromGallery ? m.desktopSrc : (m.desktopSrc || item.desktopSrc);
+          if (!ds) return false;
+          var dw = m.desktopWidth || (ds === m.src ? m.width : 0) || (!m.__fromGallery ? item.desktopWidth : 0);
+          var dh = m.desktopHeight || (ds === m.src ? m.height : 0) || (!m.__fromGallery ? item.desktopHeight : 0);
+          if (dw && dh) return dw >= dh;
+          return true;
+        });
+        picked = deskList.length > 0 ? deskList : annotated;
+      } else {
+        var mobList = annotated.filter(function (m) {
+          var ms = m.src || m.video;
+          if (!ms) return false;
+          if (m.width && m.height) return m.height > m.width;
+          return !/_desktop|-desktop/i.test(ms);
+        });
+        picked = mobList.length > 0 ? mobList : annotated;
+      }
+      var seen = Object.create(null);
+      return picked.filter(function (m) {
+        var key = isDesk
+          ? (m.__fromGallery ? (m.desktopSrc || m.src) : (m.desktopSrc || item.desktopSrc || m.src))
+          : (m.src || m.video);
+        if (!key || seen[key]) return false;
+        seen[key] = true;
+        return true;
+      });
+    }
+
+    function getProductGalleryItems(item) {
+      var slides = getEffectiveSlides(item, isDesktopViewport());
+      return slides.length > 1 ? slides : [];
+    }
+
+    function updateImageContainClass(targetImg, activeMedia, isDesktop) {
+      if (!targetImg) return;
+      targetImg.classList.remove('gallery-portrait-contain', 'gallery-landscape-contain');
+      var w = isDesktop && activeMedia.desktopWidth ? activeMedia.desktopWidth : activeMedia.width;
+      var h = isDesktop && activeMedia.desktopHeight ? activeMedia.desktopHeight : activeMedia.height;
+      if (!w || !h) {
+        w = targetImg.naturalWidth;
+        h = targetImg.naturalHeight;
+      }
+      if (w && h) {
+        if (h > w) {
+          targetImg.classList.add('gallery-portrait-contain');
+        } else if (w > h) {
+          targetImg.classList.add('gallery-landscape-contain');
+        }
+      }
+    }
+
+    function applyMainImageMedia(item, media, galleryIdx) {
+      var isDesktop = isDesktopViewport();
+      var activeMedia = media || item;
+      var fromGal = Boolean(activeMedia && activeMedia.__fromGallery);
+      var mobileSrc = activeMedia.src || activeMedia.video || item.src || '';
+      var slideDesktop = fromGal ? activeMedia.desktopSrc : (activeMedia.desktopSrc || item.desktopSrc || '');
+      var hasSeparateDesktop = Boolean(slideDesktop && slideDesktop !== mobileSrc);
+      var desktopSrc = slideDesktop || mobileSrc;
+      if (sourceDesktopEl) {
+        sourceDesktopEl.media = DESKTOP_MQ;
+        if (desktopSrc) {
+          sourceDesktopEl.srcset = desktopSrc;
+        } else {
+          sourceDesktopEl.removeAttribute('srcset');
+        }
+      }
+      if (imgEl) {
+        if (!mobileSrc && !desktopSrc) {
+          imgEl.classList.remove('gallery-portrait-contain', 'gallery-landscape-contain');
+          imgEl.removeAttribute('src');
+          imgEl.style.opacity = '0';
+          imgEl.alt = (item.titleEn || item.title);
+          return;
+        }
+        imgEl.style.opacity = '1';
+        updateImageContainClass(imgEl, activeMedia, isDesktop && hasSeparateDesktop);
+        if (!activeMedia.width && !activeMedia.desktopWidth) {
+          imgEl.addEventListener('load', function onGalLoad() {
+            updateImageContainClass(imgEl, activeMedia, isDesktopViewport() && hasSeparateDesktop);
+          }, { once: true });
+        }
+        imgEl.src = mobileSrc || desktopSrc;
+        imgEl.alt = (item.titleEn || item.title) + (galleryIdx > 0 ? ' - View ' + (galleryIdx + 1) : '');
+      }
+    }
+
+    var desktopMqList = window.matchMedia(DESKTOP_MQ);
+    if (desktopMqList && typeof desktopMqList.addEventListener === 'function') {
+      desktopMqList.addEventListener('change', function () {
+        var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
+        var cur = data[currentIndex];
+        if (!cur) return;
+        var newSlides = getEffectiveSlides(cur, isDesktopViewport());
+        var targetIdx = 0;
+        if (typeof activeOrigGalleryIndex === 'number') {
+          var found = newSlides.findIndex(function (s) { return s.__origIdx === activeOrigGalleryIndex; });
+          if (found >= 0) targetIdx = found;
+        }
+        activeGalleryIndex = targetIdx;
+        var act = newSlides[activeGalleryIndex] || cur;
+        activeOrigGalleryIndex = (typeof act.__origIdx === 'number') ? act.__origIdx : 0;
+        applyMainImageMedia(cur, act, activeGalleryIndex);
+        renderProductGallery(cur);
+      });
+    }
+
+    function updateActiveGalleryThumbUI() {
+      if (!galleryThumbsEl) return;
+      const buttons = galleryThumbsEl.querySelectorAll('.turath-gallery-thumb');
+      buttons.forEach((btn, i) => {
+        const active = i === activeGalleryIndex;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    function selectGalleryImage(thumbIdx) {
+      var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
+      var currentItem = data[currentIndex];
+      var gallery = getProductGalleryItems(currentItem);
+      if (!gallery.length || thumbIdx < 0 || thumbIdx >= gallery.length || thumbIdx === activeGalleryIndex) return;
+
+      activeGalleryIndex = thumbIdx;
+      activeOrigGalleryIndex = (gallery[activeGalleryIndex] && typeof gallery[activeGalleryIndex].__origIdx === 'number') ? gallery[activeGalleryIndex].__origIdx : thumbIdx;
+      updateActiveGalleryThumbUI();
+
+      if (!imgEl) return;
+      clearTimeout(galleryFadeTimer);
+      var myToken = ++galleryFadeToken;
+      imgEl.style.opacity = '0.2';
+      galleryFadeTimer = setTimeout(() => {
+        if (myToken !== galleryFadeToken) return;
+        var targetMedia = gallery[activeGalleryIndex];
+        var restored = false;
+        var finalizeFade = () => {
+          if (restored || myToken !== galleryFadeToken) return;
+          restored = true;
+          var fromGal = Boolean(targetMedia && targetMedia.__fromGallery);
+          var hasDesk = fromGal ? Boolean(targetMedia.desktopSrc) : Boolean(targetMedia.desktopSrc || currentItem.desktopSrc);
+          updateImageContainClass(imgEl, targetMedia, isDesktopViewport() && hasDesk);
+          requestAnimationFrame(() => {
+            if (myToken === galleryFadeToken) imgEl.style.opacity = '1';
+          });
+        };
+        imgEl.onload = finalizeFade;
+        imgEl.onerror = finalizeFade;
+        applyMainImageMedia(currentItem, targetMedia, activeGalleryIndex);
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          finalizeFade();
+        } else {
+          setTimeout(finalizeFade, 4000);
+        }
+      }, 130);
+    }
+
+    function renderProductGallery(item) {
+      if (!galleryThumbsEl) return;
+      var isDesktop = isDesktopViewport();
+      var gallery = getProductGalleryItems(item);
+      galleryThumbsEl.innerHTML = '';
+      if (!gallery.length) {
+        galleryThumbsEl.classList.remove('is-visible');
+        galleryThumbsEl.setAttribute('aria-hidden', 'true');
+        return;
+      }
+      gallery.forEach((media, gIdx) => {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'turath-gallery-thumb' + (gIdx === activeGalleryIndex ? ' is-active' : '');
+        btn.setAttribute('aria-label', 'View image ' + (gIdx + 1) + ' of ' + gallery.length);
+        btn.setAttribute('aria-pressed', gIdx === activeGalleryIndex ? 'true' : 'false');
+
+        var fromGal = Boolean(media && media.__fromGallery);
+        var deskThumb = fromGal ? media.desktopSrc : (media.desktopSrc || item.desktopSrc);
+        var thumbSrc = (isDesktop && deskThumb) ? deskThumb : (media.thumb || media.src);
+
+        var thumbImg = document.createElement('img');
+        thumbImg.src = thumbSrc;
+        thumbImg.alt = (item.titleEn || item.title) + ' thumbnail ' + (gIdx + 1);
+        thumbImg.loading = 'eager';
+        thumbImg.decoding = 'sync';
+        thumbImg.draggable = false;
+
+        btn.appendChild(thumbImg);
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          selectGalleryImage(gIdx);
+        });
+        galleryThumbsEl.appendChild(btn);
+      });
+      gallery.forEach((media, gIdx) => {
+        var fromGal = Boolean(media && media.__fromGallery);
+        var mediaDesk = fromGal ? media.desktopSrc : (media.desktopSrc || item.desktopSrc);
+        var preSrc = (isDesktop && mediaDesk) ? mediaDesk : media.src;
+        if (preSrc) {
+          var preImg = new Image();
+          preImg.decoding = 'async';
+          preImg.src = preSrc;
+        }
+      });
+      galleryThumbsEl.classList.add('is-visible');
+      galleryThumbsEl.setAttribute('aria-hidden', 'false');
+    }
+
+    function syncSlide(idx) {
+      var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));
+      if (!data || !data[idx]) return;
+      var currentItem = data[idx];
+      clearTimeout(galleryFadeTimer);
+      galleryFadeToken++;
+      activeGalleryIndex = 0;
+      var slides = getEffectiveSlides(currentItem, isDesktopViewport());
+      var activeMedia = slides[0] || currentItem;
+      activeOrigGalleryIndex = (activeMedia && typeof activeMedia.__origIdx === 'number') ? activeMedia.__origIdx : 0;
+      applyMainImageMedia(currentItem, activeMedia, 0);
+      renderProductGallery(currentItem);
+      if (titleEl) {
+        titleEl.innerText = (currentItem.titleEn || currentItem.title);
+      }
+      if (descEl) {
+        descEl.innerText = (currentItem.descEn || currentItem.descriptionEn || currentItem.desc || currentItem.description);
+      }
+    }
+    // END TURATH Product Multi-Image Gallery Runtime
+
     // Build Dash indicators dynamically
     sliderData.forEach((_, idx) => {
       const dash = document.createElement('span');
@@ -632,32 +1305,8 @@
       dash.addEventListener('click', () => updateSlider(idx));
       dashesContainer.appendChild(dash);
         });
-    
-        
-    function syncSlide(idx) {
-      var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));
-      if (!data || !data[idx]) return;
-      var currentItem = data[idx];
-      var isDesktop = window.matchMedia('(min-width: 1024px)').matches;
-      var targetSrc = (isDesktop && currentItem.desktopSrc) ? currentItem.desktopSrc : (currentItem.src || currentItem.video);
-      if (sourceDesktopEl && currentItem.desktopSrc) {
-        sourceDesktopEl.srcset = targetSrc;
-      }
-      if (imgEl) {
-        imgEl.src = targetSrc;
-        imgEl.alt = currentItem.titleEn || currentItem.title;
-      }
-      if (titleEl) {
-        titleEl.innerText = currentItem.titleEn || currentItem.title;
-      }
-      if (descEl) {
-        descEl.innerText = currentItem.descEn || currentItem.descriptionEn || currentItem.desc || currentItem.description;
-      }
-    }
 
-    if (currentIndex >= 0 && sliderData[currentIndex]) {
-      syncSlide(currentIndex);
-    }
+    syncSlide(currentIndex);
 
     function updateSlider(index) {
 
@@ -692,15 +1341,9 @@
       descEl.style.opacity = '0.3';
 
       setTimeout(() => {
-        const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
-        const currentItem = sliderData[currentIndex];
-        if (sourceDesktopEl) {
-          sourceDesktopEl.srcset = currentItem.desktopSrc || currentItem.src;
-        }
-        imgEl.src = (isDesktop && currentItem.desktopSrc) ? currentItem.desktopSrc : currentItem.src;
-        imgEl.alt = currentItem.title;
-        titleEl.innerText = currentItem.title;
-        descEl.innerText = currentItem.desc;
+        syncSlide(currentIndex);
+
+        
 
         imgEl.style.opacity = '1';
         titleEl.style.opacity = '1';
@@ -1075,7 +1718,7 @@
   </script>
   <script>
     // Enrich slider items with metadata from catalog for instant reactive SEO
-    var __turathCatalog = [{"id":"mirrors-item-1","title":"EGYPTIAN STAR FILIGREE ROUND MIRROR","titleAr":"مرآة دائرية بنقوش النجوم الإسلامية المخرمة","description":"A circular wall mirror encircled by a wide, hand-pierced brass frame adorned with interlaced Egyptian star patterns and filigree.","descriptionAr":"مرآة جدارية دائرية ضخمة محاطة بإطار عريض من النحاس الأصفر الخالص المفرغ يدويًا بزخارف النجوم الإسلامية المعقدة وفنون الزخارف الهندسية الإسلامية الأصيلة.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/islamic-star-filigree-round-mirror.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-2","title":"ORGANIC FLUID BRASS MIRROR","titleAr":"ORGANIC FLUID BRASS MIRROR","description":"A contemporary statement mirror sculpted in an organic, asymmetrical fluid silhouette with a minimalist brushed brass contour frame.","descriptionAr":"A contemporary statement mirror sculpted in an organic, asymmetrical fluid silhouette with a minimalist brushed solid brass contour bezel.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/organic-fluid-brass-mirror.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-3","title":"FACETED OCTAGONAL BRASS MIRROR","titleAr":"FACETED OCTAGONAL BRASS MIRROR","description":"A wall mirror set within a substantial, hand-finished brass frame featuring bold chamfered bevels and clean mitered geometry.","descriptionAr":"An bespoke wall mirror set within a substantial, hand-finished solid brass frame featuring bold chamfered bevels and clean mitered geometry.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/faceted-octagonal-brass-mirror.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-4","title":"BOTANICAL TREE BRANCH BRASS MIRROR","titleAr":"BOTANICAL LAUREL BRANCH BRASS MIRROR","description":"A circular decorative wall mirror embraced by a sculptural, hand-forged brass tree branch with delicate hand-carved leaves blossoming along the rim.","descriptionAr":"A circular decorative wall mirror embraced by a sculptural, hand-forged solid brass laurel vine with delicate hand-carved leaves blossoming along the rim.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/botanical-laurel-branch-brass-mirror.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-5","title":"HAND-ENGRAVED BRASS MIRROR GALLERY SET","titleAr":"MANDALA BRASS MIRROR GALLERY COLLECTION","description":"A curated salon ensemble of seven hand-engraved circular brass mirrors, each showcasing distinct geometric mandalas and classical filigree motifs.","descriptionAr":"A curated salon ensemble of seven hand-engraved circular solid brass mirrors, each showcasing distinct geometric mandalas and classical filigree motifs.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mandala-brass-mirror-gallery-collection.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-6","title":"EGYPTIAN STAR GEOMETRIC BRASS MIRROR","titleAr":"ISLAMIC STAR GEOMETRIC BRASS MIRROR","description":"A circular mirror encompassed by an intricate hand-cut brass border featuring traditional eight-point star geometric fretwork.","descriptionAr":"A circular mirror encompassed by an intricate hand-cut solid brass border featuring Islamic eight-point star geometric fretwork.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-01.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-7","title":"SCALLOPED BRASS INLAY MIRROR","titleAr":"SCALLOPED BRASS INLAY MIRROR","description":"A tall statement mirror framed in brass with handcrafted artisan fish-scale brass inlays and aged patina.","descriptionAr":"An bespoke tall mirror framed in solid brass with handcrafted artisan fish-scale brass inlays and aged patina.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-02.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-8","title":"TUBULAR OVAL BRASS MIRROR","titleAr":"TUBULAR OVAL BRASS MIRROR","description":"An oval pill-shaped mirror encased in concentric brass tubular bands with a hand-brushed satin luster.","descriptionAr":"A pill-shaped mirror encased in concentric solid brass tubular bands with a hand-brushed satin luster.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-03.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-9","title":"PIERCED GEOMETRIC BRASS MIRROR","titleAr":"PIERCED GEOMETRIC BRASS MIRROR","description":"A square wall mirror enveloped by hand-pierced brass geometric latticework reflecting authentic Egyptian metalcraft.","descriptionAr":"A square wall mirror enveloped by hand-pierced solid brass geometric latticework reflecting authentic Egyptian metalcraft.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-04.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-10","title":"SCULPTED BRASS PALM LEAF MIRROR","titleAr":"SCULPTED BRASS LEAF MIRROR","description":"An organic silhouette mirror adorned with a hand-cast and chased brass botanical palm leaf relief.","descriptionAr":"An organic silhouette mirror adorned with a hand-cast and chased solid brass botanical palm leaf relief.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-05.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-11","title":"ORGANIC CAST BRASS BRANCH MIRROR","titleAr":"ORGANIC CAST BRASS BRANCH MIRROR","description":"A sculptural circular mirror enveloped by hand-chiseled organic branch web motifs in polished brass.","descriptionAr":"A sculptural circular mirror enveloped by hand-chiseled organic branch web motifs in polished solid brass.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-06.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-12","title":"RADIANT BRASS SUNBURST BRANCH MIRROR","titleAr":"RADIANT BRASS SUNBURST BRANCH MIRROR","description":"A statement sunburst wall mirror featuring hand-forged brass branches radiating outward with dynamic energy.","descriptionAr":"A statement sunburst wall mirror featuring hand-forged solid brass branches radiating with sculptural bespoke energy.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-07.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-13","title":"FILIGREE BRASS FLORAL SCROLLWORK MIRROR","titleAr":"FILIGREE BRASS SCROLLWORK MIRROR","description":"An artisanal round mirror surrounded by layered brass petals embellished with delicate hand-spun wire filigree scrollwork.","descriptionAr":"An artisanal round mirror surrounded by layered solid brass petals embellished with delicate hand-spun wire filigree scrollwork.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-08.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-14","title":"TEXTURED BRASS STUDDED MIRROR","titleAr":"TEXTURED BRASS STUDDED HALO MIRROR","description":"A circular convex mirror framed by a multi-tiered constellation of hand-hammered brass nailheads and tactile pins.","descriptionAr":"A circular convex halo mirror enveloped by a multi-tiered constellation of hand-hammered solid brass nailheads and tactile pins.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-09.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"}];
+    var __turathCatalog = [{"id":"mirrors-item-1","title":"EGYPTIAN STAR FILIGREE ROUND MIRROR","titleAr":"مرآة دائرية بنقوش النجوم الإسلامية المخرمة","description":"A circular wall mirror encircled by a wide, hand-pierced brass frame adorned with interlaced Egyptian star patterns and filigree.","descriptionAr":"مرآة جدارية دائرية ضخمة محاطة بإطار عريض من النحاس الأصفر الخالص المفرغ يدويًا بزخارف النجوم الإسلامية المعقدة وفنون الزخارف الهندسية الإسلامية الأصيلة.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, TURATH's Cairo workshop, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/islamic-star-filigree-round-mirror.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-2","title":"ORGANIC FLUID BRASS MIRROR","titleAr":"ORGANIC FLUID BRASS MIRROR","description":"A contemporary statement mirror sculpted in an organic, asymmetrical fluid silhouette with a minimalist brushed brass contour frame.","descriptionAr":"A contemporary statement mirror sculpted in an organic, asymmetrical fluid silhouette with a minimalist brushed solid brass contour bezel.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, TURATH's Cairo workshop, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/organic-fluid-brass-mirror.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-3","title":"FACETED OCTAGONAL BRASS MIRROR","titleAr":"FACETED OCTAGONAL BRASS MIRROR","description":"A wall mirror set within a substantial, hand-finished brass frame featuring bold chamfered bevels and clean mitered geometry.","descriptionAr":"An bespoke wall mirror set within a substantial, hand-finished solid brass frame featuring bold chamfered bevels and clean mitered geometry.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, TURATH's Cairo workshop, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/faceted-octagonal-brass-mirror.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-4","title":"BOTANICAL TREE BRANCH BRASS MIRROR","titleAr":"BOTANICAL LAUREL BRANCH BRASS MIRROR","description":"A circular decorative wall mirror embraced by a sculptural, hand-forged brass tree branch with delicate hand-carved leaves blossoming along the rim.","descriptionAr":"A circular decorative wall mirror embraced by a sculptural, hand-forged solid brass laurel vine with delicate hand-carved leaves blossoming along the rim.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, TURATH's Cairo workshop, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/botanical-laurel-branch-brass-mirror.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-5","title":"HAND-ENGRAVED BRASS MIRROR GALLERY SET","titleAr":"MANDALA BRASS MIRROR GALLERY COLLECTION","description":"A curated salon ensemble of seven hand-engraved circular brass mirrors, each showcasing distinct geometric mandalas and classical filigree motifs.","descriptionAr":"A curated salon ensemble of seven hand-engraved circular solid brass mirrors, each showcasing distinct geometric mandalas and classical filigree motifs.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, TURATH's Cairo workshop, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mandala-brass-mirror-gallery-collection.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-6","title":"EGYPTIAN STAR GEOMETRIC BRASS MIRROR","titleAr":"ISLAMIC STAR GEOMETRIC BRASS MIRROR","description":"A circular mirror encompassed by an intricate hand-cut brass border featuring traditional eight-point star geometric fretwork.","descriptionAr":"A circular mirror encompassed by an intricate hand-cut solid brass border featuring Islamic eight-point star geometric fretwork.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, TURATH's Cairo workshop, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-01.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-7","title":"SCALLOPED BRASS INLAY MIRROR","titleAr":"SCALLOPED BRASS INLAY MIRROR","description":"A tall statement mirror framed in brass with handcrafted artisan fish-scale brass inlays and aged patina.","descriptionAr":"An bespoke tall mirror framed in solid brass with handcrafted artisan fish-scale brass inlays and aged patina.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, TURATH's Cairo workshop, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-02.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-8","title":"TUBULAR OVAL BRASS MIRROR","titleAr":"TUBULAR OVAL BRASS MIRROR","description":"An oval pill-shaped mirror encased in concentric brass tubular bands with a hand-brushed satin luster.","descriptionAr":"A pill-shaped mirror encased in concentric solid brass tubular bands with a hand-brushed satin luster.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, TURATH's Cairo workshop, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-03.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-9","title":"PIERCED GEOMETRIC BRASS MIRROR","titleAr":"PIERCED GEOMETRIC BRASS MIRROR","description":"A square wall mirror enveloped by hand-pierced brass geometric latticework reflecting authentic Egyptian metalcraft.","descriptionAr":"A square wall mirror enveloped by hand-pierced solid brass geometric latticework reflecting authentic Egyptian metalcraft.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, TURATH's Cairo workshop, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-04.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-10","title":"SCULPTED BRASS PALM LEAF MIRROR","titleAr":"SCULPTED BRASS LEAF MIRROR","description":"An organic silhouette mirror adorned with a hand-cast and chased brass botanical palm leaf relief.","descriptionAr":"An organic silhouette mirror adorned with a hand-cast and chased solid brass botanical palm leaf relief.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, TURATH's Cairo workshop, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-05.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-11","title":"ORGANIC CAST BRASS BRANCH MIRROR","titleAr":"ORGANIC CAST BRASS BRANCH MIRROR","description":"A sculptural circular mirror enveloped by hand-chiseled organic branch web motifs in polished brass.","descriptionAr":"A sculptural circular mirror enveloped by hand-chiseled organic branch web motifs in polished solid brass.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, TURATH's Cairo workshop, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-06.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-12","title":"RADIANT BRASS SUNBURST BRANCH MIRROR","titleAr":"RADIANT BRASS SUNBURST BRANCH MIRROR","description":"A statement sunburst wall mirror featuring hand-forged brass branches radiating outward with dynamic energy.","descriptionAr":"A statement sunburst wall mirror featuring hand-forged solid brass branches radiating with sculptural bespoke energy.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, TURATH's Cairo workshop, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-07.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-13","title":"FILIGREE BRASS FLORAL SCROLLWORK MIRROR","titleAr":"FILIGREE BRASS SCROLLWORK MIRROR","description":"An artisanal round mirror surrounded by layered brass petals embellished with delicate hand-spun wire filigree scrollwork.","descriptionAr":"An artisanal round mirror surrounded by layered solid brass petals embellished with delicate hand-spun wire filigree scrollwork.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, TURATH's Cairo workshop, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-08.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"},{"id":"mirrors-item-14","title":"TEXTURED BRASS STUDDED MIRROR","titleAr":"TEXTURED BRASS STUDDED HALO MIRROR","description":"A circular convex mirror framed by a multi-tiered constellation of hand-hammered brass nailheads and tactile pins.","descriptionAr":"A circular convex halo mirror enveloped by a multi-tiered constellation of hand-hammered solid brass nailheads and tactile pins.","keywords":"مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث، Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, TURATH's Cairo workshop, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/mirrors/mirror-09.jpg","categorySlug":"mirrors","categoryTitle":"Solid Brass Mirrors","categoryTitleAr":"مرايا نحاس أصفر عالي النقاء","categoryFile":"mirrors.html"}];
     var __dataArray = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));
     if (__dataArray && __dataArray.length) {
       __dataArray.forEach(function(item, idx) {
@@ -1086,13 +1729,21 @@
           if (!item.descAr && !item.descriptionAr) item.descAr = match.descriptionAr;
         }
       });
-      // Initial dynamic metadata update
-      if (typeof currentIndex !== 'undefined' && __dataArray[currentIndex]) {
-        updateTurathDynamicMeta(__dataArray[currentIndex]);
-      } else if (__dataArray[0]) {
-        updateTurathDynamicMeta(__dataArray[0]);
-      }
     }
   </script>
+
+  <noscript>
+    <div class="sr-only">
+      <h1>RADIANT BRASS SUNBURST BRANCH MIRROR — مرآة نحاسية بتصميم أشعة الشمس والأغصان</h1>
+      <p>A statement sunburst wall mirror featuring hand-forged brass branches radiating with sculptural bespoke energy. — مرآة جدارية بتصميم أشعة الشمس، تحيط بها فروع نحاسية مشكلة يدويًا بتكوين نحتي.</p>
+      <p>Material: Yellow Brass (النحاس الأصفر). Handcrafted at TURATH's workshop in Wekalet Kahla, Bab El-Nasr, El-Gamaliya, Cairo, Egypt. Custom bespoke fabrication.</p>
+      <nav aria-label="Product Navigation">
+        <a href="/products/mirrors-item-11/">Previous: ORGANIC CAST BRASS BRANCH MIRROR</a>
+        <a href="/products/mirrors-item-13/">Next: FILIGREE BRASS SCROLLWORK MIRROR</a>
+        <a href="/mirrors.html">Back to Solid Brass Mirrors</a>
+      </nav>
+    </div>
+  </noscript>
+
 </body>
 </html>

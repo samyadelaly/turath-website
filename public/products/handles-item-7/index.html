@@ -65,16 +65,9 @@
   <!-- End Meta Pixel Code -->
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow">
-    <!-- Geographic & Local Search Meta Tags -->
-  <meta name="geo.region" content="EG-C">
-  <meta name="geo.placename" content="Cairo, Bab El-Nasr, El-Gamaliya">
-  <meta name="geo.position" content="30.0511;31.2622">
-  <meta name="ICBM" content="30.0511, 31.2622">
-  <title>TOPOGRAPHIC BRUTALIST HANDLES | TOPOGRAPHIC BRUTALIST HANDLES | TURATH — Bespoke Solid Brass &amp; Copper</title>
-  <meta name="description" content="A sculptural pair of semicircular door pulls featuring deep molten brass casting and rich tactile topography. — A sculptural pair of semicircular door pulls featuring deep molten brass casting and rich tactile topography.">
-  <meta name="keywords" content="مقابض أبواب، مقابض نحاس، سبك نحاس، إكسسوارات فاخرة، نحاس خالص، تراث، Turath, Door Pulls, Brass Handles, Bespoke Hardware, Sand Casting, Luxury Villas, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي">
-
-    <!-- Favicon & Icons -->
+  <title>TOPOGRAPHIC BRUTALIST HANDLES | TURATH</title>
+  <meta name="description" content="A sculptural pair of semicircular door pulls featuring deep molten brass casting and rich tactile topography.">
+  <!-- Favicon & Icons -->
   <link rel="icon" type="image/x-icon" href="./favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
@@ -90,14 +83,14 @@
   <meta property="og:type" content="product">
   <meta property="og:site_name" content="TURATH Egypt — تراث لتصنيع النحاس">
   <meta property="og:url" content="https://turath-egypt.vercel.app/products/handles-item-7/">
-  <meta property="og:title" content="TOPOGRAPHIC BRUTALIST HANDLES | TOPOGRAPHIC BRUTALIST HANDLES | TURATH — Bespoke Solid Brass &amp; Copper">
-  <meta property="og:description" content="A sculptural pair of semicircular door pulls featuring deep molten brass casting and rich tactile topography. — A sculptural pair of semicircular door pulls featuring deep molten brass casting and rich tactile topography.">
+  <meta property="og:title" content="TOPOGRAPHIC BRUTALIST HANDLES | TURATH">
+  <meta property="og:description" content="A sculptural pair of semicircular door pulls featuring deep molten brass casting and rich tactile topography.">
   <meta property="og:image" content="https://turath-egypt.vercel.app/assets/images/handles/handle-02.jpg">
   <meta property="og:image:secure_url" content="https://turath-egypt.vercel.app/assets/images/handles/handle-02.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="TOPOGRAPHIC BRUTALIST HANDLES - TOPOGRAPHIC BRUTALIST HANDLES | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر">
+  <meta property="og:image:alt" content="TOPOGRAPHIC BRUTALIST HANDLES - مقابض نحاسية بزخارف طبوغرافية بارزة | Handcrafted metalwork by TURATH">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ar_EG">
 
@@ -106,10 +99,10 @@
   <meta name="twitter:site" content="@turath_egypt">
   <meta name="twitter:creator" content="@turath_egypt">
   <meta name="twitter:url" content="https://turath-egypt.vercel.app/products/handles-item-7/">
-  <meta name="twitter:title" content="TOPOGRAPHIC BRUTALIST HANDLES | TOPOGRAPHIC BRUTALIST HANDLES | TURATH — Bespoke Solid Brass &amp; Copper">
-  <meta name="twitter:description" content="A sculptural pair of semicircular door pulls featuring deep molten brass casting and rich tactile topography. — A sculptural pair of semicircular door pulls featuring deep molten brass casting and rich tactile topography.">
+  <meta name="twitter:title" content="TOPOGRAPHIC BRUTALIST HANDLES | TURATH">
+  <meta name="twitter:description" content="A sculptural pair of semicircular door pulls featuring deep molten brass casting and rich tactile topography.">
   <meta name="twitter:image" content="https://turath-egypt.vercel.app/assets/images/handles/handle-02.jpg">
-  <meta name="twitter:image:alt" content="TOPOGRAPHIC BRUTALIST HANDLES - TOPOGRAPHIC BRUTALIST HANDLES | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر">
+  <meta name="twitter:image:alt" content="TOPOGRAPHIC BRUTALIST HANDLES - مقابض نحاسية بزخارف طبوغرافية بارزة | Handcrafted metalwork by TURATH">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -213,7 +206,8 @@
       left: 0 !important;
       width: 100% !important;
       height: 100% !important;
-      object-fit: cover !important;
+      -o-object-fit: cover !important;
+         object-fit: cover !important;
     }
   </style>
   <style> 
@@ -233,7 +227,7 @@
       if (!item) return;
       var title = (item.title || '') + (item.titleAr ? ' | ' + item.titleAr : '') + ' | TURATH — Bespoke Solid Brass & Copper';
       var desc = ((item.desc || item.description || '') + (item.descAr || item.descriptionAr ? ' — ' + (item.descAr || item.descriptionAr) : '')).trim();
-      var canonical = item.id ? ('https://turath-egypt.vercel.app/products/' + item.id + '/') : window.location.href.split('?')[0];
+      var canonical = window.location.origin + window.location.pathname;
       var img = item.desktopSrc ? ('https://turath-egypt.vercel.app' + item.desktopSrc) : (item.src ? ('https://turath-egypt.vercel.app' + item.src) : (item.poster ? ('https://turath-egypt.vercel.app' + item.poster) : ''));
 
       document.title = title;
@@ -266,69 +260,8 @@
     }
   </script>
 
-  <!-- Product & Manufacturer JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "TURATH Home",
-            "item": "https://turath-egypt.vercel.app/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Bespoke Brass Handles",
-            "item": "https://turath-egypt.vercel.app/handles.html"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "TOPOGRAPHIC BRUTALIST HANDLES",
-            "item": "https://turath-egypt.vercel.app/products/handles-item-7/"
-          }
-        ]
-      },
-      {
-        "@type": "Product",
-        "@id": "https://turath-egypt.vercel.app/products/handles-item-7/",
-        "name": "TOPOGRAPHIC BRUTALIST HANDLES",
-        "alternateName": "TOPOGRAPHIC BRUTALIST HANDLES",
-        "description": "A sculptural pair of semicircular door pulls featuring deep molten brass casting and rich tactile topography. — A sculptural pair of semicircular door pulls featuring deep molten brass casting and rich tactile topography.",
-        "image": "https://turath-egypt.vercel.app/assets/images/handles/handle-02.jpg",
-        "url": "https://turath-egypt.vercel.app/products/handles-item-7/",
-        "category": "Bespoke Brass Handles",
-        "material": "Solid Brass & Copper (نحاس أصفر وأحمر خالص عالي النقاء)",
-        "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
-        "brand": {
-          "@type": "Brand",
-          "name": "TURATH EGYPT"
-        },
-        "manufacturer": {
-          "@type": "Organization",
-          "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
-          "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
-          "url": "https://turath-egypt.vercel.app/",
-          "foundingDate": "2012",
-          "areaServed": [
-            { "@type": "Country", "name": "Egypt" },
-            { "@type": "Country", "name": "Saudi Arabia" },
-            { "@type": "Country", "name": "United Arab Emirates" },
-            { "@type": "Country", "name": "Kuwait" },
-            { "@type": "Country", "name": "Qatar" },
-            { "@type": "Country", "name": "United States" },
-            { "@type": "Country", "name": "United Kingdom" }
-          ]
-        }
-      }
-    ]
-  }
-  </script>
+  <!-- CollectionPage & ItemList JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
+  
 
   <script type="speculationrules">
   {
@@ -376,7 +309,357 @@
       display: none !important;
     }
   </style>
-  <link rel="stylesheet" crossorigin href="./assets/style-CXPpjeLS.css">
+
+  <style id="turath-product-gallery-css">
+    main {
+      height: 100dvh !important;
+      min-height: 100dvh !important;
+      max-height: 100dvh !important;
+      overflow: hidden !important;
+      background-color: #050505 !important;
+    }
+    main > div {
+      position: relative !important;
+      width: 100% !important;
+      max-width: none !important;
+      height: 100dvh !important;
+      aspect-ratio: auto !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      background-color: #050505 !important;
+      overflow: hidden !important;
+    }
+    #slider-picture,
+    main > div > picture {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      padding: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+      background-color: #050505;
+      pointer-events: none;
+    }
+    #slider-picture #slider-image,
+    main > div > picture #slider-image,
+    #slider-image {
+      position: relative !important;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      left: auto !important;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
+      -o-object-fit: contain !important;
+         object-fit: contain !important;
+      -o-object-position: center center !important;
+         object-position: center center !important;
+      display: block !important;
+      pointer-events: auto;
+    }
+    main > div > div[class*="top-1/2"] {
+      z-index: 52 !important;
+      pointer-events: none !important;
+    }
+    main > div > div.bottom-0 {
+      pointer-events: none !important;
+    }
+    main > div > div.bottom-0 * {
+      pointer-events: auto;
+    }
+    #product-gallery-thumbs {
+      position: absolute;
+      top: 50%;
+      bottom: auto;
+      left: 84px;
+      right: auto;
+      transform: translateY(-50%);
+      z-index: 55;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 7px;
+      max-height: calc(100dvh - 240px);
+      overflow: visible;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      border-radius: 12px;
+      background: rgba(8, 8, 8, 0.56);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      pointer-events: auto;
+    }
+    #product-gallery-thumbs::-webkit-scrollbar {
+      display: none;
+    }
+    #product-gallery-thumbs.is-visible {
+      display: flex;
+    }
+    html[dir="rtl"] #product-gallery-thumbs {
+      left: auto;
+      right: 84px;
+    }
+    .turath-gallery-thumb {
+      position: relative;
+      width: clamp(32px, calc((100dvh - 260px) / 10.5), 54px);
+      height: clamp(32px, calc((100dvh - 260px) / 10.5), 54px);
+      padding: 2px;
+      margin: 0;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      background: #0b0b0b;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: border-color 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+      flex-shrink: 0;
+      box-sizing: border-box;
+    }
+    .turath-gallery-thumb:hover {
+      opacity: 1;
+      border-color: rgba(215, 199, 151, 0.65);
+    }
+    .turath-gallery-thumb:focus-visible {
+      outline: 2px solid #D7C797;
+      outline-offset: 2px;
+    }
+    .turath-gallery-thumb.is-active {
+      opacity: 1;
+      border-color: #D7C797;
+      box-shadow: 0 0 0 1px rgba(215, 199, 151, 0.45), 0 6px 16px rgba(0, 0, 0, 0.65);
+    }
+    .turath-gallery-thumb img {
+      position: static !important;
+      width: 100% !important;
+      height: 100% !important;
+      -o-object-fit: contain !important;
+         object-fit: contain !important;
+      -o-object-position: center center !important;
+         object-position: center center !important;
+      background-color: transparent !important;
+      display: block !important;
+      pointer-events: none;
+      -webkit-user-select: none;
+         -moz-user-select: none;
+              user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Portrait Tablet & Portrait Screens (768x1024, 1024x1366): full-height/full-width main image + slim floating bottom thumb strip */
+    @media (orientation: portrait) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 10% !important;
+        padding-inline: 24px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 10px 24px 18px 24px !important;
+        gap: 8px !important;
+      }
+      main > div #slider-desc {
+        min-height: 0 !important;
+      }
+      #product-gallery-thumbs,
+      html[dir="rtl"] #product-gallery-thumbs {
+        top: auto;
+        bottom: 108px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        flex-direction: row;
+        flex-wrap: nowrap;
+        width: -moz-max-content;
+        width: max-content;
+        max-width: calc(100vw - 24px);
+        max-height: none;
+        gap: 6px;
+        padding: 5px 7px;
+        border-radius: 10px;
+      }
+      html[dir="rtl"] #product-gallery-thumbs.is-visible {
+        direction: rtl;
+      }
+      .turath-gallery-thumb {
+        width: clamp(32px, calc((100vw - 120px) / 9), 44px);
+        height: clamp(32px, calc((100vw - 120px) / 9), 44px);
+        border-radius: 6px;
+      }
+    }
+
+    /* Mobile Portrait & Small Mobile (<= 767px portrait): full-width large image + compact bottom strip above desc */
+    @media (max-width: 767px) and (orientation: portrait) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 56px !important;
+        padding-inline: 16px !important;
+      }
+      main > div #slider-title {
+        font-size: clamp(0.86rem, 3.6vw, 1.08rem) !important;
+        line-height: 1.3 !important;
+        letter-spacing: 0.14em !important;
+      }
+      main > div > div[class*="top-1/2"] {
+        padding-inline: 10px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 8px 14px 14px 14px !important;
+        gap: 6px !important;
+      }
+      main > div #slider-desc {
+        font-size: 12.5px !important;
+        line-height: 1.38 !important;
+        min-height: 0 !important;
+      }
+      #product-gallery-thumbs,
+      html[dir="rtl"] #product-gallery-thumbs {
+        bottom: 92px;
+        gap: 4px;
+        padding: 4px 5px;
+        border-radius: 9px;
+      }
+      .turath-gallery-thumb {
+        width: clamp(28px, calc((100vw - 74px) / 9), 36px);
+        height: clamp(28px, calc((100vw - 74px) / 9), 36px);
+        border-radius: 5px;
+      }
+    }
+
+    /* Mobile Landscape (844x390 etc.): full-height large image + edge-docked non-overflowing thumb strip */
+    @media (max-height: 600px) and (orientation: landscape) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="grid-cols-3"] {
+        padding: 8px 20px !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 38px !important;
+        padding-inline: 72px !important;
+      }
+      main > div #slider-title {
+        font-size: 13px !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0.14em !important;
+      }
+      main > div > div[class*="top-1/2"] {
+        padding-inline: 14px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 4px 72px 8px 72px !important;
+        gap: 3px !important;
+      }
+      main > div #slider-desc {
+        font-size: 11.5px !important;
+        line-height: 1.28 !important;
+        min-height: 0 !important;
+        max-width: 640px !important;
+      }
+      #product-gallery-thumbs {
+        top: 50%;
+        bottom: auto;
+        left: 48px;
+        right: auto;
+        transform: translateY(-50%);
+        max-height: none;
+        max-width: none;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 9px;
+      }
+      #product-gallery-thumbs.is-visible {
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(5, auto);
+        align-items: center;
+        justify-items: center;
+      }
+      html[dir="rtl"] #product-gallery-thumbs {
+        left: auto;
+        right: 48px;
+      }
+      .turath-gallery-thumb {
+        width: 32px;
+        height: 32px;
+        border-radius: 5px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" crossorigin href="./assets/style-OXiCg6Mi.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TURATH Home",
+          "item": "https://turath-egypt.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bespoke Brass Handles",
+          "item": "https://turath-egypt.vercel.app/handles"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "TOPOGRAPHIC BRUTALIST HANDLES",
+          "item": "https://turath-egypt.vercel.app/products/handles-item-7/"
+        }
+      ]
+    },
+    {
+      "@type": "Product",
+      "@id": "https://turath-egypt.vercel.app/products/handles-item-7/#product",
+      "name": "TOPOGRAPHIC BRUTALIST HANDLES",
+      "description": "A sculptural pair of semicircular door pulls featuring deep molten brass casting and rich tactile topography. — زوج من مقابض الأبواب نصف الدائرية بتكوين نحتي، مصنوع من سبك النحاس الأصفر العميق ذي التفاصيل الغنية والملمس البارز.",
+      "keywords": "مقابض أبواب نحاس, مسكات أبواب, إكسسوارات معمارية, brass door handles, brass pulls, architectural hardware, custom handles, مقابض نحاسية بزخارف طبوغرافية بارزة, TOPOGRAPHIC BRUTALIST HANDLES, yellow brass, red copper, brass products, copper products, النحاس الأصفر, النحاس الأحمر, مشغولات النحاس الأصفر, مشغولات النحاس الأحمر",
+      "image": [
+        "https://turath-egypt.vercel.app/assets/images/handles/handle-02.jpg"
+      ],
+      "sku": "handles-item-7",
+      "category": "Bespoke Brass Handles",
+      "brand": {
+        "@type": "Brand",
+        "name": "TURATH"
+      },
+      "manufacturer": {
+        "@id": "https://turath-egypt.vercel.app/#organization"
+      },
+      "countryOfOrigin": {
+        "@type": "Country",
+        "name": "Egypt"
+      },
+      "url": "https://turath-egypt.vercel.app/products/handles-item-7/",
+      "alternateName": "مقابض نحاسية بزخارف طبوغرافية بارزة",
+      "material": "Yellow Brass (النحاس الأصفر)"
+    }
+  ]
+}
+  </script>
 </head>
 <body class="bg-[#050505] text-white antialiased overflow-hidden selection:bg-[#D7C797] selection:text-black loading-lock">
   <!-- Meta Pixel noscript fallback -->
@@ -433,7 +716,7 @@
         </div>
         <span class="justify-self-center page-title-turath text-center whitespace-nowrap text-xs md:text-sm font-light tracking-[0.2em] sm:tracking-[0.3em] uppercase text-white/90">BRASS DOOR HANDLES</span>
         <div class="justify-self-end flex items-center gap-3" style="justify-self: end; display: flex; align-items: center; gap: 0.75rem;">
-        <a id="product-wa-btn" href="https://wa.me/201016771010?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%88%D8%B1%D8%B4%D8%A9%20%D8%AA%D8%B1%D8%A7%D8%AB%20%D9%85%D8%B5%D8%B1%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%3A%20TOPOGRAPHIC%20BRUTALIST%20HANDLES%20(TOPOGRAPHIC%20BRUTALIST%20HANDLES)%0A%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B7%3A%20https%3A%2F%2Fturath-egypt.vercel.app%2Fproducts%2Fhandles-item-7%2F" target="_blank" rel="noopener noreferrer" style="width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;" class="w-6 h-6 icon-turath text-[#D7C797]/85 hover:text-[#D7C797] transition-colors cursor-pointer pointer-events-auto flex items-center justify-center shrink-0" aria-label="Inquire on WhatsApp" title="Inquire on WhatsApp">
+        <a id="product-wa-btn" href="https://wa.me/201016771010?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%88%D8%B1%D8%B4%D8%A9%20%D8%AA%D8%B1%D8%A7%D8%AB%20%D9%85%D8%B5%D8%B1%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%3A%20TOPOGRAPHIC%20BRUTALIST%20HANDLES%20(%D9%85%D9%82%D8%A7%D8%A8%D8%B6%20%D9%86%D8%AD%D8%A7%D8%B3%D9%8A%D8%A9%20%D8%A8%D8%B2%D8%AE%D8%A7%D8%B1%D9%81%20%D8%B7%D8%A8%D9%88%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9%20%D8%A8%D8%A7%D8%B1%D8%B2%D8%A9)%0A%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B7%3A%20https%3A%2F%2Fturath-egypt.vercel.app%2Fproducts%2Fhandles-item-7%2F" target="_blank" rel="noopener noreferrer" style="width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;" class="w-6 h-6 icon-turath text-[#D7C797]/85 hover:text-[#D7C797] transition-colors cursor-pointer pointer-events-auto flex items-center justify-center shrink-0" aria-label="Inquire on WhatsApp" title="Inquire on WhatsApp">
           <svg width="20" height="20" style="width: 20px; height: 20px; max-width: 20px; max-height: 20px; display: block;" class="w-5 h-5 mx-auto" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
         </a>
         <button id="share-btn" type="button" style="width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;" class="w-6 h-6 icon-turath text-[#D7C797]/85 hover:text-[#D7C797] transition-colors cursor-pointer pointer-events-auto flex items-center justify-center shrink-0" aria-label="Share" title="Share">
@@ -456,8 +739,9 @@
       <!-- Main Product Image -->
       <picture id="slider-picture">
         <source id="slider-source-desktop" media="(min-width: 1024px)" srcset="/assets/images/handles/handle-02-desktop.jpg">
-        <img id="slider-image" src="/assets/images/handles/handle-02.jpg" alt="TOPOGRAPHIC BRUTALIST HANDLES - TOPOGRAPHIC BRUTALIST HANDLES | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
+        <img id="slider-image" src="/assets/images/handles/handle-02.jpg" alt="TOPOGRAPHIC BRUTALIST HANDLES - مقابض نحاسية بزخارف طبوغرافية بارزة | Handcrafted metalwork by TURATH" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
       </picture>
+      <div id="product-gallery-thumbs" role="group" aria-label="Product image gallery" aria-hidden="true"></div>
       
       <!-- Bottom Overlay: AI Description & Dashes -->
       <div class="absolute bottom-0 left-0 w-full p-6 pb-10 bg-gradient-to-t from-black/95 via-black/60 to-transparent z-50 flex flex-col items-center gap-6">
@@ -465,122 +749,146 @@
         <div id="dashes-container" class="flex justify-center items-center gap-2 sm:gap-2.5 w-full max-w-xs sm:max-w-sm px-4 overflow-hidden"></div>
       </div>
     </div>
-  
-  
-  <noscript>
-    <div class="sr-only">
-      <h1>TOPOGRAPHIC BRUTALIST HANDLES — TOPOGRAPHIC BRUTALIST HANDLES</h1>
-      <p>A sculptural pair of semicircular door pulls featuring deep molten brass casting and rich tactile topography. — A sculptural pair of semicircular door pulls featuring deep molten brass casting and rich tactile topography.</p>
-      <p>Material: Solid Brass & Copper. Atelier: Historic Cairo, Egypt. Custom bespoke bespoke fabrication.</p>
-      <nav aria-label="Product Navigation">
-        <a href="/products/handles-item-6/">Previous: ORGANIC BOUGH DOOR PULL</a>
-        <a href="/products/handles-item-8/">Next: SCULPTED TWIG VERTICAL PULL</a>
-        <a href="/handles.html">Back to Bespoke Brass Handles</a>
-      </nav>
-    </div>
-  </noscript>
-
-  <!-- Semantic Crawlable Catalog Index (Discovered by Googlebot & AI Crawlers) -->
-  <nav aria-label="Bespoke Handles Products Index" class="sr-only" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
-    <h2>Bespoke Handles — مقابض أبواب نحاسية فاخرة</h2>
-    <ul>
-      <li><a href="/products/handles-item-1/">CIRCULAR COBBLESTONE BRASS DOOR PULLS — مقابض أبواب نحاسية دائرية بملمس الحصى البارز</a></li>
-      <li><a href="/products/handles-item-2/">HAMMERED HONEYCOMB BRASS PULL — HAMMERED HONEYCOMB BRASS PULL</a></li>
-      <li><a href="/products/handles-item-3/">SCULPTURAL FLUID MAGMA BRASS PULL — SCULPTURAL FLUID MAGMA BRASS PULL</a></li>
-      <li><a href="/products/handles-item-4/">PAIR CAST BRASS BRANCH PULLS — PAIR CAST BRASS BRANCH PULLS</a></li>
-      <li><a href="/products/handles-item-5/">MINIMALIST T-BAR ESCUTCHEON PULL — MINIMALIST T-BAR ESCUTCHEON PULL</a></li>
-      <li><a href="/products/handles-item-6/">ORGANIC BOUGH DOOR PULL — ORGANIC BOUGH DOOR PULL</a></li>
-      <li><a href="/products/handles-item-7/">TOPOGRAPHIC BRUTALIST HANDLES — TOPOGRAPHIC BRUTALIST HANDLES</a></li>
-      <li><a href="/products/handles-item-8/">SCULPTED TWIG VERTICAL PULL — SCULPTED TWIG VERTICAL PULL</a></li>
-      <li><a href="/products/handles-item-9/">SYMMETRIC BRANCH PULL PAIR — SYMMETRIC BRANCH PULL PAIR</a></li>
-    </ul>
-    <h3>All Collections / كافة التصنيفات</h3>
-    <ul>
-      <li><a href="/lighting.html">Lighting Collection (وحدات إضاءة وثريات نحاسية فاخرة)</a></li>
-      <li><a href="/mirrors.html">Solid Brass Mirrors (مرايا نحاس أصفر عالي النقاء)</a></li>
-      <li><a href="/tables.html">Tables & Consoles (طاولات وكونسول نحاسي فاخر)</a></li>
-      <li><a href="/handles.html">Bespoke Handles (مقابض أبواب نحاسية فاخرة)</a></li>
-      <li><a href="/handrails.html">Custom Handrails (درابزين وهندريل نحاس مخصص)</a></li>
-      <li><a href="/decor.html">Decorative Objects (تحف وصواني ديكور نحاسية)</a></li>
-      <li><a href="/wall-art.html">Brass & Copper Wall Art (لوحات جدارية نحاس)</a></li>
-      <li><a href="/partitions.html">Partitions & Screens (قواطع وفواصل نحاسية)</a></li>
-      <li><a href="/tableware.html">Luxury Tableware (أدوات مائدة وأواني ضيافة نحاسية)</a></li>
-      <li><a href="/masterpieces.html">Bespoke Masterpieces (روائع نحاسية نادرة)</a></li>
-      <li><a href="/action.html">Turath in Action (حرفية النحاس في الورش التاريخية)</a></li>
-    </ul>
-  </nav>
 
   </main>
 
   <script>
     const sliderData = [
-      {
-            "src": "/assets/images/handles/circular-cobblestone-brass-door-pulls.jpg",
-            "desktopSrc": "/assets/images/handles/circular-cobblestone-brass-door-pulls-desktop.jpg",
-            "title": "CIRCULAR RELIEF TEXTURED BRASS DOOR PULLS",
-            "desc": "A monumental pair of semicircular entry door handles cast in solid brass, featuring deep organic relief texturing."
-      },
-      {
-            "src": "/assets/images/handles/hammered-honeycomb-brass-pull.jpg",
-            "desktopSrc": "/assets/images/handles/hammered-honeycomb-brass-pull-desktop.jpg",
-            "title": "HAMMERED HONEYCOMB BRASS PULL",
-            "desc": "A rectilinear door pull in solid brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core."
-      },
-      {
-            "src": "/assets/images/handles/sculptural-fluid-magma-brass-pull.jpg",
-            "desktopSrc": "/assets/images/handles/sculptural-fluid-magma-brass-pull-desktop.jpg",
-            "title": "SCULPTURAL MOLTEN CAST BRASS PULL",
-            "desc": "A full-height entry door pull hand-cast in solid brass, capturing fluid metallic ripples and rich organic textures."
-      },
-      {
-            "src": "/assets/images/handles/pair-cast-brass-branch-pulls.jpg",
-            "desktopSrc": "/assets/images/handles/pair-cast-brass-branch-pulls-desktop.jpg",
-            "title": "PAIR CAST BRASS BRANCH PULLS",
-            "desc": "A dramatic pair of branching solid brass door handles crafted for grand double doors and luxury entranceways."
-      },
-      {
-            "src": "/assets/images/handles/minimalist-tbar-escutcheon-pull.jpg",
-            "desktopSrc": "/assets/images/handles/minimalist-tbar-escutcheon-pull-desktop.jpg",
-            "title": "MINIMALIST T-BAR ESCUTCHEON PULL",
-            "desc": "A precision-turned solid brass T-bar handle mounted to a softly radiused square backplate escutcheon in polished golden brass."
-      },
-      {
-            "src": "/assets/images/handles/handle-01.jpg",
-            "desktopSrc": "/assets/images/handles/handle-01-desktop.jpg",
-            "title": "ORGANIC BOUGH DOOR PULL",
-            "desc": "A monumental entrance door pull hand-cast in solid brass, echoing the graceful form of an outstretched tree bough."
-      },
-      {
-            "src": "/assets/images/handles/handle-02.jpg",
-            "desktopSrc": "/assets/images/handles/handle-02-desktop.jpg",
-            "title": "RELIEF TEXTURED SEMICIRCULAR BRASS PULLS",
-            "desc": "A sculptural pair of semicircular door pulls featuring deep molten solid brass casting and rich tactile relief texture."
-      },
-      {
-            "src": "/assets/images/handles/handle-03.jpg",
-            "desktopSrc": "/assets/images/handles/handle-03-desktop.jpg",
-            "title": "SCULPTED TWIG VERTICAL PULL",
-            "desc": "An elongated solid brass door pull with undulating organic contours and hand-finished warm antique patina."
-      },
-      {
-            "src": "/assets/images/handles/handle-04.jpg",
-            "desktopSrc": "/assets/images/handles/handle-04-desktop.jpg",
-            "title": "SYMMETRIC BRANCH PULL PAIR",
-            "desc": "A symmetrical pair of branching solid brass door handles hand-cast and finished for grand double entrance doors."
-      }
-];
+          {
+                "src": "/assets/images/handles/circular-cobblestone-brass-door-pulls.jpg",
+                "desktopSrc": "/assets/images/handles/circular-cobblestone-brass-door-pulls-desktop.jpg",
+                "title": "CIRCULAR RELIEF TEXTURED BRASS DOOR PULLS",
+                "desc": "A monumental pair of semicircular entry door handles cast in solid brass, featuring deep organic relief texturing.",
+                "id": "handles-item-1"
+          },
+          {
+                "src": "/assets/images/handles/hammered-honeycomb-brass-pull.jpg",
+                "desktopSrc": "/assets/images/handles/hammered-honeycomb-brass-pull-desktop.jpg",
+                "title": "HAMMERED HONEYCOMB BRASS PULL",
+                "desc": "A rectilinear door pull in solid brass with beveled perimeter borders framing a densely hand-hammered honeycomb textural core.",
+                "id": "handles-item-2"
+          },
+          {
+                "src": "/assets/images/handles/sculptural-fluid-magma-brass-pull.jpg",
+                "desktopSrc": "/assets/images/handles/sculptural-fluid-magma-brass-pull-desktop.jpg",
+                "title": "SCULPTURAL MOLTEN CAST BRASS PULL",
+                "desc": "A full-height entry door pull hand-cast in solid brass, capturing fluid metallic ripples and rich organic textures.",
+                "id": "handles-item-3"
+          },
+          {
+                "src": "/assets/images/handles/pair-cast-brass-branch-pulls.jpg",
+                "desktopSrc": "/assets/images/handles/pair-cast-brass-branch-pulls-desktop.jpg",
+                "title": "PAIR CAST BRASS BRANCH PULLS",
+                "desc": "A dramatic pair of branching solid brass door handles crafted for grand double doors and luxury entranceways.",
+                "id": "handles-item-4"
+          },
+          {
+                "src": "/assets/images/handles/minimalist-tbar-escutcheon-pull.jpg",
+                "desktopSrc": "/assets/images/handles/minimalist-tbar-escutcheon-pull-desktop.jpg",
+                "title": "MINIMALIST T-BAR ESCUTCHEON PULL",
+                "desc": "A precision-turned solid brass T-bar handle mounted to a softly radiused square backplate escutcheon in polished golden brass.",
+                "id": "handles-item-5"
+          },
+          {
+                "src": "/assets/images/handles/handle-01.jpg",
+                "desktopSrc": "/assets/images/handles/handle-01-desktop.jpg",
+                "title": "ORGANIC BOUGH DOOR PULL",
+                "desc": "A monumental entrance door pull hand-cast in solid brass, echoing the graceful form of an outstretched tree bough.",
+                "id": "handles-item-6"
+          },
+          {
+                "src": "/assets/images/handles/handle-02.jpg",
+                "desktopSrc": "/assets/images/handles/handle-02-desktop.jpg",
+                "title": "RELIEF TEXTURED SEMICIRCULAR BRASS PULLS",
+                "desc": "A sculptural pair of semicircular door pulls featuring deep molten solid brass casting and rich tactile relief texture.",
+                "id": "handles-item-7"
+          },
+          {
+                "src": "/assets/images/handles/handle-03.jpg",
+                "desktopSrc": "/assets/images/handles/handle-03-desktop.jpg",
+                "title": "SCULPTED TWIG VERTICAL PULL",
+                "desc": "An elongated solid brass door pull with undulating organic contours and hand-finished warm antique patina.",
+                "id": "handles-item-8"
+          },
+          {
+                "src": "/assets/images/handles/handle-04.jpg",
+                "desktopSrc": "/assets/images/handles/handle-04-desktop.jpg",
+                "title": "SYMMETRIC BRANCH PULL PAIR",
+                "desc": "A symmetrical pair of branching solid brass door handles hand-cast and finished for grand double entrance doors.",
+                "id": "handles-item-9"
+          },
+          {
+                "id": "handles-item-10",
+                "src": "/assets/images/sheet-gallery/1H9au3204YTQP7xVp1fLJoQhZyjeWyacB.jpg",
+                "desktopSrc": "/assets/images/sheet-gallery/11fouBOO0eoZFsoWWmB1Z-UYR9QBgPHJe.jpg",
+                "title": "SNAKE BRASS HANDLE",
+                "desc": "A hand-forged brass handle shaped as a winding snake, with a hammered texture and an aged antique finish. Mounted on two round posts, made for doors and cabinets.",
+                "titleEn": "SNAKE BRASS HANDLE",
+                "titleAr": "مقبض نحاس على شكل ثعبان",
+                "descEn": "A hand-forged brass handle shaped as a winding snake, with a hammered texture and an aged antique finish. Mounted on two round posts, made for doors and cabinets.",
+                "descAr": "مقبض نحاس أصفر مطروق يدويًا على شكل ثعبان متموج، بملمس مطروق وتشطيب عتيق. بيركب على قاعدتين دائريتين، ومناسب للأبواب والدواليب.",
+                "width": 1530,
+                "height": 2720,
+                "desktopWidth": 2720,
+                "desktopHeight": 1530,
+                "gallery": [
+                      {
+                            "src": "/assets/images/sheet-gallery/1H9au3204YTQP7xVp1fLJoQhZyjeWyacB.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1H9au3204YTQP7xVp1fLJoQhZyjeWyacB.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/11fouBOO0eoZFsoWWmB1Z-UYR9QBgPHJe.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/10HCk7x5obkg8iyx4G_sG6hEuVwapfdqS.jpg",
+                            "thumb": "/assets/images/sheet-gallery/10HCk7x5obkg8iyx4G_sG6hEuVwapfdqS.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/1qmkDyhGEkqmUNKbesnIc0iJdpEmpksXk.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1J7pf1BWfetosnDcHspkaFwYRPD_rG49Z.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1J7pf1BWfetosnDcHspkaFwYRPD_rG49Z.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/1zKmKyR2g9T3pJ3097j55s8C6BcrN23qL.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1Ei-92hVcJc4iHuNNwi3s7Dja8y21xBi5.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1Ei-92hVcJc4iHuNNwi3s7Dja8y21xBi5.jpg",
+                            "width": 1530,
+                            "height": 2720,
+                            "desktopSrc": "/assets/images/sheet-gallery/1MjIHY6mGD7mIPr4uZkOk8vINZGrUxnAM.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      }
+                ]
+          }
+    ];
 
     // Read initial product from URL if present: ?product=...-item-2 or ?item=2
         const urlParams = new URLSearchParams(window.location.search);
         const productParam = urlParams.get('product') || urlParams.get('item');
         let initialIndex = 6;
         if (productParam) {
-          const match = productParam.match(/-item-(\d+)$/i);
-          const parsedIdx = match ? (parseInt(match[1], 10) - 1) : (parseInt(productParam, 10) - 1);
-          if (!isNaN(parsedIdx) && parsedIdx >= 0 && parsedIdx < sliderData.length) {
-            initialIndex = parsedIdx;
-          }
-        }
+      let parsedIdx = -1;
+      if (typeof sliderData !== 'undefined') {
+        parsedIdx = sliderData.findIndex(it => it && ((it.id && it.id.toLowerCase() === productParam.toLowerCase()) || (it.sheetProductId && it.sheetProductId.toLowerCase() === productParam.toLowerCase())));
+      }
+      if (parsedIdx < 0) {
+        const match = productParam.match(/-item-(\d+)$/i);
+        parsedIdx = match ? (parseInt(match[1], 10) - 1) : (parseInt(productParam, 10) - 1);
+      }
+      if (!isNaN(parsedIdx) && parsedIdx >= 0 && parsedIdx < sliderData.length) {
+        initialIndex = parsedIdx;
+      }
+    }
         let currentIndex = initialIndex;
     const titleEl = document.getElementById('slider-title');
     const descEl = document.getElementById('slider-desc');
@@ -590,6 +898,261 @@
     const prevBtn = document.getElementById('prev-btn');
     const nextBtn = document.getElementById('next-btn');
 
+        // TURATH Product Multi-Image Gallery Runtime
+    const galleryThumbsEl = document.getElementById('product-gallery-thumbs');
+    let activeGalleryIndex = 0;
+    let activeOrigGalleryIndex = 0;
+    let galleryFadeTimer = null;
+    let galleryFadeToken = 0;
+
+    if (galleryThumbsEl) {
+      ['touchstart', 'touchend', 'mousedown'].forEach((evtName) => {
+        galleryThumbsEl.addEventListener(evtName, (e) => { e.stopPropagation(); }, { passive: true });
+      });
+    }
+
+    const DESKTOP_MQ = '(min-width: 1024px) and (min-height: 601px) and (orientation: landscape)';
+    function isDesktopViewport() {
+      return window.matchMedia(DESKTOP_MQ).matches;
+    }
+
+    function getEffectiveSlides(item, isDesk) {
+      if (!item) return [];
+      var hasGal = Array.isArray(item.gallery) && item.gallery.length > 0;
+      var raw = hasGal ? item.gallery : [item];
+      var annotated = raw.map(function (m, idx) {
+        return Object.assign({}, m, { __origIdx: idx, __fromGallery: hasGal });
+      });
+      var picked;
+      if (isDesk) {
+        var deskList = annotated.filter(function (m) {
+          var ds = m.__fromGallery ? m.desktopSrc : (m.desktopSrc || item.desktopSrc);
+          if (!ds) return false;
+          var dw = m.desktopWidth || (ds === m.src ? m.width : 0) || (!m.__fromGallery ? item.desktopWidth : 0);
+          var dh = m.desktopHeight || (ds === m.src ? m.height : 0) || (!m.__fromGallery ? item.desktopHeight : 0);
+          if (dw && dh) return dw >= dh;
+          return true;
+        });
+        picked = deskList.length > 0 ? deskList : annotated;
+      } else {
+        var mobList = annotated.filter(function (m) {
+          var ms = m.src || m.video;
+          if (!ms) return false;
+          if (m.width && m.height) return m.height > m.width;
+          return !/_desktop|-desktop/i.test(ms);
+        });
+        picked = mobList.length > 0 ? mobList : annotated;
+      }
+      var seen = Object.create(null);
+      return picked.filter(function (m) {
+        var key = isDesk
+          ? (m.__fromGallery ? (m.desktopSrc || m.src) : (m.desktopSrc || item.desktopSrc || m.src))
+          : (m.src || m.video);
+        if (!key || seen[key]) return false;
+        seen[key] = true;
+        return true;
+      });
+    }
+
+    function getProductGalleryItems(item) {
+      var slides = getEffectiveSlides(item, isDesktopViewport());
+      return slides.length > 1 ? slides : [];
+    }
+
+    function updateImageContainClass(targetImg, activeMedia, isDesktop) {
+      if (!targetImg) return;
+      targetImg.classList.remove('gallery-portrait-contain', 'gallery-landscape-contain');
+      var w = isDesktop && activeMedia.desktopWidth ? activeMedia.desktopWidth : activeMedia.width;
+      var h = isDesktop && activeMedia.desktopHeight ? activeMedia.desktopHeight : activeMedia.height;
+      if (!w || !h) {
+        w = targetImg.naturalWidth;
+        h = targetImg.naturalHeight;
+      }
+      if (w && h) {
+        if (h > w) {
+          targetImg.classList.add('gallery-portrait-contain');
+        } else if (w > h) {
+          targetImg.classList.add('gallery-landscape-contain');
+        }
+      }
+    }
+
+    function applyMainImageMedia(item, media, galleryIdx) {
+      var isDesktop = isDesktopViewport();
+      var activeMedia = media || item;
+      var fromGal = Boolean(activeMedia && activeMedia.__fromGallery);
+      var mobileSrc = activeMedia.src || activeMedia.video || item.src || '';
+      var slideDesktop = fromGal ? activeMedia.desktopSrc : (activeMedia.desktopSrc || item.desktopSrc || '');
+      var hasSeparateDesktop = Boolean(slideDesktop && slideDesktop !== mobileSrc);
+      var desktopSrc = slideDesktop || mobileSrc;
+      if (sourceDesktopEl) {
+        sourceDesktopEl.media = DESKTOP_MQ;
+        if (desktopSrc) {
+          sourceDesktopEl.srcset = desktopSrc;
+        } else {
+          sourceDesktopEl.removeAttribute('srcset');
+        }
+      }
+      if (imgEl) {
+        if (!mobileSrc && !desktopSrc) {
+          imgEl.classList.remove('gallery-portrait-contain', 'gallery-landscape-contain');
+          imgEl.removeAttribute('src');
+          imgEl.style.opacity = '0';
+          imgEl.alt = (item.titleEn || item.title);
+          return;
+        }
+        imgEl.style.opacity = '1';
+        updateImageContainClass(imgEl, activeMedia, isDesktop && hasSeparateDesktop);
+        if (!activeMedia.width && !activeMedia.desktopWidth) {
+          imgEl.addEventListener('load', function onGalLoad() {
+            updateImageContainClass(imgEl, activeMedia, isDesktopViewport() && hasSeparateDesktop);
+          }, { once: true });
+        }
+        imgEl.src = mobileSrc || desktopSrc;
+        imgEl.alt = (item.titleEn || item.title) + (galleryIdx > 0 ? ' - View ' + (galleryIdx + 1) : '');
+      }
+    }
+
+    var desktopMqList = window.matchMedia(DESKTOP_MQ);
+    if (desktopMqList && typeof desktopMqList.addEventListener === 'function') {
+      desktopMqList.addEventListener('change', function () {
+        var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
+        var cur = data[currentIndex];
+        if (!cur) return;
+        var newSlides = getEffectiveSlides(cur, isDesktopViewport());
+        var targetIdx = 0;
+        if (typeof activeOrigGalleryIndex === 'number') {
+          var found = newSlides.findIndex(function (s) { return s.__origIdx === activeOrigGalleryIndex; });
+          if (found >= 0) targetIdx = found;
+        }
+        activeGalleryIndex = targetIdx;
+        var act = newSlides[activeGalleryIndex] || cur;
+        activeOrigGalleryIndex = (typeof act.__origIdx === 'number') ? act.__origIdx : 0;
+        applyMainImageMedia(cur, act, activeGalleryIndex);
+        renderProductGallery(cur);
+      });
+    }
+
+    function updateActiveGalleryThumbUI() {
+      if (!galleryThumbsEl) return;
+      const buttons = galleryThumbsEl.querySelectorAll('.turath-gallery-thumb');
+      buttons.forEach((btn, i) => {
+        const active = i === activeGalleryIndex;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    function selectGalleryImage(thumbIdx) {
+      var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
+      var currentItem = data[currentIndex];
+      var gallery = getProductGalleryItems(currentItem);
+      if (!gallery.length || thumbIdx < 0 || thumbIdx >= gallery.length || thumbIdx === activeGalleryIndex) return;
+
+      activeGalleryIndex = thumbIdx;
+      activeOrigGalleryIndex = (gallery[activeGalleryIndex] && typeof gallery[activeGalleryIndex].__origIdx === 'number') ? gallery[activeGalleryIndex].__origIdx : thumbIdx;
+      updateActiveGalleryThumbUI();
+
+      if (!imgEl) return;
+      clearTimeout(galleryFadeTimer);
+      var myToken = ++galleryFadeToken;
+      imgEl.style.opacity = '0.2';
+      galleryFadeTimer = setTimeout(() => {
+        if (myToken !== galleryFadeToken) return;
+        var targetMedia = gallery[activeGalleryIndex];
+        var restored = false;
+        var finalizeFade = () => {
+          if (restored || myToken !== galleryFadeToken) return;
+          restored = true;
+          var fromGal = Boolean(targetMedia && targetMedia.__fromGallery);
+          var hasDesk = fromGal ? Boolean(targetMedia.desktopSrc) : Boolean(targetMedia.desktopSrc || currentItem.desktopSrc);
+          updateImageContainClass(imgEl, targetMedia, isDesktopViewport() && hasDesk);
+          requestAnimationFrame(() => {
+            if (myToken === galleryFadeToken) imgEl.style.opacity = '1';
+          });
+        };
+        imgEl.onload = finalizeFade;
+        imgEl.onerror = finalizeFade;
+        applyMainImageMedia(currentItem, targetMedia, activeGalleryIndex);
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          finalizeFade();
+        } else {
+          setTimeout(finalizeFade, 4000);
+        }
+      }, 130);
+    }
+
+    function renderProductGallery(item) {
+      if (!galleryThumbsEl) return;
+      var isDesktop = isDesktopViewport();
+      var gallery = getProductGalleryItems(item);
+      galleryThumbsEl.innerHTML = '';
+      if (!gallery.length) {
+        galleryThumbsEl.classList.remove('is-visible');
+        galleryThumbsEl.setAttribute('aria-hidden', 'true');
+        return;
+      }
+      gallery.forEach((media, gIdx) => {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'turath-gallery-thumb' + (gIdx === activeGalleryIndex ? ' is-active' : '');
+        btn.setAttribute('aria-label', 'View image ' + (gIdx + 1) + ' of ' + gallery.length);
+        btn.setAttribute('aria-pressed', gIdx === activeGalleryIndex ? 'true' : 'false');
+
+        var fromGal = Boolean(media && media.__fromGallery);
+        var deskThumb = fromGal ? media.desktopSrc : (media.desktopSrc || item.desktopSrc);
+        var thumbSrc = (isDesktop && deskThumb) ? deskThumb : (media.thumb || media.src);
+
+        var thumbImg = document.createElement('img');
+        thumbImg.src = thumbSrc;
+        thumbImg.alt = (item.titleEn || item.title) + ' thumbnail ' + (gIdx + 1);
+        thumbImg.loading = 'eager';
+        thumbImg.decoding = 'sync';
+        thumbImg.draggable = false;
+
+        btn.appendChild(thumbImg);
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          selectGalleryImage(gIdx);
+        });
+        galleryThumbsEl.appendChild(btn);
+      });
+      gallery.forEach((media, gIdx) => {
+        var fromGal = Boolean(media && media.__fromGallery);
+        var mediaDesk = fromGal ? media.desktopSrc : (media.desktopSrc || item.desktopSrc);
+        var preSrc = (isDesktop && mediaDesk) ? mediaDesk : media.src;
+        if (preSrc) {
+          var preImg = new Image();
+          preImg.decoding = 'async';
+          preImg.src = preSrc;
+        }
+      });
+      galleryThumbsEl.classList.add('is-visible');
+      galleryThumbsEl.setAttribute('aria-hidden', 'false');
+    }
+
+    function syncSlide(idx) {
+      var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));
+      if (!data || !data[idx]) return;
+      var currentItem = data[idx];
+      clearTimeout(galleryFadeTimer);
+      galleryFadeToken++;
+      activeGalleryIndex = 0;
+      var slides = getEffectiveSlides(currentItem, isDesktopViewport());
+      var activeMedia = slides[0] || currentItem;
+      activeOrigGalleryIndex = (activeMedia && typeof activeMedia.__origIdx === 'number') ? activeMedia.__origIdx : 0;
+      applyMainImageMedia(currentItem, activeMedia, 0);
+      renderProductGallery(currentItem);
+      if (titleEl) {
+        titleEl.innerText = (currentItem.titleEn || currentItem.title);
+      }
+      if (descEl) {
+        descEl.innerText = (currentItem.descEn || currentItem.descriptionEn || currentItem.desc || currentItem.description);
+      }
+    }
+    // END TURATH Product Multi-Image Gallery Runtime
+
     // Build Dash indicators dynamically
     sliderData.forEach((_, idx) => {
       const dash = document.createElement('span');
@@ -597,18 +1160,9 @@
       dash.addEventListener('click', () => updateSlider(idx));
       dashesContainer.appendChild(dash);
         });
-    
-        if (currentIndex !== 0 && sliderData[currentIndex]) {
-          const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
-        const targetSrc = (isDesktop && sliderData[currentIndex].desktopSrc) ? sliderData[currentIndex].desktopSrc : sliderData[currentIndex].src;
-        imgEl.src = targetSrc;
-        if (sourceDesktopEl) {
-          sourceDesktopEl.srcset = targetSrc;
-        }
-          imgEl.alt = sliderData[currentIndex].title;
-          titleEl.innerText = sliderData[currentIndex].title;
-          descEl.innerText = sliderData[currentIndex].desc;
-        }
+
+
+    syncSlide(currentIndex);
 
     function updateSlider(index) {
 
@@ -643,15 +1197,9 @@
       descEl.style.opacity = '0.3';
 
       setTimeout(() => {
-        const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
-        const targetSrc = (isDesktop && sliderData[currentIndex].desktopSrc) ? sliderData[currentIndex].desktopSrc : sliderData[currentIndex].src;
-        imgEl.src = targetSrc;
-        if (sourceDesktopEl) {
-          sourceDesktopEl.srcset = targetSrc;
-        }
-        imgEl.alt = sliderData[currentIndex].title;
-        titleEl.innerText = sliderData[currentIndex].title;
-        descEl.innerText = sliderData[currentIndex].desc;
+        syncSlide(currentIndex);
+
+        
 
         imgEl.style.opacity = '1';
         titleEl.style.opacity = '1';
@@ -1037,13 +1585,21 @@
           if (!item.descAr && !item.descriptionAr) item.descAr = match.descriptionAr;
         }
       });
-      // Initial dynamic metadata update
-      if (typeof currentIndex !== 'undefined' && __dataArray[currentIndex]) {
-        updateTurathDynamicMeta(__dataArray[currentIndex]);
-      } else if (__dataArray[0]) {
-        updateTurathDynamicMeta(__dataArray[0]);
-      }
     }
   </script>
+
+  <noscript>
+    <div class="sr-only">
+      <h1>TOPOGRAPHIC BRUTALIST HANDLES — مقابض نحاسية بزخارف طبوغرافية بارزة</h1>
+      <p>A sculptural pair of semicircular door pulls featuring deep molten brass casting and rich tactile topography. — زوج من مقابض الأبواب نصف الدائرية بتكوين نحتي، مصنوع من سبك النحاس الأصفر العميق ذي التفاصيل الغنية والملمس البارز.</p>
+      <p>Material: Yellow Brass (النحاس الأصفر). Handcrafted at TURATH's workshop in Wekalet Kahla, Bab El-Nasr, El-Gamaliya, Cairo, Egypt. Custom bespoke fabrication.</p>
+      <nav aria-label="Product Navigation">
+        <a href="/products/handles-item-6/">Previous: ORGANIC BOUGH DOOR PULL</a>
+        <a href="/products/handles-item-8/">Next: SCULPTED TWIG VERTICAL PULL</a>
+        <a href="/handles.html">Back to Bespoke Brass Handles</a>
+      </nav>
+    </div>
+  </noscript>
+
 </body>
 </html>
