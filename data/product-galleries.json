@@ -879,11 +879,11 @@
       "count": 5,
       "gallery": [
         {
-          "src": "/assets/images/lighting/domed-arabesque-brass-lantern.jpg",
-          "thumb": "/assets/images/lighting/domed-arabesque-brass-lantern.jpg",
+          "src": "/assets/images/lighting/domed--brass-lantern.jpg",
+          "thumb": "/assets/images/lighting/domed--brass-lantern.jpg",
           "width": 571,
           "height": 1024,
-          "desktopSrc": "/assets/images/lighting/domed-arabesque-brass-lantern-desktop.jpg",
+          "desktopSrc": "/assets/images/lighting/domed--brass-lantern-desktop.jpg",
           "desktopWidth": 1376,
           "desktopHeight": 768
         },
@@ -1194,11 +1194,11 @@
       "count": 5,
       "gallery": [
         {
-          "src": "/assets/images/lighting/mamluk-royal-brass-chandelier.jpg",
-          "thumb": "/assets/images/lighting/mamluk-royal-brass-chandelier.jpg",
+          "src": "/assets/images/lighting/mamluk--brass-chandelier.jpg",
+          "thumb": "/assets/images/lighting/mamluk--brass-chandelier.jpg",
           "width": 571,
           "height": 1024,
-          "desktopSrc": "/assets/images/lighting/mamluk-royal-brass-chandelier-desktop.jpg",
+          "desktopSrc": "/assets/images/lighting/mamluk--brass-chandelier-desktop.jpg",
           "desktopWidth": 1376,
           "desktopHeight": 768
         },
@@ -1245,11 +1245,11 @@
       "count": 5,
       "gallery": [
         {
-          "src": "/assets/images/lighting/arabesque-spherical-brass-pendant.jpg",
-          "thumb": "/assets/images/lighting/arabesque-spherical-brass-pendant.jpg",
+          "src": "/assets/images/lighting/-spherical-brass-pendant.jpg",
+          "thumb": "/assets/images/lighting/-spherical-brass-pendant.jpg",
           "width": 571,
           "height": 1024,
-          "desktopSrc": "/assets/images/lighting/arabesque-spherical-brass-pendant-desktop.jpg",
+          "desktopSrc": "/assets/images/lighting/-spherical-brass-pendant-desktop.jpg",
           "desktopWidth": 1376,
           "desktopHeight": 768
         },
@@ -1341,11 +1341,11 @@
       "count": 6,
       "gallery": [
         {
-          "src": "/assets/images/lighting/elongated-arabesque-teardrop-pendant.jpg",
-          "thumb": "/assets/images/lighting/elongated-arabesque-teardrop-pendant.jpg",
+          "src": "/assets/images/lighting/elongated--teardrop-pendant.jpg",
+          "thumb": "/assets/images/lighting/elongated--teardrop-pendant.jpg",
           "width": 571,
           "height": 1024,
-          "desktopSrc": "/assets/images/lighting/elongated-arabesque-teardrop-pendant-desktop.jpg",
+          "desktopSrc": "/assets/images/lighting/elongated--teardrop-pendant-desktop.jpg",
           "desktopWidth": 1376,
           "desktopHeight": 768
         },
@@ -1431,13 +1431,13 @@
           "desktopHeight": 1536
         },
         {
-          "desktopSrc": "/assets/images/lighting/lighting-arabesque-lantern-desktop.jpg",
+          "desktopSrc": "/assets/images/lighting/lighting--lantern-desktop.jpg",
           "desktopWidth": 1376,
           "desktopHeight": 768
         },
         {
-          "src": "/assets/images/lighting/lighting-arabesque-lantern.jpg",
-          "thumb": "/assets/images/lighting/lighting-arabesque-lantern.jpg",
+          "src": "/assets/images/lighting/lighting--lantern.jpg",
+          "thumb": "/assets/images/lighting/lighting--lantern.jpg",
           "width": 571,
           "height": 1024
         }
@@ -2219,7 +2219,7 @@
           "thumb": "/assets/images/sheet-gallery/14-0LF7SDRYhPhOMqEOqebgpu_dL9W6Py.jpg",
           "width": 1536,
           "height": 2752,
-          "desktopSrc": "/assets/images/partitions/amber-scallop-architectural-brass-screen-desktop.jpg",
+          "desktopSrc": "/assets/images/partitions/amber-scallop-custom-brass-screen-desktop.jpg",
           "desktopWidth": 1376,
           "desktopHeight": 768
         }
@@ -2230,11 +2230,11 @@
       "count": 5,
       "gallery": [
         {
-          "src": "/assets/images/partitions/amber-scallop-architectural-brass-screen.jpg",
-          "thumb": "/assets/images/partitions/amber-scallop-architectural-brass-screen.jpg",
+          "src": "/assets/images/partitions/amber-scallop-custom-brass-screen.jpg",
+          "thumb": "/assets/images/partitions/amber-scallop-custom-brass-screen.jpg",
           "width": 571,
           "height": 1024,
-          "desktopSrc": "/assets/images/partitions/amber-scallop-architectural-brass-screen-desktop.jpg",
+          "desktopSrc": "/assets/images/partitions/amber-scallop-custom-brass-screen-desktop.jpg",
           "desktopWidth": 1376,
           "desktopHeight": 768
         },
@@ -4662,11 +4662,11 @@
       "count": 5,
       "gallery": [
         {
-          "src": "/assets/images/decor/royal-arabesque-brass-wall-charger.jpg",
-          "thumb": "/assets/images/decor/royal-arabesque-brass-wall-charger.jpg",
+          "src": "/assets/images/decor/--brass-wall-charger.jpg",
+          "thumb": "/assets/images/decor/--brass-wall-charger.jpg",
           "width": 571,
           "height": 1024,
-          "desktopSrc": "/assets/images/decor/royal-arabesque-brass-wall-charger-desktop.jpg",
+          "desktopSrc": "/assets/images/decor/--brass-wall-charger-desktop.jpg",
           "desktopWidth": 1376,
           "desktopHeight": 768
         },
@@ -4818,11 +4818,11 @@
       "count": 5,
       "gallery": [
         {
-          "src": "/assets/images/decor/pleated-sunburst-polished-brass-disk.jpg",
-          "thumb": "/assets/images/decor/pleated-sunburst-polished-brass-disk.jpg",
+          "src": "/assets/images/decor/pleated-sunburst--brass-disk.jpg",
+          "thumb": "/assets/images/decor/pleated-sunburst--brass-disk.jpg",
           "width": 571,
           "height": 1024,
-          "desktopSrc": "/assets/images/decor/pleated-sunburst-polished-brass-disk-desktop.jpg",
+          "desktopSrc": "/assets/images/decor/pleated-sunburst--brass-disk-desktop.jpg",
           "desktopWidth": 1376,
           "desktopHeight": 768
         },
@@ -5473,11 +5473,11 @@
       "count": 5,
       "gallery": [
         {
-          "src": "/assets/images/tableware/royal-arabesque-brass-tea-service-set.jpg",
-          "thumb": "/assets/images/tableware/royal-arabesque-brass-tea-service-set.jpg",
+          "src": "/assets/images/tableware/--brass-tea-service-set.jpg",
+          "thumb": "/assets/images/tableware/--brass-tea-service-set.jpg",
           "width": 571,
           "height": 1024,
-          "desktopSrc": "/assets/images/tableware/royal-arabesque-brass-tea-service-set-desktop.jpg",
+          "desktopSrc": "/assets/images/tableware/--brass-tea-service-set-desktop.jpg",
           "desktopWidth": 1376,
           "desktopHeight": 768
         },
