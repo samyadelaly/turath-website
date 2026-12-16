@@ -52,6 +52,12 @@ assert(arabicHtml.includes(`hreflang="ar" href="${baseUrl}/ar"`) && !arabicHtml.
 for (const [label, html] of [['English homepage', englishHtml], ['Arabic homepage', arabicHtml]]) {
   assert(/<title>[^<]+<\/title>/i.test(html), `${label} has a title`);
   assert(/<meta\s+name="description"\s+content="[^"]+"/i.test(html), `${label} has a meta description`);
+  const titleText = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
+  const descriptionText = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i)?.[1] || '';
+  assert(titleText.length <= 60, `${label} title is 60 characters or fewer`);
+  assert(descriptionText.length <= 160, `${label} description is 160 characters or fewer`);
+  assert(!/<meta\s+name=["']keywords["']/i.test(html), `${label} does not use obsolete meta keywords`);
+  assert(!/<meta\s+name=["']geo\.|<meta\s+name=["']ICBM["']/i.test(html), `${label} does not publish unverified geographic coordinate tags`);
   const schemas = getSchemas(html, label);
   const businesses = schemas.filter(schema =>
     schema['@id'] === `${baseUrl}/#organization` &&
@@ -65,6 +71,9 @@ for (const [label, html] of [['English homepage', englishHtml], ['Arabic homepag
     assert(business.address?.streetAddress === 'Wekalet Kahla, Bab El-Nasr', `${label} has unified streetAddress "Wekalet Kahla, Bab El-Nasr"`);
     assert((business.sameAs || []).some(u => u.includes('facebook.com')), `${label} links the official Facebook profile`);
     assert((business.sameAs || []).some(u => u.includes('instagram.com/turath_egypt')), `${label} links the official Instagram profile`);
+    assert(!business.priceRange && !business.currenciesAccepted && !business.paymentAccepted && !business.openingHoursSpecification, `${label} does not publish unverified pricing, payment, currency or opening hours`);
+    assert(!JSON.stringify(business.sameAs || []).includes('wikidata.org'), `${label} has no unrelated Wikidata links`);
+    assert(!(business.contactPoint || []).some(point => point.contactOption === 'TollFree'), `${label} does not label a mobile number toll-free`);
   }
 }
 
@@ -91,6 +100,8 @@ for (const file of categoryFiles) {
   assert(canonical === expectedCanonical, `Category ${file} uses clean canonical URL (${expectedCanonical})`);
   assert(!html.includes(`${baseUrl}/${file}`), `Category ${file} does not advertise redirected .html URL`);
   assert(!/Solid Brass Mirrors|مرايا نحاس أصفر/.test(html), `Category ${file} uses updated "Brass & Copper Mirrors" label`);
+  assert(!/<meta\s+name=["']keywords["']/i.test(html), `Category ${file} does not use obsolete meta keywords`);
+  assert(!/<meta\s+name=["']geo\.|<meta\s+name=["']ICBM["']/i.test(html), `Category ${file} does not publish unverified geographic coordinate tags`);
   const nodes = getSchemas(html, file).flatMap(schema => schema['@graph'] || [schema]);
   const collectionPage = nodes.find(node => node && node['@type'] === 'CollectionPage');
   assert(Boolean(collectionPage), `Category ${file} has a CollectionPage schema`);
@@ -112,6 +123,10 @@ let verifiedMaterialCount = 0;
 for (const item of allItems) {
   const html = readDist(path.join('products', item.id, 'index.html'));
   assert(!html.includes('<!-- Semantic Crawlable Catalog Index'), `Product page products/${item.id}/index.html does not inherit category catalog`);
+  const pageTitle = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
+  const pageDescription = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i)?.[1] || '';
+  assert(pageTitle.length > 0 && pageTitle.length <= 60, `Product ${item.id} has a concise title (60 characters or fewer)`);
+  assert(pageDescription.length > 0 && pageDescription.length <= 155, `Product ${item.id} has a concise meta description (155 characters or fewer)`);
   const nodes = getSchemas(html, `products/${item.id}/index.html`).flatMap(s => s['@graph'] || [s]);
   if (item._catSlug === 'action') {
     const video = nodes.find(n => n && n['@type'] === 'VideoObject');
@@ -123,6 +138,8 @@ for (const item of allItems) {
     if (prod) {
       productSchemaCount++;
       assert(prod.countryOfOrigin?.name === 'Egypt', `Product ${item.id} has countryOfOrigin Egypt`);
+      assert(prod.keywords === item.keywords, `Product ${item.id} uses its verified product-specific keywords`);
+      assert(!prod.offers && !prod.aggregateRating && !prod.review, `Product ${item.id} has no fabricated prices or reviews`);
       if (item.material) {
         assert(prod.material === item.material, `Product ${item.id} schema material matches catalog`);
         verifiedMaterialCount++;
