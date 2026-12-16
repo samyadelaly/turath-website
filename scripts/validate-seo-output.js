@@ -116,6 +116,17 @@ const physicalProducts = allItems.filter(item => item._catSlug !== 'action');
 const actionVideos = allItems.filter(item => item._catSlug === 'action');
 const canonicalProducts = allItems.filter(item => !item.canonicalId && !item.canonicalUrl && !item.isShowcaseOf);
 
+const explicitlyRemovedProductIds = [
+  'lighting-item-16', 'lighting-item-31', 'mirrors-item-1',
+  'mirrors-item-14', 'handles-item-9', 'decor-item-9', 'tableware-item-4'
+];
+const activeProductIds = new Set(allItems.map(item => item.id));
+for (const removedId of explicitlyRemovedProductIds) {
+  assert(!activeProductIds.has(removedId), `Removed product ${removedId} is absent from the active catalog`);
+  assert(!fs.existsSync(path.join(distDir, 'products', removedId, 'index.html')), `Removed product ${removedId} has no clean-URL product page`);
+  assert(!fs.existsSync(path.join(distDir, 'products', `${removedId}.html`)), `Removed product ${removedId} has no legacy HTML product page`);
+}
+
 let productSchemaCount = 0;
 let videoSchemaCount = 0;
 let verifiedMaterialCount = 0;
