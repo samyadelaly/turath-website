@@ -1392,7 +1392,7 @@
     },
     "lighting-item-21": {
       "sheetProductId": "TUR-LGT-030",
-      "count": 6,
+      "count": 5,
       "gallery": [
         {
           "src": "/assets/images/lighting/cylindrical-filigree-brass-pendant.jpg",
@@ -1431,15 +1431,13 @@
           "desktopHeight": 1536
         },
         {
-          "desktopSrc": "/assets/images/lighting/lighting-arabesque-lantern-desktop.jpg",
-          "desktopWidth": 1376,
-          "desktopHeight": 768
-        },
-        {
           "src": "/assets/images/lighting/lighting-arabesque-lantern.jpg",
           "thumb": "/assets/images/lighting/lighting-arabesque-lantern.jpg",
           "width": 571,
-          "height": 1024
+          "height": 1024,
+          "desktopSrc": "/assets/images/lighting/lighting-arabesque-lantern-desktop.jpg",
+          "desktopWidth": 1376,
+          "desktopHeight": 768
         }
       ]
     },
