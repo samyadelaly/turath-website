@@ -269,65 +269,90 @@
   <!-- Product & Manufacturer JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TURATH Home",
+          "item": "https://turath-egypt.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bespoke Brass Handles",
+          "item": "https://turath-egypt.vercel.app/handles"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SPLIT OVAL SCULPTED CAST BRASS DOUBLE-LEAF DOOR HANDLE",
+          "item": "https://turath-egypt.vercel.app/products/TUR-HND-010/"
+        }
+      ]
+    },
+    {
+      "@type": "Product",
+      "@id": "https://turath-egypt.vercel.app/products/TUR-HND-010/",
+      "name": "SPLIT OVAL SCULPTED CAST BRASS DOUBLE-LEAF DOOR HANDLE",
+      "description": "Vertical pointed-oval brass door pull sculpted in two halves with central handgrip slot and textured relief. — مقبض باب بيضاوي طولي مسبوك من نصفي نحاس متقابلين بفتحة وسطية وملمس صخري مطروق يدوي.",
+      "image": "https://turath-egypt.vercel.app/assets/images/sheet-gallery/1iQpsKgTofyq9AdLjQqjMclI8d65Ir9Z6.jpg",
+      "url": "https://turath-egypt.vercel.app/products/TUR-HND-010/",
+      "sku": "TUR-HND-010",
+      "category": "Bespoke Brass Handles",
+      "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
+      "brand": {
+        "@type": "Brand",
+        "name": "TURATH EGYPT"
+      },
+      "countryOfOrigin": {
+        "@type": "Country",
+        "name": "Egypt"
+      },
+      "manufacturer": {
+        "@type": "Organization",
+        "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
+        "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
+        "url": "https://turath-egypt.vercel.app/",
+        "foundingDate": "2012",
+        "areaServed": [
           {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "TURATH Home",
-            "item": "https://turath-egypt.vercel.app/"
+            "@type": "Country",
+            "name": "Egypt"
           },
           {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Bespoke Brass Handles",
-            "item": "https://turath-egypt.vercel.app/handles.html"
+            "@type": "Country",
+            "name": "Saudi Arabia"
           },
           {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "SPLIT OVAL SCULPTED CAST BRASS DOUBLE-LEAF DOOR HANDLE",
-            "item": "https://turath-egypt.vercel.app/products/TUR-HND-010/"
+            "@type": "Country",
+            "name": "United Arab Emirates"
+          },
+          {
+            "@type": "Country",
+            "name": "Kuwait"
+          },
+          {
+            "@type": "Country",
+            "name": "Qatar"
+          },
+          {
+            "@type": "Country",
+            "name": "United States"
+          },
+          {
+            "@type": "Country",
+            "name": "United Kingdom"
           }
         ]
       },
-      {
-        "@type": "Product",
-        "@id": "https://turath-egypt.vercel.app/products/TUR-HND-010/",
-        "name": "SPLIT OVAL SCULPTED CAST BRASS DOUBLE-LEAF DOOR HANDLE",
-        "alternateName": "مقبض باب بيضاوي مزدوج مشقوق من النحاس المنحوت",
-        "description": "Vertical pointed-oval brass door pull sculpted in two halves with central handgrip slot and textured relief. — مقبض باب بيضاوي طولي مسبوك من نصفي نحاس متقابلين بفتحة وسطية وملمس صخري مطروق يدوي.",
-        "image": "https://turath-egypt.vercel.app/assets/images/sheet-gallery/1iQpsKgTofyq9AdLjQqjMclI8d65Ir9Z6.jpg",
-        "url": "https://turath-egypt.vercel.app/products/TUR-HND-010/",
-        "category": "Bespoke Brass Handles",
-        "material": "Solid Brass & Copper (نحاس أصفر وأحمر خالص عالي النقاء)",
-        "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
-        "brand": {
-          "@type": "Brand",
-          "name": "TURATH EGYPT"
-        },
-        "manufacturer": {
-          "@type": "Organization",
-          "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
-          "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
-          "url": "https://turath-egypt.vercel.app/",
-          "foundingDate": "2012",
-          "areaServed": [
-            { "@type": "Country", "name": "Egypt" },
-            { "@type": "Country", "name": "Saudi Arabia" },
-            { "@type": "Country", "name": "United Arab Emirates" },
-            { "@type": "Country", "name": "Kuwait" },
-            { "@type": "Country", "name": "Qatar" },
-            { "@type": "Country", "name": "United States" },
-            { "@type": "Country", "name": "United Kingdom" }
-          ]
-        }
-      }
-    ]
-  }
+      "alternateName": "مقبض باب بيضاوي مزدوج مشقوق من النحاس المنحوت"
+    }
+  ]
+}
   </script>
 
   <script type="speculationrules">
@@ -765,7 +790,7 @@
     <div class="sr-only">
       <h1>SPLIT OVAL SCULPTED CAST BRASS DOUBLE-LEAF DOOR HANDLE — مقبض باب بيضاوي مزدوج مشقوق من النحاس المنحوت</h1>
       <p>Vertical pointed-oval brass door pull sculpted in two halves with central handgrip slot and textured relief. — مقبض باب بيضاوي طولي مسبوك من نصفي نحاس متقابلين بفتحة وسطية وملمس صخري مطروق يدوي.</p>
-      <p>Material: Solid Brass & Copper. Atelier: Historic Cairo, Egypt. Custom bespoke bespoke fabrication.</p>
+      <p>Atelier: Historic Cairo, Egypt. Custom bespoke fabrication.</p>
       <nav aria-label="Product Navigation">
         <a href="/products/TUR-HND-009/">Previous: SPLIT SEMI-CIRCULAR SCULPTURAL WAVE RELIEF BRASS PULLS</a>
         <a href="/products/handles-item-1/">Next: CIRCULAR COBBLESTONE BRASS DOOR PULLS</a>
@@ -796,7 +821,7 @@
     <h3>All Collections / كافة التصنيفات</h3>
     <ul>
       <li><a href="/lighting.html">Lighting Collection (وحدات إضاءة وثريات نحاسية فاخرة)</a></li>
-      <li><a href="/mirrors.html">Solid Brass Mirrors (مرايا نحاس أصفر عالي النقاء)</a></li>
+      <li><a href="/mirrors.html">Brass & Copper Mirrors (مرايا من النحاس الأصفر والأحمر)</a></li>
       <li><a href="/tables.html">Tables & Consoles (طاولات وكونسول نحاسي فاخر)</a></li>
       <li><a href="/handles.html">Bespoke Handles (مقابض أبواب نحاسية فاخرة)</a></li>
       <li><a href="/handrails.html">Custom Handrails (درابزين وهندريل نحاس مخصص)</a></li>
@@ -1242,7 +1267,6 @@
           },
           {
                 "id": "TUR-HND-002",
-                "sheetProductId": "TUR-HND-002",
                 "src": "/assets/images/sheet-gallery/1UUwVpFUEBe9ITSIX-Whl4rCY0impJaTY.jpg",
                 "desktopSrc": "/assets/images/sheet-gallery/1Fd89RrzZH65wjP-H0Bd9gpQ-gPZx9QIL.jpg",
                 "title": "SINGLE ORGANIC BOUGH FORKED CAST BRASS DOOR PULL",
@@ -1251,6 +1275,7 @@
                 "titleAr": "مقبض باب رأسي مسبوك بتصميم غصن شجر متفرع (فردي)",
                 "descEn": "Vertical sand-cast pure brass door handle echoing an outstretched forked tree bough with standoff mounts.",
                 "descAr": "مقبض باب فاخر طويل مسبوك في الرمل من النحاس الخالص بتفرعات طبيعية ومثبتات أسطوانية متينة.",
+                "sheetProductId": "TUR-HND-002",
                 "width": 1536,
                 "height": 2752,
                 "desktopWidth": 2752,
@@ -1287,7 +1312,6 @@
           },
           {
                 "id": "TUR-HND-009",
-                "sheetProductId": "TUR-HND-009",
                 "src": "/assets/images/sheet-gallery/15N_v0menbadc0qzc_dwfEUsuz7NwZS8X.jpg",
                 "desktopSrc": "/assets/images/sheet-gallery/1N6ORyYz46B8071PwJ9aZQaT97cW5-t6U.jpg",
                 "title": "SPLIT SEMI-CIRCULAR SCULPTURAL WAVE RELIEF BRASS PULLS",
@@ -1296,6 +1320,7 @@
                 "titleAr": "مقابض أبواب نصف دائرية بتضاريس عضوية بارزة",
                 "descEn": "Split and single semicircular cast brass pulls sculpted with deep flowing organic ridge channels.",
                 "descAr": "مقابض أبواب نصف دائرية مفردة ومزدوجة مسبوكة من النحاس بتضاريس بارزة عميقة للأبواب الفاخرة.",
+                "sheetProductId": "TUR-HND-009",
                 "width": 768,
                 "height": 1376,
                 "desktopWidth": 1376,
@@ -1323,7 +1348,6 @@
           },
           {
                 "id": "TUR-HND-010",
-                "sheetProductId": "TUR-HND-010",
                 "src": "/assets/images/sheet-gallery/1iQpsKgTofyq9AdLjQqjMclI8d65Ir9Z6.jpg",
                 "desktopSrc": "/assets/images/sheet-gallery/1KHqKJlKLLL36hmuDI6J-PfI6LrxierSU.jpg",
                 "title": "SPLIT OVAL SCULPTED CAST BRASS DOUBLE-LEAF DOOR HANDLE",
@@ -1332,6 +1356,7 @@
                 "titleAr": "مقبض باب بيضاوي مزدوج مشقوق من النحاس المنحوت",
                 "descEn": "Vertical pointed-oval brass door pull sculpted in two halves with central handgrip slot and textured relief.",
                 "descAr": "مقبض باب بيضاوي طولي مسبوك من نصفي نحاس متقابلين بفتحة وسطية وملمس صخري مطروق يدوي.",
+                "sheetProductId": "TUR-HND-010",
                 "width": 1536,
                 "height": 2752,
                 "desktopWidth": 1376,

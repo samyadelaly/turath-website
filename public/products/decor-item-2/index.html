@@ -269,65 +269,91 @@
   <!-- Product & Manufacturer JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TURATH Home",
+          "item": "https://turath-egypt.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Decorative Objects",
+          "item": "https://turath-egypt.vercel.app/decor"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "HONEYCOMB FACETED HAMMERED COPPER SHIELD",
+          "item": "https://turath-egypt.vercel.app/products/decor-item-2/"
+        }
+      ]
+    },
+    {
+      "@type": "Product",
+      "@id": "https://turath-egypt.vercel.app/products/decor-item-2/",
+      "name": "HONEYCOMB FACETED HAMMERED COPPER SHIELD",
+      "description": "A sculptural concave wall medallion hand-hammered in warm bronze-toned brass, radiating from a central floral rosette into hundreds of faceted honeycomb cells. — A sculptural concave wall medallion hand-hammered in warm bronze-toned brass, radiating from a central floral rosette into hundreds of faceted honeycomb cells.",
+      "image": "https://turath-egypt.vercel.app/assets/images/decor/honeycomb-faceted-hammered-copper-shield.jpg",
+      "url": "https://turath-egypt.vercel.app/products/decor-item-2/",
+      "sku": "decor-item-2",
+      "category": "Decorative Objects",
+      "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
+      "brand": {
+        "@type": "Brand",
+        "name": "TURATH EGYPT"
+      },
+      "countryOfOrigin": {
+        "@type": "Country",
+        "name": "Egypt"
+      },
+      "manufacturer": {
+        "@type": "Organization",
+        "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
+        "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
+        "url": "https://turath-egypt.vercel.app/",
+        "foundingDate": "2012",
+        "areaServed": [
           {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "TURATH Home",
-            "item": "https://turath-egypt.vercel.app/"
+            "@type": "Country",
+            "name": "Egypt"
           },
           {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Decorative Objects",
-            "item": "https://turath-egypt.vercel.app/decor.html"
+            "@type": "Country",
+            "name": "Saudi Arabia"
           },
           {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "HONEYCOMB FACETED HAMMERED COPPER SHIELD",
-            "item": "https://turath-egypt.vercel.app/products/decor-item-2/"
+            "@type": "Country",
+            "name": "United Arab Emirates"
+          },
+          {
+            "@type": "Country",
+            "name": "Kuwait"
+          },
+          {
+            "@type": "Country",
+            "name": "Qatar"
+          },
+          {
+            "@type": "Country",
+            "name": "United States"
+          },
+          {
+            "@type": "Country",
+            "name": "United Kingdom"
           }
         ]
       },
-      {
-        "@type": "Product",
-        "@id": "https://turath-egypt.vercel.app/products/decor-item-2/",
-        "name": "HONEYCOMB FACETED HAMMERED COPPER SHIELD",
-        "alternateName": "HONEYCOMB FACETED HAMMERED COPPER SHIELD",
-        "description": "A sculptural concave wall medallion hand-hammered in warm bronze-toned brass, radiating from a central floral rosette into hundreds of faceted honeycomb cells. — A sculptural concave wall medallion hand-hammered in warm bronze-toned brass, radiating from a central floral rosette into hundreds of faceted honeycomb cells.",
-        "image": "https://turath-egypt.vercel.app/assets/images/decor/honeycomb-faceted-hammered-copper-shield.jpg",
-        "url": "https://turath-egypt.vercel.app/products/decor-item-2/",
-        "category": "Decorative Objects",
-        "material": "Solid Brass & Copper (نحاس أصفر وأحمر خالص عالي النقاء)",
-        "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
-        "brand": {
-          "@type": "Brand",
-          "name": "TURATH EGYPT"
-        },
-        "manufacturer": {
-          "@type": "Organization",
-          "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
-          "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
-          "url": "https://turath-egypt.vercel.app/",
-          "foundingDate": "2012",
-          "areaServed": [
-            { "@type": "Country", "name": "Egypt" },
-            { "@type": "Country", "name": "Saudi Arabia" },
-            { "@type": "Country", "name": "United Arab Emirates" },
-            { "@type": "Country", "name": "Kuwait" },
-            { "@type": "Country", "name": "Qatar" },
-            { "@type": "Country", "name": "United States" },
-            { "@type": "Country", "name": "United Kingdom" }
-          ]
-        }
-      }
-    ]
-  }
+      "alternateName": "HONEYCOMB FACETED HAMMERED COPPER SHIELD",
+      "material": "Yellow Brass (النحاس الأصفر)"
+    }
+  ]
+}
   </script>
 
   <script type="speculationrules">
@@ -765,7 +791,7 @@
     <div class="sr-only">
       <h1>HONEYCOMB FACETED HAMMERED COPPER SHIELD — HONEYCOMB FACETED HAMMERED COPPER SHIELD</h1>
       <p>A sculptural concave wall medallion hand-hammered in warm bronze-toned brass, radiating from a central floral rosette into hundreds of faceted honeycomb cells. — A sculptural concave wall medallion hand-hammered in warm bronze-toned brass, radiating from a central floral rosette into hundreds of faceted honeycomb cells.</p>
-      <p>Material: Solid Brass & Copper. Atelier: Historic Cairo, Egypt. Custom bespoke bespoke fabrication.</p>
+      <p>Material: Yellow Brass (النحاس الأصفر). Atelier: Historic Cairo, Egypt. Custom bespoke fabrication.</p>
       <nav aria-label="Product Navigation">
         <a href="/products/decor-item-1/">Previous: HERITAGE GEOMETRIC FILIGREE BRASS WALL CHARGER</a>
         <a href="/products/decor-item-3/">Next: GOLDEN DIVERS SCULPTURAL WALL INSTALLATION</a>
@@ -803,7 +829,7 @@
     <h3>All Collections / كافة التصنيفات</h3>
     <ul>
       <li><a href="/lighting.html">Lighting Collection (وحدات إضاءة وثريات نحاسية فاخرة)</a></li>
-      <li><a href="/mirrors.html">Solid Brass Mirrors (مرايا نحاس أصفر عالي النقاء)</a></li>
+      <li><a href="/mirrors.html">Brass & Copper Mirrors (مرايا من النحاس الأصفر والأحمر)</a></li>
       <li><a href="/tables.html">Tables & Consoles (طاولات وكونسول نحاسي فاخر)</a></li>
       <li><a href="/handles.html">Bespoke Handles (مقابض أبواب نحاسية فاخرة)</a></li>
       <li><a href="/handrails.html">Custom Handrails (درابزين وهندريل نحاس مخصص)</a></li>
@@ -1323,7 +1349,6 @@
           },
           {
                 "id": "TUR-DEC-001",
-                "sheetProductId": "TUR-DEC-001",
                 "src": "/assets/images/sheet-gallery/1E93uj4_BVzGYI5QE5iteCPFCbj8jdF4p.jpg",
                 "desktopSrc": "/assets/images/sheet-gallery/1Zzf-eFNNZQz8gV2ry1xicon6Yu4xFmnh.jpg",
                 "title": "ANTIQUE PATINATED BRASS ROMAN NUMERAL WALL CLOCK",
@@ -1332,6 +1357,7 @@
                 "titleAr": "ساعة حائط نحاسية بتشطيب عتيق وأرقام رومانية بارزة",
                 "descEn": "Oversized wall clock crafted from patinated pure brass featuring open frame and classic Roman numerals.",
                 "descAr": "ساعة حائط كبيرة من النحاس المعالج بالباتينا العتيقة بإطار مفتوح وأرقام رومانية واضحة وعقارب ذهبية.",
+                "sheetProductId": "TUR-DEC-001",
                 "width": 1536,
                 "height": 2752,
                 "desktopWidth": 1376,
@@ -1380,7 +1406,6 @@
           },
           {
                 "id": "TUR-DEC-002",
-                "sheetProductId": "TUR-DEC-002",
                 "src": "/assets/images/sheet-gallery/1-jw0zS0hRcjTKyQEFXkEd7CjAnrWFsFM.jpg",
                 "desktopSrc": "/assets/images/sheet-gallery/1Ar3KHzy_PSz2i4qW4xCyA_4hj51Ig5E9.jpg",
                 "title": "MINIMALIST BLACK RING & BRUSHED BRASS ACCENT WALL CLOCK",
@@ -1389,6 +1414,7 @@
                 "titleAr": "ساعة حائط دائرية بإطار معدني أسود ولمسات نحاسية عصرية",
                 "descEn": "Sleek minimalist round wall clock blending dark matte ring framing with brushed brass markers and hands.",
                 "descAr": "ساعة حائط عصرية خفيفة بإطار أسود مزدوج التدرج وعقارب ومفصلات وسطية من النحاس المصقول.",
+                "sheetProductId": "TUR-DEC-002",
                 "width": 1536,
                 "height": 2752,
                 "desktopWidth": 1376,
@@ -1437,7 +1463,6 @@
           },
           {
                 "id": "TUR-DEC-003",
-                "sheetProductId": "TUR-DEC-003",
                 "src": "/assets/images/sheet-gallery/1Vh6FOsxHiO296yoiAhQJ9fZTBDKTaZlQ.jpg",
                 "desktopSrc": "/assets/images/sheet-gallery/1biIN-wq2roBc7fpjNg6L0l67aufK5aeQ.jpg",
                 "title": "HAND-CHASED FLORAL REPOUSSÉ BRASS WALL CHARGER PLATTER",
@@ -1446,6 +1471,7 @@
                 "titleAr": "طبق وصينية جدارية نحاسية ذهبية منقوشة بالريبوسيه الكلاسيكي",
                 "descEn": "Wall-mounted circular charger plate hand-chased in golden brass featuring intricate floral relief medallions.",
                 "descAr": "صينية وطبق ديكور دائري من النحاس الأصفر اللامع محفور يدوياً بزخارف الورد والوريدات الإسلامية الكلاسيكية.",
+                "sheetProductId": "TUR-DEC-003",
                 "width": 1536,
                 "height": 2752,
                 "desktopWidth": 1376,
@@ -1500,7 +1526,6 @@
           },
           {
                 "id": "TUR-DEC-005",
-                "sheetProductId": "TUR-DEC-005",
                 "src": "/assets/images/sheet-gallery/1G-mtY9lSrPDB2mian0Q02ve1KfIDESVV.jpg",
                 "desktopSrc": "/assets/images/sheet-gallery/19wlt5_pcLvldrFSakPr2znnMo9d4lVaE.jpg",
                 "title": "CONCENTRIC HAMMERED BRASS WALL PLATTER & DISH",
@@ -1509,6 +1534,7 @@
                 "titleAr": "طبق وصينية نحاسية مطروقة يدوياً بدوائر نقطية متداخلة",
                 "descEn": "Handcrafted circular brass platter decorated with concentric rings of meticulous artisan hammer dimples.",
                 "descAr": "طبق نحاسي غائر مكون من آلاف الطرقات اليدوية الدقيقة في دوائر متحدة المركز تعكس لمعان المعدن الدافئ.",
+                "sheetProductId": "TUR-DEC-005",
                 "width": 1536,
                 "height": 2752,
                 "desktopWidth": 1376,
@@ -1563,7 +1589,6 @@
           },
           {
                 "id": "TUR-DEC-006",
-                "sheetProductId": "TUR-DEC-006",
                 "src": "/assets/images/sheet-gallery/16-8z7kJ7mGeWmPcJmL5daQadmypSU6JG.jpg",
                 "desktopSrc": "/assets/images/sheet-gallery/1fsCIf69W-I4TmJNOVs-o3RB9s-2O__NU.jpg",
                 "title": "AGED BRONZE DEEP-DIMPLED HAMMERED WALL DISH",
@@ -1572,6 +1597,7 @@
                 "titleAr": "طبق حائط برونزي معتق مطروق يدوياً بغمازات عميقة",
                 "descEn": "Artisan wall dish finished in warm aged bronze with deep irregular hand-hammered faceting.",
                 "descAr": "صينية ديكور جدارية بتعتيق برونزي دافئ مطروقة يدوياً بغمازات واضحة وملمس حرفي مميز.",
+                "sheetProductId": "TUR-DEC-006",
                 "width": 768,
                 "height": 1376,
                 "desktopWidth": 1376,
@@ -1608,7 +1634,6 @@
           },
           {
                 "id": "TUR-DEC-007",
-                "sheetProductId": "TUR-DEC-007",
                 "src": "/assets/images/sheet-gallery/13H1R-TTj_bTNlZJfghHyPRFxMsX8FpRJ.jpg",
                 "desktopSrc": "/assets/images/sheet-gallery/1ZlTt8Jyx8UvgtI9u9p6e231ls7ZRyXMo.jpg",
                 "title": "ARABIC CALLIGRAPHY HAND-ETCHED HERITAGE BRASS WALL PLATE",
@@ -1617,6 +1642,7 @@
                 "titleAr": "طبق نحاسي دائري محفور بالخط العربي وزخارف الباتينا",
                 "descEn": "Circular aged brass charger hand-etched with classic Arabic Thuluth calligraphy and patinated shading.",
                 "descAr": "لوحة دائرية من النحاس المعتق منقوشة بالخط العربي الثلث مع لمسات باتينا فنية عريقة.",
+                "sheetProductId": "TUR-DEC-007",
                 "width": 1536,
                 "height": 2752,
                 "desktopWidth": 1376,
@@ -1641,7 +1667,6 @@
           },
           {
                 "id": "TUR-DEC-014",
-                "sheetProductId": "TUR-DEC-014",
                 "src": "/assets/images/sheet-gallery/19L-KfsxVDAeJevp_aeD9EKpYLGEJD_0u.jpg",
                 "desktopSrc": "/assets/images/sheet-gallery/1Flqamf_7I2Jw5T8I6_nj41M8dJpAicGx.jpg",
                 "title": "HAND-HAMMERED PURE BRASS TAPERED DECORATIVE VASE",
@@ -1650,6 +1675,7 @@
                 "titleAr": "فازة نحاس أصفر طويلة مطروقة يدوياً بتصميم بيضاوي",
                 "descEn": "Artisan ovoid brass vessel vase featuring fine hand-hammered texture and antique golden sheen.",
                 "descAr": "مزهرية ثقيلة مصنوعة يدوياً من النحاس الأصفر بملمس مطروق ناعم وتشطيب دافئ ملائم لغرف الاستقبال.",
+                "sheetProductId": "TUR-DEC-014",
                 "width": 1536,
                 "height": 2752,
                 "gallery": [
@@ -1690,7 +1716,6 @@
           },
           {
                 "id": "TUR-DEC-022",
-                "sheetProductId": "TUR-DEC-022",
                 "src": "/assets/images/sheet-gallery/1bNYtjkdwRLAFIL33q-5jRCS90JdVTrDk.jpg",
                 "desktopSrc": "/assets/images/sheet-gallery/1p-4-jWMCL6wxVwxhmVHZlykYdBY2hfVN.jpg",
                 "title": "HAND-ENGRAVED RED COPPER ORNAMENTAL PITCHER / EWER",
@@ -1699,6 +1724,7 @@
                 "titleAr": "إبريق ودورق نحاس أحمر منقوش يدوياً بيد معدنية",
                 "descEn": "Collector decorative ewer in pure red copper, densely hand-etched with floral scrolls and domed lid.",
                 "descAr": "تحفة تراثية من النحاس الأحمر المنقوش بالكامل بزخارف نباتية بارزة مع غطاء مقبب ومقبض يدوي متين.",
+                "sheetProductId": "TUR-DEC-022",
                 "width": 1536,
                 "height": 2752,
                 "desktopWidth": 1376,
@@ -1750,7 +1776,6 @@
           },
           {
                 "id": "TUR-DEC-023",
-                "sheetProductId": "TUR-DEC-023",
                 "src": "/assets/images/sheet-gallery/148lu82oR2Af43Yh0VcNzwijCYHtzMcHz.jpg",
                 "desktopSrc": "/assets/images/sheet-gallery/1Yi--j9uMjAMiew7DmyIu9jTjJZGTPaH0.jpg",
                 "title": "DOMED-LID PIERCED FILIGREE BRASS TREASURE CHEST BOX",
@@ -1759,6 +1784,7 @@
                 "titleAr": "صندوق كنوز ومقتنيات نحاسي بغطاء مقبب مخرم",
                 "descEn": "Decorative storage trunk crafted in heavy pure brass featuring arched domed lid and openwork front medallion.",
                 "descAr": "صندوق حفظ ديكوري بغطاء قوس مقبب من النحاس الأصفر المنقوش والمخرم يدوياً بميداليات زخرفية.",
+                "sheetProductId": "TUR-DEC-023",
                 "width": 1536,
                 "height": 2752,
                 "desktopWidth": 1376,

@@ -39,7 +39,7 @@ urls.push({
 });
 
 urls.push({
-  loc: `${BASE_URL}/ar.html`,
+  loc: `${BASE_URL}/ar`,
   lastmod: today,
   changefreq: 'daily',
   priority: '1.0'
@@ -69,7 +69,7 @@ const categoryFiles = [
 
 for (const catFile of categoryFiles) {
   urls.push({
-    loc: `${BASE_URL}/${catFile}`,
+    loc: `${BASE_URL}/${catFile.replace(/\.html$/, '')}`,
     lastmod: today,
     changefreq: 'weekly',
     priority: '0.9'

@@ -269,65 +269,91 @@
   <!-- Product & Manufacturer JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TURATH Home",
+          "item": "https://turath-egypt.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Luxury Tableware",
+          "item": "https://turath-egypt.vercel.app/tableware"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "GEOMETRIC FILIGREE BRASS TEA SERVICE SET",
+          "item": "https://turath-egypt.vercel.app/products/tableware-item-2/"
+        }
+      ]
+    },
+    {
+      "@type": "Product",
+      "@id": "https://turath-egypt.vercel.app/products/tableware-item-2/",
+      "name": "GEOMETRIC FILIGREE BRASS TEA SERVICE SET",
+      "description": "An opulent Egyptian hospitality service featuring a hand-chased brass teapot pouring into filigree-sleeved glasses upon a circular etched brass tray. — An opulent Egyptian hospitality service featuring a hand-chased brass teapot pouring into filigree-sleeved glasses upon a circular etched brass tray.",
+      "image": "https://turath-egypt.vercel.app/assets/images/tableware/royal-arabesque-brass-tea-service-set.jpg",
+      "url": "https://turath-egypt.vercel.app/products/tableware-item-2/",
+      "sku": "tableware-item-2",
+      "category": "Luxury Tableware",
+      "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
+      "brand": {
+        "@type": "Brand",
+        "name": "TURATH EGYPT"
+      },
+      "countryOfOrigin": {
+        "@type": "Country",
+        "name": "Egypt"
+      },
+      "manufacturer": {
+        "@type": "Organization",
+        "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
+        "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
+        "url": "https://turath-egypt.vercel.app/",
+        "foundingDate": "2012",
+        "areaServed": [
           {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "TURATH Home",
-            "item": "https://turath-egypt.vercel.app/"
+            "@type": "Country",
+            "name": "Egypt"
           },
           {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Luxury Tableware",
-            "item": "https://turath-egypt.vercel.app/tableware.html"
+            "@type": "Country",
+            "name": "Saudi Arabia"
           },
           {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "GEOMETRIC FILIGREE BRASS TEA SERVICE SET",
-            "item": "https://turath-egypt.vercel.app/products/tableware-item-2/"
+            "@type": "Country",
+            "name": "United Arab Emirates"
+          },
+          {
+            "@type": "Country",
+            "name": "Kuwait"
+          },
+          {
+            "@type": "Country",
+            "name": "Qatar"
+          },
+          {
+            "@type": "Country",
+            "name": "United States"
+          },
+          {
+            "@type": "Country",
+            "name": "United Kingdom"
           }
         ]
       },
-      {
-        "@type": "Product",
-        "@id": "https://turath-egypt.vercel.app/products/tableware-item-2/",
-        "name": "GEOMETRIC FILIGREE BRASS TEA SERVICE SET",
-        "alternateName": "طقم شاي وضيافة نحاسي بزخارف هندسية إسلامية",
-        "description": "An opulent Egyptian hospitality service featuring a hand-chased brass teapot pouring into filigree-sleeved glasses upon a circular etched brass tray. — An opulent Egyptian hospitality service featuring a hand-chased brass teapot pouring into filigree-sleeved glasses upon a circular etched brass tray.",
-        "image": "https://turath-egypt.vercel.app/assets/images/tableware/royal-arabesque-brass-tea-service-set.jpg",
-        "url": "https://turath-egypt.vercel.app/products/tableware-item-2/",
-        "category": "Luxury Tableware",
-        "material": "Solid Brass & Copper (نحاس أصفر وأحمر خالص عالي النقاء)",
-        "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
-        "brand": {
-          "@type": "Brand",
-          "name": "TURATH EGYPT"
-        },
-        "manufacturer": {
-          "@type": "Organization",
-          "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
-          "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
-          "url": "https://turath-egypt.vercel.app/",
-          "foundingDate": "2012",
-          "areaServed": [
-            { "@type": "Country", "name": "Egypt" },
-            { "@type": "Country", "name": "Saudi Arabia" },
-            { "@type": "Country", "name": "United Arab Emirates" },
-            { "@type": "Country", "name": "Kuwait" },
-            { "@type": "Country", "name": "Qatar" },
-            { "@type": "Country", "name": "United States" },
-            { "@type": "Country", "name": "United Kingdom" }
-          ]
-        }
-      }
-    ]
-  }
+      "alternateName": "طقم شاي وضيافة نحاسي بزخارف هندسية إسلامية",
+      "material": "Yellow Brass (النحاس الأصفر)"
+    }
+  ]
+}
   </script>
 
   <script type="speculationrules">
@@ -765,7 +791,7 @@
     <div class="sr-only">
       <h1>GEOMETRIC FILIGREE BRASS TEA SERVICE SET — طقم شاي وضيافة نحاسي بزخارف هندسية إسلامية</h1>
       <p>An opulent Egyptian hospitality service featuring a hand-chased brass teapot pouring into filigree-sleeved glasses upon a circular etched brass tray. — An opulent Egyptian hospitality service featuring a hand-chased brass teapot pouring into filigree-sleeved glasses upon a circular etched brass tray.</p>
-      <p>Material: Solid Brass & Copper. Atelier: Historic Cairo, Egypt. Custom bespoke bespoke fabrication.</p>
+      <p>Material: Yellow Brass (النحاس الأصفر). Atelier: Historic Cairo, Egypt. Custom bespoke fabrication.</p>
       <nav aria-label="Product Navigation">
         <a href="/products/tableware-item-1/">Previous: SCULPTURAL FLUID BRASS VESSEL PAIR</a>
         <a href="/products/tableware-item-3/">Next: ARTISAN BEADED SOLID COPPER CUP</a>
@@ -789,7 +815,7 @@
     <h3>All Collections / كافة التصنيفات</h3>
     <ul>
       <li><a href="/lighting.html">Lighting Collection (وحدات إضاءة وثريات نحاسية فاخرة)</a></li>
-      <li><a href="/mirrors.html">Solid Brass Mirrors (مرايا نحاس أصفر عالي النقاء)</a></li>
+      <li><a href="/mirrors.html">Brass & Copper Mirrors (مرايا من النحاس الأصفر والأحمر)</a></li>
       <li><a href="/tables.html">Tables & Consoles (طاولات وكونسول نحاسي فاخر)</a></li>
       <li><a href="/handles.html">Bespoke Handles (مقابض أبواب نحاسية فاخرة)</a></li>
       <li><a href="/handrails.html">Custom Handrails (درابزين وهندريل نحاس مخصص)</a></li>

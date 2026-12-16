@@ -269,65 +269,91 @@
   <!-- Product & Manufacturer JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TURATH Home",
+          "item": "https://turath-egypt.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Luxury Tableware",
+          "item": "https://turath-egypt.vercel.app/tableware"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "HAMMERED COPPER SERVING CASSEROLE",
+          "item": "https://turath-egypt.vercel.app/products/tableware-item-6/"
+        }
+      ]
+    },
+    {
+      "@type": "Product",
+      "@id": "https://turath-egypt.vercel.app/products/tableware-item-6/",
+      "name": "HAMMERED COPPER SERVING CASSEROLE",
+      "description": "Traditional round hammered solid copper culinary serving dish fitted with hand-cast solid brass handles. — Traditional round hammered solid copper culinary serving dish fitted with hand-cast solid brass handles.",
+      "image": "https://turath-egypt.vercel.app/assets/images/tableware/tableware-03.jpg",
+      "url": "https://turath-egypt.vercel.app/products/tableware-item-6/",
+      "sku": "tableware-item-6",
+      "category": "Luxury Tableware",
+      "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
+      "brand": {
+        "@type": "Brand",
+        "name": "TURATH EGYPT"
+      },
+      "countryOfOrigin": {
+        "@type": "Country",
+        "name": "Egypt"
+      },
+      "manufacturer": {
+        "@type": "Organization",
+        "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
+        "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
+        "url": "https://turath-egypt.vercel.app/",
+        "foundingDate": "2012",
+        "areaServed": [
           {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "TURATH Home",
-            "item": "https://turath-egypt.vercel.app/"
+            "@type": "Country",
+            "name": "Egypt"
           },
           {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Luxury Tableware",
-            "item": "https://turath-egypt.vercel.app/tableware.html"
+            "@type": "Country",
+            "name": "Saudi Arabia"
           },
           {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "HAMMERED COPPER SERVING CASSEROLE",
-            "item": "https://turath-egypt.vercel.app/products/tableware-item-6/"
+            "@type": "Country",
+            "name": "United Arab Emirates"
+          },
+          {
+            "@type": "Country",
+            "name": "Kuwait"
+          },
+          {
+            "@type": "Country",
+            "name": "Qatar"
+          },
+          {
+            "@type": "Country",
+            "name": "United States"
+          },
+          {
+            "@type": "Country",
+            "name": "United Kingdom"
           }
         ]
       },
-      {
-        "@type": "Product",
-        "@id": "https://turath-egypt.vercel.app/products/tableware-item-6/",
-        "name": "HAMMERED COPPER SERVING CASSEROLE",
-        "alternateName": "HAMMERED COPPER SERVING CASSEROLE",
-        "description": "Traditional round hammered solid copper culinary serving dish fitted with hand-cast solid brass handles. — Traditional round hammered solid copper culinary serving dish fitted with hand-cast solid brass handles.",
-        "image": "https://turath-egypt.vercel.app/assets/images/tableware/tableware-03.jpg",
-        "url": "https://turath-egypt.vercel.app/products/tableware-item-6/",
-        "category": "Luxury Tableware",
-        "material": "Solid Brass & Copper (نحاس أصفر وأحمر خالص عالي النقاء)",
-        "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
-        "brand": {
-          "@type": "Brand",
-          "name": "TURATH EGYPT"
-        },
-        "manufacturer": {
-          "@type": "Organization",
-          "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
-          "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
-          "url": "https://turath-egypt.vercel.app/",
-          "foundingDate": "2012",
-          "areaServed": [
-            { "@type": "Country", "name": "Egypt" },
-            { "@type": "Country", "name": "Saudi Arabia" },
-            { "@type": "Country", "name": "United Arab Emirates" },
-            { "@type": "Country", "name": "Kuwait" },
-            { "@type": "Country", "name": "Qatar" },
-            { "@type": "Country", "name": "United States" },
-            { "@type": "Country", "name": "United Kingdom" }
-          ]
-        }
-      }
-    ]
-  }
+      "alternateName": "HAMMERED COPPER SERVING CASSEROLE",
+      "material": "Red Copper body with Yellow Brass handles (جسم من النحاس الأحمر ومقابض من النحاس الأصفر)"
+    }
+  ]
+}
   </script>
 
   <script type="speculationrules">
@@ -765,7 +791,7 @@
     <div class="sr-only">
       <h1>HAMMERED COPPER SERVING CASSEROLE — HAMMERED COPPER SERVING CASSEROLE</h1>
       <p>Traditional round hammered solid copper culinary serving dish fitted with hand-cast solid brass handles. — Traditional round hammered solid copper culinary serving dish fitted with hand-cast solid brass handles.</p>
-      <p>Material: Solid Brass & Copper. Atelier: Historic Cairo, Egypt. Custom bespoke bespoke fabrication.</p>
+      <p>Material: Red Copper body with Yellow Brass handles (جسم من النحاس الأحمر ومقابض من النحاس الأصفر). Atelier: Historic Cairo, Egypt. Custom bespoke fabrication.</p>
       <nav aria-label="Product Navigation">
         <a href="/products/tableware-item-5/">Previous: GEOMETRIC BRASS GRILL BRAZIER</a>
         <a href="/products/tableware-item-7/">Next: GEOMETRIC FILIGREE BRASS FOOD WARMER</a>
@@ -789,7 +815,7 @@
     <h3>All Collections / كافة التصنيفات</h3>
     <ul>
       <li><a href="/lighting.html">Lighting Collection (وحدات إضاءة وثريات نحاسية فاخرة)</a></li>
-      <li><a href="/mirrors.html">Solid Brass Mirrors (مرايا نحاس أصفر عالي النقاء)</a></li>
+      <li><a href="/mirrors.html">Brass & Copper Mirrors (مرايا من النحاس الأصفر والأحمر)</a></li>
       <li><a href="/tables.html">Tables & Consoles (طاولات وكونسول نحاسي فاخر)</a></li>
       <li><a href="/handles.html">Bespoke Handles (مقابض أبواب نحاسية فاخرة)</a></li>
       <li><a href="/handrails.html">Custom Handrails (درابزين وهندريل نحاس مخصص)</a></li>

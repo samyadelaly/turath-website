@@ -92,8 +92,8 @@ const CATEGORIES = [
   {
     slug: 'mirrors',
     file: 'mirrors.html',
-    title: 'Solid Brass Mirrors',
-    titleAr: 'مرايا نحاس أصفر فاخرة',
+    title: 'Brass & Copper Mirrors',
+    titleAr: 'مرايا من النحاس الأصفر والأحمر',
     defaultKeywords: 'مرايا، مرايات نحاس، مفرغ إسلامي، زخارف إسلامية، نحاس مفرغ، صناعة يدوية، تراث, Turath, Brass Mirror, Islamic Star Filigree, Handcrafted Mirrors, Bespoke Brass, Historic Cairo, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي'
   },
   {
@@ -199,10 +199,12 @@ for (const cat of CATEGORIES) {
     const prevItem = catItems[(idx - 1 + catItems.length) % catItems.length];
     const nextItem = catItems[(idx + 1) % catItems.length];
 
+    const isActionVideo = cat.slug === 'action';
     const fullProductUrl = `${BASE_URL}/products/${productId}/`;
     const canonicalTargetUrl = item.isShowcaseOf || (item.canonicalUrl ? `${BASE_URL}${item.canonicalUrl}` : fullProductUrl);
-    const fullImageUrl = `${BASE_URL}${item.image}`;
-    const imageMimeType = getMimeType(item.image);
+    const fullImageUrl = `${BASE_URL}${isActionVideo ? (item.videoPoster || item.image) : item.image}`;
+    const fullVideoUrl = isActionVideo && item.videoUrl ? `${BASE_URL}${encodeURI(item.videoUrl)}` : '';
+    const imageMimeType = getMimeType(isActionVideo ? (item.videoPoster || item.image) : item.image);
     const bilingualTitle = `${item.title} | ${item.titleAr} | TURATH — Bespoke Solid Brass & Copper`;
     const bilingualDesc = `${item.desc || item.description || ''} — ${item.descAr || item.descriptionAr || ''}`.trim();
     const imageAlt = `${item.title} - ${item.titleAr} | Handcrafted Solid Brass & Copper | ورشة تراث مصر`;
@@ -260,70 +262,86 @@ for (const cat of CATEGORIES) {
     pageHtml = pageHtml.replace(/<meta\s+name="twitter:image"\s+content="[^"]*"/i, `<meta name="twitter:image" content="${fullImageUrl}"`);
     pageHtml = pageHtml.replace(/<meta\s+name="twitter:image:alt"\s+content="[^"]*"/i, `<meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}"`);
 
-    // 6. Inject Product + Manufacturer JSON-LD Schema (No fabricated prices, valid Made-to-Order craftsmanship)
+    // 6. Inject Product or VideoObject + Manufacturer JSON-LD Schema (No fabricated prices, valid Made-to-Order craftsmanship)
+    const breadcrumbSchema = {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "TURATH Home", "item": `${BASE_URL}/` },
+        { "@type": "ListItem", "position": 2, "name": cat.title, "item": `${BASE_URL}/${cat.file.replace(/\.html$/, '')}` },
+        { "@type": "ListItem", "position": 3, "name": item.title, "item": fullProductUrl }
+      ]
+    };
+    const productSchema = {
+      "@type": "Product",
+      "@id": canonicalTargetUrl,
+      "name": item.title,
+      "description": bilingualDesc,
+      "image": fullImageUrl,
+      "url": canonicalTargetUrl,
+      "sku": productId,
+      "category": cat.title,
+      "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
+      "brand": {
+        "@type": "Brand",
+        "name": "TURATH EGYPT"
+      },
+      "countryOfOrigin": {
+        "@type": "Country",
+        "name": "Egypt"
+      },
+      "manufacturer": {
+        "@type": "Organization",
+        "logo": `${BASE_URL}/turath-brand-logo.jpg`,
+        "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
+        "url": `${BASE_URL}/`,
+        "foundingDate": "2012",
+        "areaServed": [
+          { "@type": "Country", "name": "Egypt" },
+          { "@type": "Country", "name": "Saudi Arabia" },
+          { "@type": "Country", "name": "United Arab Emirates" },
+          { "@type": "Country", "name": "Kuwait" },
+          { "@type": "Country", "name": "Qatar" },
+          { "@type": "Country", "name": "United States" },
+          { "@type": "Country", "name": "United Kingdom" }
+        ]
+      }
+    };
+    if (item.titleAr) {
+      productSchema.alternateName = item.titleAr;
+    }
+    if (item.material) {
+      productSchema.material = item.material;
+    }
+
+    const videoSchema = {
+      "@type": "VideoObject",
+      "@id": `${fullProductUrl}#video`,
+      "name": item.title,
+      "description": bilingualDesc,
+      "thumbnailUrl": [fullImageUrl],
+      "contentUrl": fullVideoUrl,
+      "url": fullProductUrl,
+      "publisher": {
+        "@type": "Organization",
+        "logo": `${BASE_URL}/turath-brand-logo.jpg`,
+        "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
+        "url": `${BASE_URL}/`
+      }
+    };
+    if (item.titleAr) {
+      videoSchema.alternateName = item.titleAr;
+    }
+
+    const pageContentSchema = isActionVideo ? videoSchema : productSchema;
+    const jsonLdGraph = {
+      "@context": "https://schema.org",
+      "@graph": [breadcrumbSchema, pageContentSchema]
+    };
+
     const productJsonLd = `
   <!-- Product & Manufacturer JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "TURATH Home",
-            "item": "${BASE_URL}/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": ${JSON.stringify(cat.title)},
-            "item": "${BASE_URL}/${cat.file}"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": ${JSON.stringify(item.title)},
-            "item": "${fullProductUrl}"
-          }
-        ]
-      },
-      {
-        "@type": "Product",
-        "@id": ${JSON.stringify(canonicalTargetUrl)},
-        "name": ${JSON.stringify(item.title)},
-        "alternateName": ${JSON.stringify(item.titleAr)},
-        "description": ${JSON.stringify(bilingualDesc)},
-        "image": ${JSON.stringify(fullImageUrl)},
-        "url": ${JSON.stringify(canonicalTargetUrl)},
-        "category": ${JSON.stringify(cat.title)},
-        "material": "Solid Brass & Copper (نحاس أصفر وأحمر خالص عالي النقاء)",
-        "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
-        "brand": {
-          "@type": "Brand",
-          "name": "TURATH EGYPT"
-        },
-        "manufacturer": {
-          "@type": "Organization",
-          "logo": "${BASE_URL}/turath-brand-logo.jpg",
-          "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
-          "url": "${BASE_URL}/",
-          "foundingDate": "2012",
-          "areaServed": [
-            { "@type": "Country", "name": "Egypt" },
-            { "@type": "Country", "name": "Saudi Arabia" },
-            { "@type": "Country", "name": "United Arab Emirates" },
-            { "@type": "Country", "name": "Kuwait" },
-            { "@type": "Country", "name": "Qatar" },
-            { "@type": "Country", "name": "United States" },
-            { "@type": "Country", "name": "United Kingdom" }
-          ]
-        }
-      }
-    ]
-  }
+  ${JSON.stringify(jsonLdGraph, null, 2)}
   </script>
 `;
 
@@ -401,7 +419,7 @@ for (const cat of CATEGORIES) {
     <div class="sr-only">
       <h1>${escapeHtml(item.title)} — ${escapeHtml(item.titleAr)}</h1>
       <p>${escapeHtml(bilingualDesc)}</p>
-      <p>Material: Solid Brass & Copper. Atelier: Historic Cairo, Egypt. Custom bespoke bespoke fabrication.</p>
+      <p>${item.material ? `Material: ${escapeHtml(item.material)}. ` : ''}Atelier: Historic Cairo, Egypt. Custom bespoke fabrication.</p>
       <nav aria-label="Product Navigation">
         <a href="/products/${prevItem.id}/">Previous: ${escapeHtml(prevItem.title)}</a>
         <a href="/products/${nextItem.id}/">Next: ${escapeHtml(nextItem.title)}</a>
@@ -597,7 +615,7 @@ const masterCatalogHtml = `<!DOCTYPE html>
     "@type": "CollectionPage",
     "name": "Turath Complete Bespoke Metalwork Catalog",
     "url": "${BASE_URL}/products/",
-    "description": "Complete catalog of 118+ handcrafted solid brass and copper bespoke lighting, furniture, mirrors, and decor.",
+    "description": "Browse TURATH's handcrafted brass and red copper lighting, mirrors, furniture and architectural metalwork, made to order in Cairo, Egypt.",
     "publisher": {
       "@type": "Organization",
       "logo": "${BASE_URL}/turath-brand-logo.jpg",
@@ -632,7 +650,7 @@ const masterCatalogHtml = `<!DOCTYPE html>
       <p class="text-xs md:text-sm font-semibold tracking-[0.3em] uppercase text-[#D7C797] mb-3">HISTORIC CAIRO ATELIER</p>
       <h1 class="text-3xl md:text-5xl font-bold tracking-wider uppercase text-white mb-6">Complete Product Catalog</h1>
       <p class="text-white/70 text-sm md:text-base leading-relaxed">
-        Browse our comprehensive portfolio of 118+ bespoke solid brass and copper bespoke fixtures, handcrafted lanterns, sculptural mirrors, partitions, and museum-grade masterworks.
+        Browse TURATH's bespoke brass and red copper lighting, mirrors, furniture, partitions and tableware, made to order in Cairo, Egypt.
       </p>
     </div>
 
