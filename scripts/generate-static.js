@@ -158,25 +158,46 @@ if (!fs.existsSync(productsDataPath)) {
 const productsData = loadMergedCatalog(rootDir);
 function rebuildCategoryCollectionSchema(html, cat, catItems, isArabic = false) {
   if (cat.slug === 'action') return html;
-  const schemaMatch = html.match(/<!-- CollectionPage[\\s\\S]*?<script type=[\"']application\\/ld\\+json[\"']>([\\s\\S]*?)<\\/script>/i);
-  if (!schemaMatch) throw new Error('[generate-static] Missing CollectionPage JSON-LD in ' + cat.file + (isArabic ? '-ar' : ''));
+
+  const schemaMatch = html.match(/<!-- CollectionPage[\s\S]*?<script type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/i);
+  if (!schemaMatch) {
+    throw new Error('[generate-static] Missing CollectionPage JSON-LD in ' + cat.file + (isArabic ? '-ar' : ''));
+  }
+
   let schema;
-  try { schema = JSON.parse(schemaMatch[1].trim()); }
-  catch (error) { throw new Error('[generate-static] Invalid category JSON-LD in ' + cat.file + ': ' + error.message); }
+  try {
+    schema = JSON.parse(schemaMatch[1].trim());
+  } catch (error) {
+    throw new Error('[generate-static] Invalid category JSON-LD in ' + cat.file + ': ' + error.message);
+  }
+
   const graph = Array.isArray(schema['@graph']) ? schema['@graph'] : [schema];
   const collectionPage = graph.find(node => node && node['@type'] === 'CollectionPage');
-  if (!collectionPage) throw new Error('[generate-static] CollectionPage node missing in ' + cat.file);
+  if (!collectionPage) {
+    throw new Error('[generate-static] CollectionPage node missing in ' + cat.file);
+  }
+
   collectionPage.mainEntity = {
     '@type': 'ItemList',
     name: (isArabic ? cat.titleAr : cat.title) + ' Collection',
     numberOfItems: catItems.length,
     itemListElement: catItems.map((item, index) => {
-      const productUrl = item.isShowcaseOf || (item.canonicalUrl ? BASE_URL + item.canonicalUrl : BASE_URL + '/products/' + item.id + '/');
-      return { '@type': 'ListItem', position: index + 1, name: isArabic ? (item.titleAr || item.title) : item.title, item: productUrl };
+      const productUrl = item.isShowcaseOf
+        || (item.canonicalUrl ? BASE_URL + item.canonicalUrl : BASE_URL + '/products/' + item.id + '/');
+      return {
+        '@type': 'ListItem',
+        position: index + 1,
+        name: isArabic ? (item.titleAr || item.title) : item.title,
+        item: productUrl
+      };
     })
   };
+
   const updatedJson = JSON.stringify(schema, null, 2);
-  return html.replace(/(<!-- CollectionPage[\\s\\S]*?<script type=[\"']application\\/ld\\+json[\"']>)[\\s\\S]*?(<\\/script>)/i, '$1\\n' + updatedJson + '\\n  $2');
+  return html.replace(
+    /(<!-- CollectionPage[\s\S]*?<script type=["']application\/ld\+json["']>)[\s\S]*?(<\/script>)/i,
+    '$1\n' + updatedJson + '\n  $2'
+  );
 }
 
 
