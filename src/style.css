@@ -3624,8 +3624,9 @@ html[lang="ar"] #faq * {
 
 /* ==========================================================================
    TURATH PWA ONLY: PRODUCT GALLERY LAYOUT
-   Preserve full-size hero imagery; anchor description and dash controls
-   consistently without changing the regular website.
+   Keep the image full-size, restore the original thumbnail position, and
+   anchor the dash controls to the viewport rather than the description height.
+   Regular browser website is intentionally unaffected.
    ========================================================================== */
 @media (display-mode: standalone) and (max-width: 1024px) {
   body:has(#product-gallery-thumbs) {
@@ -3636,8 +3637,7 @@ html[lang="ar"] #faq * {
     overscroll-behavior: none !important;
   }
 
-  body:has(#product-gallery-thumbs) main,
-  body:has(#product-gallery-thumbs) main > div {
+  body:has(#product-gallery-thumbs) main {
     position: relative !important;
     height: 100dvh !important;
     min-height: 0 !important;
@@ -3646,9 +3646,18 @@ html[lang="ar"] #faq * {
     box-sizing: border-box !important;
   }
 
-  /* Keep the hero image at the original full-gallery size. */
-  body:has(#product-gallery-thumbs) main > div > picture,
-  body:has(#product-gallery-thumbs) main > div #slider-picture {
+  body:has(#product-gallery-thumbs) main > div {
+    position: relative !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Full gallery image: no reserved thumbnail/description space. */
+  body:has(#product-gallery-thumbs) main #slider-picture,
+  body:has(#product-gallery-thumbs) main > div > picture {
     position: absolute !important;
     inset: 0 !important;
     width: 100% !important;
@@ -3658,8 +3667,7 @@ html[lang="ar"] #faq * {
     overflow: hidden !important;
   }
 
-  body:has(#product-gallery-thumbs) main > div > picture #slider-image,
-  body:has(#product-gallery-thumbs) main > div #slider-picture #slider-image {
+  body:has(#product-gallery-thumbs) main #slider-image {
     width: 100% !important;
     height: 100% !important;
     max-width: 100% !important;
@@ -3668,8 +3676,8 @@ html[lang="ar"] #faq * {
     object-position: center center !important;
   }
 
-  /* Navigation remains within the safe viewport area. */
-  body:has(#product-gallery-thumbs) main > div > div.grid-cols-3 {
+  /* Header controls stay inside the safe viewport area on every product page. */
+  body:has(#product-gallery-thumbs) main div.grid-cols-3 {
     top: env(safe-area-inset-top, 0px) !important;
     padding-top: 12px !important;
     padding-bottom: 12px !important;
@@ -3677,8 +3685,8 @@ html[lang="ar"] #faq * {
     box-sizing: border-box !important;
   }
 
-  /* Description panel is anchored to the bottom; controls remain its last row. */
-  body:has(#product-gallery-thumbs) main > div > div.bottom-0 {
+  /* Bottom description panel is consistently anchored to the viewport edge. */
+  body:has(#product-gallery-thumbs) main div.bottom-0 {
     position: absolute !important;
     top: auto !important;
     right: 0 !important;
@@ -3689,17 +3697,18 @@ html[lang="ar"] #faq * {
     flex-direction: column !important;
     justify-content: flex-end !important;
     align-items: center !important;
-    gap: 8px !important;
-    padding: 8px 18px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 0 !important;
+    padding: 8px 18px calc(34px + env(safe-area-inset-bottom, 0px)) !important;
     box-sizing: border-box !important;
     pointer-events: none !important;
   }
 
-  body:has(#product-gallery-thumbs) main > div > div.bottom-0 * {
+  body:has(#product-gallery-thumbs) main div.bottom-0 * {
     pointer-events: auto !important;
   }
 
-  body:has(#product-gallery-thumbs) main > div #slider-desc {
+  /* Text may scroll/grow upward; it never determines the dash position. */
+  body:has(#product-gallery-thumbs) main #slider-desc {
     flex: 0 1 auto !important;
     width: 100% !important;
     max-width: 42rem !important;
@@ -3713,67 +3722,60 @@ html[lang="ar"] #faq * {
     text-align: center !important;
   }
 
-  body:has(#product-gallery-thumbs) main > div #dashes-container {
-    position: relative !important;
-    flex: 0 0 18px !important;
+  /* Dashes have a fixed viewport-relative anchor, independent of text length. */
+  body:has(#product-gallery-thumbs) main #dashes-container {
+    position: absolute !important;
+    right: 0 !important;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    left: 0 !important;
+    display: flex !important;
+    flex: none !important;
     width: 100% !important;
-    height: 18px !important;
-    min-height: 18px !important;
-    max-height: 18px !important;
+    height: 14px !important;
+    min-height: 14px !important;
+    max-height: 14px !important;
     margin: 0 !important;
     padding: 0 !important;
     align-items: center !important;
     justify-content: center !important;
   }
 
-  /* Keep thumbnails above the bottom description panel. */
-  body:has(#product-gallery-thumbs) main > div #product-gallery-thumbs,
-  body:has(#product-gallery-thumbs) main > div #product-gallery-thumbs.is-visible {
-    bottom: calc(16dvh + 48px + env(safe-area-inset-bottom, 0px)) !important;
+  /* Restore the previous thumbnail-strip position; do not derive it from text. */
+  body:has(#product-gallery-thumbs) main #product-gallery-thumbs,
+  body:has(#product-gallery-thumbs) main #product-gallery-thumbs.is-visible {
+    top: auto !important;
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
     max-height: calc(100dvh - 150px - env(safe-area-inset-top, 0px)) !important;
     overflow: auto !important;
   }
 
   @media (max-width: 767px) and (orientation: portrait) {
-    body:has(#product-gallery-thumbs) main > div > div[class*="top-[15%]"],
-    body:has(#product-gallery-thumbs) main > div > div[class*="top-[20%]"] {
+    body:has(#product-gallery-thumbs) main div[class*="top-[15%]"],
+    body:has(#product-gallery-thumbs) main div[class*="top-[20%]"] {
       top: calc(62px + env(safe-area-inset-top, 0px)) !important;
       padding-inline: 16px !important;
     }
 
-    body:has(#product-gallery-thumbs) main > div > div.bottom-0 {
+    body:has(#product-gallery-thumbs) main div.bottom-0 {
       padding-left: 14px !important;
       padding-right: 14px !important;
     }
 
-    body:has(#product-gallery-thumbs) main > div #slider-desc {
+    body:has(#product-gallery-thumbs) main #slider-desc {
       max-height: 16dvh !important;
       font-size: 12.5px !important;
-    }
-
-    body:has(#product-gallery-thumbs) main > div #product-gallery-thumbs,
-    body:has(#product-gallery-thumbs) main > div #product-gallery-thumbs.is-visible {
-      bottom: calc(16dvh + 44px + env(safe-area-inset-bottom, 0px)) !important;
     }
   }
 
   @media (orientation: landscape) {
-    body:has(#product-gallery-thumbs) main > div > div.bottom-0 {
+    body:has(#product-gallery-thumbs) main div.bottom-0 {
       padding-left: 64px !important;
       padding-right: 64px !important;
-      gap: 4px !important;
     }
 
-    body:has(#product-gallery-thumbs) main > div #slider-desc {
+    body:has(#product-gallery-thumbs) main #slider-desc {
       max-height: 12dvh !important;
       font-size: 11.5px !important;
-    }
-
-    body:has(#product-gallery-thumbs) main > div #product-gallery-thumbs,
-    body:has(#product-gallery-thumbs) main > div #product-gallery-thumbs.is-visible {
-      bottom: auto !important;
-      top: 50% !important;
-      max-height: calc(100dvh - 110px) !important;
     }
   }
 }
