@@ -58,6 +58,7 @@ for (const [label, html] of [['English homepage', englishHtml], ['Arabic homepag
   assert(descriptionText.length <= 160, `${label} description is 160 characters or fewer`);
   assert(!/<meta\s+name=["']keywords["']/i.test(html), `${label} does not use obsolete meta keywords`);
   assert(!/<meta\s+name=["']geo\.|<meta\s+name=["']ICBM["']/i.test(html), `${label} does not publish unverified geographic coordinate tags`);
+  assert(/id=["']gallery["']/i.test(html), `${label} exposes the collections gallery anchor`);
   const schemas = getSchemas(html, label);
   const businesses = schemas.filter(schema =>
     schema['@id'] === `${baseUrl}/#organization` &&
