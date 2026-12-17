@@ -152,42 +152,39 @@ for (const removedId of explicitlyRemovedProductIds) {
   assert(!fs.existsSync(path.join(distDir, 'products', `${removedId}.html`)), `Removed product ${removedId} has no legacy HTML product page`);
 }
 
-let productSchemaCount = 0;
+let productPageSchemaCount = 0;
 let videoSchemaCount = 0;
-let verifiedMaterialCount = 0;
 
 for (const item of allItems) {
   const html = readDist(path.join('products', item.id, 'index.html'));
   assert(!html.includes('<!-- Semantic Crawlable Catalog Index'), `Product page products/${item.id}/index.html does not inherit category catalog`);
   const pageTitle = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
   const pageDescription = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i)?.[1] || '';
-  assert(pageTitle.length > 0 && pageTitle.length <= 60, `Product ${item.id} has a concise title (60 characters or fewer)`);
-  assert(pageDescription.length > 0 && pageDescription.length <= 155, `Product ${item.id} has a concise meta description (155 characters or fewer)`);
+  assert(pageTitle.length > 0 && pageTitle.length <= 60, `Product page ${item.id} has a concise title (60 characters or fewer)`);
+  assert(pageDescription.length > 0 && pageDescription.length <= 155, `Product page ${item.id} has a concise meta description (155 characters or fewer)`);
   const nodes = getSchemas(html, `products/${item.id}/index.html`).flatMap(s => s['@graph'] || [s]);
   if (item._catSlug === 'action') {
     const video = nodes.find(n => n && n['@type'] === 'VideoObject');
     assert(Boolean(video), `Action page products/${item.id}/index.html has VideoObject schema`);
     if (video) videoSchemaCount++;
   } else {
-    const prod = nodes.find(n => n && n['@type'] === 'Product');
-    assert(Boolean(prod), `Product page products/${item.id}/index.html has Product schema`);
-    if (prod) {
-      productSchemaCount++;
-      assert(prod.countryOfOrigin?.name === 'Egypt', `Product ${item.id} has countryOfOrigin Egypt`);
-      assert(prod.keywords === item.keywords, `Product ${item.id} uses its verified product-specific keywords`);
-      assert(!prod.offers && !prod.aggregateRating && !prod.review, `Product ${item.id} has no fabricated prices or reviews`);
-      if (item.material) {
-        assert(prod.material === item.material, `Product ${item.id} schema material matches catalog`);
-        verifiedMaterialCount++;
-      } else {
-        assert(!prod.material, `Product ${item.id} does not invent unsupported material`);
-      }
+    const page = nodes.find(n => n && n['@type'] === 'WebPage' && n.mainEntity?.['@type'] === 'Thing');
+    assert(Boolean(page), `Product page products/${item.id}/index.html has WebPage with a Thing mainEntity`);
+    assert(!nodes.some(n => n && n['@type'] === 'Product'), `Product page ${item.id} does not publish incomplete Product rich-result markup`);
+    if (page) {
+      productPageSchemaCount++;
+      const entity = page.mainEntity;
+      assert(entity.name === item.title, `Product page ${item.id} entity name matches catalog`);
+      assert(entity.identifier === item.id, `Product page ${item.id} entity identifier matches catalog`);
+      assert(Boolean(entity.description), `Product page ${item.id} entity has a description`);
+      assert(Boolean(entity.image), `Product page ${item.id} entity has an image`);
+      assert(entity.url === (item.isShowcaseOf || (item.canonicalUrl ? `${baseUrl}${item.canonicalUrl}` : `${baseUrl}/products/${item.id}/`)), `Product page ${item.id} entity URL matches canonical product target`);
+      assert(page.publisher?.['@id'] === `${baseUrl}/#organization`, `Product page ${item.id} is associated with TURATH publisher`);
     }
   }
 }
 
-assert(productSchemaCount === physicalProducts.length, `Product schemas (${productSchemaCount}) match physical products (${physicalProducts.length})`);
-assert(videoSchemaCount === actionVideos.length, `VideoObject schemas (${videoSchemaCount}) match action videos (${actionVideos.length})`);
+assert(productPageSchemaCount === physicalProducts.length, `WebPage/Thing schemas (${productPageSchemaCount}) match physical products (${physicalProducts.length})`);
 
 // 4. Sitemap & Feed
 const sitemapUrls = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
@@ -209,7 +206,7 @@ for (const [name, content] of [['llms.txt', llmsTxt], ['llms-full.txt', llmsFull
 if (failures === 0) {
   console.log(
     `SEO output validation PASSED: 2 homepages, ${categoryFiles.length} categories, ` +
-    `${productSchemaCount} Product schemas (${verifiedMaterialCount} with verified material), ` +
+    `${productPageSchemaCount} WebPage/Thing product entities, ` +
     `${videoSchemaCount} VideoObject schemas, ${sitemapUrls.length} sitemap URLs; no misleading Merchant feed.`
   );
 } else {

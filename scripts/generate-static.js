@@ -330,7 +330,7 @@ for (const cat of CATEGORIES) {
     pageHtml = pageHtml.replace(/<meta\s+name="twitter:image"\s+content="[^"]*"/i, `<meta name="twitter:image" content="${fullImageUrl}"`);
     pageHtml = pageHtml.replace(/<meta\s+name="twitter:image:alt"\s+content="[^"]*"/i, `<meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}"`);
 
-    // 6. Inject Product or VideoObject + Manufacturer JSON-LD Schema (No fabricated prices, valid Made-to-Order craftsmanship)
+    // 6. Inject truthful WebPage/Thing or VideoObject JSON-LD (no fabricated prices or reviews)
     const breadcrumbSchema = {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -339,32 +339,31 @@ for (const cat of CATEGORIES) {
         { "@type": "ListItem", "position": 3, "name": item.title, "item": fullProductUrl }
       ]
     };
-    const productSchema = {
-      "@type": "Product",
-      "@id": canonicalTargetUrl,
+    // Quote-based bespoke products have no public price or genuine on-page reviews.
+    // Keep their entity information as a generic Thing nested in WebPage so Google
+    // does not treat incomplete Product markup as an eligible Product rich result.
+    const productEntitySchema = {
+      "@type": "Thing",
+      "@id": `${fullProductUrl}#item`,
       "name": item.title,
       "description": bilingualDesc,
       "image": fullImageUrl,
       "url": canonicalTargetUrl,
-      "sku": productId,
-      "category": cat.title,
-      "keywords": item.keywords || undefined,
-      "brand": {
-        "@type": "Brand",
-        "name": "TURATH"
-      },
-      "countryOfOrigin": {
-        "@type": "Country",
-        "name": "Egypt"
-      },
-      "manufacturer": { "@id": `${BASE_URL}/#organization` }
+      "identifier": productId
     };
     if (item.titleAr) {
-      productSchema.alternateName = item.titleAr;
+      productEntitySchema.alternateName = item.titleAr;
     }
-    if (item.material) {
-      productSchema.material = item.material;
-    }
+
+    const productPageSchema = {
+      "@type": "WebPage",
+      "@id": `${fullProductUrl}#webpage`,
+      "url": fullProductUrl,
+      "name": seoTitle,
+      "description": bilingualDesc,
+      "mainEntity": productEntitySchema,
+      "publisher": { "@id": `${BASE_URL}/#organization` }
+    };
 
     const videoSchema = {
       "@type": "VideoObject",
@@ -381,7 +380,7 @@ for (const cat of CATEGORIES) {
       videoSchema.alternateName = item.titleAr;
     }
 
-    const pageContentSchema = isActionVideo ? videoSchema : productSchema;
+    const pageContentSchema = isActionVideo ? videoSchema : productPageSchema;
     const jsonLdGraph = {
       "@context": "https://schema.org",
       "@graph": [breadcrumbSchema, pageContentSchema]
