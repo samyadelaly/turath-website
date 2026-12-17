@@ -336,7 +336,7 @@ for (const cat of CATEGORIES) {
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "TURATH Home", "item": `${BASE_URL}/` },
         { "@type": "ListItem", "position": 2, "name": cat.title, "item": `${BASE_URL}/${cat.file.replace(/\.html$/, '')}` },
-        { "@type": "ListItem", "position": 3, "name": item.title, "item": fullProductUrl }
+        { "@type": "ListItem", "position": 3, "name": item.title, "item": canonicalTargetUrl }
       ]
     };
     // Quote-based bespoke products have no public price or genuine on-page reviews.
@@ -358,7 +358,7 @@ for (const cat of CATEGORIES) {
     const productPageSchema = {
       "@type": "WebPage",
       "@id": `${fullProductUrl}#webpage`,
-      "url": fullProductUrl,
+      "url": canonicalTargetUrl,
       "name": seoTitle,
       "description": bilingualDesc,
       "mainEntity": productEntitySchema,
