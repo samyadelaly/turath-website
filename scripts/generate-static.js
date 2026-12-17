@@ -408,7 +408,12 @@ for (const cat of CATEGORIES) {
     );
 
     const itemSrc = item.image || item.src || '';
-    const desktopSrc = item._cmsManaged ? (item.desktopSrc || item.desktopImage || itemSrc) : (item.desktopSrc || (itemSrc ? itemSrc.replace(/\.jpg$/, '-desktop.jpg') : ''));
+    const galleryHero = productsData.galleriesById?.[item.id]?.gallery?.[0] || null;
+    const galleryDesktopSrc = galleryHero?.desktopSrc || '';
+    const fallbackDesktopSrc = item._cmsManaged || galleryHero
+      ? itemSrc
+      : (itemSrc ? itemSrc.replace(/\.jpg$/, '-desktop.jpg') : '');
+    const desktopSrc = item.desktopSrc || item.desktopImage || galleryDesktopSrc || fallbackDesktopSrc;
     const itemDesc = item.desc || item.description || '';
 
     // WhatsApp button with product-specific inquiry
