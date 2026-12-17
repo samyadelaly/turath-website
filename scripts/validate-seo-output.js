@@ -158,8 +158,8 @@ let videoSchemaCount = 0;
 for (const item of allItems) {
   const html = readDist(path.join('products', item.id, 'index.html'));
   assert(!html.includes('<!-- Semantic Crawlable Catalog Index'), `Product page products/${item.id}/index.html does not inherit category catalog`);
-  const pageTitle = html.match(/<title>([^<]+)<\\/title>/i)?.[1] || '';
-  const pageDescription = html.match(/<meta\\s+name="description"\\s+content="([^"]+)"/i)?.[1] || '';
+  const pageTitle = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
+  const pageDescription = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i)?.[1] || '';
   assert(pageTitle.length > 0 && pageTitle.length <= 60, `Product page ${item.id} has a concise title (60 characters or fewer)`);
   assert(pageDescription.length > 0 && pageDescription.length <= 155, `Product page ${item.id} has a concise meta description (155 characters or fewer)`);
   const nodes = getSchemas(html, `products/${item.id}/index.html`).flatMap(s => s['@graph'] || [s]);
