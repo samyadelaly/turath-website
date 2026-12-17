@@ -3673,7 +3673,7 @@ html[lang="ar"] #faq * {
    and pin the dash navigation to the bottom center. Do not alter image or thumbs. */
 @media (display-mode: standalone) and (max-width: 1024px) and (orientation: portrait) {
   body:has(#product-gallery-thumbs) main > div > div.bottom-0 {
-    padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: calc(34px + env(safe-area-inset-bottom, 0px)) !important;
     gap: 6px !important;
   }
 
