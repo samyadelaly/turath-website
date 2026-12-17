@@ -1,0 +1,214 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadMergedCatalog } from './lib/product-catalog-loader.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const rootDir = path.resolve(__dirname, '..');
+const distDir = path.resolve(rootDir, 'dist');
+const baseUrl = 'https://turath-egypt.vercel.app';
+
+let failures = 0;
+
+function assert(condition, message) {
+  if (!condition) {
+    console.error(`SEO validation failed: ${message}`);
+    failures++;
+    process.exitCode = 1;
+  }
+}
+
+function readDist(relativePath) {
+  const filePath = path.join(distDir, relativePath);
+  assert(fs.existsSync(filePath), `Missing build output: ${relativePath}`);
+  return fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf8') : '';
+}
+
+function getSchemas(html, fileLabel) {
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+  return blocks.map((match, index) => {
+    try {
+      return JSON.parse(match[1].trim());
+    } catch (error) {
+      assert(false, `Invalid JSON-LD in ${fileLabel}, block ${index + 1}: ${error.message}`);
+      return null;
+    }
+  }).filter(Boolean);
+}
+
+const englishHtml = readDist('index.html');
+const arabicHtml = readDist('ar.html');
+const sitemapXml = readDist('sitemap.xml');
+const llmsTxt = readDist('llms.txt');
+const llmsFullTxt = readDist('llms-full.txt');
+
+// 1. Homepages canonical, hreflang, and Organization/LocalBusiness
+assert(englishHtml.includes(`<link rel="canonical" href="${baseUrl}/">`), 'English homepage uses the root canonical URL');
+assert(arabicHtml.includes(`<link rel="canonical" href="${baseUrl}/ar">`), 'Arabic homepage uses the clean /ar canonical URL');
+assert(englishHtml.includes(`hreflang="ar" href="${baseUrl}/ar"`) && !englishHtml.includes(`${baseUrl}/ar.html`), 'English homepage hreflang points to clean /ar URL');
+assert(arabicHtml.includes(`hreflang="ar" href="${baseUrl}/ar"`) && !arabicHtml.includes(`${baseUrl}/ar.html`), 'Arabic homepage hreflang points to clean /ar URL');
+
+for (const [label, html] of [['English homepage', englishHtml], ['Arabic homepage', arabicHtml]]) {
+  assert(/<title>[^<]+<\/title>/i.test(html), `${label} has a title`);
+  assert(/<meta\s+name="description"\s+content="[^"]+"/i.test(html), `${label} has a meta description`);
+  const titleText = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
+  const descriptionText = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i)?.[1] || '';
+  assert(titleText.length <= 60, `${label} title is 60 characters or fewer`);
+  assert(descriptionText.length <= 160, `${label} description is 160 characters or fewer`);
+  assert(!/<meta\s+name=["']keywords["']/i.test(html), `${label} does not use obsolete meta keywords`);
+  assert(!/<meta\s+name=["']geo\.|<meta\s+name=["']ICBM["']/i.test(html), `${label} does not publish unverified geographic coordinate tags`);
+  assert(/id=["']gallery["']/i.test(html), `${label} exposes the collections gallery anchor`);
+  const schemas = getSchemas(html, label);
+  const businesses = schemas.filter(schema =>
+    schema['@id'] === `${baseUrl}/#organization` &&
+    (Array.isArray(schema['@type']) ? schema['@type'].includes('LocalBusiness') : schema['@type'] === 'LocalBusiness')
+  );
+  assert(businesses.length === 1, `${label} has exactly one canonical LocalBusiness identity`);
+  const business = businesses[0];
+  if (business) {
+    assert(business.foundingDate === '2012', `${label} preserves TURATH founding year 2012`);
+    assert(business.slogan === 'Devoted to creativity.', `${label} has official slogan "Devoted to creativity."`);
+    const expectedStreetAddress = label === 'Arabic homepage'
+      ? 'وكالة كحلا، باب النصر، حي الجمالية'
+      : 'Wekalet Kahla, Bab El-Nasr';
+    assert(business.address?.streetAddress === expectedStreetAddress, `${label} has the correct localized Kahla Building street address`);
+    assert((business.sameAs || []).some(u => u.includes('facebook.com')), `${label} links the official Facebook profile`);
+    assert((business.sameAs || []).some(u => u.includes('instagram.com/turath_egypt')), `${label} links the official Instagram profile`);
+    assert(!business.priceRange && !business.currenciesAccepted && !business.paymentAccepted && !business.openingHoursSpecification, `${label} does not publish unverified pricing, payment, currency or opening hours`);
+    assert(!JSON.stringify(business.sameAs || []).includes('wikidata.org'), `${label} has no unrelated Wikidata links`);
+    assert(!(business.contactPoint || []).some(point => point.contactOption === 'TollFree'), `${label} does not label a mobile number toll-free`);
+  }
+}
+
+// 2. Category pages cleanUrls + mirrors wording
+const categoryFiles = [
+  'lighting.html', 'lighting-ar.html',
+  'mirrors.html', 'mirrors-ar.html',
+  'tables.html', 'tables-ar.html',
+  'handles.html', 'handles-ar.html',
+  'handrails.html', 'handrails-ar.html',
+  'decor.html', 'decor-ar.html',
+  'wall-art.html', 'wall-art-ar.html',
+  'partitions.html', 'partitions-ar.html',
+  'tableware.html', 'tableware-ar.html',
+  'masterpieces.html', 'masterpieces-ar.html',
+  'action.html', 'action-ar.html'
+];
+
+const catalog = loadMergedCatalog(rootDir);
+
+for (const file of categoryFiles) {
+  const html = readDist(file);
+  const slug = file.replace(/\.html$/i, '');
+  const expectedCanonical = `${baseUrl}/${slug}`;
+  const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1];
+  assert(canonical === expectedCanonical, `Category ${file} uses clean canonical URL (${expectedCanonical})`);
+  assert(!html.includes(`${baseUrl}/${file}`), `Category ${file} does not advertise redirected .html URL`);
+  assert(!/Solid Brass Mirrors|مرايا نحاس أصفر/.test(html), `Category ${file} uses updated "Brass & Copper Mirrors" label`);
+  assert(!/<meta\s+name=["']keywords["']/i.test(html), `Category ${file} does not use obsolete meta keywords`);
+  assert(!/<meta\s+name=["']geo\.|<meta\s+name=["']ICBM["']/i.test(html), `Category ${file} does not publish unverified geographic coordinate tags`);
+  const nodes = getSchemas(html, file).flatMap(schema => schema['@graph'] || [schema]);
+  const collectionPage = nodes.find(node => node && node['@type'] === 'CollectionPage');
+  assert(Boolean(collectionPage), `Category ${file} has a CollectionPage schema`);
+
+  if (!slug.startsWith('action')) {
+    const categorySlug = slug.replace(/-ar$/i, '');
+    const isArabic = slug.endsWith('-ar');
+    const expectedItems = catalog.categories[categorySlug]?.items || [];
+    const itemList = collectionPage?.mainEntity;
+    assert(itemList?.['@type'] === 'ItemList', `Category ${file} uses ItemList as its mainEntity`);
+    assert(itemList?.numberOfItems === expectedItems.length, `Category ${file} ItemList count matches the active catalog`);
+    assert(Array.isArray(itemList?.itemListElement) && itemList.itemListElement.length === expectedItems.length, `Category ${file} ItemList entries match the active catalog`);
+    assert(!nodes.some(node => node && node['@type'] === 'Product'), `Category ${file} does not expose Product rich-result nodes`);
+    for (let index = 0; index < expectedItems.length; index++) {
+      const item = expectedItems[index];
+      const entry = itemList?.itemListElement?.[index];
+      const expectedUrl = item.isShowcaseOf || (item.canonicalUrl ? `${baseUrl}${item.canonicalUrl}` : `${baseUrl}/products/${item.id}/`);
+      assert(entry?.['@type'] === 'ListItem', `Category ${file} entry ${index + 1} is a ListItem`);
+      assert(entry?.name === (isArabic ? (item.titleAr || item.title) : item.title), `Category ${file} entry ${index + 1} name matches the catalog`);
+      assert(entry?.item === expectedUrl, `Category ${file} entry ${index + 1} URL matches the canonical product target`);
+      assert(typeof entry?.item === 'string', `Category ${file} entry ${index + 1} does not nest a Product object`);
+    }
+  }
+}
+
+// 3. Dynamic Catalog SSG pages (123 physical products + 9 action videos = 132)
+const allItems = Object.entries(catalog.categories || {}).flatMap(([catSlug, catObj]) =>
+  (catObj.items || []).map(item => ({ ...item, _catSlug: catSlug }))
+);
+const physicalProducts = allItems.filter(item => item._catSlug !== 'action');
+const actionVideos = allItems.filter(item => item._catSlug === 'action');
+const canonicalProducts = allItems.filter(item => !item.canonicalId && !item.canonicalUrl && !item.isShowcaseOf);
+
+const explicitlyRemovedProductIds = [
+  'lighting-item-16', 'lighting-item-31', 'mirrors-item-1',
+  'mirrors-item-14', 'handles-item-9', 'decor-item-9', 'tableware-item-4'
+];
+const activeProductIds = new Set(allItems.map(item => item.id));
+for (const removedId of explicitlyRemovedProductIds) {
+  assert(!activeProductIds.has(removedId), `Removed product ${removedId} is absent from the active catalog`);
+  assert(!fs.existsSync(path.join(distDir, 'products', removedId, 'index.html')), `Removed product ${removedId} has no clean-URL product page`);
+  assert(!fs.existsSync(path.join(distDir, 'products', `${removedId}.html`)), `Removed product ${removedId} has no legacy HTML product page`);
+}
+
+let productPageSchemaCount = 0;
+let videoSchemaCount = 0;
+
+for (const item of allItems) {
+  const html = readDist(path.join('products', item.id, 'index.html'));
+  assert(!html.includes('<!-- Semantic Crawlable Catalog Index'), `Product page products/${item.id}/index.html does not inherit category catalog`);
+  const pageTitle = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
+  const pageDescription = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i)?.[1] || '';
+  assert(pageTitle.length > 0 && pageTitle.length <= 60, `Product page ${item.id} has a concise title (60 characters or fewer)`);
+  assert(pageDescription.length > 0 && pageDescription.length <= 155, `Product page ${item.id} has a concise meta description (155 characters or fewer)`);
+  const nodes = getSchemas(html, `products/${item.id}/index.html`).flatMap(s => s['@graph'] || [s]);
+  if (item._catSlug === 'action') {
+    const video = nodes.find(n => n && n['@type'] === 'VideoObject');
+    assert(Boolean(video), `Action page products/${item.id}/index.html has VideoObject schema`);
+    if (video) videoSchemaCount++;
+  } else {
+    const page = nodes.find(n => n && n['@type'] === 'WebPage' && n.mainEntity?.['@type'] === 'Thing');
+    assert(Boolean(page), `Product page products/${item.id}/index.html has WebPage with a Thing mainEntity`);
+    assert(!nodes.some(n => n && n['@type'] === 'Product'), `Product page ${item.id} does not publish incomplete Product rich-result markup`);
+    if (page) {
+      productPageSchemaCount++;
+      const entity = page.mainEntity;
+      assert(entity.name === item.title, `Product page ${item.id} entity name matches catalog`);
+      assert(entity.identifier === item.id, `Product page ${item.id} entity identifier matches catalog`);
+      assert(Boolean(entity.description), `Product page ${item.id} entity has a description`);
+      assert(Boolean(entity.image), `Product page ${item.id} entity has an image`);
+      assert(entity.url === (item.isShowcaseOf || (item.canonicalUrl ? `${baseUrl}${item.canonicalUrl}` : `${baseUrl}/products/${item.id}/`)), `Product page ${item.id} entity URL matches canonical product target`);
+      assert(page.publisher?.['@id'] === `${baseUrl}/#organization`, `Product page ${item.id} is associated with TURATH publisher`);
+    }
+  }
+}
+
+assert(productPageSchemaCount === physicalProducts.length, `WebPage/Thing schemas (${productPageSchemaCount}) match physical products (${physicalProducts.length})`);
+
+// 4. Sitemap & Feed
+const sitemapUrls = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+const expectedSitemapCount = 2 + 1 + categoryFiles.length + canonicalProducts.length;
+assert(sitemapUrls.length === expectedSitemapCount, `Sitemap URL count (${sitemapUrls.length}) matches expected (${expectedSitemapCount})`);
+assert(new Set(sitemapUrls).size === sitemapUrls.length, 'Sitemap URLs are all unique');
+assert(!sitemapUrls.some(url => /\.html(?:$|[?#])/i.test(url)), 'Sitemap contains only clean URLs (no .html)');
+
+assert(!fs.existsSync(path.join(distDir, 'feed.xml')), 'No misleading Merchant feed is generated for quotation-based products');
+
+// 5. llms.txt & llms-full.txt
+for (const [name, content] of [['llms.txt', llmsTxt], ['llms-full.txt', llmsFullTxt]]) {
+  assert(content.includes('Wekalet Kahla, Bab El-Nasr'), `${name} includes Wekalet Kahla, Bab El-Nasr`);
+  assert(content.includes('Devoted to creativity.'), `${name} includes slogan "Devoted to creativity."`);
+  assert(content.includes('Brass & Copper Mirrors'), `${name} uses "Brass & Copper Mirrors"`);
+  assert(!/https:\/\/turath-egypt\.vercel\.app\/[a-z0-9-]+\.html/i.test(content), `${name} uses clean URLs without .html`);
+}
+
+if (failures === 0) {
+  console.log(
+    `SEO output validation PASSED: 2 homepages, ${categoryFiles.length} categories, ` +
+    `${productPageSchemaCount} WebPage/Thing product entities, ` +
+    `${videoSchemaCount} VideoObject schemas, ${sitemapUrls.length} sitemap URLs; no misleading Merchant feed.`
+  );
+} else {
+  console.error(`SEO output validation FAILED with ${failures} error(s).`);
+}

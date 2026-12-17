@@ -1,0 +1,2858 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PDYBS5D7CZ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-PDYBS5D7CZ');
+    </script>
+    <!-- Meta Pixel Code -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '148068092481360');
+      fbq('track', 'PageView');
+    </script>
+    <!-- End Meta Pixel Code -->
+    <title>حاسبة تراث للمعادن | Turath Metal Calculator</title>
+    <meta name="theme-color" content="#1c1c1c">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="/manifest-calc.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #1c1c1c;
+            --bg-card: #262626;
+            --bg-card-subtle: #202020;
+            --bg-input: #1a1a1a;
+            --border-color: #383838;
+            --accent: #d4b16a;
+            --accent-text: #1c1c1c;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --danger: #ef4444;
+            --danger-bg: #351a1a;
+            --success: #22c55e;
+            --success-bg: #143521;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 120px;
+            user-select: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            padding: 14px 16px;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            background-color: var(--accent);
+            color: var(--accent-text);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 20px;
+            transition: background-color 0.25s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            flex-shrink: 0;
+        }
+
+        .brand-title h1 {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1.2;
+            transition: color 0.25s ease;
+        }
+
+        .brand-title span {
+            font-size: 9px;
+            color: var(--text-muted);
+            letter-spacing: 0.8px;
+            display: block;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .lang-btn {
+            background-color: var(--bg-card);
+            color: var(--accent);
+            border: 1px solid var(--border-color);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Space Mono', 'Cairo', monospace;
+        }
+
+        .lang-btn:active {
+            transform: scale(0.96);
+            background-color: var(--accent);
+            color: var(--accent-text);
+        }
+
+        .btn-flat {
+            background-color: var(--accent);
+            color: var(--accent-text);
+            border: none;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 12px;
+            cursor: pointer;
+            transition: opacity 0.2s, background-color 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .btn-flat:active {
+            opacity: 0.85;
+            transform: scale(0.98);
+        }
+
+        .btn-outline {
+            background-color: var(--bg-card);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 6px 11px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-outline:active {
+            background-color: var(--accent);
+            color: var(--accent-text);
+        }
+
+        .badge-count {
+            background-color: var(--accent);
+            color: var(--accent-text);
+            font-size: 10px;
+            font-weight: 900;
+            padding: 1px 6px;
+            border-radius: 10px;
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* Section Titles */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .section-sub {
+            font-size: 11px;
+            font-family: 'Space Mono', monospace;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* 1. HOME VIEW: Shapes Grid */
+        .shapes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .shape-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+        }
+
+        .shape-card:hover, .shape-card:active {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+        }
+
+        .shape-card svg {
+            width: 72px;
+            height: 56px;
+            margin-bottom: 8px;
+            transition: transform 0.2s;
+        }
+
+        .shape-card:active svg {
+            transform: scale(1.05);
+        }
+
+        .shape-card .en-name {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--accent);
+            font-family: 'Space Mono', monospace;
+            line-height: 1.2;
+        }
+
+        .shape-card .ar-name {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 3px;
+            font-weight: 600;
+        }
+
+        /* Direct WhatsApp Card */
+        .contact-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-info span {
+            font-size: 10px;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .contact-info strong {
+            font-size: 13px;
+            color: var(--accent);
+            font-family: 'Space Mono', monospace;
+            letter-spacing: 0.5px;
+        }
+
+        .whatsapp-chip {
+            background-color: #25D366;
+            color: #000;
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: filter 0.2s;
+        }
+
+        .whatsapp-chip:active {
+            filter: brightness(0.9);
+        }
+
+        /* 2. CALCULATOR VIEW */
+        .hidden {
+            display: none !important;
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.25s ease;
+            padding: 4px 0;
+        }
+
+        /* Unified Unit Toggle in Top Nav */
+        .unit-toggle {
+            display: flex;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            padding: 2px;
+            gap: 2px;
+        }
+
+        .unit-btn {
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 800;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Space Mono', monospace;
+            border-radius: 5px;
+        }
+
+        .unit-btn.active {
+            background-color: var(--accent);
+            color: var(--accent-text);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+        }
+
+        /* Smart Equal 50% / 50% Upper Section in Calculator View */
+        .calc-top-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+            align-items: stretch;
+        }
+
+        .top-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 10px 9px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 180px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+        }
+
+        .top-card-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-card-label {
+            display: block;
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-bottom: 3px;
+            font-weight: 700;
+        }
+
+        .top-card select {
+            width: 100%;
+            background-color: var(--bg-input);
+            color: var(--accent);
+            border: 1px solid var(--border-color);
+            padding: 6px 8px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 800;
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.2s;
+            height: 32px;
+        }
+
+        /* 3D Isometric Preview Area inside Left Card */
+        .preview-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            flex: 1;
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 1px dashed rgba(255,255,255,0.08);
+        }
+
+        .preview-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2px;
+            gap: 4px;
+        }
+
+        .preview-title {
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--accent);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .preview-badge {
+            font-size: 8.5px;
+            background-color: var(--bg-input);
+            color: var(--text-muted);
+            padding: 1px 4px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        #activeSvgContainer {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex: 1;
+        }
+
+        #activeSvgContainer svg {
+            width: 100%;
+            max-width: 135px;
+            height: 72px;
+        }
+
+        /* Right Card Components */
+        .quick-input-wrap {
+            display: flex;
+            align-items: center;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 7px;
+            overflow: hidden;
+            height: 32px;
+            transition: border-color 0.2s;
+        }
+
+        .quick-input-wrap:focus-within {
+            border-color: var(--accent);
+        }
+
+        .quick-input-wrap input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 800;
+            padding: 4px 6px;
+            font-family: 'Space Mono', monospace;
+            outline: none;
+            direction: ltr;
+        }
+
+        .quick-currency {
+            padding: 0 6px;
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--accent);
+            font-family: 'Space Mono', monospace;
+            flex-shrink: 0;
+        }
+
+        /* Scrap Buttons Group */
+        .scrap-btn-group {
+            display: flex;
+            gap: 2px;
+            background-color: var(--bg-input);
+            padding: 2px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .scrap-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 10px;
+            font-weight: 800;
+            padding: 5px 1px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Space Mono', monospace;
+            transition: all 0.15s ease;
+        }
+
+        .scrap-btn.active {
+            background-color: var(--accent);
+            color: var(--accent-text);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+        }
+
+        /* Single Piece Weight Line at Bottom of Right Card */
+        .piece-weight-line {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 7px;
+            padding: 6px 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-top: 4px;
+        }
+
+        .piece-weight-label {
+            font-size: 10px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .piece-weight-val {
+            display: flex;
+            align-items: baseline;
+            gap: 3px;
+        }
+
+        .piece-weight-val strong {
+            font-size: 15px;
+            font-weight: 900;
+            color: var(--accent);
+            font-family: 'Space Mono', monospace;
+            line-height: 1;
+        }
+
+        .piece-weight-val span {
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--text-muted);
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* Full-Width Clean Dimension Inputs */
+        .inputs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .input-row {
+            display: flex;
+            align-items: center;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: border-color 0.2s;
+            height: 38px;
+        }
+
+        .input-row:focus-within {
+            border-color: var(--accent);
+        }
+
+        .input-label {
+            width: 130px;
+            padding: 0 10px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-main);
+            background-color: var(--bg-input);
+            border-left: 1px solid var(--border-color);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        html[dir="ltr"] .input-label {
+            border-left: none;
+            border-right: 1px solid var(--border-color);
+        }
+
+        .input-row input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 0 10px;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: left;
+            direction: ltr;
+            outline: none;
+            height: 100%;
+            width: 100%;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .input-unit {
+            padding: 0 12px;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--accent);
+            background-color: var(--bg-input);
+            border-right: 1px solid var(--border-color);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            font-family: 'Space Mono', monospace;
+        }
+
+        html[dir="ltr"] .input-unit {
+            border-right: none;
+            border-left: 1px solid var(--border-color);
+        }
+
+        /* Live Calc Result Box */
+        .live-calc-box {
+            background-color: var(--bg-card-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .calc-stat {
+            text-align: center;
+            flex: 1;
+        }
+
+        .calc-stat:not(:last-child) {
+            border-left: 1px solid var(--border-color);
+        }
+
+        html[dir="ltr"] .calc-stat:not(:last-child) {
+            border-left: none;
+            border-right: 1px solid var(--border-color);
+        }
+
+        .calc-stat span {
+            font-size: 10px;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .calc-stat strong {
+            font-size: 14px;
+            color: var(--accent);
+            font-family: 'Space Mono', monospace;
+            font-weight: 800;
+        }
+
+        /* 3. PROJECTS & BOM VIEW */
+        .project-selector-bar {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 14px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .project-selector-bar select {
+            flex: 1;
+            padding: 8px 10px;
+            font-size: 12px;
+            background-color: var(--bg-input);
+            color: var(--accent);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-weight: 800;
+            outline: none;
+        }
+
+        .btn-icon {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .btn-icon:active {
+            background-color: var(--border-color);
+        }
+
+        .btn-icon.danger {
+            color: var(--danger);
+            border-color: var(--danger-bg);
+        }
+
+        .btn-icon.danger:active {
+            background-color: var(--danger-bg);
+        }
+
+        /* Products List in Project */
+        .products-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .product-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .product-card-header {
+            background-color: var(--bg-card-subtle);
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .product-card-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .product-card-title strong {
+            font-size: 13px;
+            color: var(--accent);
+            font-weight: 800;
+        }
+
+        .product-multiplier {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 2px 6px;
+            font-size: 11px;
+            font-family: 'Space Mono', monospace;
+            color: var(--text-muted);
+        }
+
+        .product-multiplier input {
+            width: 34px;
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 800;
+            text-align: center;
+            outline: none;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .product-parts-list {
+            padding: 8px 12px;
+        }
+
+        .part-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            font-size: 12px;
+        }
+
+        .part-row:last-child {
+            border-bottom: none;
+        }
+
+        .part-info {
+            flex: 1;
+        }
+
+        .part-info-top {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 2px;
+        }
+
+        .part-metal-chip {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .part-shape-name {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .part-dims {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-family: 'Space Mono', monospace;
+        }
+
+        .part-stats {
+            text-align: left;
+            margin: 0 10px;
+        }
+
+        html[dir="ltr"] .part-stats {
+            text-align: right;
+        }
+
+        .part-weight {
+            font-weight: 800;
+            color: var(--accent);
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+        }
+
+        .part-cost {
+            font-size: 10px;
+            color: var(--text-muted);
+            font-family: 'Space Mono', monospace;
+        }
+
+        .del-btn {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .del-btn:active {
+            transform: scale(0.9);
+        }
+
+        .product-card-footer {
+            background-color: var(--bg-input);
+            padding: 8px 14px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .product-card-footer strong {
+            color: var(--accent);
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+        }
+
+        /* Raw Material Summary Card */
+        .raw-material-summary-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--accent);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+        }
+
+        .summary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .summary-header h3 {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .raw-mat-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        .raw-mat-table th {
+            text-align: right;
+            padding: 6px 8px;
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 11px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        html[dir="ltr"] .raw-mat-table th {
+            text-align: left;
+        }
+
+        .raw-mat-table td {
+            padding: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .raw-mat-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .raw-mat-name {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .raw-mat-val {
+            font-family: 'Space Mono', monospace;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        /* Grand Total Card */
+        .grand-total-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 16px;
+        }
+
+        .grand-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .grand-total-row strong {
+            font-size: 16px;
+            font-family: 'Space Mono', monospace;
+            color: var(--accent);
+            font-weight: 900;
+        }
+
+        /* Action Buttons */
+        .actions-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: #000;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: filter 0.2s, transform 0.15s;
+        }
+
+        .whatsapp-btn:active {
+            filter: brightness(0.9);
+            transform: scale(0.98);
+        }
+
+        /* 4. MODAL / BOTTOM SHEET for Adding to Product */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.75);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 100;
+            backdrop-filter: blur(4px);
+            opacity: 1;
+            transition: opacity 0.25s ease;
+        }
+
+        .modal-sheet {
+            background-color: var(--bg-card);
+            border-top: 2px solid var(--accent);
+            border-radius: 18px 18px 0 0;
+            width: 100%;
+            max-width: 480px;
+            padding: 18px;
+            box-shadow: 0 -8px 25px rgba(0,0,0,0.6);
+            transform: translateY(0);
+            transition: transform 0.25s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-header h3 {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .chips-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 8px 0 14px 0;
+        }
+
+        .chip {
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .chip:hover, .chip:active, .chip.active {
+            background-color: var(--accent);
+            color: var(--accent-text);
+            border-color: var(--accent);
+            font-weight: 800;
+        }
+
+        /* Sticky Footer (Total Weight & Cost on one side, Action Button on the other) */
+        .sticky-footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--bg-card);
+            border-top: 2px solid var(--accent);
+            padding: 8px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 50;
+            transition: border-color 0.25s ease;
+            box-shadow: 0 -4px 18px rgba(0,0,0,0.6);
+            backdrop-filter: blur(10px);
+        }
+
+        .footer-totals {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            cursor: pointer;
+            text-align: right;
+        }
+
+        html[dir="ltr"] .footer-totals {
+            text-align: left;
+        }
+
+        .footer-values {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+
+        .footer-weight-val {
+            font-size: 14px;
+            font-weight: 800;
+            color: #ffffff;
+            font-family: 'Space Mono', monospace;
+            direction: ltr;
+        }
+
+        .footer-dot {
+            color: var(--text-muted);
+            font-size: 10px;
+        }
+
+        .footer-cost-val {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--accent);
+            font-family: 'Space Mono', monospace;
+            direction: ltr;
+        }
+
+        .footer-sublabel {
+            font-size: 10px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .footer-action-btn {
+            background-color: var(--accent);
+            color: var(--accent-text);
+            border: none;
+            border-radius: 8px;
+            padding: 9px 14px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            flex-shrink: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .footer-action-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 35px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state p {
+            font-size: 12px;
+            margin-bottom: 14px;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            background-color: var(--accent);
+            color: var(--accent-text);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            z-index: 200;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: opacity 0.3s, transform 0.3s;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    
+        /* Media & Profile SVG Download/Save Protection */
+        img, svg, canvas {
+            -webkit-user-drag: none !important;
+            user-drag: none !important;
+            -webkit-touch-callout: none !important;
+            -webkit-user-select: none !important;
+            user-select: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="toast" id="toastMsg">تم الحفظ بنجاح</div>
+
+    <div class="container">
+        <!-- Main Top Header -->
+        <header>
+            <div class="brand" onclick="showHomeView()">
+                <div class="brand-logo">ت</div>
+                <div class="brand-title">
+                    <h1 id="appTitleText">حاسبة تراث للمعادن</h1>
+                    <span>TURATH WORKSHOP - EGYPT</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="langToggleBtn" class="lang-btn" onclick="toggleLanguage()">EN</button>
+                <button id="installBtn" class="btn-flat hidden">📱</button>
+                <button onclick="showProjectsView()" class="btn-outline">
+                    <span id="navProjectsBtnText">المشاريع</span>
+                    <span class="badge-count" id="headerProjectsCount">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- VIEW 1: HOME VIEW (Simplified Shapes Grid Only) -->
+        <div id="homeView">
+            <div class="section-header">
+                <span class="section-title" id="homeSectionTitle">اختر القطاع الهندسي للخامة:</span>
+                <span class="section-sub" id="homeShapesCount">١٣ قطاع قياسي</span>
+            </div>
+            <div class="shapes-grid" id="shapesGridContainer"></div>
+
+            <!-- Direct WhatsApp Contact Card -->
+            <div class="contact-card">
+                <div class="contact-info">
+                    <span style="font-size: 18px;">📱</span>
+                    <div>
+                        <span id="contactWorkshopLabel">واتساب ورشة تراث المعتمد</span>
+                        <strong>01016771010</strong>
+                    </div>
+                </div>
+                <a href="https://wa.me/201016771010" target="_blank" class="whatsapp-chip">
+                    <span id="contactChatLabel">محادثة</span>
+                    <span>💬</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- VIEW 2: CALCULATOR VIEW (Streamlined Single-Screen Layout) -->
+        <div id="calcView" class="hidden">
+            <!-- 1. Top Navigation: Back to Profiles on one side, Unified [ mm | cm | m ] on the other -->
+            <div class="top-nav">
+                <button class="back-btn" onclick="showHomeView()">
+                    <span id="backToProfilesText">← كل القطاعات</span>
+                </button>
+                <div class="unit-toggle" id="calcUnitToggle">
+                    <button type="button" class="unit-btn active" data-unit="mm" onclick="setGlobalUnit('mm')">mm</button>
+                    <button type="button" class="unit-btn" data-unit="cm" onclick="setGlobalUnit('cm')">cm</button>
+                    <button type="button" class="unit-btn" data-unit="m" onclick="setGlobalUnit('m')">m</button>
+                </div>
+            </div>
+
+            <!-- 2. Equal 50% / 50% Two-Column Section (Balanced Cards) -->
+            <div class="calc-top-grid">
+                <!-- Column 1: Single Card for Metal Select & 3D Isometric Preview with Density Badge -->
+                <div class="top-card">
+                    <div class="top-card-section">
+                        <label class="top-card-label" id="metalSelectLabel">نوع المعدن والسبيكة:</label>
+                        <select id="calcMetalSelect" onchange="onCalcMetalChange()"></select>
+
+                        <!-- Custom Density Row (Hidden unless custom selected) -->
+                        <div id="customDensityRow" class="input-row compact hidden" style="margin-top:4px; height:28px;">
+                            <div class="input-label" id="customDensityLabel" style="width:60px; font-size:9px; padding:2px 4px;">كثافة مخصصة</div>
+                            <input type="number" id="customDensityInput" placeholder="0" step="0.01" oninput="calculate()" style="padding:2px 4px; font-size:11px;">
+                            <div class="input-unit" style="font-size:9px; padding:0 4px;">g/cm³</div>
+                        </div>
+                    </div>
+
+                    <div class="preview-area">
+                        <div class="preview-header">
+                            <span class="preview-title" id="calcShapeTitle">القطاع</span>
+                            <span class="preview-badge" id="calcDensityBadge">8.55 g/cm³</span>
+                        </div>
+                        <div id="activeSvgContainer"></div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Single Card for Pricing, Scrap Buttons, and Single Piece Weight Line -->
+                <div class="top-card">
+                    <!-- 1) Kg Price Input -->
+                    <div class="top-card-section">
+                        <label class="top-card-label" id="kgPriceLabel">سعر الكيلو (جنيه):</label>
+                        <div class="quick-input-wrap">
+                            <input type="number" id="inputPrice" placeholder="0" step="any" oninput="onPriceInput()">
+                            <span class="quick-currency">EGP</span>
+                        </div>
+                    </div>
+
+                    <!-- 2) Quick Scrap Buttons [0% | 5% | 10%] (No repeated value in header) -->
+                    <div class="top-card-section" style="margin: 6px 0;">
+                        <label class="top-card-label" id="scrapLabel">نسبة الهالك:</label>
+                        <div class="scrap-btn-group">
+                            <button type="button" class="scrap-btn active" data-val="0" onclick="setScrap(0)">0%</button>
+                            <button type="button" class="scrap-btn" data-val="5" onclick="setScrap(5)">5%</button>
+                            <button type="button" class="scrap-btn" data-val="10" onclick="setScrap(10)">10%</button>
+                        </div>
+                    </div>
+
+                    <!-- 3) Single Piece Weight Line at Bottom -->
+                    <div class="piece-weight-line">
+                        <span class="piece-weight-label" id="unitWeightLabel">وزن القطعة:</span>
+                        <div class="piece-weight-val">
+                            <strong id="statUnitWeight">0.00</strong>
+                            <span>kg</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Full-Width Dimensions & Quantity Inputs List -->
+            <div class="inputs-list" id="dynamicInputs"></div>
+
+            <!-- Pieces (Quantity) Row -->
+            <div class="inputs-list" style="margin-top:-3px; margin-bottom:12px;">
+                <div class="input-row">
+                    <div class="input-label" id="piecesLabel">العدد (Pieces)</div>
+                    <input type="number" id="inputQty" value="1" min="1" step="1" placeholder="0" oninput="calculate()">
+                    <div class="input-unit" id="piecesUnitLabel">قطعة</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 3: PROJECTS & BOM VIEW -->
+        <div id="projectsView" class="hidden">
+            <div class="top-nav">
+                <button class="back-btn" onclick="showHomeView()">
+                    <span id="backToHomeFromProjectsText">← العودة للرئيسية</span>
+                </button>
+                <button class="btn-flat" onclick="promptCreateNewProject()" style="padding: 5px 10px; font-size: 11px;">
+                    <span id="newProjectBtnText">+ مشروع جديد</span>
+                </button>
+            </div>
+
+            <!-- Project Selector Bar -->
+            <div class="project-selector-bar">
+                <select id="projectSelect" onchange="onProjectSelectChange()"></select>
+                <button class="btn-icon danger" onclick="confirmDeleteCurrentProject()" title="حذف المشروع">🗑️</button>
+            </div>
+
+            <!-- Products List in Current Project -->
+            <div id="productsSection">
+                <div class="section-header">
+                    <span class="section-title" id="projectProductsTitle">منتجات المشروع:</span>
+                    <span class="section-sub" id="productsCountSub">0 منتج</span>
+                </div>
+                <div class="products-container" id="productsListContainer"></div>
+            </div>
+
+            <!-- Raw Material Summary (Grouped by Metal) -->
+            <div class="raw-material-summary-card" id="rawMaterialSummaryCard">
+                <div class="summary-header">
+                    <h3 id="rawMaterialTitle">📊 ملخص الخامات الخام المطلوبة للشراء</h3>
+                </div>
+                <div id="rawMaterialTableContainer"></div>
+            </div>
+
+            <!-- Project Grand Totals -->
+            <div class="grand-total-card" id="projectGrandTotalsCard">
+                <div class="grand-total-row">
+                    <span id="grandTotalWeightLabel">إجمالي وزن الخامات للمشروع:</span>
+                    <strong id="grandTotalWeight">0.00 kg</strong>
+                </div>
+                <div class="grand-total-row">
+                    <span id="grandTotalCostLabel">إجمالي تكلفة الخامات التقديرية:</span>
+                    <strong id="grandTotalCost">0.00 EGP</strong>
+                </div>
+            </div>
+
+            <!-- Action Buttons for WhatsApp & Copy -->
+            <div class="actions-stack" id="projectActionStack">
+                <button onclick="sendProjectToWhatsApp()" class="whatsapp-btn">
+                    <span id="sendWhatsAppBtnText">إرسال المقايسة للورشة (01016771010)</span>
+                    <span>💬</span>
+                </button>
+                <div style="display:flex; gap:8px;">
+                    <button onclick="copyProjectReport()" class="btn-outline" style="flex:1; padding:10px; font-size:12px; justify-content:center;">
+                        <span id="copyReportBtnText">نسخ التقرير الفني 📋</span>
+                    </button>
+                    <button onclick="window.print()" class="btn-outline" style="width:48px; padding:10px; font-size:14px; justify-content:center;" title="طباعة">
+                        🖨️
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD PART TO PRODUCT -->
+    <div id="addPartModal" class="modal-overlay hidden">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <h3 id="modalTitle">إضافة القطعة إلى منتج</h3>
+                <button onclick="closeAddToProductModal()" class="del-btn">✕</button>
+            </div>
+
+            <!-- Choose Project -->
+            <div class="control-group">
+                <label id="modalProjectLabel">المشروع المستهدف:</label>
+                <select id="modalProjectSelect" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); color:var(--accent); padding:10px; border-radius:8px; font-weight:800;"></select>
+            </div>
+
+            <!-- Product Name Input & Quick Chips -->
+            <div class="control-group">
+                <label id="modalProductLabel">اسم المنتج (اختر أو اكتب اسماً جديداً):</label>
+                <input type="text" id="modalProductNameInput" placeholder="مثال: ترابيزة سفرة / Dining Table" style="width:100%; background:var(--bg-input); border:1px solid var(--border-color); color:#fff; padding:10px; border-radius:8px; outline:none; font-size:13px; font-weight:700;">
+                <div class="chips-list" id="modalProductChips"></div>
+            </div>
+
+            <!-- Product Quantity (multiplier) -->
+            <div class="control-group">
+                <label id="modalProductQtyLabel">عدد المنتجات المطلوبة (الكمية الإجمالية للمنتج):</label>
+                <div class="input-row">
+                    <div class="input-label" id="modalQtyLabel">الكمية</div>
+                    <input type="number" id="modalProductQtyInput" value="1" min="1" step="1">
+                    <div class="input-unit" id="modalQtyUnit">منتج</div>
+                </div>
+            </div>
+
+            <!-- Summary of the part being added -->
+            <div class="live-calc-box" style="margin-top:10px; margin-bottom:14px;">
+                <div class="calc-stat">
+                    <span id="modalPartShapeLabel">القطعة</span>
+                    <strong id="modalPartShapeVal">-</strong>
+                </div>
+                <div class="calc-stat">
+                    <span id="modalPartWeightLabel">وزن القطع</span>
+                    <strong id="modalPartWeightVal">0.00 kg</strong>
+                </div>
+                <div class="calc-stat">
+                    <span id="modalPartCostLabel">التكلفة</span>
+                    <strong id="modalPartCostVal">0.00 EGP</strong>
+                </div>
+            </div>
+
+            <div style="display:flex; gap:8px;">
+                <button class="btn-flat" style="flex:2; padding:12px; font-size:13px;" onclick="confirmAddPartToProduct()">
+                    <span id="modalConfirmBtnText">تأكيد الإضافة للمنتج ✓</span>
+                </button>
+                <button class="btn-outline" style="flex:1; padding:12px; font-size:13px; justify-content:center;" onclick="closeAddToProductModal()">
+                    <span id="modalCancelBtnText">إلغاء</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. STICKY FOOTER (Total Weight & Cost on one side, Action Button on the other) -->
+    <div class="sticky-footer" id="stickyFooter">
+        <div class="footer-totals" id="footerTotalsBlock" onclick="onStickyFooterTotalsClick()">
+            <div class="footer-values">
+                <strong id="footerWeight" class="footer-weight-val">0.00 kg</strong>
+                <span class="footer-dot">•</span>
+                <strong id="footerCost" class="footer-cost-val">0.00 EGP</strong>
+            </div>
+            <span id="footerSubLabel" class="footer-sublabel">إجمالي وزن وتكلفة القطعة</span>
+        </div>
+        <button type="button" class="footer-action-btn" id="footerActionBtn" onclick="onFooterActionClick()">
+            <span id="footerActionBtnText">+ إضافة للمشروع</span>
+        </button>
+    </div>
+
+    <script>
+        const OFFICIAL_WHATSAPP_NUMBER = "201016771010";
+
+        // Safe Storage Helper (avoids crashes in private browsing / sandboxes)
+        function getStorage(key, fallback = '') {
+            try {
+                const val = localStorage.getItem(key);
+                return val !== null ? val : fallback;
+            } catch (_) {
+                return fallback;
+            }
+        }
+        function setStorage(key, val) {
+            try {
+                localStorage.setItem(key, val);
+            } catch (_) {}
+        }
+
+        // BILINGUAL DICTIONARY (AR / EN)
+        const I18N = {
+            ar: {
+                appTitle: 'حاسبة تراث للمعادن',
+                navProjects: 'المشاريع',
+                homeSectionTitle: 'اختر القطاع الهندسي للخامة:',
+                homeShapesCount: '١٣ قطاع قياسي',
+                contactWorkshop: 'واتساب ورشة تراث المعتمد',
+                contactChat: 'محادثة',
+                backToProfiles: '← كل القطاعات',
+                backToHome: '← العودة للرئيسية',
+                metalSelectLabel: 'نوع المعدن والسبيكة:',
+                customDensity: 'كثافة مخصصة',
+                pieces: 'العدد (Pieces)',
+                piecesUnit: 'قطعة',
+                kgPrice: 'سعر الكيلو (جنيه):',
+                unitWeight: 'وزن القطعة:',
+                batchWeight: 'إجمالي وزن العدد',
+                batchCost: 'التكلفة التقديرية',
+                scrapLabel: 'نسبة الهالك:',
+                addToBOM: '+ إضافة لمنتج / مقايسة مشروع',
+                newProject: '+ مشروع جديد',
+                projectProducts: 'منتجات المشروع:',
+                productsCount: 'منتج',
+                rawMaterialTitle: '📊 ملخص الخامات الخام المطلوبة للشراء',
+                grandTotalWeight: 'إجمالي وزن الخامات للمشروع:',
+                grandTotalCost: 'إجمالي تكلفة الخامات التقديرية:',
+                sendWhatsApp: 'إرسال المقايسة للورشة (01016771010)',
+                copyReport: 'نسخ التقرير الفني 📋',
+                reportCopied: 'تم نسخ التقرير بنجاح! ✓',
+                footerProjectWeight: 'إجمالي وزن المشروع',
+                footerProjectCost: 'إجمالي تكلفة الخامات',
+                footerPartWeight: 'وزن القطعة الحالية',
+                footerPartCost: 'تكلفة القطعة الحالية',
+                modalTitle: 'إضافة القطعة إلى منتج',
+                modalProject: 'المشروع المستهدف:',
+                modalProduct: 'اسم المنتج (اختر أو اكتب اسماً جديداً):',
+                modalProductQty: 'عدد المنتجات المطلوبة (الكمية الإجمالية للمنتج):',
+                modalQty: 'الكمية',
+                modalQtyUnit: 'منتج',
+                modalPartShape: 'القطعة',
+                modalPartWeight: 'وزن القطع',
+                modalPartCost: 'التكلفة',
+                modalConfirm: 'تأكيد الإضافة للمنتج ✓',
+                modalCancel: 'إلغاء',
+                emptyProjectNotice: 'لا توجد منتجات أو قطع مضافة لهذا المشروع بعد.',
+                emptyAddFirst: '+ اختر قطاعاً للبدء',
+                partAddedSuccess: 'تمت إضافة القطعة للمنتج بنجاح!',
+                fillDimensionsWarning: 'يرجى إدخال أبعاد صالحة للقطعة أولاً',
+                confirmDeleteProject: 'هل أنت متأكد من حذف هذا المشروع بالكامل؟',
+                confirmDeleteProduct: 'هل أنت متأكد من حذف هذا المنتج وجميع قطعه؟',
+                enterProjectNamePrompt: 'أدخل اسم المشروع الجديد:',
+                defaultProjectName: 'مشروع جديد',
+                metalCol: 'الخامة / المعدن',
+                totalWeightCol: 'إجمالي الوزن',
+                totalCostCol: 'إجمالي التكلفة',
+                piecesWord: 'قطع',
+                scrapBadge: 'هالك',
+                presetProducts: ['ترابيزة طعام', 'كرسي صالون', 'كونسول ميتال', 'وحدة إضاءة', 'بوابة / بارتشن', 'مقبض باب', 'درابزين سلم']
+            },
+            en: {
+                appTitle: 'Turath Metal Calculator',
+                navProjects: 'Projects',
+                homeSectionTitle: 'Select Metal Profile:',
+                homeShapesCount: '13 Standard Profiles',
+                contactWorkshop: 'Official Turath Workshop WhatsApp',
+                contactChat: 'Chat',
+                backToProfiles: '← All Profiles',
+                backToHome: '← Back to Home',
+                metalSelectLabel: 'Metal & Alloy Type:',
+                customDensity: 'Custom Density',
+                pieces: 'Quantity (Pieces)',
+                piecesUnit: 'pcs',
+                kgPrice: 'Kg Price (EGP):',
+                unitWeight: '1 pc weight:',
+                batchWeight: 'Total Batch Weight',
+                batchCost: 'Estimated Batch Cost',
+                scrapLabel: 'Scrap %:',
+                addToBOM: '+ Add to Product / Project BOM',
+                newProject: '+ New Project',
+                projectProducts: 'Project Products:',
+                productsCount: 'products',
+                rawMaterialTitle: '📊 Raw Material Procurement Summary',
+                grandTotalWeight: 'Total Project Raw Material Weight:',
+                grandTotalCost: 'Total Project Estimated Cost:',
+                sendWhatsApp: 'Send BOM to Workshop WhatsApp (01016771010)',
+                copyReport: 'Copy Technical Report 📋',
+                reportCopied: 'Report Copied to Clipboard! ✓',
+                footerProjectWeight: 'Total Project Weight',
+                footerProjectCost: 'Total Material Cost',
+                footerPartWeight: 'Current Part Weight',
+                footerPartCost: 'Current Part Cost',
+                modalTitle: 'Add Part to Product',
+                modalProject: 'Target Project:',
+                modalProduct: 'Product Name (Pick or type new):',
+                modalProductQty: 'Product Quantity Multiplier:',
+                modalQty: 'Qty',
+                modalQtyUnit: 'units',
+                modalPartShape: 'Profile',
+                modalPartWeight: 'Batch Wt',
+                modalPartCost: 'Batch Cost',
+                modalConfirm: 'Confirm & Add to Product ✓',
+                modalCancel: 'Cancel',
+                emptyProjectNotice: 'No products or parts have been added to this project yet.',
+                emptyAddFirst: '+ Select a Profile to Start',
+                partAddedSuccess: 'Part successfully added to product!',
+                fillDimensionsWarning: 'Please enter valid dimensions first',
+                confirmDeleteProject: 'Are you sure you want to delete this entire project?',
+                confirmDeleteProduct: 'Are you sure you want to delete this product and its parts?',
+                enterProjectNamePrompt: 'Enter new project name:',
+                defaultProjectName: 'New Project',
+                metalCol: 'Metal / Alloy',
+                totalWeightCol: 'Total Weight',
+                totalCostCol: 'Total Cost',
+                piecesWord: 'pcs',
+                scrapBadge: 'Scrap',
+                presetProducts: ['Dining Table', 'Living Chair', 'Metal Console', 'Lighting Fixture', 'Partition / Gate', 'Door Handle', 'Stair Handrail']
+            }
+        };
+
+        let currentLang = getStorage('turath_calc_lang', 'ar');
+
+        // 13 STANDARD METALS + CUSTOM ALLOY
+        const METALS = [
+            { id: 'brass', arName: 'نحاس أصفر', enName: 'Brass', density: 8.55, defaultPrice: 580, color: '#d4b16a', shade: '#9e7e3e', light: '#ebd29b' },
+            { id: 'copper', arName: 'نحاس أحمر', enName: 'Pure Copper', density: 8.96, defaultPrice: 690, color: '#c86d44', shade: '#8c4322', light: '#e39674' },
+            { id: 'bronze', arName: 'برونز', enName: 'Bronze', density: 8.80, defaultPrice: 620, color: '#a87948', shade: '#734f29', light: '#cca276' },
+            { id: 'ss201', arName: 'ستانلس ستيل 201', enName: 'Stainless Steel 201', density: 7.80, defaultPrice: 180, color: '#94a3b8', shade: '#64748b', light: '#cbd5e1' },
+            { id: 'ss304', arName: 'ستانلس ستيل 304', enName: 'Stainless Steel 304', density: 7.93, defaultPrice: 220, color: '#a8b2bd', shade: '#717b85', light: '#d1d9e0' },
+            { id: 'ss316', arName: 'ستانلس ستيل 316', enName: 'Stainless Steel 316', density: 8.00, defaultPrice: 280, color: '#cbd5e1', shade: '#8b99ab', light: '#f1f5f9' },
+            { id: 'chrome', arName: 'كروم', enName: 'Chromium', density: 7.19, defaultPrice: 350, color: '#e2e8f0', shade: '#94a3b8', light: '#ffffff' },
+            { id: 'steel', arName: 'حديد / صلب كربوني', enName: 'Carbon Steel', density: 7.85, defaultPrice: 65, color: '#788696', shade: '#4e5966', light: '#a3b1c2' },
+            { id: 'castiron', arName: 'حديد زهر', enName: 'Cast Iron', density: 7.20, defaultPrice: 55, color: '#6b7280', shade: '#4b5563', light: '#9ca3af' },
+            { id: 'aluminum', arName: 'ألومنيوم', enName: 'Aluminum', density: 2.70, defaultPrice: 240, color: '#bfd7ed', shade: '#82a3c2', light: '#e3f0fc' },
+            { id: 'zinc', arName: 'زنك', enName: 'Zinc', density: 7.14, defaultPrice: 160, color: '#8fa3b0', shade: '#5e717d', light: '#bccad4' },
+            { id: 'lead', arName: 'رصاص', enName: 'Lead', density: 11.34, defaultPrice: 140, color: '#737d87', shade: '#4b535c', light: '#9aa4ad' },
+            { id: 'titanium', arName: 'تيتانيوم', enName: 'Titanium', density: 4.51, defaultPrice: 950, color: '#9ca3af', shade: '#6b7280', light: '#d1d5db' },
+            { id: 'custom', arName: 'سبيكة مخصصة', enName: 'Custom Alloy', density: 8.50, defaultPrice: 500, color: '#d4b16a', shade: '#9e7e3e', light: '#ebd29b' }
+        ];
+
+        // 13 STANDARD SHAPES WITH ISOMETRIC SVG GENERATORS
+        const SHAPES = [
+            {
+                id: 'sheet',
+                en: 'SHEET / PLATE',
+                ar: 'لوح / صاج',
+                fields: [
+                    { id: 'L', ar: 'الطول (L)', en: 'Length (L)' },
+                    { id: 'W', ar: 'العرض (W)', en: 'Width (W)' },
+                    { id: 'T', ar: 'السمك (T)', en: 'Thickness (T)' }
+                ],
+                calc: (v) => v.L * v.W * v.T,
+                svg: (c, s, l) => `<svg viewBox="0 0 220 140">
+                    <polygon points="30,75 130,35 195,60 95,100" fill="${l}"/>
+                    <polygon points="30,75 95,100 95,112 30,87" fill="${c}"/>
+                    <polygon points="95,100 195,60 195,72 95,112" fill="${s}"/>
+                    <text x="155" y="45" fill="#fff" font-size="11" font-weight="bold">W</text>
+                    <text x="52" y="106" fill="#fff" font-size="11" font-weight="bold">L</text>
+                    <text x="15" y="86" fill="#fff" font-size="11" font-weight="bold">T</text>
+                </svg>`
+            },
+            {
+                id: 'round-disc',
+                en: 'ROUND DISC / PLATE',
+                ar: 'دائرة خامة / قرص صاج',
+                fields: [
+                    { id: 'D', ar: 'القطر (D)', en: 'Diameter (D)' },
+                    { id: 'T', ar: 'السمك (T)', en: 'Thickness (T)' }
+                ],
+                calc: (v) => Math.PI * Math.pow(v.D / 2, 2) * v.T,
+                svg: (c, s, l) => `<svg viewBox="0 0 220 140">
+                    <path d="M 55,68 L 55,84 A 55,24 0 0,0 165,84 L 165,68 Z" fill="${s}"/>
+                    <ellipse cx="110" cy="68" rx="55" ry="24" fill="${l}" stroke="${c}" stroke-width="1.5"/>
+                    <line x1="55" y1="68" x2="165" y2="68" stroke="#1c1c1c" stroke-width="1.5" stroke-dasharray="3,2"/>
+                    <text x="106" y="63" fill="#1c1c1c" font-size="12" font-weight="bold">D</text>
+                    <text x="172" y="80" fill="#fff" font-size="11" font-weight="bold">T</text>
+                </svg>`
+            },
+            {
+                id: 'square-plate',
+                en: 'SQUARE / RECT PLATE',
+                ar: 'مربع / مستطيل خامة',
+                fields: [
+                    { id: 'L', ar: 'الطول (L)', en: 'Length (L)' },
+                    { id: 'W', ar: 'العرض (W)', en: 'Width (W)' },
+                    { id: 'T', ar: 'السمك (T)', en: 'Thickness (T)' }
+                ],
+                calc: (v) => v.L * v.W * v.T,
+                svg: (c, s, l) => `<svg viewBox="0 0 220 140">
+                    <polygon points="55,65 115,40 170,65 110,90" fill="${l}"/>
+                    <polygon points="55,65 110,90 110,106 55,81" fill="${c}"/>
+                    <polygon points="110,90 170,65 170,81 110,106" fill="${s}"/>
+                    <text x="145" y="48" fill="#fff" font-size="11" font-weight="bold">W</text>
+                    <text x="72" y="102" fill="#fff" font-size="11" font-weight="bold">L</text>
+                    <text x="40" y="78" fill="#fff" font-size="11" font-weight="bold">T</text>
+                </svg>`
+            },
+            {
+                id: 'round-tube',
+                en: 'ROUND TUBE',
+                ar: 'ماسورة مدورة مفرغة',
+                fields: [
+                    { id: 'D', ar: 'القطر الخارجي (D)', en: 'Outer Diameter (D)' },
+                    { id: 'T', ar: 'سمك الجدار (T)', en: 'Wall Thickness (T)' },
+                    { id: 'L', ar: 'الطول (L)', en: 'Length (L)' }
+                ],
+                calc: (v) => (v.T > v.D / 2) ? 0 : Math.PI * (v.D - v.T) * v.T * v.L,
+                svg: (c, s, l) => `<svg viewBox="0 0 220 140">
+                    <path d="M 65,45 L 155,22 A 22,32 0 0,1 155,86 L 65,109 Z" fill="${c}"/>
+                    <ellipse cx="65" cy="77" rx="22" ry="32" fill="${l}"/>
+                    <ellipse cx="65" cy="77" rx="14" ry="21" fill="#1c1c1c"/>
+                    <text x="28" y="80" fill="#fff" font-size="11" font-weight="bold">D</text>
+                    <text x="58" y="38" fill="#fff" font-size="11" font-weight="bold">T</text>
+                    <text x="115" y="108" fill="#fff" font-size="11" font-weight="bold">L</text>
+                </svg>`
+            },
+            {
+                id: 'rect-tube',
+                en: 'SQUARE / RECT TUBE',
+                ar: 'علبة مربعة / مستطيلة',
+                fields: [
+                    { id: 'W', ar: 'العرض (W)', en: 'Width (W)' },
+                    { id: 'H', ar: 'الارتفاع (H)', en: 'Height (H)' },
+                    { id: 'T', ar: 'السمك (T)', en: 'Thickness (T)' },
+                    { id: 'L', ar: 'الطول (L)', en: 'Length (L)' }
+                ],
+                calc: (v) => {
+                    const outer = v.W * v.H;
+                    const inner = Math.max(0, v.W - 2 * v.T) * Math.max(0, v.H - 2 * v.T);
+                    return (outer - inner) * v.L;
+                },
+                svg: (c, s, l) => `<svg viewBox="0 0 220 140">
+                    <polygon points="45,55 135,25 180,40 90,70" fill="${l}"/>
+                    <polygon points="90,70 180,40 180,85 90,115" fill="${s}"/>
+                    <polygon points="45,55 90,70 90,115 45,100" fill="${c}"/>
+                    <polygon points="53,64 82,74 82,106 53,96" fill="#1c1c1c"/>
+                    <text x="64" y="54" fill="#fff" font-size="11" font-weight="bold">W</text>
+                    <text x="30" y="82" fill="#fff" font-size="11" font-weight="bold">H</text>
+                    <text x="142" y="106" fill="#fff" font-size="11" font-weight="bold">L</text>
+                </svg>`
+            },
+            {
+                id: 'flat-bar',
+                en: 'FLAT BAR',
+                ar: 'خوصة / مبطط',
+                fields: [
+                    { id: 'W', ar: 'العرض (W)', en: 'Width (W)' },
+                    { id: 'T', ar: 'السمك (T)', en: 'Thickness (T)' },
+                    { id: 'L', ar: 'الطول (L)', en: 'Length (L)' }
+                ],
+                calc: (v) => v.W * v.T * v.L,
+                svg: (c, s, l) => `<svg viewBox="0 0 220 140">
+                    <polygon points="40,70 140,30 185,48 85,88" fill="${l}"/>
+                    <polygon points="40,70 85,88 85,102 40,84" fill="${c}"/>
+                    <polygon points="85,88 185,48 185,62 85,102" fill="${s}"/>
+                    <text x="58" y="65" fill="#1c1c1c" font-size="11" font-weight="bold">W</text>
+                    <text x="25" y="82" fill="#fff" font-size="11" font-weight="bold">T</text>
+                    <text x="140" y="92" fill="#fff" font-size="11" font-weight="bold">L</text>
+                </svg>`
+            },
+            {
+                id: 'round-bar',
+                en: 'ROUND BAR',
+                ar: 'مبروم خالص',
+                fields: [
+                    { id: 'D', ar: 'القطر (D)', en: 'Diameter (D)' },
+                    { id: 'L', ar: 'الطول (L)', en: 'Length (L)' }
+                ],
+                calc: (v) => Math.PI * Math.pow(v.D / 2, 2) * v.L,
+                svg: (c, s, l) => `<svg viewBox="0 0 220 140">
+                    <path d="M 65,45 L 155,22 A 22,32 0 0,1 155,86 L 65,109 Z" fill="${c}"/>
+                    <ellipse cx="65" cy="77" rx="22" ry="32" fill="${l}"/>
+                    <text x="28" y="80" fill="#fff" font-size="11" font-weight="bold">D</text>
+                    <text x="115" y="108" fill="#fff" font-size="11" font-weight="bold">L</text>
+                </svg>`
+            },
+            {
+                id: 'square-bar',
+                en: 'SQUARE BAR',
+                ar: 'مربع خالص',
+                fields: [
+                    { id: 'W', ar: 'طول الضلع (W)', en: 'Side Width (W)' },
+                    { id: 'L', ar: 'الطول (L)', en: 'Length (L)' }
+                ],
+                calc: (v) => v.W * v.W * v.L,
+                svg: (c, s, l) => `<svg viewBox="0 0 220 140">
+                    <polygon points="45,55 135,25 180,40 90,70" fill="${l}"/>
+                    <polygon points="90,70 180,40 180,85 90,115" fill="${s}"/>
+                    <polygon points="45,55 90,70 90,115 45,100" fill="${c}"/>
+                    <text x="64" y="54" fill="#fff" font-size="11" font-weight="bold">W</text>
+                    <text x="142" y="106" fill="#fff" font-size="11" font-weight="bold">L</text>
+                </svg>`
+            },
+            {
+                id: 'hexagon',
+                en: 'HEXAGON BAR',
+                ar: 'مسدس خالص',
+                fields: [
+                    { id: 'S', ar: 'المسافة بين الضلعين (S)', en: 'Across Flats (S)' },
+                    { id: 'L', ar: 'الطول (L)', en: 'Length (L)' }
+                ],
+                calc: (v) => (Math.sqrt(3) / 2) * v.S * v.S * v.L,
+                svg: (c, s, l) => `<svg viewBox="0 0 220 140">
+                    <polygon points="50,55 75,45 165,20 140,30" fill="${l}"/>
+                    <polygon points="75,45 92,70 182,45 165,20" fill="${c}"/>
+                    <polygon points="92,70 75,98 165,73 182,45" fill="${s}"/>
+                    <polygon points="50,55 75,45 92,70 75,98 50,98 35,76" fill="${l}"/>
+                    <text x="20" y="80" fill="#fff" font-size="11" font-weight="bold">S</text>
+                    <text x="135" y="92" fill="#fff" font-size="11" font-weight="bold">L</text>
+                </svg>`
+            },
+            {
+                id: 'angle',
+                en: 'ANGLE (L-SHAPE)',
+                ar: 'زاوية',
+                fields: [
+                    { id: 'A', ar: 'الضلع الأول (A)', en: 'Leg A (A)' },
+                    { id: 'B', ar: 'الضلع الثاني (B)', en: 'Leg B (B)' },
+                    { id: 'T', ar: 'السمك (T)', en: 'Thickness (T)' },
+                    { id: 'L', ar: 'الطول (L)', en: 'Length (L)' }
+                ],
+                calc: (v) => ((v.A + v.B - v.T) * v.T) * v.L,
+                svg: (c, s, l) => `<svg viewBox="0 0 220 140">
+                    <polygon points="50,40 140,15 150,18 60,43" fill="${l}"/>
+                    <polygon points="60,43 150,18 150,68 60,93" fill="${s}"/>
+                    <polygon points="60,93 150,68 185,80 95,105" fill="${l}"/>
+                    <polygon points="50,40 60,43 60,93 95,105 95,115 50,100" fill="${c}"/>
+                    <text x="35" y="75" fill="#fff" font-size="11" font-weight="bold">A</text>
+                    <text x="70" y="122" fill="#fff" font-size="11" font-weight="bold">B</text>
+                </svg>`
+            },
+            {
+                id: 'channel',
+                en: 'CHANNEL (U-BAR)',
+                ar: 'مجرى حرف U',
+                fields: [
+                    { id: 'W', ar: 'العرض (W)', en: 'Width (W)' },
+                    { id: 'H', ar: 'الارتفاع (H)', en: 'Height (H)' },
+                    { id: 'T', ar: 'السمك (T)', en: 'Thickness (T)' },
+                    { id: 'L', ar: 'الطول (L)', en: 'Length (L)' }
+                ],
+                calc: (v) => ((v.W + 2 * (v.H - v.T)) * v.T) * v.L,
+                svg: (c, s, l) => `<svg viewBox="0 0 220 140">
+                    <polygon points="45,45 135,20 185,35 95,60" fill="${l}"/>
+                    <polygon points="95,60 185,35 185,85 95,110" fill="${s}"/>
+                    <polygon points="45,45 95,60 95,110 85,107 85,68 55,59 55,98 45,95" fill="${c}"/>
+                    <text x="64" y="45" fill="#fff" font-size="11" font-weight="bold">W</text>
+                    <text x="145" y="105" fill="#fff" font-size="11" font-weight="bold">L</text>
+                </svg>`
+            },
+            {
+                id: 'beam',
+                en: 'I-BEAM / H-BEAM',
+                ar: 'كمر حرف I / H',
+                fields: [
+                    { id: 'H', ar: 'الارتفاع (H)', en: 'Height (H)' },
+                    { id: 'W', ar: 'عرض الفلانشة (W)', en: 'Flange Width (W)' },
+                    { id: 'T', ar: 'السمك (T)', en: 'Thickness (T)' },
+                    { id: 'L', ar: 'الطول (L)', en: 'Length (L)' }
+                ],
+                calc: (v) => ((2 * v.W * v.T) + ((v.H - 2 * v.T) * v.T)) * v.L,
+                svg: (c, s, l) => `<svg viewBox="0 0 220 140">
+                    <polygon points="45,45 135,20 185,35 95,60" fill="${l}"/>
+                    <polygon points="75,62 165,37 165,80 75,105" fill="${s}"/>
+                    <polygon points="45,45 95,60 95,68 75,62 75,98 95,104 95,112 45,97 45,89 65,95 65,59 45,53" fill="${c}"/>
+                    <text x="64" y="45" fill="#fff" font-size="11" font-weight="bold">W</text>
+                    <text x="30" y="78" fill="#fff" font-size="11" font-weight="bold">H</text>
+                </svg>`
+            },
+            {
+                id: 'tbar',
+                en: 'T-BAR',
+                ar: 'قطاع حرف T',
+                fields: [
+                    { id: 'W', ar: 'العرض (W)', en: 'Width (W)' },
+                    { id: 'H', ar: 'الارتفاع (H)', en: 'Height (H)' },
+                    { id: 'T', ar: 'السمك (T)', en: 'Thickness (T)' },
+                    { id: 'L', ar: 'الطول (L)', en: 'Length (L)' }
+                ],
+                calc: (v) => ((v.W * v.T) + ((v.H - v.T) * v.T)) * v.L,
+                svg: (c, s, l) => `<svg viewBox="0 0 220 140">
+                    <polygon points="45,45 135,20 185,35 95,60" fill="${l}"/>
+                    <polygon points="75,62 165,37 165,85 75,110" fill="${s}"/>
+                    <polygon points="45,45 95,60 95,68 75,62 75,110 65,107 65,59 45,53" fill="${c}"/>
+                    <text x="64" y="45" fill="#fff" font-size="11" font-weight="bold">W</text>
+                    <text x="50" y="90" fill="#fff" font-size="11" font-weight="bold">H</text>
+                </svg>`
+            }
+        ];
+
+        // APP STATE
+        let currentShape = SHAPES[0];
+        let currentMetal = METALS[0];
+        let currentUnit = 'mm'; // 'mm' | 'cm' | 'm'
+        let currentScrap = 0; // 0, 5, 10 (%)
+        let currentView = 'home'; // 'home' | 'calc' | 'projects'
+        let savedPrices = JSON.parse(getStorage('turath_metal_prices_v2', '{}'));
+        let projects = JSON.parse(getStorage('turath_projects_v2', '[]'));
+        let activeProjectId = getStorage('turath_active_project_id', '');
+
+        // Temporary calc results
+        let lastUnitWeight = 0;
+        let lastBatchWeight = 0;
+        let lastBatchCost = 0;
+
+        function t(key) {
+            return (I18N[currentLang] && I18N[currentLang][key]) || key;
+        }
+
+        function initApp() {
+            ensureDefaultProject();
+            applyLanguage();
+            populateCalcMetals();
+            renderShapesGrid();
+            renderProjectsList();
+            updateFooterDisplay();
+            applyTheme(currentMetal);
+        }
+
+        function ensureDefaultProject() {
+            if (!projects || projects.length === 0) {
+                const defaultProj = {
+                    id: 'proj_' + Date.now(),
+                    name: currentLang === 'ar' ? 'المشروع الأول' : 'Main Project',
+                    createdAt: Date.now(),
+                    products: []
+                };
+                projects = [defaultProj];
+                activeProjectId = defaultProj.id;
+                saveProjects();
+            } else if (!activeProjectId || !projects.find(p => p.id === activeProjectId)) {
+                activeProjectId = projects[0].id;
+                setStorage('turath_active_project_id', activeProjectId);
+            }
+        }
+
+        function saveProjects() {
+            setStorage('turath_projects_v2', JSON.stringify(projects));
+            setStorage('turath_active_project_id', activeProjectId);
+        }
+
+        // BILINGUAL LOGIC
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            setStorage('turath_calc_lang', currentLang);
+            applyLanguage();
+        }
+
+        function applyLanguage() {
+            const isAr = currentLang === 'ar';
+            document.documentElement.setAttribute('lang', isAr ? 'ar' : 'en');
+            document.documentElement.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+
+            document.getElementById('langToggleBtn').innerText = isAr ? 'EN' : 'عربي';
+            document.getElementById('appTitleText').innerText = t('appTitle');
+            document.getElementById('navProjectsBtnText').innerText = t('navProjects');
+            document.getElementById('homeSectionTitle').innerText = t('homeSectionTitle');
+            document.getElementById('homeShapesCount').innerText = t('homeShapesCount');
+            document.getElementById('contactWorkshopLabel').innerText = t('contactWorkshop');
+            document.getElementById('contactChatLabel').innerText = t('contactChat');
+
+            // Calc View texts
+            document.getElementById('backToProfilesText').innerText = t('backToProfiles');
+            document.getElementById('metalSelectLabel').innerText = t('metalSelectLabel');
+            document.getElementById('customDensityLabel').innerText = t('customDensity');
+            document.getElementById('kgPriceLabel').innerText = t('kgPrice');
+            document.getElementById('unitWeightLabel').innerText = t('unitWeight');
+            document.getElementById('scrapLabel').innerText = t('scrapLabel');
+            document.getElementById('piecesLabel').innerText = t('pieces');
+            document.getElementById('piecesUnitLabel').innerText = t('piecesUnit');
+            if (document.getElementById('batchWeightLabel')) document.getElementById('batchWeightLabel').innerText = t('batchWeight');
+            if (document.getElementById('batchCostLabel')) document.getElementById('batchCostLabel').innerText = t('batchCost');
+            if (document.getElementById('addToBOMBtnText')) document.getElementById('addToBOMBtnText').innerText = t('addToBOM');
+
+            // Projects View texts
+            document.getElementById('backToHomeFromProjectsText').innerText = t('backToHome');
+            document.getElementById('newProjectBtnText').innerText = t('newProject');
+            document.getElementById('projectProductsTitle').innerText = t('projectProducts');
+            document.getElementById('rawMaterialTitle').innerText = t('rawMaterialTitle');
+            document.getElementById('grandTotalWeightLabel').innerText = t('grandTotalWeight');
+            document.getElementById('grandTotalCostLabel').innerText = t('grandTotalCost');
+            document.getElementById('sendWhatsAppBtnText').innerText = t('sendWhatsApp');
+            document.getElementById('copyReportBtnText').innerText = t('copyReport');
+
+            // Modal texts
+            document.getElementById('modalTitle').innerText = t('modalTitle');
+            document.getElementById('modalProjectLabel').innerText = t('modalProject');
+            document.getElementById('modalProductLabel').innerText = t('modalProduct');
+            document.getElementById('modalProductQtyLabel').innerText = t('modalProductQty');
+            document.getElementById('modalQtyLabel').innerText = t('modalQty');
+            document.getElementById('modalQtyUnit').innerText = t('modalQtyUnit');
+            document.getElementById('modalPartShapeLabel').innerText = t('modalPartShape');
+            document.getElementById('modalPartWeightLabel').innerText = t('modalPartWeight');
+            document.getElementById('modalPartCostLabel').innerText = t('modalPartCost');
+            document.getElementById('modalConfirmBtnText').innerText = t('modalConfirm');
+            document.getElementById('modalCancelBtnText').innerText = t('modalCancel');
+
+            populateCalcMetals();
+            renderShapesGrid();
+            renderDynamicInputs();
+            renderProjectsList();
+            renderModalProjectOptions();
+            renderModalChips();
+            updateFooterDisplay();
+
+            if (currentView === 'calc') {
+                document.getElementById('calcShapeTitle').innerText = isAr ? currentShape.ar : currentShape.en;
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toastMsg');
+            toast.innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2200);
+        }
+
+        // VIEW ROUTING
+        function showHomeView() {
+            currentView = 'home';
+            document.getElementById('homeView').classList.remove('hidden');
+            document.getElementById('calcView').classList.add('hidden');
+            document.getElementById('projectsView').classList.add('hidden');
+            updateFooterDisplay();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showCalcView(shapeId) {
+            currentView = 'calc';
+            if (shapeId) {
+                currentShape = SHAPES.find(s => s.id === shapeId) || SHAPES[0];
+            }
+            document.getElementById('homeView').classList.add('hidden');
+            document.getElementById('calcView').classList.remove('hidden');
+            document.getElementById('projectsView').classList.add('hidden');
+
+            const isAr = currentLang === 'ar';
+            document.getElementById('calcShapeTitle').innerText = isAr ? currentShape.ar : currentShape.en;
+            document.getElementById('activeSvgContainer').innerHTML = currentShape.svg(currentMetal.color, currentMetal.shade, currentMetal.light);
+
+            // Update active unit toggle in top nav
+            document.querySelectorAll('#calcUnitToggle .unit-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.unit === currentUnit);
+            });
+
+            renderDynamicInputs();
+            populatePriceForMetal(currentMetal);
+            calculate();
+            updateFooterDisplay();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showProjectsView() {
+            currentView = 'projects';
+            document.getElementById('homeView').classList.add('hidden');
+            document.getElementById('calcView').classList.add('hidden');
+            document.getElementById('projectsView').classList.remove('hidden');
+            renderProjectsList();
+            updateFooterDisplay();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function onFooterActionClick() {
+            if (currentView === 'calc') {
+                openAddToProductModal();
+            } else if (currentView === 'home') {
+                showProjectsView();
+            } else if (currentView === 'projects') {
+                sendProjectToWhatsApp();
+            }
+        }
+
+        function onStickyFooterTotalsClick() {
+            if (currentView === 'projects') {
+                document.getElementById('projectGrandTotalsCard')?.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                showProjectsView();
+            }
+        }
+
+        // METALS & THEMES
+        function populateCalcMetals() {
+            const isAr = currentLang === 'ar';
+            const select = document.getElementById('calcMetalSelect');
+            if (!select) return;
+
+            select.innerHTML = METALS.map(m => {
+                const name = isAr ? m.arName : m.enName;
+                return `<option value="${m.id}">${name}</option>`;
+            }).join('');
+
+            select.value = currentMetal.id;
+        }
+
+        function onCalcMetalChange() {
+            const id = document.getElementById('calcMetalSelect').value;
+            setMetalById(id);
+        }
+
+        function setMetalById(id) {
+            currentMetal = METALS.find(m => m.id === id) || METALS[0];
+            const select = document.getElementById('calcMetalSelect');
+            if (select) select.value = currentMetal.id;
+
+            const customRow = document.getElementById('customDensityRow');
+            if (currentMetal.id === 'custom') {
+                customRow.classList.remove('hidden');
+            } else {
+                customRow.classList.add('hidden');
+            }
+
+            populatePriceForMetal(currentMetal);
+            applyTheme(currentMetal);
+            calculate();
+        }
+
+        function populatePriceForMetal(metal) {
+            const priceInput = document.getElementById('inputPrice');
+            if (!priceInput) return;
+            const remembered = savedPrices[metal.id];
+            if (remembered !== undefined && remembered !== null) {
+                priceInput.value = remembered;
+            } else {
+                priceInput.value = metal.defaultPrice;
+            }
+        }
+
+        function onPriceInput() {
+            const priceVal = parseFloat(document.getElementById('inputPrice').value) || 0;
+            savedPrices[currentMetal.id] = priceVal;
+            setStorage('turath_metal_prices_v2', JSON.stringify(savedPrices));
+            calculate();
+        }
+
+        function applyTheme(metal) {
+            document.documentElement.style.setProperty('--accent', metal.color);
+            const badge = document.getElementById('calcDensityBadge');
+            if (badge) badge.innerText = `${metal.density} g/cm³`;
+
+            renderShapesGrid();
+            if (currentView === 'calc') {
+                document.getElementById('activeSvgContainer').innerHTML = currentShape.svg(metal.color, metal.shade, metal.light);
+            }
+        }
+
+        // UNIFIED GLOBAL UNIT (mm | cm | m)
+        function setGlobalUnit(newUnit) {
+            if (currentUnit === newUnit) return;
+            const oldUnit = currentUnit;
+            currentUnit = newUnit;
+
+            document.querySelectorAll('#calcUnitToggle .unit-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.unit === newUnit);
+            });
+
+            document.querySelectorAll('.dim-unit-badge').forEach(badge => {
+                badge.innerText = newUnit;
+            });
+
+            // Proportional conversion of existing values
+            const toCm = { mm: 0.1, cm: 1.0, m: 100.0 };
+            const fromCm = { mm: 10.0, cm: 1.0, m: 0.01 };
+            currentShape.fields.forEach(f => {
+                const el = document.getElementById(`dim_${f.id}`);
+                if (el && el.value !== "" && !isNaN(el.value)) {
+                    const raw = parseFloat(el.value);
+                    if (raw > 0) {
+                        const inCm = raw * toCm[oldUnit];
+                        const inNew = inCm * fromCm[newUnit];
+                        el.value = Number(inNew.toPrecision(6)).toString();
+                    }
+                }
+            });
+
+            calculate();
+        }
+
+        // SCRAP % SELECTOR [0% | 5% | 10%]
+        function setScrap(percent) {
+            currentScrap = percent;
+            document.querySelectorAll('.scrap-btn').forEach(btn => {
+                btn.classList.toggle('active', parseInt(btn.dataset.val) === percent);
+            });
+            const badge = document.getElementById('scrapValBadge');
+            if (badge) badge.innerText = `${percent}%`;
+            calculate();
+        }
+
+        // SHAPES GRID
+        function renderShapesGrid() {
+            const grid = document.getElementById('shapesGridContainer');
+            if (!grid) return;
+
+            grid.innerHTML = SHAPES.map(shape => `
+                <div class="shape-card" onclick="showCalcView('${shape.id}')">
+                    ${shape.svg(currentMetal.color, currentMetal.shade, currentMetal.light)}
+                    <div class="en-name">${shape.en}</div>
+                    <div class="ar-name">${shape.ar}</div>
+                </div>
+            `).join('');
+        }
+
+        // DYNAMIC DIMENSION INPUTS (Clean full-width with placeholder="0" and unit badge at edge)
+        function renderDynamicInputs() {
+            const container = document.getElementById('dynamicInputs');
+            if (!container) return;
+            const isAr = currentLang === 'ar';
+
+            container.innerHTML = currentShape.fields.map(f => {
+                const label = isAr ? f.ar : f.en;
+                return `
+                    <div class="input-row">
+                        <div class="input-label">${label}</div>
+                        <input type="number" id="dim_${f.id}" placeholder="0" step="any" oninput="calculate()">
+                        <div class="input-unit dim-unit-badge">${currentUnit}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // CALCULATION LOGIC (With Digital Scale & Scrap Allowance)
+        function calculate() {
+            let density = currentMetal.density;
+            if (currentMetal.id === 'custom') {
+                density = parseFloat(document.getElementById('customDensityInput')?.value) || 0;
+            }
+            const densityBadge = document.getElementById('calcDensityBadge');
+            if (densityBadge) densityBadge.innerText = `${density} g/cm³`;
+
+            const toCmFactor = { mm: 0.1, cm: 1.0, m: 100.0 };
+            const valsInCm = {};
+            let hasAtLeastOneVal = false;
+
+            currentShape.fields.forEach(f => {
+                const raw = parseFloat(document.getElementById(`dim_${f.id}`)?.value) || 0;
+                if (raw > 0) hasAtLeastOneVal = true;
+                valsInCm[f.id] = raw * (toCmFactor[currentUnit] || 0.1);
+            });
+
+            const qty = parseFloat(document.getElementById('inputQty')?.value) || 1;
+            const price = parseFloat(document.getElementById('inputPrice')?.value) || 0;
+
+            let unitWeightKg = 0;
+            let batchNetWeightKg = 0;
+            let batchWeightWithScrap = 0;
+            let batchCostEgp = 0;
+
+            if (hasAtLeastOneVal) {
+                const volumeCm3 = currentShape.calc(valsInCm) || 0;
+                if (volumeCm3 > 0) {
+                    unitWeightKg = (volumeCm3 * density) / 1000;
+                    batchNetWeightKg = unitWeightKg * qty;
+                    // Apply Scrap Allowance
+                    const scrapFactor = 1 + (currentScrap / 100);
+                    batchWeightWithScrap = batchNetWeightKg * scrapFactor;
+                    batchCostEgp = batchWeightWithScrap * price;
+                }
+            }
+
+            lastUnitWeight = unitWeightKg;
+            lastBatchWeight = batchWeightWithScrap;
+            lastBatchCost = batchCostEgp;
+
+            // Single Piece Weight (Scale in Top-Right Column)
+            const scaleEl = document.getElementById('statUnitWeight');
+            if (scaleEl) scaleEl.innerText = unitWeightKg.toFixed(2);
+
+            updateFooterDisplay();
+        }
+
+        function updateFooterDisplay() {
+            const footerWeightEl = document.getElementById('footerWeight');
+            const footerCostEl = document.getElementById('footerCost');
+            const footerSubLabelEl = document.getElementById('footerSubLabel');
+            const footerActionBtnText = document.getElementById('footerActionBtnText');
+            const isAr = currentLang === 'ar';
+
+            if (currentView === 'calc') {
+                const scrapNotice = currentScrap > 0 ? ` (+${currentScrap}% ${t('scrapBadge') || 'هالك'})` : '';
+                if (footerSubLabelEl) footerSubLabelEl.innerText = (isAr ? 'إجمالي القطعة الحالية' : 'Current Part Total') + scrapNotice;
+                if (footerWeightEl) footerWeightEl.innerText = `${lastBatchWeight.toFixed(2)} kg`;
+                if (footerCostEl) footerCostEl.innerText = `${lastBatchCost.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} EGP`;
+                if (footerActionBtnText) footerActionBtnText.innerText = isAr ? '+ إضافة للمشروع' : '+ Add to Project';
+            } else {
+                // Compute Project Totals
+                const totals = computeProjectGrandTotals(getActiveProject());
+                if (footerSubLabelEl) footerSubLabelEl.innerText = isAr ? 'إجمالي خامات المشروع' : 'Total Project Materials';
+                if (footerWeightEl) footerWeightEl.innerText = `${totals.totalWeight.toFixed(2)} kg`;
+                if (footerCostEl) footerCostEl.innerText = `${totals.totalCost.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} EGP`;
+                if (footerActionBtnText) {
+                    if (currentView === 'home') {
+                        footerActionBtnText.innerText = isAr ? `المشاريع (${projects.length}) 📁` : `Projects (${projects.length}) 📁`;
+                    } else {
+                        footerActionBtnText.innerText = isAr ? 'واتساب الورشة 📱' : 'Send WhatsApp 📱';
+                    }
+                }
+            }
+
+            // Update Header Projects Count
+            const totalProjs = projects.length;
+            const headerBadge = document.getElementById('headerProjectsCount');
+            if (headerBadge) headerBadge.innerText = totalProjs;
+        }
+
+        function getActiveProject() {
+            return projects.find(p => p.id === activeProjectId) || projects[0];
+        }
+
+        // 3-TIER SYSTEM: PROJECTS & BOM MANAGEMENT
+        function renderProjectsList() {
+            const project = getActiveProject();
+            const select = document.getElementById('projectSelect');
+            if (select) {
+                select.innerHTML = projects.map(p => 
+                    `<option value="${p.id}" ${p.id === activeProjectId ? 'selected' : ''}>📁 ${p.name} (${(p.products || []).length} ${t('productsCount')})</option>`
+                ).join('');
+            }
+
+            const productsContainer = document.getElementById('productsListContainer');
+            const productsSub = document.getElementById('productsCountSub');
+            if (!project || !project.products || project.products.length === 0) {
+                if (productsSub) productsSub.innerText = `0 ${t('productsCount')}`;
+                productsContainer.innerHTML = `
+                    <div class="empty-state">
+                        <p>${t('emptyProjectNotice')}</p>
+                        <button class="btn-flat" onclick="showHomeView()">${t('emptyAddFirst')}</button>
+                    </div>
+                `;
+                renderRawMaterialSummary([]);
+                renderGrandTotals(0, 0);
+                return;
+            }
+
+            if (productsSub) productsSub.innerText = `${project.products.length} ${t('productsCount')}`;
+
+            productsContainer.innerHTML = project.products.map(prod => {
+                let prodUnitWeight = 0;
+                let prodUnitCost = 0;
+
+                const partsHtml = (prod.parts || []).map(part => {
+                    prodUnitWeight += (part.unitWeight * part.partQty);
+                    prodUnitCost += part.totalCost;
+                    const scrapBadge = part.scrap > 0 ? ` <span style="color:var(--accent); font-size:10px;">(+${part.scrap}% ${t('scrapBadge') || 'هالك'})</span>` : '';
+
+                    return `
+                        <div class="part-row">
+                            <div class="part-info">
+                                <div class="part-info-top">
+                                    <span class="part-metal-chip" style="background-color: ${part.metalColor};"></span>
+                                    <span class="part-shape-name">${part.shapeName}</span>
+                                    <span style="font-size:10px; color:var(--text-muted);">(${part.partQty} ${t('piecesWord')})${scrapBadge}</span>
+                                </div>
+                                <div class="part-dims">${part.metalName} | ${part.dims}</div>
+                            </div>
+                            <div class="part-stats">
+                                <div class="part-weight">${part.totalWeight.toFixed(2)} kg</div>
+                                <div class="part-cost">${part.totalCost.toLocaleString('en-US', {maximumFractionDigits:0})} EGP</div>
+                            </div>
+                            <button class="del-btn" onclick="deletePartFromProduct('${prod.id}', '${part.id}')" title="حذف">✕</button>
+                        </div>
+                    `;
+                }).join('');
+
+                const prodBatchWeight = prodUnitWeight * prod.qty;
+                const prodBatchCost = prodUnitCost * prod.qty;
+
+                return `
+                    <div class="product-card">
+                        <div class="product-card-header">
+                            <div class="product-card-title">
+                                <strong>🏷️ ${prod.name}</strong>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <div class="product-multiplier">
+                                    <span>${t('modalQty')}:</span>
+                                    <input type="number" min="1" value="${prod.qty}" onchange="updateProductQty('${prod.id}', this.value)">
+                                </div>
+                                <button class="del-btn" onclick="deleteProduct('${prod.id}')" title="حذف المنتج">🗑️</button>
+                            </div>
+                        </div>
+                        <div class="product-parts-list">
+                            ${partsHtml}
+                        </div>
+                        <div class="product-card-footer">
+                            <span>${t('modalPartWeight')}: <strong>${prodBatchWeight.toFixed(2)} kg</strong></span>
+                            <span>${t('modalPartCost')}: <strong>${prodBatchCost.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} EGP</strong></span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Compute raw materials & grand totals
+            const totals = computeProjectGrandTotals(project);
+            renderRawMaterialSummary(totals.metalGroups);
+            renderGrandTotals(totals.totalWeight, totals.totalCost);
+            updateFooterDisplay();
+        }
+
+        function computeProjectGrandTotals(project) {
+            if (!project || !project.products) return { totalWeight: 0, totalCost: 0, metalGroups: [] };
+
+            const metalMap = {};
+
+            project.products.forEach(prod => {
+                const pQty = prod.qty || 1;
+                (prod.parts || []).forEach(part => {
+                    const mId = part.metalId;
+                    if (!metalMap[mId]) {
+                        metalMap[mId] = {
+                            id: mId,
+                            name: part.metalName,
+                            color: part.metalColor,
+                            totalWeight: 0,
+                            totalCost: 0
+                        };
+                    }
+                    metalMap[mId].totalWeight += (part.totalWeight * pQty);
+                    metalMap[mId].totalCost += (part.totalCost * pQty);
+                });
+            });
+
+            let grandW = 0;
+            let grandC = 0;
+            const groups = Object.values(metalMap);
+
+            groups.forEach(g => {
+                grandW += g.totalWeight;
+                grandC += g.totalCost;
+            });
+
+            return {
+                totalWeight: grandW,
+                totalCost: grandC,
+                metalGroups: groups
+            };
+        }
+
+        // RAW MATERIAL PROCUREMENT SUMMARY
+        function renderRawMaterialSummary(groups) {
+            const container = document.getElementById('rawMaterialTableContainer');
+            if (!container) return;
+
+            if (!groups || groups.length === 0) {
+                container.innerHTML = `<p style="font-size:11px; color:var(--text-muted); text-align:center; padding:10px 0;">-</p>`;
+                return;
+            }
+
+            container.innerHTML = `
+                <table class="raw-mat-table">
+                    <thead>
+                        <tr>
+                            <th>${t('metalCol')}</th>
+                            <th style="text-align:center;">${t('totalWeightCol')}</th>
+                            <th style="text-align:left;">${t('totalCostCol')}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${groups.map(g => `
+                            <tr>
+                                <td>
+                                    <div class="raw-mat-name">
+                                        <span class="part-metal-chip" style="background-color:${g.color};"></span>
+                                        <span>${g.name}</span>
+                                    </div>
+                                </td>
+                                <td style="text-align:center;" class="raw-mat-val">${g.totalWeight.toFixed(2)} kg</td>
+                                <td style="text-align:left;" class="raw-mat-val">${g.totalCost.toLocaleString('en-US', {maximumFractionDigits:0})} EGP</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function renderGrandTotals(w, c) {
+            document.getElementById('grandTotalWeight').innerText = `${w.toFixed(2)} kg`;
+            document.getElementById('grandTotalCost').innerText = `${c.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} EGP`;
+        }
+
+        function onProjectSelectChange() {
+            activeProjectId = document.getElementById('projectSelect').value;
+            setStorage('turath_active_project_id', activeProjectId);
+            renderProjectsList();
+            updateFooterDisplay();
+        }
+
+        function promptCreateNewProject() {
+            const name = prompt(t('enterProjectNamePrompt'), t('defaultProjectName'));
+            if (!name || !name.trim()) return;
+
+            const newProj = {
+                id: 'proj_' + Date.now(),
+                name: name.trim(),
+                createdAt: Date.now(),
+                products: []
+            };
+
+            projects.push(newProj);
+            activeProjectId = newProj.id;
+            saveProjects();
+            renderProjectsList();
+            showToast(t('defaultProjectName') + ' ✓');
+        }
+
+        function confirmDeleteCurrentProject() {
+            if (projects.length <= 1) {
+                alert(currentLang === 'ar' ? 'لا يمكن حذف المشروع الوحيد، يمكنك تفريغ محتوياته بدلاً من ذلك' : 'Cannot delete the only project');
+                return;
+            }
+
+            if (confirm(t('confirmDeleteProject'))) {
+                projects = projects.filter(p => p.id !== activeProjectId);
+                activeProjectId = projects[0].id;
+                saveProjects();
+                renderProjectsList();
+            }
+        }
+
+        function updateProductQty(prodId, newQty) {
+            const proj = getActiveProject();
+            const prod = (proj.products || []).find(p => p.id === prodId);
+            if (prod) {
+                prod.qty = Math.max(1, parseInt(newQty) || 1);
+                saveProjects();
+                renderProjectsList();
+            }
+        }
+
+        function deleteProduct(prodId) {
+            if (!confirm(t('confirmDeleteProduct'))) return;
+            const proj = getActiveProject();
+            proj.products = (proj.products || []).filter(p => p.id !== prodId);
+            saveProjects();
+            renderProjectsList();
+        }
+
+        function deletePartFromProduct(prodId, partId) {
+            const proj = getActiveProject();
+            const prod = (proj.products || []).find(p => p.id === prodId);
+            if (prod) {
+                prod.parts = (prod.parts || []).filter(part => part.id !== partId);
+                if (prod.parts.length === 0) {
+                    proj.products = proj.products.filter(p => p.id !== prodId);
+                }
+                saveProjects();
+                renderProjectsList();
+            }
+        }
+
+        // ADD TO PRODUCT MODAL
+        function openAddToProductModal() {
+            if (lastBatchWeight <= 0) {
+                alert(t('fillDimensionsWarning'));
+                return;
+            }
+
+            renderModalProjectOptions();
+            renderModalChips();
+
+            const isAr = currentLang === 'ar';
+            document.getElementById('modalPartShapeVal').innerText = isAr ? currentShape.ar : currentShape.en;
+            document.getElementById('modalPartWeightVal').innerText = `${lastBatchWeight.toFixed(2)} kg`;
+            document.getElementById('modalPartCostVal').innerText = `${lastBatchCost.toLocaleString('en-US', {maximumFractionDigits:0})} EGP`;
+
+            document.getElementById('modalProductQtyInput').value = 1;
+            document.getElementById('addPartModal').classList.remove('hidden');
+        }
+
+        function closeAddToProductModal() {
+            document.getElementById('addPartModal').classList.add('hidden');
+        }
+
+        function renderModalProjectOptions() {
+            const select = document.getElementById('modalProjectSelect');
+            if (!select) return;
+            select.innerHTML = projects.map(p => 
+                `<option value="${p.id}" ${p.id === activeProjectId ? 'selected' : ''}>${p.name}</option>`
+            ).join('');
+        }
+
+        function renderModalChips() {
+            const container = document.getElementById('modalProductChips');
+            if (!container) return;
+            const chips = (I18N[currentLang] && I18N[currentLang].presetProducts) || I18N.ar.presetProducts;
+            container.innerHTML = chips.map(c => `
+                <span class="chip" onclick="selectProductChip('${c}')">${c}</span>
+            `).join('');
+        }
+
+        function selectProductChip(name) {
+            document.getElementById('modalProductNameInput').value = name;
+            document.querySelectorAll('.chip').forEach(el => {
+                el.classList.toggle('active', el.innerText === name);
+            });
+        }
+
+        function confirmAddPartToProduct() {
+            const targetProjId = document.getElementById('modalProjectSelect').value;
+            const targetProj = projects.find(p => p.id === targetProjId) || getActiveProject();
+
+            let prodName = document.getElementById('modalProductNameInput').value.trim();
+            if (!prodName) {
+                prodName = currentLang === 'ar' ? 'منتج مخصص' : 'Custom Product';
+            }
+
+            const prodMultiplier = Math.max(1, parseInt(document.getElementById('modalProductQtyInput').value) || 1);
+            const partQty = parseFloat(document.getElementById('inputQty').value) || 1;
+            const kgPrice = parseFloat(document.getElementById('inputPrice').value) || 0;
+
+            const isAr = currentLang === 'ar';
+            const dimParts = currentShape.fields.map(f => {
+                const val = document.getElementById(`dim_${f.id}`)?.value || 0;
+                return `${f.id}:${val}${currentUnit}`;
+            }).join(' × ');
+
+            const newPart = {
+                id: 'part_' + Date.now(),
+                shapeId: currentShape.id,
+                shapeName: isAr ? currentShape.ar : currentShape.en,
+                metalId: currentMetal.id,
+                metalName: isAr ? currentMetal.arName : currentMetal.enName,
+                metalColor: currentMetal.color,
+                dims: dimParts,
+                scrap: currentScrap,
+                partQty: partQty,
+                unitWeight: lastUnitWeight,
+                totalWeight: lastBatchWeight,
+                kgPrice: kgPrice,
+                totalCost: lastBatchCost
+            };
+
+            // Check if product exists in this project
+            if (!targetProj.products) targetProj.products = [];
+            let existingProd = targetProj.products.find(p => p.name.toLowerCase() === prodName.toLowerCase());
+
+            if (existingProd) {
+                existingProd.parts.push(newPart);
+                if (prodMultiplier > 1 && existingProd.qty === 1) {
+                    existingProd.qty = prodMultiplier;
+                }
+            } else {
+                targetProj.products.push({
+                    id: 'prod_' + Date.now(),
+                    name: prodName,
+                    qty: prodMultiplier,
+                    parts: [newPart]
+                });
+            }
+
+            activeProjectId = targetProj.id;
+            saveProjects();
+            closeAddToProductModal();
+            showToast(t('partAddedSuccess'));
+
+            // Auto navigate to projects view to see the BOM
+            showProjectsView();
+        }
+
+        // WHATSAPP & COPY EXPORTS
+        function sendProjectToWhatsApp() {
+            const proj = getActiveProject();
+            if (!proj || !proj.products || proj.products.length === 0) {
+                alert(t('emptyProjectNotice'));
+                return;
+            }
+
+            const totals = computeProjectGrandTotals(proj);
+            const isAr = currentLang === 'ar';
+
+            let msg = isAr 
+                ? `*مقايسة تصنيع ومشغولات هندسية - ورشة تراث مصر*\n`
+                : `*Engineering Fabrication & BOM Spec Sheet - Turath Egypt*\n`;
+
+            msg += `══════════════════════════\n`;
+            msg += isAr ? `📁 *المشروع:* ${proj.name}\n` : `📁 *Project:* ${proj.name}\n`;
+            msg += isAr ? `📅 *التاريخ:* ${new Date().toLocaleDateString('ar-EG')}\n\n` : `📅 *Date:* ${new Date().toLocaleDateString('en-GB')}\n\n`;
+
+            msg += isAr ? `📦 *تفاصيل المنتجات والقطع:*\n` : `📦 *Products & Parts Breakdown:*\n`;
+            proj.products.forEach((prod, pIdx) => {
+                msg += `\n*${pIdx + 1}. ${prod.name}* (${isAr ? 'الكمية:' : 'Qty:'} ${prod.qty})\n`;
+                (prod.parts || []).forEach(part => {
+                    const scrapStr = part.scrap > 0 ? ` [${part.scrap}% ${isAr ? 'هالك' : 'Scrap'}]` : '';
+                    msg += `   ▪ ${part.shapeName} [${part.metalName}]\n`;
+                    msg += `     ${part.dims}${scrapStr} | ${isAr ? 'العدد بالمنتج:' : 'Per unit:'} ${part.partQty} | ${part.totalWeight.toFixed(2)} kg\n`;
+                });
+            });
+
+            msg += `\n──────────────────────────\n`;
+            msg += isAr ? `📊 *ملخص الخامات الخام للشراء:*\n` : `📊 *Raw Material Procurement Summary:*\n`;
+            totals.metalGroups.forEach(g => {
+                msg += `▪ ${g.name}: ${g.totalWeight.toFixed(2)} kg (${g.totalCost.toLocaleString('en-US', {maximumFractionDigits:0})} EGP)\n`;
+            });
+
+            msg += `══════════════════════════\n`;
+            msg += isAr 
+                ? `⚖️ *إجمالي وزن المشروع:* ${totals.totalWeight.toFixed(2)} kg\n`
+                : `⚖️ *Total Project Weight:* ${totals.totalWeight.toFixed(2)} kg\n`;
+            msg += isAr
+                ? `💰 *التكلفة المقدرة للخامات:* ${totals.totalCost.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} EGP\n`
+                : `💰 *Estimated Material Cost:* ${totals.totalCost.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} EGP\n`;
+            msg += isAr
+                ? `📞 *رقم الورشة المعتمد:* 01016771010\n`
+                : `📞 *Workshop Contact:* 01016771010\n`;
+            msg += isAr
+                ? `يرجى الإفادة بمدة التنفيذ والتصنيع.`
+                : `Please provide fabrication lead-time and quotation confirmation.`;
+
+            const encoded = encodeURIComponent(msg);
+            window.open(`https://wa.me/${OFFICIAL_WHATSAPP_NUMBER}?text=${encoded}`, '_blank');
+        }
+
+        function copyProjectReport() {
+            const proj = getActiveProject();
+            if (!proj || !proj.products || proj.products.length === 0) {
+                alert(t('emptyProjectNotice'));
+                return;
+            }
+
+            const totals = computeProjectGrandTotals(proj);
+            const isAr = currentLang === 'ar';
+
+            let msg = isAr 
+                ? `*مقايسة تصنيع ومشغولات هندسية - ورشة تراث مصر*\n`
+                : `*Engineering Fabrication & BOM Spec Sheet - Turath Egypt*\n`;
+
+            msg += `==========================================\n`;
+            msg += isAr ? `المشروع: ${proj.name}\n` : `Project: ${proj.name}\n`;
+            msg += isAr ? `التاريخ: ${new Date().toLocaleDateString('ar-EG')}\n\n` : `Date: ${new Date().toLocaleDateString('en-GB')}\n\n`;
+
+            msg += isAr ? `قائمة المنتجات والمكونات:\n` : `Products & Components:\n`;
+            proj.products.forEach((prod, pIdx) => {
+                msg += `\n[${pIdx + 1}] ${prod.name} (${isAr ? 'عدد:' : 'Qty:'} ${prod.qty})\n`;
+                (prod.parts || []).forEach(part => {
+                    const scrapStr = part.scrap > 0 ? ` [${part.scrap}% ${isAr ? 'هالك' : 'Scrap'}]` : '';
+                    msg += ` - ${part.shapeName} (${part.metalName}) | ${part.dims}${scrapStr} | عدد: ${part.partQty} | وزن: ${part.totalWeight.toFixed(2)} kg | تكلفة: ${part.totalCost.toFixed(2)} EGP\n`;
+                });
+            });
+
+            msg += `\n==========================================\n`;
+            msg += isAr ? `ملخص الخامات الخام للشراء:\n` : `Raw Material Procurement Summary:\n`;
+            totals.metalGroups.forEach(g => {
+                msg += ` - ${g.name}: ${g.totalWeight.toFixed(2)} kg | ${g.totalCost.toFixed(2)} EGP\n`;
+            });
+
+            msg += `==========================================\n`;
+            msg += isAr ? `إجمالي وزن المشروع: ${totals.totalWeight.toFixed(2)} kg\n` : `Total Project Weight: ${totals.totalWeight.toFixed(2)} kg\n`;
+            msg += isAr ? `إجمالي تكلفة الخامات: ${totals.totalCost.toFixed(2)} EGP\n` : `Total Material Cost: ${totals.totalCost.toFixed(2)} EGP\n`;
+            msg += `رقم الورشة المعتمد: 01016771010\n`;
+
+            navigator.clipboard.writeText(msg).then(() => {
+                const btnText = document.getElementById('copyReportBtnText');
+                if (btnText) {
+                    btnText.innerText = t('reportCopied');
+                    setTimeout(() => { btnText.innerText = t('copyReport'); }, 2000);
+                }
+            }).catch(() => {
+                alert('يرجى نسخ التقرير يدوياً');
+            });
+        }
+
+        // PWA SERVICE WORKER REGISTRATION & INSTALL PROMPT
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw-calc.js').catch(err => {
+                    console.log('SW registration note:', err);
+                });
+            });
+        }
+
+        let deferredPrompt;
+        const installBtn = document.getElementById('installBtn');
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            if (installBtn) installBtn.classList.remove('hidden');
+        });
+
+        if (installBtn) {
+            installBtn.addEventListener('click', async () => {
+                if (!deferredPrompt) return;
+                deferredPrompt.prompt();
+                await deferredPrompt.userChoice;
+                deferredPrompt = null;
+                installBtn.classList.add('hidden');
+            });
+        }
+
+        
+        // Media Protection (Disable right click on visuals, drag & save shortcuts)
+        const preventMediaContext = (e) => {
+            if (e.target && (e.target.closest('img, svg, canvas') || e.target.tagName === 'IMG' || e.target.tagName === 'SVG' || e.target.tagName === 'CANVAS')) {
+                e.preventDefault();
+                return false;
+            }
+        };
+        window.addEventListener('contextmenu', preventMediaContext, { capture: true });
+        document.addEventListener('contextmenu', preventMediaContext, { capture: true });
+        window.addEventListener('dragstart', preventMediaContext, { capture: true });
+        document.addEventListener('dragstart', preventMediaContext, { capture: true });
+        window.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) {
+                e.preventDefault();
+                return false;
+            }
+        }, { capture: true });
+
+        // Launch
+        initApp();
+    </script>
+    <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=148068092481360&ev=PageView&noscript=1" /></noscript>
+</body>
+</html>

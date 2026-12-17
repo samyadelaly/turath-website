@@ -1,0 +1,2546 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="is-rtl">
+<head>
+  <base href="/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0A0A0A">
+
+  <script>
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted || performance.navigation.type === 2) {
+      // 1. Instantly blackout screen (Inline Force)
+      var preloader = document.getElementById('preloader') || document.querySelector('.preloader');
+      if (preloader) {
+        preloader.style.cssText = 'transition: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; display: none !important;';
+      }
+      
+      // 2. Instantly kill menu overlay (Inline Force)
+      var mobileMenu = document.querySelector('.nav-drawer, #mobile-menu, [data-menu-drawer], #nav-drawer');
+      if (mobileMenu) {
+        mobileMenu.classList.remove('active', 'open', 'opacity-100', 'is-open', 'hidden', 'opacity-0', 'pointer-events-none');
+        mobileMenu.style.removeProperty('display');
+        mobileMenu.style.removeProperty('opacity');
+        mobileMenu.style.visibility = 'hidden';
+        mobileMenu.style.pointerEvents = 'none';
+        mobileMenu.style.transform = 'translateY(100%)';
+        document.body.classList.remove('overflow-hidden', 'menu-open');
+        var trigger = document.getElementById('menu-trigger');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      }
+      
+      // 3. Smooth fade out after scroll settles
+      if (preloader) {
+        setTimeout(function() {
+          preloader.style.cssText = 'transition: opacity 0.6s ease, visibility 0.6s ease !important; opacity: 0 !important; visibility: hidden !important; z-index: -1 !important;';
+        }, 500);
+      }
+    }
+  });
+  </script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PDYBS5D7CZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-PDYBS5D7CZ');
+  </script>
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '148068092481360');
+    fbq('track', 'PageView');
+  </script>
+  <!-- End Meta Pixel Code -->
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow">
+    <!-- Geographic & Local Search Meta Tags -->
+
+  <title>طاولات وكونسول نحاسي | تراث — تشكيل نحاس يدوي</title>
+
+  <link rel="canonical" href="https://turath-egypt.vercel.app/tables-ar">
+  <link rel="alternate" hreflang="ar" href="https://turath-egypt.vercel.app/tables-ar">
+  <link rel="alternate" hreflang="en" href="https://turath-egypt.vercel.app/tables">
+  <link rel="alternate" hreflang="x-default" href="https://turath-egypt.vercel.app/tables">
+  <meta name="description" content="طاولات قهوة، طاولات جانبية، وكونسول نحاسي  ومشغول يدوياً في القاهرة منذ 2012.">
+
+    <!-- Favicon & Icons -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(function() {}); });
+    }
+  </script>
+
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TURATH Egypt — تراث لتصنيع النحاس">
+  <meta property="og:url" content="https://turath-egypt.vercel.app/tables-ar">
+  <meta property="og:title" content="طاولات وكونسول نحاسي | تراث — تشكيل نحاس يدوي">
+  <meta property="og:description" content="طاولات قهوة، طاولات جانبية، وكونسول نحاسي  ومشغول يدوياً في القاهرة منذ 2012.">
+  <meta property="og:image" content="https://turath-egypt.vercel.app/assets/images/tables/table-01.jpg">
+  <meta property="og:image:secure_url" content="https://turath-egypt.vercel.app/assets/images/tables/table-01.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="طاولات قهوة وكونسول نحاس خالص فاخر — ورشة تراث بالجمالية">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@turath_egypt">
+  <meta name="twitter:creator" content="@turath_egypt">
+  <meta name="twitter:url" content="https://turath-egypt.vercel.app/tables-ar">
+  <meta name="twitter:title" content="طاولات وكونسول نحاسي | تراث — تشكيل نحاس يدوي">
+  <meta name="twitter:description" content="طاولات قهوة، طاولات جانبية، وكونسول نحاسي  ومشغول يدوياً في القاهرة منذ 2012.">
+  <meta name="twitter:image" content="https://turath-egypt.vercel.app/assets/images/tables/table-01.jpg">
+  <meta name="twitter:image:alt" content="طاولات قهوة وكونسول نحاس خالص فاخر — ورشة تراث بالجمالية">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Space+Mono:wght@700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+
+  <link rel="stylesheet" href="./src/style.css">
+  <!-- Critical Anti-FOUC & Strict Sizing Styles -->
+  <style>
+    #preloader, #luxury-preloader, .preloader {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      z-index: 99999 !important;
+      pointer-events: none !important;
+      transition: opacity 1s ease-in-out !important;
+      background: transparent !important;
+    }
+    #product-wa-btn, #share-btn, #sound-toggle-btn {
+      width: 24px !important;
+      height: 24px !important;
+      min-width: 24px !important;
+      min-height: 24px !important;
+      max-width: 24px !important;
+      max-height: 24px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-shrink: 0 !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
+    }
+    #product-wa-btn svg, #share-btn svg, #sound-toggle-btn svg {
+      width: 20px !important;
+      height: 20px !important;
+      min-width: 20px !important;
+      min-height: 20px !important;
+      max-width: 20px !important;
+      max-height: 20px !important;
+      display: block !important;
+      flex-shrink: 0 !important;
+    }
+    /* CRITICAL ZERO-FOUC HARDWARE LAYOUT (Enforced before Tailwind/CDN loads) */
+    [class*="grid-cols-3"] {
+      display: grid !important;
+      grid-template-columns: 1fr auto 1fr !important;
+      align-items: center !important;
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100% !important;
+      z-index: 50 !important;
+      box-sizing: border-box !important;
+    }
+    .justify-self-start {
+      justify-self: start !important;
+    }
+    .justify-self-center {
+      justify-self: center !important;
+      text-align: center !important;
+    }
+    .justify-self-end {
+      justify-self: end !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-end !important;
+      gap: 0.75rem !important;
+    }
+    [class*="top-[15%]"], [class*="top-[14%]"], [class*="top-[12%]"], [class*="top-[16%]"], [class*="top-[18%]"], [class*="top-[20%]"] {
+      position: absolute !important;
+      top: 15% !important;
+      left: 0 !important;
+      width: 100% !important;
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+      z-index: 40 !important;
+      box-sizing: border-box !important;
+    }
+    [class*="top-1/2"] {
+      position: absolute !important;
+      top: 50% !important;
+      left: 0 !important;
+      width: 100% !important;
+      transform: translateY(-50%) !important;
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      z-index: 40 !important;
+      box-sizing: border-box !important;
+    }
+    #slider-image, #slider-video, #masterpiece-img {
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+    }
+  </style>
+  <style> 
+    @media (max-width: 1024px) { 
+      .desktop-nav-menu, nav ul { 
+        display: none !important; 
+        opacity: 0 !important; 
+        visibility: hidden !important; 
+      } 
+    } 
+  </style>
+  <script>
+    // Dynamic Metadata & Route Sync Utility
+    function updateTurathDynamicMeta(item) {
+      if (!item) return;
+      var title = (item.title || '') + (item.titleAr ? ' | ' + item.titleAr : '') + ' | TURATH — Bespoke brass & Copper';
+      var desc = ((item.desc || item.description || '') + (item.descAr || item.descriptionAr ? ' — ' + (item.descAr || item.descriptionAr) : '')).trim();
+      var canonical = item.id ? ('https://turath-egypt.vercel.app/products/' + item.id + '/') : window.location.href.split('?')[0];
+      var img = item.desktopSrc ? ('https://turath-egypt.vercel.app' + item.desktopSrc) : (item.src ? ('https://turath-egypt.vercel.app' + item.src) : (item.poster ? ('https://turath-egypt.vercel.app' + item.poster) : ''));
+
+      document.title = title;
+
+      function setTag(sel, attr, val, createAttr, createVal) {
+        var el = document.querySelector(sel);
+        if (!el && createAttr) {
+          el = document.createElement(sel.startsWith('link') ? 'link' : 'meta');
+          el.setAttribute(createAttr, createVal);
+          document.head.appendChild(el);
+        }
+        if (el) el.setAttribute(attr, val);
+      }
+
+      setTag('meta[name="description"]', 'content', desc, 'name', 'description');
+      setTag('link[rel="canonical"]', 'href', canonical, 'rel', 'canonical');
+      setTag('meta[property="og:title"]', 'content', title, 'property', 'og:title');
+      setTag('meta[property="og:description"]', 'content', desc, 'property', 'og:description');
+      setTag('meta[property="og:url"]', 'content', canonical, 'property', 'og:url');
+      if (img) setTag('meta[property="og:image"]', 'content', img, 'property', 'og:image');
+      setTag('meta[name="twitter:title"]', 'content', title, 'name', 'twitter:title');
+      setTag('meta[name="twitter:description"]', 'content', desc, 'name', 'twitter:description');
+      if (img) setTag('meta[name="twitter:image"]', 'content', img, 'name', 'twitter:image');
+
+      if (window.history && window.history.replaceState && item.id) {
+        var url = new URL(window.location.href);
+        url.searchParams.set('product', item.id);
+        window.history.replaceState({ productId: item.id }, '', url.toString());
+      }
+    }
+  </script>
+
+  <!-- CollectionPage & ItemList JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "الرئيسية | تراث مصر",
+          "item": "https://turath-egypt.vercel.app/ar"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "طاولات وكونسول نحاسي",
+          "item": "https://turath-egypt.vercel.app/tables-ar"
+        }
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "name": "Tables & Consoles | ترابيزات وطاولات كونسول نحاسية | TURATH",
+      "description": "طاولات قهوة وجانبية وكونسول نحاسي تُنفذ حسب الطلب في القاهرة. تعمل تراث بالنحاس الأصفر والأحمر، وتحدد الخامة لكل تصميم.",
+      "url": "https://turath-egypt.vercel.app/tables",
+      "keywords": "طاولات نحاس, طاولات جانبية نحاسية, طاولات قهوة, كونسول نحاس, أثاث نحاسي حسب الطلب, نحاسيات, نحاسيات مصر, brass tables, brass side tables, brass coffee tables, brass consoles, bespoke brass furniture, brassware, copperware, Yellow Brass, Red Copper",
+      "publisher": {
+        "@type": "Organization",
+        "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
+        "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
+        "url": "https://turath-egypt.vercel.app/",
+        "areaServed": [
+          {
+            "@type": "Country",
+            "name": "Egypt"
+          },
+          {
+            "@type": "Country",
+            "name": "Saudi Arabia"
+          },
+          {
+            "@type": "Country",
+            "name": "United Arab Emirates"
+          },
+          {
+            "@type": "Country",
+            "name": "Kuwait"
+          },
+          {
+            "@type": "Country",
+            "name": "Qatar"
+          },
+          {
+            "@type": "Country",
+            "name": "United States"
+          },
+          {
+            "@type": "Country",
+            "name": "United Kingdom"
+          }
+        ]
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "name": "Tables & Consoles Collection",
+        "numberOfItems": 9,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "طاولة جانبية أسطوانية بألواح نحاس متدرجة",
+            "url": "https://turath-egypt.vercel.app/products/tables-item-1/",
+            "image": "https://turath-egypt.vercel.app/assets/images/tables/staggered-brass-plate-cylinder-table.jpg",
+            "item": {
+              "@type": "Product",
+              "name": "طاولة جانبية أسطوانية بألواح نحاس متدرجة",
+              "image": "https://turath-egypt.vercel.app/assets/images/tables/staggered-brass-plate-cylinder-table.jpg",
+              "description": "طاولة جانبية أسطوانية بقاعدة من قضبان النحاس الأصفر وألواح نحاسية متدرجة معتّقة كيميائياً، مصممة لحمل قرصة زجاجية.",
+              "material": "نحاس أصفر مصمت عالي النقاء (CuZn40) ونحاس أحمر نقي (99.9%) — سباكة رملية وطرق يدوي وتعتيق أنتيك",
+              "brand": {
+                "@type": "Brand",
+                "name": "TURATH"
+              },
+              "manufacturer": {
+                "@type": "Organization",
+                "name": "ورشة تراث لتصنيع النحاس بالجمالية",
+                "url": "https://turath-egypt.vercel.app/"
+              },
+              "countryOfOrigin": {
+                "@type": "Country",
+                "name": "Egypt"
+              },
+              "offers": {
+                "@type": "Offer",
+                "priceCurrency": "EGP",
+                "availability": "https://schema.org/PreOrder",
+                "itemCondition": "https://schema.org/NewCondition",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "TURATH Egypt"
+                }
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "طقم طاولات جانبية متداخلة بقواعد نحاس",
+            "url": "https://turath-egypt.vercel.app/products/tables-item-2/",
+            "image": "https://turath-egypt.vercel.app/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg",
+            "item": {
+              "@type": "Product",
+              "name": "طقم طاولات جانبية متداخلة بقواعد نحاس",
+              "image": "https://turath-egypt.vercel.app/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg",
+              "description": "طقم مزدوج من الطاولات الجانبية بقوائم رشيقة من النحاس الأصفر المصنفر مصمم لاستقبال أسطح زجاجية شفافة.",
+              "material": "نحاس أصفر مصمت عالي النقاء (CuZn40) ونحاس أحمر نقي (99.9%) — سباكة رملية وطرق يدوي وتعتيق أنتيك",
+              "brand": {
+                "@type": "Brand",
+                "name": "TURATH"
+              },
+              "manufacturer": {
+                "@type": "Organization",
+                "name": "ورشة تراث لتصنيع النحاس بالجمالية",
+                "url": "https://turath-egypt.vercel.app/"
+              },
+              "countryOfOrigin": {
+                "@type": "Country",
+                "name": "Egypt"
+              },
+              "offers": {
+                "@type": "Offer",
+                "priceCurrency": "EGP",
+                "availability": "https://schema.org/PreOrder",
+                "itemCondition": "https://schema.org/NewCondition",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "TURATH Egypt"
+                }
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "طقم طاولات قهوة دائرية متداخلة من النحاس",
+            "url": "https://turath-egypt.vercel.app/products/tables-item-3/",
+            "image": "https://turath-egypt.vercel.app/assets/images/tables/nesting-circular-brass-coffee-tables.jpg",
+            "item": {
+              "@type": "Product",
+              "name": "طقم طاولات قهوة دائرية متداخلة من النحاس",
+              "image": "https://turath-egypt.vercel.app/assets/images/tables/nesting-circular-brass-coffee-tables.jpg",
+              "description": "طقم طاولات قهوة دائرية متداخلة بهيكل من النحاس الأصفر بقوائم ثلاثية رشيقة وحلقات سفلية متصلة.",
+              "material": "نحاس أصفر مصمت عالي النقاء (CuZn40) ونحاس أحمر نقي (99.9%) — سباكة رملية وطرق يدوي وتعتيق أنتيك",
+              "brand": {
+                "@type": "Brand",
+                "name": "TURATH"
+              },
+              "manufacturer": {
+                "@type": "Organization",
+                "name": "ورشة تراث لتصنيع النحاس بالجمالية",
+                "url": "https://turath-egypt.vercel.app/"
+              },
+              "countryOfOrigin": {
+                "@type": "Country",
+                "name": "Egypt"
+              },
+              "offers": {
+                "@type": "Offer",
+                "priceCurrency": "EGP",
+                "availability": "https://schema.org/PreOrder",
+                "itemCondition": "https://schema.org/NewCondition",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "TURATH Egypt"
+                }
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "قاعدة بنش نحاس بتصميم متقاطع X",
+            "url": "https://turath-egypt.vercel.app/products/tables-item-4/",
+            "image": "https://turath-egypt.vercel.app/assets/images/tables/geometric-brass-x-base-tufted-bench.jpg",
+            "item": {
+              "@type": "Product",
+              "name": "قاعدة بنش نحاس بتصميم متقاطع X",
+              "image": "https://turath-egypt.vercel.app/assets/images/tables/geometric-brass-x-base-tufted-bench.jpg",
+              "description": "هيكل وقاعدة بنش فاخر بتقاطع X مصنوع بالكامل من النحاس الأصفر الثقيل، جاهز لاستقبال التنجيد حسب اختيار العميل.",
+              "material": "نحاس أصفر مصمت عالي النقاء (CuZn40) ونحاس أحمر نقي (99.9%) — سباكة رملية وطرق يدوي وتعتيق أنتيك",
+              "brand": {
+                "@type": "Brand",
+                "name": "TURATH"
+              },
+              "manufacturer": {
+                "@type": "Organization",
+                "name": "ورشة تراث لتصنيع النحاس بالجمالية",
+                "url": "https://turath-egypt.vercel.app/"
+              },
+              "countryOfOrigin": {
+                "@type": "Country",
+                "name": "Egypt"
+              },
+              "offers": {
+                "@type": "Offer",
+                "priceCurrency": "EGP",
+                "availability": "https://schema.org/PreOrder",
+                "itemCondition": "https://schema.org/NewCondition",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "TURATH Egypt"
+                }
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "قاعدة كونسول نحاس بتصميم أغصان طبيعية",
+            "url": "https://turath-egypt.vercel.app/products/tables-item-5/",
+            "image": "https://turath-egypt.vercel.app/assets/images/tables/table-01.jpg",
+            "item": {
+              "@type": "Product",
+              "name": "قاعدة كونسول نحاس بتصميم أغصان طبيعية",
+              "image": "https://turath-egypt.vercel.app/assets/images/tables/table-01.jpg",
+              "description": "قاعدة كونسول فنية  يدوياً من النحاس الأصفر تحاكي التداخل الطبيعي لأغصان الأشجار.",
+              "material": "نحاس أصفر مصمت عالي النقاء (CuZn40) ونحاس أحمر نقي (99.9%) — سباكة رملية وطرق يدوي وتعتيق أنتيك",
+              "brand": {
+                "@type": "Brand",
+                "name": "TURATH"
+              },
+              "manufacturer": {
+                "@type": "Organization",
+                "name": "ورشة تراث لتصنيع النحاس بالجمالية",
+                "url": "https://turath-egypt.vercel.app/"
+              },
+              "countryOfOrigin": {
+                "@type": "Country",
+                "name": "Egypt"
+              },
+              "offers": {
+                "@type": "Offer",
+                "priceCurrency": "EGP",
+                "availability": "https://schema.org/PreOrder",
+                "itemCondition": "https://schema.org/NewCondition",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "TURATH Egypt"
+                }
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "name": "أرجل وقوائم كونسول نحاس  يدوياً",
+            "url": "https://turath-egypt.vercel.app/products/tables-item-6/",
+            "image": "https://turath-egypt.vercel.app/assets/images/tables/table-02.jpg",
+            "item": {
+              "@type": "Product",
+              "name": "أرجل وقوائم كونسول نحاس  يدوياً",
+              "image": "https://turath-egypt.vercel.app/assets/images/tables/table-02.jpg",
+              "description": "قوائم وأرجل كونسول  يدوياً من النحاس الأصفر بملمس لحاء الشجر الطبيعي، مصممة لحمل أسطح خشبية أو زجاجية.",
+              "material": "نحاس أصفر مصمت عالي النقاء (CuZn40) ونحاس أحمر نقي (99.9%) — سباكة رملية وطرق يدوي وتعتيق أنتيك",
+              "brand": {
+                "@type": "Brand",
+                "name": "TURATH"
+              },
+              "manufacturer": {
+                "@type": "Organization",
+                "name": "ورشة تراث لتصنيع النحاس بالجمالية",
+                "url": "https://turath-egypt.vercel.app/"
+              },
+              "countryOfOrigin": {
+                "@type": "Country",
+                "name": "Egypt"
+              },
+              "offers": {
+                "@type": "Offer",
+                "priceCurrency": "EGP",
+                "availability": "https://schema.org/PreOrder",
+                "itemCondition": "https://schema.org/NewCondition",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "TURATH Egypt"
+                }
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "name": "قاعدة طاولة جانبية نحاس مضلعة بثلاث أرجل",
+            "url": "https://turath-egypt.vercel.app/products/tables-item-7/",
+            "image": "https://turath-egypt.vercel.app/assets/images/tables/table-03.jpg",
+            "item": {
+              "@type": "Product",
+              "name": "قاعدة طاولة جانبية نحاس مضلعة بثلاث أرجل",
+              "image": "https://turath-egypt.vercel.app/assets/images/tables/table-03.jpg",
+              "description": "قاعدة طاولة جانبية أنيقة مكونة من أعمدة نحاس أصفر مضلعة وقاعدة ثلاثية متينة لحمل القرص الدائرية.",
+              "material": "نحاس أصفر مصمت عالي النقاء (CuZn40) ونحاس أحمر نقي (99.9%) — سباكة رملية وطرق يدوي وتعتيق أنتيك",
+              "brand": {
+                "@type": "Brand",
+                "name": "TURATH"
+              },
+              "manufacturer": {
+                "@type": "Organization",
+                "name": "ورشة تراث لتصنيع النحاس بالجمالية",
+                "url": "https://turath-egypt.vercel.app/"
+              },
+              "countryOfOrigin": {
+                "@type": "Country",
+                "name": "Egypt"
+              },
+              "offers": {
+                "@type": "Offer",
+                "priceCurrency": "EGP",
+                "availability": "https://schema.org/PreOrder",
+                "itemCondition": "https://schema.org/NewCondition",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "TURATH Egypt"
+                }
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "name": "طاولة قهوة أسطوانية من ألواح النحاس المعتق",
+            "url": "https://turath-egypt.vercel.app/products/tables-item-8/",
+            "image": "https://turath-egypt.vercel.app/assets/images/tables/table-04.jpg",
+            "item": {
+              "@type": "Product",
+              "name": "طاولة قهوة أسطوانية من ألواح النحاس المعتق",
+              "image": "https://turath-egypt.vercel.app/assets/images/tables/table-04.jpg",
+              "description": "قاعدة طاولة قهوة دائرية مكونة من هيكل أسطواني ملحوم يدوياً من ألواح النحاس الأصفر المعتّق بملمس بارز.",
+              "material": "نحاس أصفر مصمت عالي النقاء (CuZn40) ونحاس أحمر نقي (99.9%) — سباكة رملية وطرق يدوي وتعتيق أنتيك",
+              "brand": {
+                "@type": "Brand",
+                "name": "TURATH"
+              },
+              "manufacturer": {
+                "@type": "Organization",
+                "name": "ورشة تراث لتصنيع النحاس بالجمالية",
+                "url": "https://turath-egypt.vercel.app/"
+              },
+              "countryOfOrigin": {
+                "@type": "Country",
+                "name": "Egypt"
+              },
+              "offers": {
+                "@type": "Offer",
+                "priceCurrency": "EGP",
+                "availability": "https://schema.org/PreOrder",
+                "itemCondition": "https://schema.org/NewCondition",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "TURATH Egypt"
+                }
+              }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "name": "قاعدة كونسول بأعمدة نحاس مضلعة",
+            "url": "https://turath-egypt.vercel.app/products/tables-item-9/",
+            "image": "https://turath-egypt.vercel.app/assets/images/tables/table-05.jpg",
+            "item": {
+              "@type": "Product",
+              "name": "قاعدة كونسول بأعمدة نحاس مضلعة",
+              "image": "https://turath-egypt.vercel.app/assets/images/tables/table-05.jpg",
+              "description": "قاعدة كونسول فاخرة ترتكز على أعمدة مضلعة من النحاس الأصفر مثبتة على قاعدة نحاسية ة.",
+              "material": "نحاس أصفر مصمت عالي النقاء (CuZn40) ونحاس أحمر نقي (99.9%) — سباكة رملية وطرق يدوي وتعتيق أنتيك",
+              "brand": {
+                "@type": "Brand",
+                "name": "TURATH"
+              },
+              "manufacturer": {
+                "@type": "Organization",
+                "name": "ورشة تراث لتصنيع النحاس بالجمالية",
+                "url": "https://turath-egypt.vercel.app/"
+              },
+              "countryOfOrigin": {
+                "@type": "Country",
+                "name": "Egypt"
+              },
+              "offers": {
+                "@type": "Offer",
+                "priceCurrency": "EGP",
+                "availability": "https://schema.org/PreOrder",
+                "itemCondition": "https://schema.org/NewCondition",
+                "seller": {
+                  "@type": "Organization",
+                  "name": "TURATH Egypt"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "هل تصنع ورشة تراث كونسول وطاولات نحاس  بالكامل مع أسطح رخام؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم، نقوم بسبك أرجل وقواعد الكونسول والطاولات من النحاس الأصفر الثقيل مع تجهيزها لتحمل أسطح الرخام الطبيعي والزجاج الفاخر."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل يمكن تنفيذ كونسول فروع شجر أو أشكال انسيابية من مخططات مخصص؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم، نتخصص في التشكيل والنحت اليدوي لقواعد الكونسول الانسيابية كأغصان الشجر والكتل المنحوتة ال بالرمل واللحام الدقيق."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script type="speculationrules">
+  {
+    "prerender": [
+      {
+        "source": "list",
+        "urls": ["/","/ar.html","/lighting.html","/lighting-ar.html","/mirrors.html","/mirrors-ar.html","/tables.html","/tables-ar.html","/handles.html","/handles-ar.html","/handrails.html","/handrails-ar.html","/decor.html","/decor-ar.html","/wall-art.html","/wall-art-ar.html","/partitions.html","/partitions-ar.html","/tableware.html","/tableware-ar.html","/masterpieces.html","/masterpieces-ar.html","/action.html","/action-ar.html"]
+      }
+    ],
+    "prefetch": [
+      {
+        "source": "document",
+        "where": { "and": [{ "href_matches": "/*" }] },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+  </script>
+
+  <style id="turath-preloader-css">
+    #preloader, #luxury-preloader, .preloader {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      z-index: 99999 !important;
+      pointer-events: none !important;
+      background: transparent !important;
+      transition: opacity 0.35s ease, visibility 0.35s ease !important;
+    }
+    #preloader.opacity-0,
+    #preloader.preloader-hidden,
+    #preloader[data-dismissed="true"],
+    #preloader[data-auto-dismissed="true"],
+    #luxury-preloader.opacity-0,
+    #luxury-preloader.preloader-hidden,
+    #luxury-preloader[data-dismissed="true"],
+    #luxury-preloader[data-auto-dismissed="true"] {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      display: none !important;
+    }
+  </style>
+
+  <style id="turath-product-gallery-css">
+    main {
+      height: 100dvh !important;
+      min-height: 100dvh !important;
+      max-height: 100dvh !important;
+      overflow: hidden !important;
+      background-color: #050505 !important;
+    }
+    main > div {
+      position: relative !important;
+      width: 100% !important;
+      max-width: none !important;
+      height: 100dvh !important;
+      aspect-ratio: auto !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      background-color: #050505 !important;
+      overflow: hidden !important;
+    }
+    #slider-picture,
+    main > div > picture {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      padding: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
+      background-color: #050505;
+      pointer-events: none;
+    }
+    #slider-picture #slider-image,
+    main > div > picture #slider-image,
+    #slider-image {
+      position: relative !important;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      left: auto !important;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
+      object-fit: contain !important;
+      object-position: center center !important;
+      display: block !important;
+      pointer-events: auto;
+    }
+    main > div > div[class*="top-1/2"] {
+      z-index: 52 !important;
+      pointer-events: none !important;
+    }
+    main > div > div.bottom-0 {
+      pointer-events: none !important;
+    }
+    main > div > div.bottom-0 * {
+      pointer-events: auto;
+    }
+    #product-gallery-thumbs {
+      position: absolute;
+      top: 50%;
+      bottom: auto;
+      left: 84px;
+      right: auto;
+      transform: translateY(-50%);
+      z-index: 55;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 7px;
+      max-height: calc(100dvh - 240px);
+      overflow: visible;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      border-radius: 12px;
+      background: rgba(8, 8, 8, 0.56);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      pointer-events: auto;
+    }
+    #product-gallery-thumbs::-webkit-scrollbar {
+      display: none;
+    }
+    #product-gallery-thumbs.is-visible {
+      display: flex;
+    }
+    html[dir="rtl"] #product-gallery-thumbs {
+      left: auto;
+      right: 84px;
+    }
+    .turath-gallery-thumb {
+      position: relative;
+      width: clamp(32px, calc((100dvh - 260px) / 10.5), 54px);
+      height: clamp(32px, calc((100dvh - 260px) / 10.5), 54px);
+      padding: 2px;
+      margin: 0;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      background: #0b0b0b;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: border-color 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+      flex-shrink: 0;
+      box-sizing: border-box;
+    }
+    .turath-gallery-thumb:hover {
+      opacity: 1;
+      border-color: rgba(215, 199, 151, 0.65);
+    }
+    .turath-gallery-thumb:focus-visible {
+      outline: 2px solid #D7C797;
+      outline-offset: 2px;
+    }
+    .turath-gallery-thumb.is-active {
+      opacity: 1;
+      border-color: #D7C797;
+      box-shadow: 0 0 0 1px rgba(215, 199, 151, 0.45), 0 6px 16px rgba(0, 0, 0, 0.65);
+    }
+    .turath-gallery-thumb img {
+      position: static !important;
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain !important;
+      object-position: center center !important;
+      background-color: transparent !important;
+      display: block !important;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Portrait Tablet & Portrait Screens (768x1024, 1024x1366): full-height/full-width main image + slim floating bottom thumb strip */
+    @media (orientation: portrait) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 10% !important;
+        padding-inline: 24px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 10px 24px 18px 24px !important;
+        gap: 8px !important;
+      }
+      main > div #slider-desc {
+        min-height: 0 !important;
+      }
+      #product-gallery-thumbs,
+      html[dir="rtl"] #product-gallery-thumbs {
+        top: auto;
+        bottom: 108px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        flex-direction: row;
+        flex-wrap: nowrap;
+        width: max-content;
+        max-width: calc(100vw - 24px);
+        max-height: none;
+        gap: 6px;
+        padding: 5px 7px;
+        border-radius: 10px;
+      }
+      html[dir="rtl"] #product-gallery-thumbs.is-visible {
+        direction: rtl;
+      }
+      .turath-gallery-thumb {
+        width: clamp(32px, calc((100vw - 120px) / 9), 44px);
+        height: clamp(32px, calc((100vw - 120px) / 9), 44px);
+        border-radius: 6px;
+      }
+    }
+
+    /* Mobile Portrait & Small Mobile (<= 767px portrait): full-width large image + compact bottom strip above desc */
+    @media (max-width: 767px) and (orientation: portrait) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 56px !important;
+        padding-inline: 16px !important;
+      }
+      main > div #slider-title {
+        font-size: clamp(0.86rem, 3.6vw, 1.08rem) !important;
+        line-height: 1.3 !important;
+        letter-spacing: 0.14em !important;
+      }
+      main > div > div[class*="top-1/2"] {
+        padding-inline: 10px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 8px 14px 14px 14px !important;
+        gap: 6px !important;
+      }
+      main > div #slider-desc {
+        font-size: 12.5px !important;
+        line-height: 1.38 !important;
+        min-height: 0 !important;
+      }
+      #product-gallery-thumbs,
+      html[dir="rtl"] #product-gallery-thumbs {
+        bottom: 92px;
+        gap: 4px;
+        padding: 4px 5px;
+        border-radius: 9px;
+      }
+      .turath-gallery-thumb {
+        width: clamp(28px, calc((100vw - 74px) / 9), 36px);
+        height: clamp(28px, calc((100vw - 74px) / 9), 36px);
+        border-radius: 5px;
+      }
+    }
+
+    /* Mobile Landscape (844x390 etc.): full-height large image + edge-docked non-overflowing thumb strip */
+    @media (max-height: 600px) and (orientation: landscape) {
+      #slider-picture,
+      main > div > picture {
+        padding: 0 !important;
+      }
+      main > div > div[class*="grid-cols-3"] {
+        padding: 8px 20px !important;
+      }
+      main > div > div[class*="top-[15%]"],
+      main > div > div[class*="top-[20%]"] {
+        top: 38px !important;
+        padding-inline: 72px !important;
+      }
+      main > div #slider-title {
+        font-size: 13px !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0.14em !important;
+      }
+      main > div > div[class*="top-1/2"] {
+        padding-inline: 14px !important;
+      }
+      main > div > div.bottom-0 {
+        padding: 4px 72px 8px 72px !important;
+        gap: 3px !important;
+      }
+      main > div #slider-desc {
+        font-size: 11.5px !important;
+        line-height: 1.28 !important;
+        min-height: 0 !important;
+        max-width: 640px !important;
+      }
+      #product-gallery-thumbs {
+        top: 50%;
+        bottom: auto;
+        left: 48px;
+        right: auto;
+        transform: translateY(-50%);
+        max-height: none;
+        max-width: none;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 9px;
+      }
+      #product-gallery-thumbs.is-visible {
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(5, auto);
+        align-items: center;
+        justify-items: center;
+      }
+      html[dir="rtl"] #product-gallery-thumbs {
+        left: auto;
+        right: 48px;
+      }
+      .turath-gallery-thumb {
+        width: 32px;
+        height: 32px;
+        border-radius: 5px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#050505] text-white antialiased overflow-hidden selection:bg-[#D7C797] selection:text-black loading-lock">
+  <!-- Meta Pixel noscript fallback -->
+  <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=148068092481360&ev=PageView&noscript=1"
+  /></noscript>
+      <!-- Premium Knockout Preloader -->
+  <!-- تثبيت شاشة اللودر المعتمة 100% مع تفريغ الكلمة بقناع SVG -->
+  <div id="loader" class="loader-wrapper preloader">
+    <svg class="loader-svg" width="100%" height="100%">
+      <defs>
+        <mask id="loader-knockout-mask">
+          <rect width="100%" height="100%" fill="#ffffff" />
+          <text class="loader-brand loader-title loader-mask-text" x="50%" y="50%" text-anchor="middle" dominant-baseline="central" fill="#000000">تراث</text>
+        </mask>
+      </defs>
+      <rect width="100%" height="100%" fill="#111111" mask="url(#loader-knockout-mask)" />
+    </svg>
+  </div>
+  
+  <script id="turath-preloader-dismissal">
+    (function(){
+      var p = document.getElementById('preloader') || document.querySelector('.preloader') || document.getElementById('luxury-preloader');
+      if (!p) return;
+      function dismissPreloader(){
+        if (p.dataset.dismissed === 'true') return;
+        p.dataset.dismissed = 'true';
+        p.dataset.autoDismissed = 'true';
+        p.classList.add('opacity-0', 'preloader-hidden');
+        p.style.setProperty('opacity', '0', 'important');
+        p.style.setProperty('pointer-events', 'none', 'important');
+        setTimeout(function(){
+          p.style.setProperty('display', 'none', 'important');
+          p.style.setProperty('visibility', 'hidden', 'important');
+        }, 350);
+      }
+      if (document.readyState === 'complete') {
+        setTimeout(dismissPreloader, 250);
+      } else {
+        window.addEventListener('load', function(){ setTimeout(dismissPreloader, 200); }, { once: true });
+        document.addEventListener('DOMContentLoaded', function(){ setTimeout(dismissPreloader, 300); }, { once: true });
+        setTimeout(dismissPreloader, 400);
+      }
+    })();
+  </script>
+
+  <main class="min-h-screen bg-[#050505] text-white overflow-hidden">
+    <div class="relative w-full h-[100dvh] md:h-[90vh] md:aspect-[9/16] md:mx-auto bg-black lg:h-[100dvh] lg:w-full lg:max-w-none lg:aspect-auto lg:rounded-none lg:shadow-none lg:my-0 lg:overflow-hidden">
+      
+      <!-- Top Navbar -->
+      <div class="w-full grid grid-cols-3 items-center px-4 py-4 md:px-10 md:py-6 z-50 absolute top-0 left-0 bg-gradient-to-b from-black/80 via-black/40 to-transparent" style="position: absolute; top: 0; left: 0; width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; z-index: 50; direction: ltr !important;">
+        <div class="justify-self-start flex items-center gap-4" style="direction: ltr !important; flex-direction: row !important;">
+          <a href="ar.html#gallery" class="arrow-turath text-[#D7C797] text-3xl font-light hover:opacity-70 transition-opacity cursor-pointer leading-none" aria-label="الرجوع إلى المجموعات" title="الرجوع إلى المجموعات">&larr;</a>
+          <a href="handles-ar.html" class="arrow-turath-next text-[#D7C797] text-3xl font-light hover:opacity-70 transition-opacity cursor-pointer leading-none" aria-label="المجموعة التالية: مقابض الأبواب النحاسية" title="المجموعة التالية: مقابض الأبواب النحاسية">&rarr;</a>
+        </div>
+        <span class="justify-self-center page-title-turath text-center whitespace-nowrap text-xs md:text-sm font-light tracking-[0.2em] sm:tracking-[0.3em] uppercase text-white/90" style="font-family: 'Cairo', sans-serif !important; text-align: right !important; direction: rtl !important;">طاولات وكونسول نحاسي</span>
+        <div class="justify-self-end flex items-center gap-3" style="justify-self: end; display: flex; align-items: center; gap: 0.75rem;">
+        <a id="product-wa-btn" href="https://wa.me/201016771010" target="_blank" rel="noopener noreferrer" style="width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;" class="w-6 h-6 icon-turath text-[#D7C797]/85 hover:text-[#D7C797] transition-colors cursor-pointer pointer-events-auto flex items-center justify-center shrink-0" aria-label="استفسار عبر واتساب" title="استفسار عبر واتساب">
+          <svg width="20" height="20" style="width: 20px; height: 20px; max-width: 20px; max-height: 20px; display: block;" class="w-5 h-5 mx-auto" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+        </a>
+        <button id="share-btn" type="button" style="width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;" class="w-6 h-6 icon-turath text-[#D7C797]/85 hover:text-[#D7C797] transition-colors cursor-pointer pointer-events-auto flex items-center justify-center shrink-0" aria-label="مشاركة" title="مشاركة">
+          <svg width="20" height="20" style="width: 20px; height: 20px; max-width: 20px; max-height: 20px; display: block;" class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" /></svg>
+        </button>
+      </div>
+      </div>
+
+      <!-- Centered Product Title -->
+      <div class="absolute top-[15%] md:top-[20%] left-0 w-full flex justify-center items-center z-40 px-4 pointer-events-none">
+        <h1 id="slider-title" class="text-lg md:text-xl lg:text-[21px] xl:text-[22px] font-bold tracking-normal text-white uppercase text-center drop-shadow-md" style="font-family: 'Cairo', sans-serif;">طاولة جانبية أسطوانية بألواح نحاس متدرجة</h1>
+      </div>
+
+      <!-- Center Navigation Arrows -->
+      <div class="center-nav-arrows absolute top-1/2 left-0 w-full -translate-y-1/2 flex justify-between items-center px-4 md:px-6 z-40 pointer-events-none" style="direction: ltr !important; flex-direction: row !important;">
+        <a id="prev-btn" href="/products/tables-item-9/" class="nav-arrow-turath text-white/90 hover:text-[#D7C797] text-3xl md:text-4xl font-light transition-colors pointer-events-auto cursor-pointer" aria-label="المنتج السابق" title="المنتج السابق">&larr;</a>
+        <a id="next-btn" href="/products/tables-item-2/" class="nav-arrow-turath text-white/90 hover:text-[#D7C797] text-3xl md:text-4xl font-light transition-colors pointer-events-auto cursor-pointer" aria-label="المنتج التالي" title="المنتج التالي">&rarr;</a>
+      </div>
+
+      <!-- Main Product Image -->
+      <picture id="slider-picture">
+        <source id="slider-source-desktop" media="(min-width: 1024px) and (min-height: 601px) and (orientation: landscape)" srcset="/assets/images/tables/staggered-brass-plate-cylinder-table-desktop.jpg">
+        <img id="slider-image" src="/assets/images/tables/staggered-brass-plate-cylinder-table.jpg" alt="Staggered brass Plate Cylinder Coffee Table | TURATH Tables" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
+      </picture>
+      <div id="product-gallery-thumbs" role="group" aria-label="معرض صور المنتج" aria-hidden="true"></div>
+      
+      <!-- Bottom Overlay: AI Description & Dashes -->
+      <div class="absolute bottom-0 left-0 w-full p-6 pb-10 bg-gradient-to-t from-black/95 via-black/60 to-transparent z-50 flex flex-col items-center gap-6">
+        <p id="slider-desc" class="text-white/90 text-sm md:text-base lg:text-[15px] font-light tracking-wide text-right max-w-md lg:max-w-2xl drop-shadow-md leading-relaxed min-h-[3rem]" style="font-family: 'Cairo', sans-serif !important;">طاولة جانبية أسطوانية بقاعدة من قضبان النحاس الأصفر وألواح نحاسية متدرجة معتّقة كيميائياً، مصممة لحمل قرصة زجاجية.</p>
+        <div id="dashes-container" class="flex justify-center items-center gap-2 sm:gap-2.5 w-full max-w-xs sm:max-w-sm px-4 overflow-hidden"></div>
+      </div>
+    </div>
+  
+  <!-- Semantic Crawlable Catalog Index (Discovered by Googlebot & AI Crawlers) -->
+  <nav aria-label="Tables & Consoles Products Index" class="sr-only" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
+    <h2>Tables & Consoles — طاولات وكونسول نحاسي فاخر</h2>
+    <ul>
+      <li><a href="/products/tables-item-1/">STAGGERED BRASS PLATE CYLINDER TABLE — طاولة أسطوانية بألواح نحاسية متدرجة</a></li>
+      <li><a href="/products/tables-item-2/">TIERED BRASS TUBULAR NESTING TABLES — TIERED BRASS TUBULAR NESTING TABLES</a></li>
+      <li><a href="/products/tables-item-3/">NESTING BRASS COFFEE TABLES — NESTING BRASS COFFEE TABLES</a></li>
+      <li><a href="/products/tables-item-4/">GEOMETRIC BRASS X-BASE TUFTED BENCH — GEOMETRIC BRASS X-BASE TUFTED BENCH</a></li>
+      <li><a href="/products/tables-item-5/">ORGANIC BRANCH BRASS CONSOLE — ORGANIC BRANCH BRASS CONSOLE</a></li>
+      <li><a href="/products/tables-item-6/">BRANCH LEG ARTISAN CONSOLE — BRANCH LEG ARTISAN CONSOLE</a></li>
+      <li><a href="/products/tables-item-7/">FLUTED BRASS MARBLE GUÉRIDON — FLUTED BRASS MARBLE GUÉRIDON</a></li>
+      <li><a href="/products/tables-item-8/">BRUTALIST BRASS DRUM TABLE — BRUTALIST BRASS DRUM TABLE</a></li>
+      <li><a href="/products/tables-item-9/">FLUTED COLUMN BRASS CONSOLE — FLUTED COLUMN BRASS CONSOLE</a></li>
+    
+      <!-- AUTO_GENERATED_PRODUCTS_NAV_START -->
+      <li><a href="/products/TUR-TBL-006/">CAST &amp; HAMMERED BRASS TREE-TRUNK FLUTED DRUM SIDE TABLES PAIR — طقم طاولتين جانبيتين نحاسيتين بتصميم جذوع الشجر المموجة</a></li>
+      <!-- AUTO_GENERATED_PRODUCTS_NAV_END -->
+    </ul>
+    <h3>All Collections / كافة التصنيفات</h3>
+    <ul>
+      <li><a href="/lighting-ar.html">Lighting Collection (وحدات إضاءة نحاسية)</a></li>
+      <li><a href="/mirrors-ar.html">Brass & Copper Mirrors (مرايا من النحاس الأصفر والأحمر)</a></li>
+      <li><a href="/tables-ar.html">Tables & Consoles (طاولات وكونسول نحاسي فاخر)</a></li>
+      <li><a href="/handles-ar.html">Bespoke Handles (مقابض أبواب نحاسية)</a></li>
+      <li><a href="/handrails-ar.html">Custom Handrails (درابزين وهندريل نحاس مخصص)</a></li>
+      <li><a href="/decor-ar.html">Decorative Objects (تحف وصواني ديكور نحاسية)</a></li>
+      <li><a href="/wall-art-ar.html">Brass & Copper Wall Art (لوحات جدارية نحاس)</a></li>
+      <li><a href="/partitions-ar.html">Partitions & Screens (قواطع وفواصل نحاسية)</a></li>
+      <li><a href="/tableware-ar.html">Luxury Tableware (أدوات مائدة وأواني ضيافة نحاسية)</a></li>
+      <li><a href="/masterpieces-ar.html">Bespoke Masterpieces (روائع نحاسية نادرة)</a></li>
+      <li><a href="/action-ar.html">Turath in Action (حرفية النحاس في الورش التاريخية)</a></li>
+    </ul>
+  </nav>
+
+  </main>
+
+  <script>
+    const sliderData = [
+          {
+                "id": "tables-item-1",
+                "src": "/assets/images/tables/staggered-brass-plate-cylinder-table.jpg",
+                "desktopSrc": "/assets/images/tables/staggered-brass-plate-cylinder-table-desktop.jpg",
+                "title": "طاولة جانبية أسطوانية بألواح نحاس متدرجة",
+                "desc": "طاولة جانبية أسطوانية بقاعدة من قضبان النحاس الأصفر وألواح نحاسية متدرجة معتّقة كيميائياً، مصممة لحمل قرصة زجاجية.",
+                "titleEn": "STAGGERED BRASS PLATE CYLINDER TABLE",
+                "descEn": "A sculptural drum side table base crafted from vertical brass rods and staggered patinated rectangular brass plates, designed to support a glass top.",
+                "titleAr": "طاولة جانبية أسطوانية بألواح نحاس متدرجة",
+                "descAr": "طاولة جانبية أسطوانية بقاعدة من قضبان النحاس الأصفر وألواح نحاسية متدرجة معتّقة كيميائياً، مصممة لحمل قرصة زجاجية.",
+                "sheetProductId": "TUR-TBL-001",
+                "gallery": [
+                      {
+                            "src": "/assets/images/tables/staggered-brass-plate-cylinder-table.jpg",
+                            "thumb": "/assets/images/tables/staggered-brass-plate-cylinder-table.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/tables/staggered-brass-plate-cylinder-table-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1DtJ6qwOK7DRXOiEFOAOeuKMuZoms4nGI.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1DtJ6qwOK7DRXOiEFOAOeuKMuZoms4nGI.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1sWd3Wgwn4fr8dldTKkQs3VfqRVjF192X.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1sWd3Wgwn4fr8dldTKkQs3VfqRVjF192X.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/10v5kZBGkZ_SJxpbQqBmGuIwx1obOyrhu.jpg",
+                            "thumb": "/assets/images/sheet-gallery/10v5kZBGkZ_SJxpbQqBmGuIwx1obOyrhu.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1LShn_Zyb4Zd849uKQT7qpoMs0RUx9_Rv.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1D2zXumzL8ydFrM5EJxxgPdMGJ4KH0gYb.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1D2zXumzL8ydFrM5EJxxgPdMGJ4KH0gYb.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1Nkx6e--T5sLxQwX7PuID2-RQQTCKyRdp.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      }
+                ]
+          },
+          {
+                "id": "tables-item-2",
+                "src": "/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg",
+                "desktopSrc": "/assets/images/tables/tiered-brass-tubular-nesting-tables-desktop.jpg",
+                "title": "طقم طاولات جانبية متداخلة بقواعد نحاس",
+                "desc": "طقم مزدوج من الطاولات الجانبية بقوائم رشيقة من النحاس الأصفر المصنفر مصمم لاستقبال أسطح زجاجية شفافة.",
+                "titleEn": "TIERED BRASS TUBULAR NESTING TABLES",
+                "descEn": "A refined pair of tiered accent tables featuring slender  brass columns and cross stretchers designed for clear glass tops.",
+                "titleAr": "طقم طاولات جانبية متداخلة بقواعد نحاس",
+                "descAr": "طقم مزدوج من الطاولات الجانبية بقوائم رشيقة من النحاس الأصفر المصنفر مصمم لاستقبال أسطح زجاجية شفافة.",
+                "sheetProductId": "TUR-TBL-004",
+                "gallery": [
+                      {
+                            "src": "/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg",
+                            "thumb": "/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/tables/tiered-brass-tubular-nesting-tables-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1A7uZkXLh7Meui4c-nCl9mKjCZH_VC4vO.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1A7uZkXLh7Meui4c-nCl9mKjCZH_VC4vO.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1CoIZ3rwUb_nmAiQZthvUjpW0rhnQCR5J.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1q-8SeR1NDmdanIowoBjYd7kDvOTG_n32.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1q-8SeR1NDmdanIowoBjYd7kDvOTG_n32.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1hRy-Hy-McRdGJXubxWk3si5ma5LjGHu6.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1zOidO8xVXElWjLRUwc70JkIOxGkK0Nwb.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1zOidO8xVXElWjLRUwc70JkIOxGkK0Nwb.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1nt1r--DwVUpBmYc3jMAWUFl3x3_7u8ty.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "desktopSrc": "/assets/images/sheet-gallery/1NUck2yxdsSpUn6krCx5-qINzp9qKc69Y.jpg",
+                            "desktopWidth": 2720,
+                            "desktopHeight": 1530
+                      }
+                ]
+          },
+          {
+                "id": "tables-item-3",
+                "src": "/assets/images/tables/nesting-circular-brass-coffee-tables.jpg",
+                "desktopSrc": "/assets/images/tables/nesting-circular-brass-coffee-tables-desktop.jpg",
+                "title": "طقم طاولات قهوة دائرية متداخلة من النحاس",
+                "desc": "طقم طاولات قهوة دائرية متداخلة بهيكل من النحاس الأصفر بقوائم ثلاثية رشيقة وحلقات سفلية متصلة.",
+                "titleEn": "NESTING BRASS COFFEE TABLES",
+                "descEn": "A sophisticated duo of nesting circular coffee table bases featuring slender triple-rod brass pillars and continuous circular ground rings.",
+                "titleAr": "طقم طاولات قهوة دائرية متداخلة من النحاس",
+                "descAr": "طقم طاولات قهوة دائرية متداخلة بهيكل من النحاس الأصفر بقوائم ثلاثية رشيقة وحلقات سفلية متصلة.",
+                "sheetProductId": "TUR-TBL-003",
+                "gallery": [
+                      {
+                            "src": "/assets/images/tables/nesting-circular-brass-coffee-tables.jpg",
+                            "thumb": "/assets/images/tables/nesting-circular-brass-coffee-tables.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/tables/nesting-circular-brass-coffee-tables-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1wnKgOB_9WRUKO3JmRsgL0MlbiG8z7y_i.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1wnKgOB_9WRUKO3JmRsgL0MlbiG8z7y_i.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1rkYvmG5sEaoQiIka2sEEOMCz0HmxcbWc.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/12qMIOYWHqYr5QhEqOSX6Zx2Vyo2A8fgE.jpg",
+                            "thumb": "/assets/images/sheet-gallery/12qMIOYWHqYr5QhEqOSX6Zx2Vyo2A8fgE.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1hx6Hz3MDpsKOyzxC6ANGjEz_Vx1ILtN5.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1bcWq5dNrU2sVqRFwSO5VHUYYzPIKvnjs.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1bcWq5dNrU2sVqRFwSO5VHUYYzPIKvnjs.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1J4q6iYOv6CIIJuwmnhT4fjP4S5astQW1.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1pl2znC5B3wIDwQH1YRTcbT_Y7DxesOxj.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1pl2znC5B3wIDwQH1YRTcbT_Y7DxesOxj.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      }
+                ]
+          },
+          {
+                "id": "tables-item-4",
+                "src": "/assets/images/tables/geometric-brass-x-base-tufted-bench.jpg",
+                "desktopSrc": "/assets/images/tables/geometric-brass-x-base-tufted-bench-desktop.jpg",
+                "title": "قاعدة بنش نحاس بتصميم متقاطع X",
+                "desc": "هيكل وقاعدة بنش فاخر بتقاطع X مصنوع بالكامل من النحاس الأصفر الثقيل، جاهز لاستقبال التنجيد حسب اختيار العميل.",
+                "titleEn": "GEOMETRIC BRASS X-BASE BENCH FRAME",
+                "descEn": "A luxury brass X-frame bench base custom-fabricated in heavy-gauge  brass, ready to be paired with custom upholstery.",
+                "titleAr": "قاعدة بنش نحاس بتصميم متقاطع X",
+                "descAr": "هيكل وقاعدة بنش فاخر بتقاطع X مصنوع بالكامل من النحاس الأصفر الثقيل، جاهز لاستقبال التنجيد حسب اختيار العميل.",
+                "sheetProductId": "TUR-TBL-007",
+                "gallery": [
+                      {
+                            "src": "/assets/images/tables/geometric-brass-x-base-tufted-bench.jpg",
+                            "thumb": "/assets/images/tables/geometric-brass-x-base-tufted-bench.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/tables/geometric-brass-x-base-tufted-bench-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1pwfBqlnAHvoZpy5rdwU1jXLqZ0yjbOBt.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1pwfBqlnAHvoZpy5rdwU1jXLqZ0yjbOBt.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1QwpGVWeN_8LR51Phd2hxHRIl1CwdY-pq.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1vhuf92W37knfIbSs1ptSr_cyssyFlyhJ.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1vhuf92W37knfIbSs1ptSr_cyssyFlyhJ.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1Hce-XIi8vYA8SYn6KgLG8f5BDjt0SWNC.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1VNQBMnE3CnHPi_vOxS-aU96Qm_4Gsyao.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1VNQBMnE3CnHPi_vOxS-aU96Qm_4Gsyao.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1aP-oSyHbbNhkML9445pLRedDRX_xeNeK.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1yJ9O2uUQqv2gspV0IjVn8_WFucI_hFob.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1yJ9O2uUQqv2gspV0IjVn8_WFucI_hFob.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      }
+                ]
+          },
+          {
+                "id": "tables-item-5",
+                "src": "/assets/images/tables/table-01.jpg",
+                "desktopSrc": "/assets/images/tables/table-01-desktop.jpg",
+                "title": "قاعدة كونسول نحاس بتصميم أغصان طبيعية",
+                "desc": "قاعدة كونسول فنية  يدوياً من النحاس الأصفر تحاكي التداخل الطبيعي لأغصان الأشجار.",
+                "titleEn": "ORGANIC BRANCH BRASS CONSOLE BASE",
+                "descEn": "A sculptural console base handcrafted in brass casting, capturing the organic silhouette of intertwining natural branches.",
+                "titleAr": "قاعدة كونسول نحاس بتصميم أغصان طبيعية",
+                "descAr": "قاعدة كونسول فنية  يدوياً من النحاس الأصفر تحاكي التداخل الطبيعي لأغصان الأشجار.",
+                "sheetProductId": "TUR-TBL-012",
+                "gallery": [
+                      {
+                            "src": "/assets/images/tables/table-01.jpg",
+                            "thumb": "/assets/images/tables/table-01.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/tables/table-01-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1R4vy3OfP6-lXlAMF0XwnSJ18ulqpzw2-.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1R4vy3OfP6-lXlAMF0XwnSJ18ulqpzw2-.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/108dkeC976I1jlT2-DmOaVhv--2hVChQU.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1hhqOqwNeRTfWUqjKq3Ax_jtX5aeH-6Jf.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1hhqOqwNeRTfWUqjKq3Ax_jtX5aeH-6Jf.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1UmxzikGoS6zHZDdmGP-VGc6VjR0KoG5q.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1UmxzikGoS6zHZDdmGP-VGc6VjR0KoG5q.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/14zhk2QvrS7Ui-C4SDetNuvicrAIufrA3.jpg",
+                            "thumb": "/assets/images/sheet-gallery/14zhk2QvrS7Ui-C4SDetNuvicrAIufrA3.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1E6_HHzRtkrpZLgpxwY3eYOXyvvFWbO1l.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      }
+                ]
+          },
+          {
+                "id": "tables-item-6",
+                "src": "/assets/images/tables/table-02.jpg",
+                "desktopSrc": "/assets/images/tables/table-02-desktop.jpg",
+                "title": "أرجل وقوائم كونسول نحاس  يدوياً",
+                "desc": "قوائم وأرجل كونسول  يدوياً من النحاس الأصفر بملمس لحاء الشجر الطبيعي، مصممة لحمل أسطح خشبية أو زجاجية.",
+                "titleEn": "BRANCH LEG ARTISAN CONSOLE BASE",
+                "descEn": "Hand-cast brass branch console legs featuring tactile -like texturing, crafted to support custom wood or glass tabletops.",
+                "titleAr": "أرجل وقوائم كونسول نحاس  يدوياً",
+                "descAr": "قوائم وأرجل كونسول  يدوياً من النحاس الأصفر بملمس لحاء الشجر الطبيعي، مصممة لحمل أسطح خشبية أو زجاجية.",
+                "sheetProductId": "TUR-TBL-010",
+                "gallery": [
+                      {
+                            "src": "/assets/images/tables/table-02.jpg",
+                            "thumb": "/assets/images/tables/table-02.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/tables/table-02-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1JMd1Z13Ojww6JpdPUhObKdadaQGYJUtN.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1JMd1Z13Ojww6JpdPUhObKdadaQGYJUtN.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1XR2lAl_mOT4LhylizSjVODLhdKfiWLgh.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1XR2lAl_mOT4LhylizSjVODLhdKfiWLgh.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1qHDMRWb0jzxtcFxmk0N-EA-bUsV9iweW.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1qHDMRWb0jzxtcFxmk0N-EA-bUsV9iweW.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1ei7TcG7fX4H8gbbG4HFm2HBEJd0QmecX.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      }
+                ]
+          },
+          {
+                "id": "tables-item-7",
+                "src": "/assets/images/tables/table-03.jpg",
+                "desktopSrc": "/assets/images/tables/table-03-desktop.jpg",
+                "title": "قاعدة طاولة جانبية نحاس مضلعة بثلاث أرجل",
+                "desc": "قاعدة طاولة جانبية أنيقة مكونة من أعمدة نحاس أصفر مضلعة وقاعدة ثلاثية متينة لحمل القرص الدائرية.",
+                "titleEn": "FLUTED BRASS TRIPOD SIDE TABLE BASE",
+                "descEn": "An elegant side table base crafted from slender fluted brass columns and a tripod footing, built to carry custom round tabletops.",
+                "titleAr": "قاعدة طاولة جانبية نحاس مضلعة بثلاث أرجل",
+                "descAr": "قاعدة طاولة جانبية أنيقة مكونة من أعمدة نحاس أصفر مضلعة وقاعدة ثلاثية متينة لحمل القرص الدائرية.",
+                "sheetProductId": "TUR-TBL-005",
+                "gallery": [
+                      {
+                            "src": "/assets/images/tables/table-03.jpg",
+                            "thumb": "/assets/images/tables/table-03.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/tables/table-03-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/13YqNG-7SenxSwoTOq5UwbxEIDJKtguAv.jpg",
+                            "thumb": "/assets/images/sheet-gallery/13YqNG-7SenxSwoTOq5UwbxEIDJKtguAv.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1WmtHEcavl8TZ0A1WewdlkfDzZr44oK_n.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1kE8s35uEMMilldOswdqhjdMbeCElhKVF.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1kE8s35uEMMilldOswdqhjdMbeCElhKVF.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1Ey55PkBW2kWqgJS_aDALd4BHu7hnavMD.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/10HswYMsLwaRxP6jrLZl-gvg1PtKop5zS.jpg",
+                            "thumb": "/assets/images/sheet-gallery/10HswYMsLwaRxP6jrLZl-gvg1PtKop5zS.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1HVJGjKPYQKhEKgo8hV9x-15TUannAV6Y.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1-N_YsFaYSxJf9_T7kP9ebJsP_gzQSoK_.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1-N_YsFaYSxJf9_T7kP9ebJsP_gzQSoK_.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/10SIvQV4FfRYwcn-Y2o4YCsR-1ux62rQu.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      }
+                ]
+          },
+          {
+                "id": "tables-item-8",
+                "src": "/assets/images/tables/table-04.jpg",
+                "desktopSrc": "/assets/images/tables/table-04-desktop.jpg",
+                "title": "طاولة قهوة أسطوانية من ألواح النحاس المعتق",
+                "desc": "قاعدة طاولة قهوة دائرية مكونة من هيكل أسطواني ملحوم يدوياً من ألواح النحاس الأصفر المعتّق بملمس بارز.",
+                "titleEn": "TEXTURED AGED BRASS DRUM TABLE",
+                "descEn": "A circular coffee table base constructed from a hand-welded cylindrical cage of aged, textured brass panels.",
+                "titleAr": "طاولة قهوة أسطوانية من ألواح النحاس المعتق",
+                "descAr": "قاعدة طاولة قهوة دائرية مكونة من هيكل أسطواني ملحوم يدوياً من ألواح النحاس الأصفر المعتّق بملمس بارز.",
+                "sheetProductId": "TUR-TBL-002",
+                "gallery": [
+                      {
+                            "src": "/assets/images/tables/table-04.jpg",
+                            "thumb": "/assets/images/tables/table-04.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/tables/table-04-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/11LlMhwbIOKiG69DFWJhSewiWjkDpbsZy.jpg",
+                            "thumb": "/assets/images/sheet-gallery/11LlMhwbIOKiG69DFWJhSewiWjkDpbsZy.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1VMflfcBtSTIWd45jNUmu-0QEYbTYIiJg.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/18v-NkzwoHBw1A06DLXwKXC8WAdpKN8NC.jpg",
+                            "thumb": "/assets/images/sheet-gallery/18v-NkzwoHBw1A06DLXwKXC8WAdpKN8NC.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1NlYqC2EATm6d64UWkhg5CABqkSTB2Jnl.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1GNwz6m5lYy_rkGJfOr1G2MPs4ZmGKOiw.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1GNwz6m5lYy_rkGJfOr1G2MPs4ZmGKOiw.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/11fZaAZBM-07o-WwDdQOOLMOBlrazIqGv.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      }
+                ]
+          },
+          {
+                "id": "tables-item-9",
+                "src": "/assets/images/tables/table-05.jpg",
+                "desktopSrc": "/assets/images/tables/table-05-desktop.jpg",
+                "title": "قاعدة كونسول بأعمدة نحاس مضلعة",
+                "desc": "قاعدة كونسول فاخرة ترتكز على أعمدة مضلعة من النحاس الأصفر مثبتة على قاعدة نحاسية ة.",
+                "titleEn": "FLUTED COLUMN BRASS CONSOLE BASE",
+                "descEn": "A luxury console base anchored by fluted brass uprights mounted to a solid  brass plinth, designed for custom tabletops.",
+                "titleAr": "قاعدة كونسول بأعمدة نحاس مضلعة",
+                "descAr": "قاعدة كونسول فاخرة ترتكز على أعمدة مضلعة من النحاس الأصفر مثبتة على قاعدة نحاسية ة.",
+                "sheetProductId": "TUR-TBL-008",
+                "gallery": [
+                      {
+                            "src": "/assets/images/tables/table-05.jpg",
+                            "thumb": "/assets/images/tables/table-05.jpg",
+                            "width": 571,
+                            "height": 1024,
+                            "desktopSrc": "/assets/images/tables/table-05-desktop.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1LSzcvT6B3Q-J92TB3O4t4u_DcnGwX34N.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1LSzcvT6B3Q-J92TB3O4t4u_DcnGwX34N.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1HkwBTHp-a6XjucM_xBVwEk1DSt-2Owtd.jpg",
+                            "desktopWidth": 1376,
+                            "desktopHeight": 768
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1GiJs9DWmtt-Eh1kAm9sOa70EkVT-13_l.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1GiJs9DWmtt-Eh1kAm9sOa70EkVT-13_l.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1QYH5avMayK3qK6sf5Essq1YQBfJHbcJf.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1tiBVy_R2V-AaV6rht0imb03_G120mA7b.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1tiBVy_R2V-AaV6rht0imb03_G120mA7b.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1NqvHHOADH2Dqkbt99IP3v_EozhiL314p.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      }
+                ]
+          },
+          {
+                "id": "TUR-TBL-006",
+                "src": "/assets/images/sheet-gallery/1fC6ce8sd8f3HVFRL31vGrMGLXH4aGeMt.jpg",
+                "desktopSrc": "/assets/images/sheet-gallery/1A6t9uNiJU1uNSRnj_9nckrwPWAY0jbtD.jpg",
+                "title": "طقم طاولتين جانبيتين نحاسيتين بتصميم جذوع الشجر المموجة",
+                "desc": "طاولتان جانبيتان أو مقاعد خدمة منحوتة بالكامل من النحاس الأصفر بملمس لحاء الشجر وحلقات النمو العلوية.",
+                "titleEn": "CAST & HAMMERED BRASS TREE-TRUNK FLUTED DRUM SIDE TABLES PAIR",
+                "titleAr": "طقم طاولتين جانبيتين نحاسيتين بتصميم جذوع الشجر المموجة",
+                "descEn": "Matched pair of sculptural drum tables handcrafted from pure brass with fluted  texture and  tops.",
+                "descAr": "طاولتان جانبيتان أو مقاعد خدمة منحوتة بالكامل من النحاس الأصفر بملمس لحاء الشجر وحلقات النمو العلوية.",
+                "sheetProductId": "TUR-TBL-006",
+                "width": 1536,
+                "height": 2752,
+                "desktopWidth": 2752,
+                "desktopHeight": 1536,
+                "gallery": [
+                      {
+                            "src": "/assets/images/sheet-gallery/1fC6ce8sd8f3HVFRL31vGrMGLXH4aGeMt.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1fC6ce8sd8f3HVFRL31vGrMGLXH4aGeMt.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1A6t9uNiJU1uNSRnj_9nckrwPWAY0jbtD.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1vPzV7jqVYE1mVeuxw5L0Dtq2vr4ZTEB-.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1vPzV7jqVYE1mVeuxw5L0Dtq2vr4ZTEB-.jpg",
+                            "width": 1536,
+                            "height": 2752
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/17NIl5RDYMC22kySrk_Epiy4tcY7y92h9.jpg",
+                            "thumb": "/assets/images/sheet-gallery/17NIl5RDYMC22kySrk_Epiy4tcY7y92h9.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1xR-HRaPPnDtee88ex6rx6OP5IuBt7qeG.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      },
+                      {
+                            "src": "/assets/images/sheet-gallery/1s3ROsWRb4LWkZeNMqHEdRChmM2zk8O1w.jpg",
+                            "thumb": "/assets/images/sheet-gallery/1s3ROsWRb4LWkZeNMqHEdRChmM2zk8O1w.jpg",
+                            "width": 1536,
+                            "height": 2752,
+                            "desktopSrc": "/assets/images/sheet-gallery/1e8fVBw-zipUn0L3akT0iZAOCkHfYqAth.jpg",
+                            "desktopWidth": 2752,
+                            "desktopHeight": 1536
+                      }
+                ]
+          }
+    ];
+
+    // Read initial product from URL if present: ?product=...-item-2 or ?item=2
+        const urlParams = new URLSearchParams(window.location.search);
+        const productParam = urlParams.get('product') || urlParams.get('item');
+        let initialIndex = 0;
+        if (productParam) {
+      let parsedIdx = -1;
+      if (typeof sliderData !== 'undefined') {
+        parsedIdx = sliderData.findIndex(it => it && ((it.id && it.id.toLowerCase() === productParam.toLowerCase()) || (it.sheetProductId && it.sheetProductId.toLowerCase() === productParam.toLowerCase())));
+      }
+      if (parsedIdx < 0) {
+        const match = productParam.match(/-item-(\d+)$/i);
+        parsedIdx = match ? (parseInt(match[1], 10) - 1) : (parseInt(productParam, 10) - 1);
+      }
+      if (!isNaN(parsedIdx) && parsedIdx >= 0 && parsedIdx < sliderData.length) {
+        initialIndex = parsedIdx;
+      }
+    }
+        let currentIndex = initialIndex;
+        const titleEl = document.getElementById('slider-title');
+    const descEl = document.getElementById('slider-desc');
+    const imgEl = document.getElementById('slider-image');
+    const sourceDesktopEl = document.getElementById('slider-source-desktop');
+    const dashesContainer = document.getElementById('dashes-container');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    // TURATH Product Multi-Image Gallery Runtime
+    const galleryThumbsEl = document.getElementById('product-gallery-thumbs');
+    let activeGalleryIndex = 0;
+    let activeOrigGalleryIndex = 0;
+    let galleryFadeTimer = null;
+    let galleryFadeToken = 0;
+
+    if (galleryThumbsEl) {
+      ['touchstart', 'touchend', 'mousedown'].forEach((evtName) => {
+        galleryThumbsEl.addEventListener(evtName, (e) => { e.stopPropagation(); }, { passive: true });
+      });
+    }
+
+    const DESKTOP_MQ = '(min-width: 1024px) and (min-height: 601px) and (orientation: landscape)';
+    function isDesktopViewport() {
+      return window.matchMedia(DESKTOP_MQ).matches;
+    }
+
+    function getEffectiveSlides(item, isDesk) {
+      if (!item) return [];
+      var hasGal = Array.isArray(item.gallery) && item.gallery.length > 0;
+      var raw = hasGal ? item.gallery : [item];
+      var annotated = raw.map(function (m, idx) {
+        return Object.assign({}, m, { __origIdx: idx, __fromGallery: hasGal });
+      });
+      var picked;
+      if (isDesk) {
+        var deskList = annotated.filter(function (m) {
+          var ds = m.__fromGallery ? m.desktopSrc : (m.desktopSrc || item.desktopSrc);
+          if (!ds) return false;
+          var dw = m.desktopWidth || (ds === m.src ? m.width : 0) || (!m.__fromGallery ? item.desktopWidth : 0);
+          var dh = m.desktopHeight || (ds === m.src ? m.height : 0) || (!m.__fromGallery ? item.desktopHeight : 0);
+          if (dw && dh) return dw >= dh;
+          return true;
+        });
+        picked = deskList.length > 0 ? deskList : annotated;
+      } else {
+        var mobList = annotated.filter(function (m) {
+          var ms = m.src || m.video;
+          if (!ms) return false;
+          if (m.width && m.height) return m.height > m.width;
+          return !/_desktop|-desktop/i.test(ms);
+        });
+        picked = mobList.length > 0 ? mobList : annotated;
+      }
+      var seen = Object.create(null);
+      return picked.filter(function (m) {
+        var key = isDesk
+          ? (m.__fromGallery ? (m.desktopSrc || m.src) : (m.desktopSrc || item.desktopSrc || m.src))
+          : (m.src || m.video);
+        if (!key || seen[key]) return false;
+        seen[key] = true;
+        return true;
+      });
+    }
+
+    function getProductGalleryItems(item) {
+      var slides = getEffectiveSlides(item, isDesktopViewport());
+      return slides.length > 1 ? slides : [];
+    }
+
+    function updateImageContainClass(targetImg, activeMedia, isDesktop) {
+      if (!targetImg) return;
+      targetImg.classList.remove('gallery-portrait-contain', 'gallery-landscape-contain');
+      var w = isDesktop && activeMedia.desktopWidth ? activeMedia.desktopWidth : activeMedia.width;
+      var h = isDesktop && activeMedia.desktopHeight ? activeMedia.desktopHeight : activeMedia.height;
+      if (!w || !h) {
+        w = targetImg.naturalWidth;
+        h = targetImg.naturalHeight;
+      }
+      if (w && h) {
+        if (h > w) {
+          targetImg.classList.add('gallery-portrait-contain');
+        } else if (w > h) {
+          targetImg.classList.add('gallery-landscape-contain');
+        }
+      }
+    }
+
+    function applyMainImageMedia(item, media, galleryIdx) {
+      var isDesktop = isDesktopViewport();
+      var activeMedia = media || item;
+      var fromGal = Boolean(activeMedia && activeMedia.__fromGallery);
+      var mobileSrc = activeMedia.src || activeMedia.video || item.src || '';
+      var slideDesktop = fromGal ? activeMedia.desktopSrc : (activeMedia.desktopSrc || item.desktopSrc || '');
+      var hasSeparateDesktop = Boolean(slideDesktop && slideDesktop !== mobileSrc);
+      var desktopSrc = slideDesktop || mobileSrc;
+      if (sourceDesktopEl) {
+        sourceDesktopEl.media = DESKTOP_MQ;
+        if (desktopSrc) {
+          sourceDesktopEl.srcset = desktopSrc;
+        } else {
+          sourceDesktopEl.removeAttribute('srcset');
+        }
+      }
+      if (imgEl) {
+        if (!mobileSrc && !desktopSrc) {
+          imgEl.classList.remove('gallery-portrait-contain', 'gallery-landscape-contain');
+          imgEl.removeAttribute('src');
+          imgEl.style.opacity = '0';
+          imgEl.alt = (item.titleAr || item.title);
+          return;
+        }
+        imgEl.style.opacity = '1';
+        updateImageContainClass(imgEl, activeMedia, isDesktop && hasSeparateDesktop);
+        if (!activeMedia.width && !activeMedia.desktopWidth) {
+          imgEl.addEventListener('load', function onGalLoad() {
+            updateImageContainClass(imgEl, activeMedia, isDesktopViewport() && hasSeparateDesktop);
+          }, { once: true });
+        }
+        imgEl.src = mobileSrc || desktopSrc;
+        imgEl.alt = (item.titleAr || item.title) + (galleryIdx > 0 ? ' - View ' + (galleryIdx + 1) : '');
+      }
+    }
+
+    var desktopMqList = window.matchMedia(DESKTOP_MQ);
+    if (desktopMqList && typeof desktopMqList.addEventListener === 'function') {
+      desktopMqList.addEventListener('change', function () {
+        var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
+        var cur = data[currentIndex];
+        if (!cur) return;
+        var newSlides = getEffectiveSlides(cur, isDesktopViewport());
+        var targetIdx = 0;
+        if (typeof activeOrigGalleryIndex === 'number') {
+          var found = newSlides.findIndex(function (s) { return s.__origIdx === activeOrigGalleryIndex; });
+          if (found >= 0) targetIdx = found;
+        }
+        activeGalleryIndex = targetIdx;
+        var act = newSlides[activeGalleryIndex] || cur;
+        activeOrigGalleryIndex = (typeof act.__origIdx === 'number') ? act.__origIdx : 0;
+        applyMainImageMedia(cur, act, activeGalleryIndex);
+        renderProductGallery(cur);
+      });
+    }
+
+    function updateActiveGalleryThumbUI() {
+      if (!galleryThumbsEl) return;
+      const buttons = galleryThumbsEl.querySelectorAll('.turath-gallery-thumb');
+      buttons.forEach((btn, i) => {
+        const active = i === activeGalleryIndex;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    function selectGalleryImage(thumbIdx) {
+      var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
+      var currentItem = data[currentIndex];
+      var gallery = getProductGalleryItems(currentItem);
+      if (!gallery.length || thumbIdx < 0 || thumbIdx >= gallery.length || thumbIdx === activeGalleryIndex) return;
+
+      activeGalleryIndex = thumbIdx;
+      activeOrigGalleryIndex = (gallery[activeGalleryIndex] && typeof gallery[activeGalleryIndex].__origIdx === 'number') ? gallery[activeGalleryIndex].__origIdx : thumbIdx;
+      updateActiveGalleryThumbUI();
+
+      if (!imgEl) return;
+      clearTimeout(galleryFadeTimer);
+      var myToken = ++galleryFadeToken;
+      imgEl.style.opacity = '0.2';
+      galleryFadeTimer = setTimeout(() => {
+        if (myToken !== galleryFadeToken) return;
+        var targetMedia = gallery[activeGalleryIndex];
+        var restored = false;
+        var finalizeFade = () => {
+          if (restored || myToken !== galleryFadeToken) return;
+          restored = true;
+          var fromGal = Boolean(targetMedia && targetMedia.__fromGallery);
+          var hasDesk = fromGal ? Boolean(targetMedia.desktopSrc) : Boolean(targetMedia.desktopSrc || currentItem.desktopSrc);
+          updateImageContainClass(imgEl, targetMedia, isDesktopViewport() && hasDesk);
+          requestAnimationFrame(() => {
+            if (myToken === galleryFadeToken) imgEl.style.opacity = '1';
+          });
+        };
+        imgEl.onload = finalizeFade;
+        imgEl.onerror = finalizeFade;
+        applyMainImageMedia(currentItem, targetMedia, activeGalleryIndex);
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          finalizeFade();
+        } else {
+          setTimeout(finalizeFade, 4000);
+        }
+      }, 130);
+    }
+
+    function renderProductGallery(item) {
+      if (!galleryThumbsEl) return;
+      var isDesktop = isDesktopViewport();
+      var gallery = getProductGalleryItems(item);
+      galleryThumbsEl.innerHTML = '';
+      if (!gallery.length) {
+        galleryThumbsEl.classList.remove('is-visible');
+        galleryThumbsEl.setAttribute('aria-hidden', 'true');
+        return;
+      }
+      gallery.forEach((media, gIdx) => {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'turath-gallery-thumb' + (gIdx === activeGalleryIndex ? ' is-active' : '');
+        btn.setAttribute('aria-label', 'عرض صورة ' + (gIdx + 1) + ' من ' + gallery.length);
+        btn.setAttribute('aria-pressed', gIdx === activeGalleryIndex ? 'true' : 'false');
+
+        var fromGal = Boolean(media && media.__fromGallery);
+        var deskThumb = fromGal ? media.desktopSrc : (media.desktopSrc || item.desktopSrc);
+        var thumbSrc = (isDesktop && deskThumb) ? deskThumb : (media.thumb || media.src);
+
+        var thumbImg = document.createElement('img');
+        thumbImg.src = thumbSrc;
+        thumbImg.alt = (item.titleAr || item.title) + ' thumbnail ' + (gIdx + 1);
+        thumbImg.loading = 'eager';
+        thumbImg.decoding = 'sync';
+        thumbImg.draggable = false;
+
+        btn.appendChild(thumbImg);
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          selectGalleryImage(gIdx);
+        });
+        galleryThumbsEl.appendChild(btn);
+      });
+      gallery.forEach((media, gIdx) => {
+        var fromGal = Boolean(media && media.__fromGallery);
+        var mediaDesk = fromGal ? media.desktopSrc : (media.desktopSrc || item.desktopSrc);
+        var preSrc = (isDesktop && mediaDesk) ? mediaDesk : media.src;
+        if (preSrc) {
+          var preImg = new Image();
+          preImg.decoding = 'async';
+          preImg.src = preSrc;
+        }
+      });
+      galleryThumbsEl.classList.add('is-visible');
+      galleryThumbsEl.setAttribute('aria-hidden', 'false');
+    }
+
+    function syncSlide(idx) {
+      var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));
+      if (!data || !data[idx]) return;
+      var currentItem = data[idx];
+      clearTimeout(galleryFadeTimer);
+      galleryFadeToken++;
+      activeGalleryIndex = 0;
+      var slides = getEffectiveSlides(currentItem, isDesktopViewport());
+      var activeMedia = slides[0] || currentItem;
+      activeOrigGalleryIndex = (activeMedia && typeof activeMedia.__origIdx === 'number') ? activeMedia.__origIdx : 0;
+      applyMainImageMedia(currentItem, activeMedia, 0);
+      renderProductGallery(currentItem);
+      if (titleEl) {
+        titleEl.innerText = (currentItem.titleAr || currentItem.title);
+      }
+      if (descEl) {
+        descEl.innerText = (currentItem.descAr || currentItem.descriptionAr || currentItem.desc || currentItem.description);
+      }
+    }
+    // END TURATH Product Multi-Image Gallery Runtime
+
+    // Build Dash indicators dynamically
+    sliderData.forEach((_, idx) => {
+      const dash = document.createElement('span');
+      dash.className = `dash-dot flex-1 max-w-[28px] min-w-[8px] h-[2px] rounded-full transition-all duration-300 cursor-pointer ${idx === currentIndex ? 'bg-[#D7C797] active' : 'bg-[#D7C797]/30'}`;
+      dash.addEventListener('click', () => updateSlider(idx));
+      dashesContainer.appendChild(dash);
+    });
+
+    syncSlide(currentIndex);
+
+    function updateSlider(index) {
+
+      // Update semantic anchor arrows for Googlebot and sequential crawling
+      var __catalogArr = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));
+      if (__catalogArr && __catalogArr.length) {
+        var __prevIdx = (currentIndex - 1 + __catalogArr.length) % __catalogArr.length;
+        var __nextIdx = (currentIndex + 1) % __catalogArr.length;
+        var __prevItem = __catalogArr[__prevIdx];
+        var __nextItem = __catalogArr[__nextIdx];
+        if (prevBtn && __prevItem) {
+          prevBtn.href = '/products/' + __prevItem.id + '/';
+          prevBtn.setAttribute('aria-label', 'المنتج السابق: ' + (__prevItem.titleAr || __prevItem.title));
+        }
+        if (nextBtn && __nextItem) {
+          nextBtn.href = '/products/' + __nextItem.id + '/';
+          nextBtn.setAttribute('aria-label', 'المنتج التالي: ' + (__nextItem.titleAr || __nextItem.title));
+        }
+      }
+  
+      if (index < 0) {
+        currentIndex = sliderData.length - 1;
+      } else if (index >= sliderData.length) {
+        currentIndex = 0;
+      } else {
+        currentIndex = index;
+      }
+
+      // Smooth crossfade
+      imgEl.style.opacity = '0.3';
+      titleEl.style.opacity = '0.3';
+      descEl.style.opacity = '0.3';
+
+      setTimeout(() => {
+        syncSlide(currentIndex);
+
+        imgEl.style.opacity = '1';
+        titleEl.style.opacity = '1';
+        descEl.style.opacity = '1';
+
+        // Update dashes
+        const dots = dashesContainer.querySelectorAll('.dash-dot');
+        dots.forEach((dot, idx) => {
+          if (idx === currentIndex) {
+            dot.classList.remove('bg-[#D7C797]/30', 'bg-white', 'bg-white/30');
+          dot.classList.add('bg-[#D7C797]', 'active');
+          } else {
+            dot.classList.remove('bg-[#D7C797]', 'bg-white');
+          dot.classList.remove('active');
+          dot.classList.add('bg-[#D7C797]/30');
+          }
+        });
+      }, 150);
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', (e) => { e.preventDefault(); updateSlider(currentIndex - 1); });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', (e) => { e.preventDefault(); updateSlider(currentIndex + 1); });
+    }
+
+    // Keyboard navigation
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') updateSlider(currentIndex - 1);
+      if (e.key === 'ArrowRight') updateSlider(currentIndex + 1);
+    });
+
+    // Touch swipe support
+    let touchStartX = 0;
+    let touchEndX = 0;
+    const container = document.querySelector('main');
+
+    if (container) {
+      container.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      container.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const diff = touchEndX - touchStartX;
+        if (Math.abs(diff) > 40) {
+          if (diff < 0) {
+            updateSlider(currentIndex + 1);
+          } else {
+            updateSlider(currentIndex - 1);
+          }
+        }
+      }, { passive: true });
+    }
+  
+    // Share button interaction (dynamic SSG product link)
+    const shareBtn = document.getElementById('share-btn');
+    if (shareBtn) {
+      shareBtn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        
+        // Extract category slug from URL
+        const path = window.location.pathname;
+        const match = path.match(/\/([a-z0-9-]+)(?:\.html)?$/i);
+        let categorySlug = match ? match[1].toLowerCase() : 'lighting';
+        if (categorySlug === 'index' || !categorySlug) categorySlug = 'lighting';
+        
+        // Determine active product item & ID based on current slide
+        const currentItem = (typeof sliderData !== 'undefined' && sliderData[currentIndex]) 
+          ? sliderData[currentIndex] 
+          : (typeof masterpiecesData !== 'undefined' && masterpiecesData[currentIndex])
+          ? masterpiecesData[currentIndex]
+          : null;
+        
+        const activeProductId = (currentItem && currentItem.id) 
+          ? currentItem.id 
+          : `${categorySlug}-item-${(typeof currentIndex !== 'undefined' ? currentIndex : 0) + 1}`;
+        
+        const title = (currentItem && currentItem.title) || (typeof titleEl !== 'undefined' && titleEl ? titleEl.innerText : document.title);
+        const desc = (currentItem && currentItem.desc) || ('تحفة فنية فريدة مشغولة يدوياً من النحاس  من ورشة تراث مصر.');
+        
+        const shareUrl = `https://turath-egypt.vercel.app/products/${activeProductId}/`;
+        const shareTitle = title + ' | Turath Egypt';
+        const shareText = `${title}\n${desc}\n\nاستكشف تفاصيل القطعة وصورها المشغولة يدوياً من النحاس :`;
+
+        // Capture product image as File for native share
+        let fileToShare = null;
+        try {
+          const imgEl = document.getElementById('slider-image') || document.getElementById('masterpiece-img') || document.querySelector('.slider-card img');
+          if (imgEl && navigator.canShare) {
+            let blob = null;
+            if (imgEl.naturalWidth > 0) {
+              const canvas = document.createElement('canvas');
+              canvas.width = imgEl.naturalWidth;
+              canvas.height = imgEl.naturalHeight;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(imgEl, 0, 0);
+              blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.90));
+            }
+            if (!blob && imgEl.src) {
+              const res = await fetch(imgEl.src);
+              blob = await res.blob();
+            }
+            if (blob) {
+              const file = new File([blob], activeProductId + '.jpg', { type: 'image/jpeg' });
+              if (navigator.canShare({ files: [file] })) {
+                fileToShare = file;
+              }
+            }
+          }
+        } catch(err) {}
+
+        if (navigator.share) {
+          try {
+            const shareData = {
+              title: shareTitle,
+              text: shareText,
+              url: shareUrl
+            };
+            if (fileToShare) {
+              shareData.files = [fileToShare];
+            }
+            await navigator.share(shareData);
+            return;
+          } catch (err) {
+            if (fileToShare) {
+              try {
+                await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+                return;
+              } catch (e2) {}
+            }
+          }
+        }
+
+        // Clipboard copy fallback with golden toast
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(shareUrl);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = shareUrl;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          showShareToast('تم نسخ الرابط بنجاح!');
+          shareBtn.classList.add('text-white', 'scale-110');
+          setTimeout(() => shareBtn.classList.remove('text-white', 'scale-110'), 1500);
+        } catch(err) {
+          showShareToast('تم نسخ الرابط بنجاح!');
+        }
+      });
+    }
+
+    // Direct WhatsApp Product Inquiry Button (With Rich Link Card Preview)
+    const productWaBtn = document.getElementById('product-wa-btn');
+    if (productWaBtn) {
+      productWaBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        
+        const path = window.location.pathname;
+        const match = path.match(/\/([a-z0-9-]+)(?:\.html)?$/i);
+        let categorySlug = match ? match[1].toLowerCase() : 'lighting';
+        if (categorySlug === 'index' || !categorySlug) categorySlug = 'lighting';
+
+        const currentItem = (typeof sliderData !== 'undefined' && sliderData[currentIndex]) 
+          ? sliderData[currentIndex] 
+          : (typeof masterpiecesData !== 'undefined' && masterpiecesData[currentIndex])
+          ? masterpiecesData[currentIndex]
+          : null;
+        const title = (currentItem && currentItem.title) || (typeof titleEl !== 'undefined' && titleEl ? titleEl.innerText : document.title);
+        
+        const activeProductId = (currentItem && currentItem.id) ? currentItem.id : `${categorySlug}-item-${(typeof currentIndex !== 'undefined' ? currentIndex : 0) + 1}`;
+        const productUrl = `https://turath-egypt.vercel.app/products/${activeProductId}/`;
+
+        // Track Conversion Events
+        if (typeof window.fbq === 'function') {
+          window.fbq('track', 'Contact', { content_name: title, content_category: 'WhatsApp Product Inquiry' });
+        }
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'generate_lead', { event_category: 'WhatsApp', event_label: title });
+        }
+
+        const waText = `مرحباً ورشة تراث، أود الاستفسار عن تفصيل وسعر هذه القطعة:\n${title}\n${productUrl}`;
+        window.open('https://wa.me/201016771010?text=' + encodeURIComponent(waText), '_blank', 'noopener,noreferrer');
+      });
+    }
+
+    
+    function showShareToast(message) {
+      let toast = document.getElementById('turath-share-toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'turath-share-toast';
+        toast.style.cssText = 'position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(20,18,16,0.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(215,199,151,0.6);color:#D7C797;padding:10px 24px;border-radius:30px;font-family:sans-serif;font-size:13px;letter-spacing:0.05em;z-index:999999;box-shadow:0 10px 35px rgba(0,0,0,0.7);opacity:0;transition:all 0.35s cubic-bezier(0.16,1,0.3,1);pointer-events:none;';
+        document.body.appendChild(toast);
+      }
+      toast.innerText = message;
+      toast.style.opacity = '1';
+      toast.style.transform = 'translateX(-50%) translateY(0)';
+      clearTimeout(toast._timeout);
+      toast._timeout = setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(-50%) translateY(20px)';
+      }, 2500);
+    }
+
+
+    // Hardened Global Media & Asset Protection (Images & Videos)
+    const isProtectedTarget = (target) => {
+      if (!target) return false;
+      return !!(
+        target.closest('img, video, canvas, picture, [data-protected-media], #slider-image, #masterpiece-img, #slider-video, .video-stream, .slider-card') ||
+        target.tagName === 'IMG' ||
+        target.tagName === 'VIDEO' ||
+        target.tagName === 'CANVAS' ||
+        target.tagName === 'PICTURE'
+      );
+    };
+
+    const preventMediaContext = (e) => {
+      if (isProtectedTarget(e.target)) {
+        e.preventDefault();
+        e.stopPropagation();
+        return false;
+      }
+    };
+    window.addEventListener('contextmenu', preventMediaContext, { capture: true });
+    document.addEventListener('contextmenu', preventMediaContext, { capture: true });
+
+    const preventMediaDrag = (e) => {
+      if (isProtectedTarget(e.target)) {
+        e.preventDefault();
+        e.stopPropagation();
+        return false;
+      }
+    };
+    window.addEventListener('dragstart', preventMediaDrag, { capture: true });
+    document.addEventListener('dragstart', preventMediaDrag, { capture: true });
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) {
+        e.preventDefault();
+        return false;
+      }
+    }, { capture: true });
+
+    const securePageVideos = () => {
+      document.querySelectorAll('video').forEach(v => {
+        v.setAttribute('controlsList', 'nodownload nofullscreen noremoteplayback');
+        v.setAttribute('disablePictureInPicture', 'true');
+        v.setAttribute('disableRemotePlayback', 'true');
+        v.setAttribute('oncontextmenu', 'return false;');
+      });
+    };
+    securePageVideos();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', securePageVideos);
+    }
+
+    function updateLoaderText() {
+      const loaderTextEl = document.querySelector('.loader-brand, .loader-title, .loader-mask-text');
+      if (!loaderTextEl) return;
+
+      const isArabic =
+        document.documentElement.lang === 'ar' ||
+        document.documentElement.dir === 'rtl' ||
+        (function() { try { return localStorage.getItem('lang') === 'ar'; } catch(e) { return false; } })();
+
+      loaderTextEl.textContent = isArabic ? 'تراث' : 'TURATH';
+    }
+
+    // تشغيل التحديث فوراً قبل اختفاء اللودر
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', updateLoaderText);
+    } else {
+      updateLoaderText();
+    }
+
+    // إخفاء اللودر فقط بعد اكتمال تحميل الخطوط والصور واستقرار الصفحة تماماً
+    function hideLoaderSmoothly() {
+      const loader = document.getElementById('loader') || document.getElementById('preloader') || document.querySelector('.loader, .preloader, .loader-wrapper');
+      if (!loader) {
+        document.body.classList.remove('loading-lock');
+        return;
+      }
+
+      // انتظار تحميل الخطوط (Fonts) + مهلة أمان 800ms لترتيب العناصر والمنيو بالكامل
+      const fontsPromise = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+      fontsPromise.then(() => {
+        setTimeout(() => {
+          loader.style.opacity = '0';
+          loader.style.visibility = 'hidden';
+          loader.style.pointerEvents = 'none';
+          loader.classList.add('opacity-0', 'preloader-hidden');
+          document.body.classList.remove('loading-lock'); // فك قفل السكرول
+        }, 800); // زوّد الرقم ده (مثلاً 1000 أو 1200) لو عايز وقت أطول لترتيب العناصر
+      }).catch(() => {
+        setTimeout(() => {
+          loader.style.opacity = '0';
+          loader.style.visibility = 'hidden';
+          loader.style.pointerEvents = 'none';
+          loader.classList.add('opacity-0', 'preloader-hidden');
+          document.body.classList.remove('loading-lock');
+        }, 800);
+      });
+    }
+
+    // يشتغل عند التحميل الأول
+    window.addEventListener('load', hideLoaderSmoothly);
+
+    // يشتغل عند الرجوع من أي صفحة فرعية (Back Button / bfcache) لمنع نطّ المنيو
+    window.addEventListener('pageshow', (event) => {
+      const loader = document.getElementById('loader') || document.getElementById('preloader') || document.querySelector('.loader, .preloader, .loader-wrapper');
+      if (event.persisted && loader) {
+        loader.style.opacity = '1';
+        loader.style.visibility = 'visible';
+        loader.style.pointerEvents = 'auto';
+        loader.classList.remove('opacity-0', 'preloader-hidden');
+        document.body.classList.add('loading-lock');
+        hideLoaderSmoothly();
+      }
+    });
+
+    if (document.readyState === 'complete') {
+      hideLoaderSmoothly();
+    }
+  </script>
+
+  <script>
+    function initExitPreloader() {
+      const preloader = (document.getElementById('loader') || document.getElementById('preloader') || document.querySelector('.loader, .preloader, .loader-wrapper'));
+      if (!preloader) return;
+      const exitLinks = document.querySelectorAll('.arrow-turath, a[href*="ar.html"]');
+      exitLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          const href = link.getAttribute('href');
+          if (!href) return;
+          e.preventDefault();
+          preloader.classList.remove('opacity-0', 'preloader-hidden');
+          preloader.style.transition = 'opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1)';
+          preloader.style.pointerEvents = 'auto';
+          preloader.style.opacity = '1';
+          try {
+            sessionStorage.setItem('turath_returning_from_subpage', '1');
+          } catch(err) {}
+          setTimeout(() => {
+            window.location.href = href;
+          }, 320);
+        });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initExitPreloader);
+    } else {
+      initExitPreloader();
+    }
+
+    
+  </script>
+  <script>
+    // Enrich slider items with metadata from catalog for instant reactive SEO
+    var __turathCatalog = [
+  {
+    "id": "tables-item-1",
+    "title": "STAGGERED BRASS PLATE CYLINDER TABLE",
+    "titleAr": "طاولة جانبية أسطوانية بألواح نحاس متدرجة",
+    "description": "A sculptural drum side table base crafted from vertical brass rods and staggered patinated rectangular brass plates, designed to support a glass top.",
+    "descriptionAr": "طاولة جانبية أسطوانية بقاعدة من قضبان النحاس الأصفر وألواح نحاسية متدرجة معتّقة كيميائياً، مصممة لحمل قرصة زجاجية.",
+    "keywords": "طاولات نحاس, كونسول نحاس, قاعدة ترابيزة نحاس, ترابيزات مودرن وكلاسيك نحاس, صناعة يدوية, ورشة تراث, سامي عادل, الجمالية, Turath Egypt, brass Console, Brass Side Table, Custom Brass Furniture, تصنيع ترابيزات نحاس عمولة",
+    "image": "/assets/images/tables/staggered-brass-plate-cylinder-table.jpg",
+    "categorySlug": "tables",
+    "categoryTitle": "Tables & Consoles",
+    "categoryTitleAr": "طاولات وكونسول نحاسي",
+    "categoryFile": "tables.html",
+    "desc": "A sculptural drum side table base crafted from vertical brass rods and staggered patinated rectangular brass plates, designed to support a glass top.",
+    "descAr": "طاولة جانبية أسطوانية بقاعدة من قضبان النحاس الأصفر وألواح نحاسية متدرجة معتّقة كيميائياً، مصممة لحمل قرصة زجاجية.",
+    "specifications": "100% brass Base / Frame — Custom-fabricated in El-Gamaliya, Cairo, Egypt (قاعدة وهيكل نحاس أصفر عالي النقاء 100% — تصنيع خاص حسب المقاس في الجمالية)"
+  },
+  {
+    "id": "tables-item-2",
+    "title": "TIERED BRASS TUBULAR NESTING TABLES",
+    "titleAr": "طقم طاولات جانبية متداخلة بقواعد نحاس",
+    "description": "A refined pair of tiered accent tables featuring slender  brass columns and cross stretchers designed for clear glass tops.",
+    "descriptionAr": "طقم مزدوج من الطاولات الجانبية بقوائم رشيقة من النحاس الأصفر المصنفر مصمم لاستقبال أسطح زجاجية شفافة.",
+    "keywords": "طاولات نحاس, كونسول نحاس, قاعدة ترابيزة نحاس, ترابيزات مودرن وكلاسيك نحاس, صناعة يدوية, ورشة تراث, سامي عادل, الجمالية, Turath Egypt, brass Console, Brass Side Table, Custom Brass Furniture, تصنيع ترابيزات نحاس عمولة",
+    "image": "/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg",
+    "categorySlug": "tables",
+    "categoryTitle": "Tables & Consoles",
+    "categoryTitleAr": "طاولات وكونسول نحاسي",
+    "categoryFile": "tables.html",
+    "desc": "A refined pair of tiered accent tables featuring slender  brass columns and cross stretchers designed for clear glass tops.",
+    "descAr": "طقم مزدوج من الطاولات الجانبية بقوائم رشيقة من النحاس الأصفر المصنفر مصمم لاستقبال أسطح زجاجية شفافة.",
+    "specifications": "100% brass Base / Frame — Custom-fabricated in El-Gamaliya, Cairo, Egypt (قاعدة وهيكل نحاس أصفر عالي النقاء 100% — تصنيع خاص حسب المقاس في الجمالية)"
+  },
+  {
+    "id": "tables-item-3",
+    "title": "NESTING BRASS COFFEE TABLES",
+    "titleAr": "طقم طاولات قهوة دائرية متداخلة من النحاس",
+    "description": "A sophisticated duo of nesting circular coffee table bases featuring slender triple-rod brass pillars and continuous circular ground rings.",
+    "descriptionAr": "طقم طاولات قهوة دائرية متداخلة بهيكل من النحاس الأصفر بقوائم ثلاثية رشيقة وحلقات سفلية متصلة.",
+    "keywords": "طاولات نحاس, كونسول نحاس, قاعدة ترابيزة نحاس, ترابيزات مودرن وكلاسيك نحاس, صناعة يدوية, ورشة تراث, سامي عادل, الجمالية, Turath Egypt, brass Console, Brass Side Table, Custom Brass Furniture, تصنيع ترابيزات نحاس عمولة",
+    "image": "/assets/images/tables/nesting-circular-brass-coffee-tables.jpg",
+    "categorySlug": "tables",
+    "categoryTitle": "Tables & Consoles",
+    "categoryTitleAr": "طاولات وكونسول نحاسي",
+    "categoryFile": "tables.html",
+    "desc": "A sophisticated duo of nesting circular coffee table bases featuring slender triple-rod brass pillars and continuous circular ground rings.",
+    "descAr": "طقم طاولات قهوة دائرية متداخلة بهيكل من النحاس الأصفر بقوائم ثلاثية رشيقة وحلقات سفلية متصلة.",
+    "specifications": "100% brass Base / Frame — Custom-fabricated in El-Gamaliya, Cairo, Egypt (قاعدة وهيكل نحاس أصفر عالي النقاء 100% — تصنيع خاص حسب المقاس في الجمالية)"
+  },
+  {
+    "id": "tables-item-4",
+    "title": "GEOMETRIC BRASS X-BASE BENCH FRAME",
+    "titleAr": "قاعدة بنش نحاس بتصميم متقاطع X",
+    "description": "A luxury brass X-frame bench base custom-fabricated in heavy-gauge  brass, ready to be paired with custom upholstery.",
+    "descriptionAr": "هيكل وقاعدة بنش فاخر بتقاطع X مصنوع بالكامل من النحاس الأصفر الثقيل، جاهز لاستقبال التنجيد حسب اختيار العميل.",
+    "keywords": "طاولات نحاس, كونسول نحاس, قاعدة ترابيزة نحاس, ترابيزات مودرن وكلاسيك نحاس, صناعة يدوية, ورشة تراث, سامي عادل, الجمالية, Turath Egypt, brass Console, Brass Side Table, Custom Brass Furniture, تصنيع ترابيزات نحاس عمولة",
+    "image": "/assets/images/tables/geometric-brass-x-base-tufted-bench.jpg",
+    "categorySlug": "tables",
+    "categoryTitle": "Tables & Consoles",
+    "categoryTitleAr": "طاولات وكونسول نحاسي",
+    "categoryFile": "tables.html",
+    "desc": "A luxury brass X-frame bench base custom-fabricated in heavy-gauge  brass, ready to be paired with custom upholstery.",
+    "descAr": "هيكل وقاعدة بنش فاخر بتقاطع X مصنوع بالكامل من النحاس الأصفر الثقيل، جاهز لاستقبال التنجيد حسب اختيار العميل.",
+    "specifications": "100% brass Base / Frame — Custom-fabricated in El-Gamaliya, Cairo, Egypt (قاعدة وهيكل نحاس أصفر عالي النقاء 100% — تصنيع خاص حسب المقاس في الجمالية)"
+  },
+  {
+    "id": "tables-item-5",
+    "title": "ORGANIC BRANCH BRASS CONSOLE BASE",
+    "titleAr": "قاعدة كونسول نحاس بتصميم أغصان طبيعية",
+    "description": "A sculptural console base handcrafted in brass casting, capturing the organic silhouette of intertwining natural branches.",
+    "descriptionAr": "قاعدة كونسول فنية  يدوياً من النحاس الأصفر تحاكي التداخل الطبيعي لأغصان الأشجار.",
+    "keywords": "طاولات نحاس, كونسول نحاس, قاعدة ترابيزة نحاس, ترابيزات مودرن وكلاسيك نحاس, صناعة يدوية, ورشة تراث, سامي عادل, الجمالية, Turath Egypt, brass Console, Brass Side Table, Custom Brass Furniture, تصنيع ترابيزات نحاس عمولة",
+    "image": "/assets/images/tables/table-01.jpg",
+    "categorySlug": "tables",
+    "categoryTitle": "Tables & Consoles",
+    "categoryTitleAr": "طاولات وكونسول نحاسي",
+    "categoryFile": "tables.html",
+    "desc": "A sculptural console base handcrafted in brass casting, capturing the organic silhouette of intertwining natural branches.",
+    "descAr": "قاعدة كونسول فنية  يدوياً من النحاس الأصفر تحاكي التداخل الطبيعي لأغصان الأشجار.",
+    "specifications": "100% brass Base / Frame — Custom-fabricated in El-Gamaliya, Cairo, Egypt (قاعدة وهيكل نحاس أصفر عالي النقاء 100% — تصنيع خاص حسب المقاس في الجمالية)"
+  },
+  {
+    "id": "tables-item-6",
+    "title": "BRANCH LEG ARTISAN CONSOLE BASE",
+    "titleAr": "أرجل وقوائم كونسول نحاس  يدوياً",
+    "description": "Hand-cast brass branch console legs featuring tactile -like texturing, crafted to support custom wood or glass tabletops.",
+    "descriptionAr": "قوائم وأرجل كونسول  يدوياً من النحاس الأصفر بملمس لحاء الشجر الطبيعي، مصممة لحمل أسطح خشبية أو زجاجية.",
+    "keywords": "طاولات نحاس, كونسول نحاس, قاعدة ترابيزة نحاس, ترابيزات مودرن وكلاسيك نحاس, صناعة يدوية, ورشة تراث, سامي عادل, الجمالية, Turath Egypt, brass Console, Brass Side Table, Custom Brass Furniture, تصنيع ترابيزات نحاس عمولة",
+    "image": "/assets/images/tables/table-02.jpg",
+    "categorySlug": "tables",
+    "categoryTitle": "Tables & Consoles",
+    "categoryTitleAr": "طاولات وكونسول نحاسي",
+    "categoryFile": "tables.html",
+    "desc": "Hand-cast brass branch console legs featuring tactile -like texturing, crafted to support custom wood or glass tabletops.",
+    "descAr": "قوائم وأرجل كونسول  يدوياً من النحاس الأصفر بملمس لحاء الشجر الطبيعي، مصممة لحمل أسطح خشبية أو زجاجية.",
+    "specifications": "100% brass Base / Frame — Custom-fabricated in El-Gamaliya, Cairo, Egypt (قاعدة وهيكل نحاس أصفر عالي النقاء 100% — تصنيع خاص حسب المقاس في الجمالية)"
+  },
+  {
+    "id": "tables-item-7",
+    "title": "FLUTED BRASS TRIPOD SIDE TABLE BASE",
+    "titleAr": "قاعدة طاولة جانبية نحاس مضلعة بثلاث أرجل",
+    "description": "An elegant side table base crafted from slender fluted brass columns and a tripod footing, built to carry custom round tabletops.",
+    "descriptionAr": "قاعدة طاولة جانبية أنيقة مكونة من أعمدة نحاس أصفر مضلعة وقاعدة ثلاثية متينة لحمل القرص الدائرية.",
+    "keywords": "طاولات نحاس, كونسول نحاس, قاعدة ترابيزة نحاس, ترابيزات مودرن وكلاسيك نحاس, صناعة يدوية, ورشة تراث, سامي عادل, الجمالية, Turath Egypt, brass Console, Brass Side Table, Custom Brass Furniture, تصنيع ترابيزات نحاس عمولة",
+    "image": "/assets/images/tables/table-03.jpg",
+    "categorySlug": "tables",
+    "categoryTitle": "Tables & Consoles",
+    "categoryTitleAr": "طاولات وكونسول نحاسي",
+    "categoryFile": "tables.html",
+    "desc": "An elegant side table base crafted from slender fluted brass columns and a tripod footing, built to carry custom round tabletops.",
+    "descAr": "قاعدة طاولة جانبية أنيقة مكونة من أعمدة نحاس أصفر مضلعة وقاعدة ثلاثية متينة لحمل القرص الدائرية.",
+    "specifications": "100% brass Base / Frame — Custom-fabricated in El-Gamaliya, Cairo, Egypt (قاعدة وهيكل نحاس أصفر عالي النقاء 100% — تصنيع خاص حسب المقاس في الجمالية)"
+  },
+  {
+    "id": "tables-item-8",
+    "title": "TEXTURED AGED BRASS DRUM TABLE",
+    "titleAr": "طاولة قهوة أسطوانية من ألواح النحاس المعتق",
+    "description": "A circular coffee table base constructed from a hand-welded cylindrical cage of aged, textured brass panels.",
+    "descriptionAr": "قاعدة طاولة قهوة دائرية مكونة من هيكل أسطواني ملحوم يدوياً من ألواح النحاس الأصفر المعتّق بملمس بارز.",
+    "keywords": "طاولات نحاس, كونسول نحاس, قاعدة ترابيزة نحاس, ترابيزات مودرن وكلاسيك نحاس, صناعة يدوية, ورشة تراث, سامي عادل, الجمالية, Turath Egypt, brass Console, Brass Side Table, Custom Brass Furniture, تصنيع ترابيزات نحاس عمولة",
+    "image": "/assets/images/tables/table-04.jpg",
+    "categorySlug": "tables",
+    "categoryTitle": "Tables & Consoles",
+    "categoryTitleAr": "طاولات وكونسول نحاسي",
+    "categoryFile": "tables.html",
+    "desc": "A circular coffee table base constructed from a hand-welded cylindrical cage of aged, textured brass panels.",
+    "descAr": "قاعدة طاولة قهوة دائرية مكونة من هيكل أسطواني ملحوم يدوياً من ألواح النحاس الأصفر المعتّق بملمس بارز.",
+    "specifications": "100% brass Base / Frame — Custom-fabricated in El-Gamaliya, Cairo, Egypt (قاعدة وهيكل نحاس أصفر عالي النقاء 100% — تصنيع خاص حسب المقاس في الجمالية)"
+  },
+  {
+    "id": "tables-item-9",
+    "title": "FLUTED COLUMN BRASS CONSOLE BASE",
+    "titleAr": "قاعدة كونسول بأعمدة نحاس مضلعة",
+    "description": "A luxury console base anchored by fluted brass uprights mounted to a solid  brass plinth, designed for custom tabletops.",
+    "descriptionAr": "قاعدة كونسول فاخرة ترتكز على أعمدة مضلعة من النحاس الأصفر مثبتة على قاعدة نحاسية ة.",
+    "keywords": "طاولات نحاس, كونسول نحاس, قاعدة ترابيزة نحاس, ترابيزات مودرن وكلاسيك نحاس, صناعة يدوية, ورشة تراث, سامي عادل, الجمالية, Turath Egypt, brass Console, Brass Side Table, Custom Brass Furniture, تصنيع ترابيزات نحاس عمولة",
+    "image": "/assets/images/tables/table-05.jpg",
+    "categorySlug": "tables",
+    "categoryTitle": "Tables & Consoles",
+    "categoryTitleAr": "طاولات وكونسول نحاسي",
+    "categoryFile": "tables.html",
+    "desc": "A luxury console base anchored by fluted brass uprights mounted to a solid  brass plinth, designed for custom tabletops.",
+    "descAr": "قاعدة كونسول فاخرة ترتكز على أعمدة مضلعة من النحاس الأصفر مثبتة على قاعدة نحاسية ة.",
+    "specifications": "100% brass Base / Frame — Custom-fabricated in El-Gamaliya, Cairo, Egypt (قاعدة وهيكل نحاس أصفر عالي النقاء 100% — تصنيع خاص حسب المقاس في الجمالية)"
+  }
+];
+    var __dataArray = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));
+    if (__dataArray && __dataArray.length) {
+      __dataArray.forEach(function(item, idx) {
+        if (!item.id) item.id = 'tables-item-' + (idx + 1);
+        var match = __turathCatalog.find(function(c) { return c.id === item.id; }) || __turathCatalog[idx];
+        if (match) {
+          if (!item.titleAr) item.titleAr = match.titleAr;
+          if (!item.descAr && !item.descriptionAr) item.descAr = match.descriptionAr;
+        }
+      });
+      // Initial dynamic metadata update
+      if (typeof currentIndex !== 'undefined' && __dataArray[currentIndex]) {
+        updateTurathDynamicMeta(__dataArray[currentIndex]);
+      } else if (__dataArray[0]) {
+        updateTurathDynamicMeta(__dataArray[0]);
+      }
+    }
+  </script>
+</body>
+</html>
