@@ -1828,6 +1828,9 @@
 
       setTimeout(() => {
         syncSlide(currentIndex);
+        if (typeof updateTurathDynamicMeta === 'function' && sliderData[currentIndex]) {
+          updateTurathDynamicMeta(sliderData[currentIndex]);
+        }
 
         imgEl.style.opacity = '1';
         titleEl.style.opacity = '1';
