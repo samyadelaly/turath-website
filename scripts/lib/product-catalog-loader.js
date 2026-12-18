@@ -1,11 +1,20 @@
 import fs from 'fs';
 import path from 'path';
 
+function getCategoryItemNumber(id, slug) {
+  const prefix = slug + '-item-';
+  const value = String(id || '');
+  if (!value.startsWith(prefix)) return null;
+  const suffix = value.slice(prefix.length);
+  return /^[0-9]+$/.test(suffix) ? Number(suffix) : null;
+}
+
 /**
  * Loads `data/products.json` (100% preserved existing items) and cleanly merges
  * verified auto-generated new products (`data/generated-products.json`) and
  * Product_ID-matched galleries (`data/product-galleries.json`).
- * Deduplicates deterministically by unique product id / sheetProductId.
+ * Generated products receive stable category item IDs while their original
+ * Google Sheets Product_ID remains in sheetProductId.
  */
 export function loadMergedCatalog(rootDir) {
   const productsPath = path.join(rootDir, 'data', 'products.json');
@@ -31,10 +40,8 @@ export function loadMergedCatalog(rootDir) {
   for (const [slug, catObj] of Object.entries(baseData.categories || {})) {
     const items = (catObj.items || []).map((item) => {
       seenIds.add(item.id);
-      const match = String(item.id || '').match(new RegExp('^' + slug + '-item-(\\d+)
-}
-));
-      if (match) nextItemNumber[slug] = Math.max(nextItemNumber[slug] || 0, Number(match[1]));
+      const number = getCategoryItemNumber(item.id, slug);
+      if (number !== null) nextItemNumber[slug] = Math.max(nextItemNumber[slug] || 0, number);
       const galEntry = galleriesData[item.id];
       if (galEntry && galEntry.sheetProductId) {
         seenSheetIds.add(galEntry.sheetProductId);
@@ -48,10 +55,8 @@ export function loadMergedCatalog(rootDir) {
   for (const item of (generatedData.items || [])) {
     if (!item || !item.id) continue;
     const slug = item.categorySlug || 'decor';
-    const match = String(item.id).match(new RegExp('^' + slug + '-item-(\\d+)
-}
-));
-    if (match) nextItemNumber[slug] = Math.max(nextItemNumber[slug] || 0, Number(match[1]));
+    const number = getCategoryItemNumber(item.id, slug);
+    if (number !== null) nextItemNumber[slug] = Math.max(nextItemNumber[slug] || 0, number);
   }
 
   for (const newItem of (generatedData.items || [])) {
@@ -68,9 +73,7 @@ export function loadMergedCatalog(rootDir) {
       };
     }
 
-    const existingSiteId = new RegExp('^' + slug + '-item-(\\d+)
-}
-).test(String(newItem.id));
+    const existingSiteId = getCategoryItemNumber(newItem.id, slug) !== null;
     let siteId = existingSiteId ? newItem.id : '';
     if (!siteId) {
       let candidate = (nextItemNumber[slug] || 0) + 1;
