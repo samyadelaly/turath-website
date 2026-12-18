@@ -633,7 +633,7 @@ function applyTemplate(filePath, spec, isArabic, mergedCatalog) {
     if (seenSlideIds.has(pid)) continue;
     seenSlideIds.add(pid);
 
-    const galEntry = galleriesById[pid];
+    const galEntry = galleriesById[pid] || (catItem.sheetProductId ? galleriesById[catItem.sheetProductId] : null);
     const multiGallery = (galEntry && Array.isArray(galEntry.gallery) && galEntry.gallery.length > 1)
       ? galEntry.gallery
       : undefined;
