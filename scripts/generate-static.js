@@ -408,7 +408,7 @@ for (const cat of CATEGORIES) {
     );
 
     const itemSrc = item.image || item.src || '';
-    const galleryHero = productsData.galleriesById?.[item.id]?.gallery?.[0] || null;
+    const galleryHero = (productsData.galleriesById?.[item.id] || (item.sheetProductId ? productsData.galleriesById?.[item.sheetProductId] : null))?.gallery?.[0] || null;
     const galleryDesktopSrc = galleryHero?.desktopSrc || '';
     const fallbackDesktopSrc = item._cmsManaged || galleryHero
       ? itemSrc
