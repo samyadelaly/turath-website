@@ -66,13 +66,9 @@
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow">
     <!-- Geographic & Local Search Meta Tags -->
-  <meta name="geo.region" content="EG-C">
-  <meta name="geo.placename" content="Cairo, Bab El-Nasr, El-Gamaliya">
-  <meta name="geo.position" content="30.0511;31.2622">
-  <meta name="ICBM" content="30.0511, 31.2622">
+
   <title>ELONGATED GEOMETRIC FILIGREE TEARDROP PENDANT | TURATH</title>
-  <meta name="description" content="An elongated solid brass pendant hand-pierced with traditional eight-point star medallions, casting an enchanting concentric floor projection.">
-  <meta name="keywords" content="نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي">
+  <meta name="description" content="An elongated brass pendant hand-pierced with traditional eight-point star medallions, casting an enchanting concentric floor projection.">
 
     <!-- Favicon & Icons -->
   <link rel="icon" type="image/x-icon" href="./favicon.ico">
@@ -91,13 +87,13 @@
   <meta property="og:site_name" content="TURATH Egypt — تراث لتصنيع النحاس">
   <meta property="og:url" content="https://turath-egypt.vercel.app/products/lighting-item-2/">
   <meta property="og:title" content="ELONGATED GEOMETRIC FILIGREE TEARDROP PENDANT | TURATH">
-  <meta property="og:description" content="An elongated solid brass pendant hand-pierced with traditional eight-point star medallions, casting an enchanting concentric floor projection.">
+  <meta property="og:description" content="An elongated brass pendant hand-pierced with traditional eight-point star medallions, casting an enchanting concentric floor projection.">
   <meta property="og:image" content="https://turath-egypt.vercel.app/assets/images/lighting/elongated-arabesque-teardrop-pendant.jpg">
   <meta property="og:image:secure_url" content="https://turath-egypt.vercel.app/assets/images/lighting/elongated-arabesque-teardrop-pendant.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="ELONGATED GEOMETRIC FILIGREE TEARDROP PENDANT - دلاية نحاسية — ELONGATED ARABESQUE TEARDROP PENDANT | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر">
+  <meta property="og:image:alt" content="ELONGATED GEOMETRIC FILIGREE TEARDROP PENDANT - دلاية نحاسية — ELONGATED  TEARDROP PENDANT | Handcrafted metalwork by TURATH">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ar_EG">
 
@@ -107,9 +103,9 @@
   <meta name="twitter:creator" content="@turath_egypt">
   <meta name="twitter:url" content="https://turath-egypt.vercel.app/products/lighting-item-2/">
   <meta name="twitter:title" content="ELONGATED GEOMETRIC FILIGREE TEARDROP PENDANT | TURATH">
-  <meta name="twitter:description" content="An elongated solid brass pendant hand-pierced with traditional eight-point star medallions, casting an enchanting concentric floor projection.">
+  <meta name="twitter:description" content="An elongated brass pendant hand-pierced with traditional eight-point star medallions, casting an enchanting concentric floor projection.">
   <meta name="twitter:image" content="https://turath-egypt.vercel.app/assets/images/lighting/elongated-arabesque-teardrop-pendant.jpg">
-  <meta name="twitter:image:alt" content="ELONGATED GEOMETRIC FILIGREE TEARDROP PENDANT - دلاية نحاسية — ELONGATED ARABESQUE TEARDROP PENDANT | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر">
+  <meta name="twitter:image:alt" content="ELONGATED GEOMETRIC FILIGREE TEARDROP PENDANT - دلاية نحاسية — ELONGATED  TEARDROP PENDANT | Handcrafted metalwork by TURATH">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -231,7 +227,7 @@
     function updateTurathDynamicMeta(item) {
       if (!item || window.location.pathname.includes('/products/')) return;
       if (!item) return;
-      var title = (item.title || '') + (item.titleAr ? ' | ' + item.titleAr : '') + ' | TURATH — Bespoke Solid Brass & Copper';
+      var title = (item.title || '') + (item.titleAr ? ' | ' + item.titleAr : '') + ' | TURATH — Bespoke brass & Copper';
       var desc = ((item.desc || item.description || '') + (item.descAr || item.descriptionAr ? ' — ' + (item.descAr || item.descriptionAr) : '')).trim();
       var canonical = item.id ? ('https://turath-egypt.vercel.app/products/' + item.id + '/') : window.location.href.split('?')[0];
       var img = item.desktopSrc ? ('https://turath-egypt.vercel.app' + item.desktopSrc) : (item.src ? ('https://turath-egypt.vercel.app' + item.src) : (item.poster ? ('https://turath-egypt.vercel.app' + item.poster) : ''));
@@ -295,61 +291,42 @@
       ]
     },
     {
-      "@type": "Product",
-      "@id": "https://turath-egypt.vercel.app/products/lighting-item-2/",
-      "name": "ELONGATED GEOMETRIC FILIGREE TEARDROP PENDANT",
-      "description": "An elongated solid brass pendant hand-pierced with traditional eight-point star medallions, casting an enchanting concentric floor projection. — An elongated solid brass pendant hand-pierced with traditional eight-point star medallions, casting an enchanting concentric floor projection.",
-      "image": "https://turath-egypt.vercel.app/assets/images/lighting/elongated-arabesque-teardrop-pendant.jpg",
+      "@type": "WebPage",
+      "@id": "https://turath-egypt.vercel.app/products/lighting-item-2/#webpage",
       "url": "https://turath-egypt.vercel.app/products/lighting-item-2/",
-      "sku": "lighting-item-2",
-      "category": "Lighting Fixtures",
-      "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
+      "name": "ELONGATED GEOMETRIC FILIGREE TEARDROP PENDANT | TURATH",
+      "description": "An elongated brass pendant hand-pierced with traditional eight-point star medallions, casting an enchanting concentric floor projection. — دلاية طويلة من النحاس الأصفر، مفرغة يدويًا بزخارف ميداليات النجمة الثمانية التقليدية، لتلقي ظلالًا دائرية متداخلة على الأرض.",
+      "mainEntity": {
+        "@id": "https://turath-egypt.vercel.app/products/lighting-item-2/#product"
+      },
+      "publisher": {
+        "@id": "https://turath-egypt.vercel.app/#organization"
+      }
+    },
+    {
+      "@type": "Product",
+      "@id": "https://turath-egypt.vercel.app/products/lighting-item-2/#product",
+      "name": "ELONGATED GEOMETRIC FILIGREE TEARDROP PENDANT",
+      "description": "An elongated brass pendant hand-pierced with traditional eight-point star medallions, casting an enchanting concentric floor projection. — دلاية طويلة من النحاس الأصفر، مفرغة يدويًا بزخارف ميداليات النجمة الثمانية التقليدية، لتلقي ظلالًا دائرية متداخلة على الأرض.",
+      "image": [
+        "https://turath-egypt.vercel.app/assets/images/lighting/elongated-arabesque-teardrop-pendant.jpg",
+        "https://turath-egypt.vercel.app/assets/images/lighting/elongated-arabesque-teardrop-pendant-desktop.jpg",
+        "https://turath-egypt.vercel.app/assets/images/sheet-gallery/1bT21iUvPBB6UjqGqds1Xp9HEVZf3E_5d.jpg",
+        "https://turath-egypt.vercel.app/assets/images/lighting/teardrop-filigree-brass-pendant-desktop.jpg",
+        "https://turath-egypt.vercel.app/assets/images/sheet-gallery/1X8ZYKYBSiP7piLlmUn0TDkdsSrrTDQa4.jpg"
+      ],
+      "url": "https://turath-egypt.vercel.app/products/lighting-item-2/",
+      "sku": "TUR-LGT-029",
+      "productID": "lighting-item-2",
       "brand": {
         "@type": "Brand",
-        "name": "TURATH EGYPT"
-      },
-      "countryOfOrigin": {
-        "@type": "Country",
-        "name": "Egypt"
+        "name": "TURATH"
       },
       "manufacturer": {
-        "@type": "Organization",
-        "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
-        "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
-        "url": "https://turath-egypt.vercel.app/",
-        "foundingDate": "2012",
-        "areaServed": [
-          {
-            "@type": "Country",
-            "name": "Egypt"
-          },
-          {
-            "@type": "Country",
-            "name": "Saudi Arabia"
-          },
-          {
-            "@type": "Country",
-            "name": "United Arab Emirates"
-          },
-          {
-            "@type": "Country",
-            "name": "Kuwait"
-          },
-          {
-            "@type": "Country",
-            "name": "Qatar"
-          },
-          {
-            "@type": "Country",
-            "name": "United States"
-          },
-          {
-            "@type": "Country",
-            "name": "United Kingdom"
-          }
-        ]
+        "@id": "https://turath-egypt.vercel.app/#organization"
       },
-      "alternateName": "دلاية نحاسية — ELONGATED ARABESQUE TEARDROP PENDANT",
+      "category": "Lighting Fixtures",
+      "alternateName": "دلاية نحاسية — ELONGATED  TEARDROP PENDANT",
       "material": "Yellow Brass (النحاس الأصفر)"
     }
   ]
@@ -695,7 +672,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" crossorigin href="./assets/style-CSoolo3v.css">
+  <link rel="stylesheet" crossorigin href="./assets/style-CRZWfsqC.css">
 </head>
 <body class="bg-[#050505] text-white antialiased overflow-hidden selection:bg-[#D7C797] selection:text-black loading-lock">
   <!-- Meta Pixel noscript fallback -->
@@ -752,7 +729,7 @@
         </div>
         <span class="justify-self-center page-title-turath text-center whitespace-nowrap text-xs md:text-sm font-light tracking-[0.2em] sm:tracking-[0.3em] uppercase text-white/90">LIGHTING COLLECTION</span>
         <div class="justify-self-end flex items-center gap-3" style="justify-self: end; display: flex; align-items: center; gap: 0.75rem;">
-        <a id="product-wa-btn" href="https://wa.me/201016771010?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%88%D8%B1%D8%B4%D8%A9%20%D8%AA%D8%B1%D8%A7%D8%AB%20%D9%85%D8%B5%D8%B1%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%3A%20ELONGATED%20GEOMETRIC%20FILIGREE%20TEARDROP%20PENDANT%20(%D8%AF%D9%84%D8%A7%D9%8A%D8%A9%20%D9%86%D8%AD%D8%A7%D8%B3%D9%8A%D8%A9%20%E2%80%94%20ELONGATED%20ARABESQUE%20TEARDROP%20PENDANT)%0A%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B7%3A%20https%3A%2F%2Fturath-egypt.vercel.app%2Fproducts%2Flighting-item-2%2F" target="_blank" rel="noopener noreferrer" style="width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;" class="w-6 h-6 icon-turath text-[#D7C797]/85 hover:text-[#D7C797] transition-colors cursor-pointer pointer-events-auto flex items-center justify-center shrink-0" aria-label="Inquire on WhatsApp" title="Inquire on WhatsApp">
+        <a id="product-wa-btn" href="https://wa.me/201016771010?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%88%D8%B1%D8%B4%D8%A9%20%D8%AA%D8%B1%D8%A7%D8%AB%20%D9%85%D8%B5%D8%B1%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%3A%20ELONGATED%20GEOMETRIC%20FILIGREE%20TEARDROP%20PENDANT%20(%D8%AF%D9%84%D8%A7%D9%8A%D8%A9%20%D9%86%D8%AD%D8%A7%D8%B3%D9%8A%D8%A9%20%E2%80%94%20ELONGATED%20%20TEARDROP%20PENDANT)%0A%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B7%3A%20https%3A%2F%2Fturath-egypt.vercel.app%2Fproducts%2Flighting-item-2%2F" target="_blank" rel="noopener noreferrer" style="width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;" class="w-6 h-6 icon-turath text-[#D7C797]/85 hover:text-[#D7C797] transition-colors cursor-pointer pointer-events-auto flex items-center justify-center shrink-0" aria-label="Inquire on WhatsApp" title="Inquire on WhatsApp">
           <svg width="20" height="20" style="width: 20px; height: 20px; max-width: 20px; max-height: 20px; display: block;" class="w-5 h-5 mx-auto" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
         </a>
         <button id="share-btn" type="button" style="width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;" class="w-6 h-6 icon-turath text-[#D7C797]/85 hover:text-[#D7C797] transition-colors cursor-pointer pointer-events-auto flex items-center justify-center shrink-0" aria-label="Share" title="Share">
@@ -775,1651 +752,75 @@
       <!-- Main Product Image -->
       <picture id="slider-picture">
         <source id="slider-source-desktop" media="(min-width: 1024px)" srcset="/assets/images/lighting/elongated-arabesque-teardrop-pendant-desktop.jpg">
-        <img id="slider-image" src="/assets/images/lighting/elongated-arabesque-teardrop-pendant.jpg" alt="ELONGATED GEOMETRIC FILIGREE TEARDROP PENDANT - دلاية نحاسية — ELONGATED ARABESQUE TEARDROP PENDANT | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
+        <img id="slider-image" src="/assets/images/lighting/elongated-arabesque-teardrop-pendant.jpg" alt="ELONGATED GEOMETRIC FILIGREE TEARDROP PENDANT - دلاية نحاسية — ELONGATED  TEARDROP PENDANT | Handcrafted metalwork by TURATH" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
       </picture>
       <div id="product-gallery-thumbs" role="group" aria-label="Product image gallery" aria-hidden="true"></div>
       
       <!-- Bottom Overlay: AI Description & Dashes -->
       <div class="absolute bottom-0 left-0 w-full p-6 pb-10 bg-gradient-to-t from-black/95 via-black/60 to-transparent z-50 flex flex-col items-center gap-6">
-        <p id="slider-desc" class="text-white/90 text-sm md:text-base lg:text-lg font-light tracking-wide text-center max-w-md lg:max-w-2xl drop-shadow-md leading-relaxed min-h-[3rem]">An elongated solid brass pendant hand-pierced with traditional eight-point star medallions, casting an enchanting concentric floor projection.</p>
+        <p id="slider-desc" class="text-white/90 text-sm md:text-base lg:text-lg font-light tracking-wide text-center max-w-md lg:max-w-2xl drop-shadow-md leading-relaxed min-h-[3rem]">An elongated brass pendant hand-pierced with traditional eight-point star medallions, casting an enchanting concentric floor projection.</p>
         <div id="dashes-container" class="flex justify-center items-center gap-1 w-full max-w-xs sm:max-w-md px-2 overflow-hidden"></div>
       </div>
     </div>
 
   </main>
 
+  
   <script>
-    const sliderData = [
-          {
-                "src": "/assets/images/lighting/hammered-brass-scroll-sconce.jpg",
-                "desktopSrc": "/assets/images/lighting/hammered-brass-scroll-sconce-desktop.jpg",
-                "title": "SCULPTURAL HAMMERED BRASS SCROLL SCONCE (APPLIQUE)",
-                "desc": "A statement wall sconce formed from an overlapping curved scroll of brass, hand-hammered with a shimmering dimpled texture.",
-                "id": "lighting-item-1",
-                "sheetProductId": "TUR-LGT-001",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/hammered-brass-scroll-sconce.jpg",
-                            "thumb": "/assets/images/lighting/hammered-brass-scroll-sconce.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/hammered-brass-scroll-sconce-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1c6SteBeuQ2lTiHNKW1NVM0Vsyfxgjt7G.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1c6SteBeuQ2lTiHNKW1NVM0Vsyfxgjt7G.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1ZK58jHXw-JOMtxlkqLtmNOil4MWZd8P5.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1B1FnYtoa-uGUAcvNHVGpKJhix_33BdLm.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1B1FnYtoa-uGUAcvNHVGpKJhix_33BdLm.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/14ZkCzirBjaVTubKzuOcRdEdhPj5kToJH.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1WwmnADaCAgu14M6Ekl2JahTUy9Rx2IjX.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1WwmnADaCAgu14M6Ekl2JahTUy9Rx2IjX.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/15ru7bpDmep32R3pcyMKA_NqAP4Lu5ZGs.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1Y0h2_RHvJJasmcIMoTMWeTCVvIoTIIFw.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1Y0h2_RHvJJasmcIMoTMWeTCVvIoTIIFw.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1yOt3g7HBvvw-HExFhA3lguR5FmDV09WF.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/elongated-arabesque-teardrop-pendant.jpg",
-                "desktopSrc": "/assets/images/lighting/elongated-arabesque-teardrop-pendant-desktop.jpg",
-                "title": "ELONGATED EGYPTIAN STAR TEARDROP PENDANT",
-                "desc": "An elongated brass pendant hand-pierced with traditional eight-point star medallions, casting an enchanting concentric floor projection.",
-                "id": "lighting-item-2",
-                "sheetProductId": "TUR-LGT-029",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/elongated-arabesque-teardrop-pendant.jpg",
-                            "thumb": "/assets/images/lighting/elongated-arabesque-teardrop-pendant.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/elongated-arabesque-teardrop-pendant-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1mdPEiGKqsYLu3OtA34WfEE7ZZA0aakOn.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1mdPEiGKqsYLu3OtA34WfEE7ZZA0aakOn.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1bT21iUvPBB6UjqGqds1Xp9HEVZf3E_5d.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1ciX98PQDouKMZ-vtEvROOcA_WMnvXw7W.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1ciX98PQDouKMZ-vtEvROOcA_WMnvXw7W.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/lighting/teardrop-filigree-brass-pendant-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1BboItAPZA_SWJ9xspE2Y2rduTuRgyySD.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1BboItAPZA_SWJ9xspE2Y2rduTuRgyySD.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1X8ZYKYBSiP7piLlmUn0TDkdsSrrTDQa4.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1KpIYywvsOBFF_0S7hwTZbCODzOdKO_Tm.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1KpIYywvsOBFF_0S7hwTZbCODzOdKO_Tm.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      },
-                      {
-                            "src": "/assets/images/lighting/teardrop-filigree-brass-pendant.jpg",
-                            "thumb": "/assets/images/lighting/teardrop-filigree-brass-pendant.jpg",
-                            "width": 571,
-                            "height": 1024
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/mamluk-royal-brass-chandelier.jpg",
-                "desktopSrc": "/assets/images/lighting/mamluk-royal-brass-chandelier-desktop.jpg",
-                "title": "EGYPTIAN HERITAGE BRASS CHANDELIER",
-                "desc": "A grand ceremonial brass lantern inspired by classic Egyptian heritage, suspended by ornate chains with hand-pierced geometric motifs.",
-                "id": "lighting-item-3",
-                "sheetProductId": "TUR-LGT-026",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/mamluk-royal-brass-chandelier.jpg",
-                            "thumb": "/assets/images/lighting/mamluk-royal-brass-chandelier.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/mamluk-royal-brass-chandelier-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1eUlhvhUncxHrlGz03rhNcRv2TF3boCVb.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1eUlhvhUncxHrlGz03rhNcRv2TF3boCVb.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1j0u1jGWdSvQ-vb6GXd-bAN6fOIYeengo.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1oMXtQhktHw4jOr-jZvMATUbRDsAG_nLu.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1oMXtQhktHw4jOr-jZvMATUbRDsAG_nLu.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1xgrEWth8AaCvTUvqwuiWgLqisNaSjw9n.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1P91-KbqRlnmq5myJF_ZKaJAKZ9zoY4wY.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1P91-KbqRlnmq5myJF_ZKaJAKZ9zoY4wY.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1i8Gqcljopt18pMTDuoFEEJVoUzmSR-SD.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1rGLbB6VV7jb-QyxC_R1ZmprgSz4agkoc.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1rGLbB6VV7jb-QyxC_R1ZmprgSz4agkoc.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1SJbNpwCURrdvjxejAn4LMYClxVS1cUY3.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/fluted-brass-drum-chandelier.jpg",
-                "desktopSrc": "/assets/images/lighting/fluted-brass-drum-chandelier-desktop.jpg",
-                "title": "FLUTED BRASS DRUM CHANDELIER",
-                "desc": "A circular brass chandelier featuring a vertically fluted brass collar casting a soft, glare-free downward glow.",
-                "id": "lighting-item-4",
-                "sheetProductId": "TUR-LGT-020",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/fluted-brass-drum-chandelier.jpg",
-                            "thumb": "/assets/images/lighting/fluted-brass-drum-chandelier.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/fluted-brass-drum-chandelier-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/11ndlZQfHIcIvDNhALyJgXq6S5G84fCyu.jpg",
-                            "thumb": "/assets/images/sheet-gallery/11ndlZQfHIcIvDNhALyJgXq6S5G84fCyu.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1OYx27QW369RYfEH_2avUK7XuMMM78PuR.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1xcERyKI5h_mHU-8vh2kMITWP0wh0Eutp.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1xcERyKI5h_mHU-8vh2kMITWP0wh0Eutp.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1-YBHMqN_tK0bidT306pmUxT81IohGF0F.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1vK5zVYt3LSec-U565Mc8j_u47800hxzi.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1vK5zVYt3LSec-U565Mc8j_u47800hxzi.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1B2jAYIUok12GFECEWpEEN87jFs0VDU0Z.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "desktopSrc": "/assets/images/sheet-gallery/18DFT5tS3wz4Qo-1XjI748oXR_xmXoioF.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/sunburst-pierced-brass-sconce.jpg",
-                "desktopSrc": "/assets/images/lighting/sunburst-pierced-brass-sconce-desktop.jpg",
-                "title": "NUBIAN HERITAGE PIERCED BRASS SCONCE (APPLIQUE)",
-                "desc": "A circular flush wall sconce crafted from brass with traditional Nubian-inspired perforations casting rich shadow patterns across the wall.",
-                "id": "lighting-item-5",
-                "sheetProductId": "TUR-LGT-003",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/sunburst-pierced-brass-sconce.jpg",
-                            "thumb": "/assets/images/lighting/sunburst-pierced-brass-sconce.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/sunburst-pierced-brass-sconce-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/14vguUP3Ab9ANBu7l8YLc5HyM6MHwNBub.jpg",
-                            "thumb": "/assets/images/sheet-gallery/14vguUP3Ab9ANBu7l8YLc5HyM6MHwNBub.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1iuQXRR-MadKJ0nXRUZlxYqDbIjU6Yftu.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1yB4V3epFMlKAoD1_bSt7i4feThEOpjZV.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1yB4V3epFMlKAoD1_bSt7i4feThEOpjZV.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1IOtREXZtCmopdnrA3gDx34FXpFCYh7aT.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1YHsq4gMR4VcwIeOqrkZVa2OglhOFR_8a.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1YHsq4gMR4VcwIeOqrkZVa2OglhOFR_8a.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1eHAasR2NZ6zYNfAyq32-ZQksknbkFnEY.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1Ak3RYGCL2M_he1zH4dWW0nxWFr-kMCiw.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1Ak3RYGCL2M_he1zH4dWW0nxWFr-kMCiw.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/sculptural-brass-monstera-sconce.jpg",
-                "desktopSrc": "/assets/images/lighting/sculptural-brass-monstera-sconce-desktop.jpg",
-                "title": "SCULPTURAL BRASS MONSTERA SCONCE (APPLIQUE)",
-                "desc": "An organic wall fixture featuring twin hand-carved brass Monstera leaves on slender crossed stems casting dramatic botanical shadows.",
-                "id": "lighting-item-6",
-                "sheetProductId": "TUR-LGT-004",
-                "width": 571,
-                "height": 1024,
-                "desktopWidth": 1376,
-                "desktopHeight": 768,
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/sculptural-brass-monstera-sconce.jpg",
-                            "thumb": "/assets/images/lighting/sculptural-brass-monstera-sconce.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/sculptural-brass-monstera-sconce-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1HERQSPEzSAk_ErAbfBAwkjObodl9YL4C.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1HERQSPEzSAk_ErAbfBAwkjObodl9YL4C.jpg",
-                            "width": 2160,
-                            "height": 3840,
-                            "desktopSrc": "/assets/images/sheet-gallery/1-FtkltJA4XHRQoX_ynQrBnqXulbYnVcM.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1LkNVNZ53yPp-XBa0UW9OyeXr4SPl2Zrl.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1LkNVNZ53yPp-XBa0UW9OyeXr4SPl2Zrl.jpg",
-                            "width": 2160,
-                            "height": 3840,
-                            "desktopSrc": "/assets/images/sheet-gallery/11QeO1836y_1imNU0XSpTMhAUZ3bbXQ6k.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1PY-8iOgqE81Sf5Vk9xX2U9HGaQlcQepu.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1PY-8iOgqE81Sf5Vk9xX2U9HGaQlcQepu.jpg",
-                            "width": 2160,
-                            "height": 3840,
-                            "desktopSrc": "/assets/images/sheet-gallery/18UTryaSAiTvQjlg02p4HuPzNkebvI5E6.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1ZmRzTMR5yMwzEMibp3IIt6tmCpz2XKka.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1ZmRzTMR5yMwzEMibp3IIt6tmCpz2XKka.jpg",
-                            "width": 2160,
-                            "height": 3840,
-                            "desktopSrc": "/assets/images/sheet-gallery/1Q_V2x_j44HtXQc3_vqQ7frMGVbt8iksV.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/tri-stem-brass-globe-floor-lamp.jpg",
-                "desktopSrc": "/assets/images/lighting/tri-stem-brass-globe-floor-lamp-desktop.jpg",
-                "title": "TRI-STEM BRASS GLOBE FLOOR LAMP",
-                "desc": "A statuesque three-branch brass floor lamp featuring staggered stems topped with clear hand-blown glass illuminating spheres.",
-                "id": "lighting-item-7",
-                "sheetProductId": "TUR-LGT-015",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/tri-stem-brass-globe-floor-lamp.jpg",
-                            "thumb": "/assets/images/lighting/tri-stem-brass-globe-floor-lamp.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/tri-stem-brass-globe-floor-lamp-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1uR75y9iRntl9jThoXGiIJbtletmu3QYO.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1uR75y9iRntl9jThoXGiIJbtletmu3QYO.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1RSN_b2M9e4BPoIwH7X5mIA2I19zMig0k.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1ELv33-QVK-3O23G6KcR_1L3L-7JfAwM5.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1ELv33-QVK-3O23G6KcR_1L3L-7JfAwM5.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1N2sieO3k3PqdTK4Tgk3ENaeQj9SG65wa.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/17MMAYmpKOMYPN0h8seyZm7YRPn4ql1Yb.jpg",
-                            "thumb": "/assets/images/sheet-gallery/17MMAYmpKOMYPN0h8seyZm7YRPn4ql1Yb.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/interlocking-brass-ribbon-chandelier.jpg",
-                "desktopSrc": "/assets/images/lighting/interlocking-brass-ribbon-chandelier-desktop.jpg",
-                "title": "INTERLOCKING BRASS RIBBON CHANDELIER",
-                "desc": "A contemporary statement chandelier crafted from sweeping, interlocking ribbons of brushed brass concealing a warm multi-bulb core.",
-                "id": "lighting-item-8",
-                "sheetProductId": "TUR-LGT-023",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/interlocking-brass-ribbon-chandelier.jpg",
-                            "thumb": "/assets/images/lighting/interlocking-brass-ribbon-chandelier.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/interlocking-brass-ribbon-chandelier-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1GbbFeOw3D6Bp67odYM3C1iG0T3Q6kz5z.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1GbbFeOw3D6Bp67odYM3C1iG0T3Q6kz5z.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1kcKkNpHYqt9wIZY6Kz1QRUL8wRqsSHDR.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1GTYK6MBwkGq55N2gIXMy9OOrOnM61V8f.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1GTYK6MBwkGq55N2gIXMy9OOrOnM61V8f.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1Zv5Slkv-gUenh-EUOVnXCdSPm04W2MfM.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1Zv5Slkv-gUenh-EUOVnXCdSPm04W2MfM.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1RE7-LCeQIfrNSMillTAS-lKsTHIbG7KO.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1RE7-LCeQIfrNSMillTAS-lKsTHIbG7KO.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1cHdxzKhDoU_Wvt1L8PIct_r2yhGMuzLD.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/star-lattice-cylinder-sconce.jpg",
-                "desktopSrc": "/assets/images/lighting/star-lattice-cylinder-sconce-desktop.jpg",
-                "title": "STAR LATTICE CYLINDER SCONCE (APPLIQUE)",
-                "desc": "A classical wall sconce featuring an illuminated frosted glass cylinder encased in an intricately hand-cut Islamic star lattice brass cage.",
-                "id": "lighting-item-9",
-                "sheetProductId": "TUR-LGT-008",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/star-lattice-cylinder-sconce.jpg",
-                            "thumb": "/assets/images/lighting/star-lattice-cylinder-sconce.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/star-lattice-cylinder-sconce-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1kQqeEztJuL93yfZ6s9bL7HizmGYD-lz0.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1kQqeEztJuL93yfZ6s9bL7HizmGYD-lz0.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1ka8Rf5CWXaPW1ffyLLBV2vL0yi8JHHFS.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/11X3zLd-gJzPfY-EiqcQYyJdXrQynYldA.jpg",
-                            "thumb": "/assets/images/sheet-gallery/11X3zLd-gJzPfY-EiqcQYyJdXrQynYldA.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1i0_VwNWST0_nO_5esaoKvj7bMN80S2LT.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/17SKq-bFweu52uhzIfeT66exAQX9eTllQ.jpg",
-                            "thumb": "/assets/images/sheet-gallery/17SKq-bFweu52uhzIfeT66exAQX9eTllQ.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1_oUf6WhPhtGSDOUtwPLM5CkXAZcGQkUV.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/123OtRpNqlQnvrMrghSeWJBDGnhxnDBkf.jpg",
-                            "thumb": "/assets/images/sheet-gallery/123OtRpNqlQnvrMrghSeWJBDGnhxnDBkf.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/brass-dome-tripod-floor-lamp.jpg",
-                "desktopSrc": "/assets/images/lighting/brass-dome-tripod-floor-lamp-desktop.jpg",
-                "title": "BRASS DOME TRIPOD FLOOR LAMP",
-                "desc": "A mid-century inspired floor lamp featuring a spun brass dome diffuser perched on a minimalist blackened tripod with brass ferrule tips.",
-                "id": "lighting-item-10",
-                "sheetProductId": "TUR-LGT-014",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/brass-dome-tripod-floor-lamp.jpg",
-                            "thumb": "/assets/images/lighting/brass-dome-tripod-floor-lamp.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/brass-dome-tripod-floor-lamp-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1SWJsKQkKP3_FeQmW3UIpvGiGrH-XqWJs.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1SWJsKQkKP3_FeQmW3UIpvGiGrH-XqWJs.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1PB_SQqiYaiqS1L_sFkgZhONL1_2-fLyF.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1zeeo9mc2nz7Kvi1g5zGMD7pUQ2SvV56J.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1zeeo9mc2nz7Kvi1g5zGMD7pUQ2SvV56J.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1kVTImY5u5eF5y0N_lQrBnXL1-Enwlmez.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1yNFEwujkFrHB2EjAmhQGUUWY7lwIoUae.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1yNFEwujkFrHB2EjAmhQGUUWY7lwIoUae.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/12O27laNWpbmZmzOYxhEm1ROt_hp_J0AS.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "desktopSrc": "/assets/images/sheet-gallery/1E0QE7blb6WDPUh5fwyGW0RzbhidwGBCC.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/sheet-gallery/1UZK47NKpZrtwLFLe1ZGOUj05clbwF_mA.jpg",
-                "desktopSrc": "/assets/images/sheet-gallery/1HAmE0dk-IkzQZwscVJcpD4WH_csvHtzK.jpg",
-                "title": "ROSETTE MEDALLION BRASS PENDANT",
-                "desc": "A magnificent onion-profile brass pendant featuring a central star rosette medallion hand-perforated with exquisite Egyptian filigree.",
-                "id": "lighting-item-11",
-                "sheetProductId": "TUR-LGT-028",
-                "width": 571,
-                "height": 1024,
-                "desktopWidth": 1376,
-                "desktopHeight": 768,
-                "gallery": [
-                      {
-                            "src": "/assets/images/sheet-gallery/1UZK47NKpZrtwLFLe1ZGOUj05clbwF_mA.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1UZK47NKpZrtwLFLe1ZGOUj05clbwF_mA.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1HAmE0dk-IkzQZwscVJcpD4WH_csvHtzK.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1fioHtyA_LZ1eht-iOXYv-PWm-P3CCJVJ.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1fioHtyA_LZ1eht-iOXYv-PWm-P3CCJVJ.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1XfSvAryaAXjvmz01L9ryb7RKPS_KfYMx.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1fmuNApzwh1C6Ba6HYIocnRCV_QF8wrEG.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1fmuNApzwh1C6Ba6HYIocnRCV_QF8wrEG.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1l0hOjpAvWHMen91fuitVBKeglYijH2ZR.jpg",
-                            "desktopWidth": 2720,
-                            "desktopHeight": 1530
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1R42OBhS0i-SC0sb3lcvQHSYcJP5YNn1E.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1R42OBhS0i-SC0sb3lcvQHSYcJP5YNn1E.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1tZq7QhZDUUNGrFWV8IDrPlARLCNTalyn.jpg",
-                            "desktopWidth": 2720,
-                            "desktopHeight": 1530
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1ti2yKlKp4dAUm86U4RwL3HjhZFSIANMm.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1ti2yKlKp4dAUm86U4RwL3HjhZFSIANMm.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/18AWRgGW_8PK9O_76gXJyetElZ54INtP4.jpg",
-                            "desktopWidth": 2720,
-                            "desktopHeight": 1530
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/filigree-chimney-brass-lamp.jpg",
-                "desktopSrc": "/assets/images/lighting/filigree-chimney-brass-lamp-desktop.jpg",
-                "title": "FILIGREE CHIMNEY BRASS LAMP",
-                "desc": "A traditional chimney table lamp hand-turned in brass with an intricately perforated fluted shade that casts a rich, warm amber glow.",
-                "id": "lighting-item-12",
-                "sheetProductId": "TUR-LGT-017",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/filigree-chimney-brass-lamp.jpg",
-                            "thumb": "/assets/images/lighting/filigree-chimney-brass-lamp.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/filigree-chimney-brass-lamp-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1oKaPixNTRDfB9KBJqmoMTFtf9Y9-7KL_.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1oKaPixNTRDfB9KBJqmoMTFtf9Y9-7KL_.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1K9i3KJOhSUCedIUlEKuvnQkERFaPaK8a.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1JfJpCsYICDSmPeU9YMjbd_gtK1e0pQuZ.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1JfJpCsYICDSmPeU9YMjbd_gtK1e0pQuZ.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1dj_PQ9k-wjW7lF-MDzbiErVp-1jA552g.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/11WJcoMqtpw5d7zbkX2sIn583evH9FZo6.jpg",
-                            "thumb": "/assets/images/sheet-gallery/11WJcoMqtpw5d7zbkX2sIn583evH9FZo6.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1_5HofX9Z-MUcjt98r1PKSiTWwmw6TBE2.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1vZwFokZhMq74gbKBNNE0i0reC0zyyvCl.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1vZwFokZhMq74gbKBNNE0i0reC0zyyvCl.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/geometric-triangle-brass-sconce.jpg",
-                "desktopSrc": "/assets/images/lighting/geometric-triangle-brass-sconce-desktop.jpg",
-                "title": "GEOMETRIC TRIANGLE BRASS SCONCE (APPLIQUE)",
-                "desc": "A monumental curved wall sconce crafted from textured brass with pierced triangular latticework casting dynamic geometric light rays.",
-                "id": "lighting-item-13",
-                "sheetProductId": "TUR-LGT-006",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/geometric-triangle-brass-sconce.jpg",
-                            "thumb": "/assets/images/lighting/geometric-triangle-brass-sconce.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/geometric-triangle-brass-sconce-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1DBp3U6DkLG_sJrZLcAc4DZVum7mwK6Bi.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1DBp3U6DkLG_sJrZLcAc4DZVum7mwK6Bi.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1mBLdRbBMAPVInhX5kUv0W8At0LgS1XBP.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1uiufrPLNIrwf8K9kfur-zfUkD6Zmegn5.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1uiufrPLNIrwf8K9kfur-zfUkD6Zmegn5.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1-jKnfpX_AGtEKo9Y0fkJCdn4VKsfVo6q.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1r9bLNBa_xqgCWz-lStu7YOVvwOLWpclq.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1r9bLNBa_xqgCWz-lStu7YOVvwOLWpclq.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1RWHDk-CKptGg3OYYDsKVedRdcLLGPHUX.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1DdE4A9tqfgrr5477TLiGp-jGb0Al0aSO.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1DdE4A9tqfgrr5477TLiGp-jGb0Al0aSO.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/domed-arabesque-brass-lantern.jpg",
-                "desktopSrc": "/assets/images/lighting/domed-arabesque-brass-lantern-desktop.jpg",
-                "title": "DOMED HERITAGE BRASS LANTERN",
-                "desc": "A handcrafted brass table lantern crowned with a classic dome finial, richly detailed with intricate hand-pierced Egyptian patterns.",
-                "id": "lighting-item-14",
-                "sheetProductId": "TUR-LGT-019",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/domed-arabesque-brass-lantern.jpg",
-                            "thumb": "/assets/images/lighting/domed-arabesque-brass-lantern.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/domed-arabesque-brass-lantern-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1QvgZ_k-9OM-BzrKuFOVHaBGTniaE0O59.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1QvgZ_k-9OM-BzrKuFOVHaBGTniaE0O59.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1iaPc_w_c-vhJCMJTgHBTWt1TNf1qzb2A.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1locjJ1c4mvY3Ug-ubmXjhE5s9LaMQWQv.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1locjJ1c4mvY3Ug-ubmXjhE5s9LaMQWQv.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1COROzTfTZ9Cp80upqBR0qc6I1taRwR-w.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1GWhXegL__tfFrorXmevXPNEwO9JPT4hm.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1GWhXegL__tfFrorXmevXPNEwO9JPT4hm.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1uOLUYKvm32v-hJ9RteA_V5jySY-qoK9X.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1uOLUYKvm32v-hJ9RteA_V5jySY-qoK9X.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1YLQc6u26Zh1_POpVTNWuB8e-4zdZ5Lpl.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/celestial-verdigris-brass-sconce.jpg",
-                "desktopSrc": "/assets/images/lighting/celestial-verdigris-brass-sconce-desktop.jpg",
-                "title": "PATINATED VERDIGRIS BRASS SCONCE (APPLIQUE)",
-                "desc": "A circular concave brass dish sconce accented with a verdigris patinated sphere, casting a warm indirect glow.",
-                "id": "lighting-item-15",
-                "sheetProductId": "TUR-LGT-009",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/celestial-verdigris-brass-sconce.jpg",
-                            "thumb": "/assets/images/lighting/celestial-verdigris-brass-sconce.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/celestial-verdigris-brass-sconce-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1jYZm2mf_hGShR8QxotC9juUoHb751tDZ.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1jYZm2mf_hGShR8QxotC9juUoHb751tDZ.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1siZjqT_D-WdtBJPVK930t2ZXw2R6C1g2.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1yeVJxTB0qDCTnqd5DMIFmlejDZMa8ZYF.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1yeVJxTB0qDCTnqd5DMIFmlejDZMa8ZYF.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1BvUpX-YyaRlDObhbDqsXg1Wb-dwEImyo.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1imSkUIfsJXGXWqI_a8OZ4n82wlgkgnWt.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1imSkUIfsJXGXWqI_a8OZ4n82wlgkgnWt.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1J6roq6OrB-H0lNRyrusHSdWIECXcLznC.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/16_YQG5L8k2lAL1hxoqCH6b-bxjODs6T7.jpg",
-                            "thumb": "/assets/images/sheet-gallery/16_YQG5L8k2lAL1hxoqCH6b-bxjODs6T7.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1j_jnWCHcGkulSKYpFlP4RSnr0jLktfio.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/cascading-brass-disc-chandelier.jpg",
-                "desktopSrc": "/assets/images/lighting/cascading-brass-disc-chandelier-desktop.jpg",
-                "title": "CASCADING BRASS CIRCLE CHANDELIER",
-                "desc": "A multi-tier statement chandelier featuring textured brass circles and ribbed blown glass lanterns suspended at staggered heights.",
-                "id": "lighting-item-17",
-                "sheetProductId": "TUR-LGT-022",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/cascading-brass-disc-chandelier.jpg",
-                            "thumb": "/assets/images/lighting/cascading-brass-disc-chandelier.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/cascading-brass-disc-chandelier-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1RK5QGda_-YQFz7TvBSZ18lKLoIdxffIG.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1RK5QGda_-YQFz7TvBSZ18lKLoIdxffIG.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/14K85jqTd-zjHhzafao9_ONRMvF5ibMPe.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1aLJyDbGBzMYig6woGcRijonmQwTMX1Ie.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1aLJyDbGBzMYig6woGcRijonmQwTMX1Ie.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1eHfUQGws6qVoHUTAXtxEOLPFqgTqM3PC.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1Tb4HvATE81_VVvSDXCTFKi586Fp5o5Hk.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1Tb4HvATE81_VVvSDXCTFKi586Fp5o5Hk.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1woF0QearMSuAx6g2kvFlcEx0Rds3ImLw.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "desktopSrc": "/assets/images/sheet-gallery/1Nkah4xB7wc-GaBWCGRsDe9DHOx4GzBTV.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/pierced-ovoid-brass-lantern.jpg",
-                "desktopSrc": "/assets/images/lighting/pierced-ovoid-brass-lantern-desktop.jpg",
-                "title": "PIERCED OVOID BRASS LANTERN",
-                "desc": "An oval brass table lamp intricately perforated with traditional Egyptian filigree, casting mesmerizing geometric shadows.",
-                "id": "lighting-item-18",
-                "sheetProductId": "TUR-LGT-018",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/pierced-ovoid-brass-lantern.jpg",
-                            "thumb": "/assets/images/lighting/pierced-ovoid-brass-lantern.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/pierced-ovoid-brass-lantern-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1WL3PXY2Uo65_wc9hLxRigNRuXylq6ZVL.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1WL3PXY2Uo65_wc9hLxRigNRuXylq6ZVL.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/14fH_vDZGUvRJicHQvg3HGAmYT2ZYk1GT.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1t1Tu-krJqdtOCOuqrcVdry8Ish8bP2pD.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1t1Tu-krJqdtOCOuqrcVdry8Ish8bP2pD.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1k-Pa0vHtXK_gkcuENR3pxBcasCkEtvrE.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1-93rP-ecj5zACrp3v97SFZzjURBoSnrI.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1-93rP-ecj5zACrp3v97SFZzjURBoSnrI.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1ebOvlCiBfE5ujcqT2uLQb_pWgUMHuPl5.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1ebOvlCiBfE5ujcqT2uLQb_pWgUMHuPl5.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/arabesque-spherical-brass-pendant.jpg",
-                "desktopSrc": "/assets/images/lighting/arabesque-spherical-brass-pendant-desktop.jpg",
-                "title": "EGYPTIAN SPHERICAL BRASS PENDANT",
-                "desc": "A hand-pierced spherical brass pendant light suspended by an antiqued brass chain, radiating a warm ambient glow.",
-                "id": "lighting-item-19",
-                "sheetProductId": "TUR-LGT-027",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/arabesque-spherical-brass-pendant.jpg",
-                            "thumb": "/assets/images/lighting/arabesque-spherical-brass-pendant.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/arabesque-spherical-brass-pendant-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1A2-x35vnF3OUJbZ0pWaWaY2K952qznyR.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1A2-x35vnF3OUJbZ0pWaWaY2K952qznyR.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1jnMlC3Th13l2Mv4sPs3UalCzsfnbIIcl.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1MhHWS-tNuNCEijH1l7YSLDQbobjO8VXz.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1MhHWS-tNuNCEijH1l7YSLDQbobjO8VXz.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1Lbuzj8QElk4yaCNSI4sIHXRm9E1QgTMV.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1Lbuzj8QElk4yaCNSI4sIHXRm9E1QgTMV.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1fioHtyA_LZ1eht-iOXYv-PWm-P3CCJVJ.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1fioHtyA_LZ1eht-iOXYv-PWm-P3CCJVJ.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1XfSvAryaAXjvmz01L9ryb7RKPS_KfYMx.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/patinated-brass-disc-triptych.jpg",
-                "desktopSrc": "/assets/images/lighting/patinated-brass-disc-triptych-desktop.jpg",
-                "title": "PATINATED BRASS CIRCLE TRIPTYCH",
-                "desc": "A vertical triptych of three hand-hammered patinated brass circle sconces, each casting a soft golden indirect glow.",
-                "id": "lighting-item-20",
-                "sheetProductId": "TUR-LGT-010",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/patinated-brass-disc-triptych.jpg",
-                            "thumb": "/assets/images/lighting/patinated-brass-disc-triptych.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/patinated-brass-disc-triptych-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1jTSe27rs9oq-Qi8W-7EnshoT8CFxLInN.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1jTSe27rs9oq-Qi8W-7EnshoT8CFxLInN.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/18k8pMgANC-Dj9roDvhjFGjGrPxhlORvQ.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1UHcWGc3Wz_Z6mT2ENkqvtlC8cTozKwuD.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1UHcWGc3Wz_Z6mT2ENkqvtlC8cTozKwuD.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1nhisGpSz36WRMukh2TrBtmaD4hXtuobI.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1VaWjalUWEU_l3FYqx6KDYhENmkQWOjnf.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1VaWjalUWEU_l3FYqx6KDYhENmkQWOjnf.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1IHwsZcHCTAkQSq5TEEmudQSD9IUdVsEz.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1YZ0_Nl2gV2QnqpKwxn4v0vJcb0Mi4Lbx.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1YZ0_Nl2gV2QnqpKwxn4v0vJcb0Mi4Lbx.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/cylindrical-filigree-brass-pendant.jpg",
-                "desktopSrc": "/assets/images/lighting/cylindrical-filigree-brass-pendant-desktop.jpg",
-                "title": "CYLINDRICAL CALLIGRAPHY BRASS PENDANT",
-                "desc": "An elongated cylindrical brass lantern featuring alternating bands of hand-carved calligraphy and intricate openwork filigree.",
-                "id": "lighting-item-21",
-                "sheetProductId": "TUR-LGT-030",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/cylindrical-filigree-brass-pendant.jpg",
-                            "thumb": "/assets/images/lighting/cylindrical-filigree-brass-pendant.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/cylindrical-filigree-brass-pendant-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1-svtJO8WBGFkx0nF0UZn8B8Pp2hCzze9.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1-svtJO8WBGFkx0nF0UZn8B8Pp2hCzze9.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1P8oAcwslPvKZBWVFFodD--zID1yVPYPz.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1Q0Qp_VMiL9zNCYROO_r4lMcAs7lv1yHS.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1Q0Qp_VMiL9zNCYROO_r4lMcAs7lv1yHS.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1dGYLZK9YTgiOn5rVfcQxftCiyKGHcpZy.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/16TKQI7YEbSfPu_trLbUzhGZE7Ekv_eQR.jpg",
-                            "thumb": "/assets/images/sheet-gallery/16TKQI7YEbSfPu_trLbUzhGZE7Ekv_eQR.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1wu5jIgzUKteSafWG_5Aro6dojV9Du1H2.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "desktopSrc": "/assets/images/lighting/lighting-arabesque-lantern-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/lighting/lighting-arabesque-lantern.jpg",
-                            "thumb": "/assets/images/lighting/lighting-arabesque-lantern.jpg",
-                            "width": 571,
-                            "height": 1024
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/trio-filigree-cluster-chandelier.jpg",
-                "desktopSrc": "/assets/images/lighting/trio-filigree-cluster-chandelier-desktop.jpg",
-                "title": "TRIO FILIGREE CLUSTER CHANDELIER",
-                "desc": "A staggered three-pendant chandelier in brass combining teardrop and spherical filigree lanterns suspended from a single canopy.",
-                "id": "lighting-item-22",
-                "sheetProductId": "TUR-LGT-031",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/trio-filigree-cluster-chandelier.jpg",
-                            "thumb": "/assets/images/lighting/trio-filigree-cluster-chandelier.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/trio-filigree-cluster-chandelier-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1TkTYa9ydOHfEKT6oqKyuYezESE0d6pMx.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1TkTYa9ydOHfEKT6oqKyuYezESE0d6pMx.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1AuKkjXdXrOTD_XrcXN14nlG8bqsZJ9SS.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/14pphWOi0Dn9svfMX_yss9mBGCkfE-gb5.jpg",
-                            "thumb": "/assets/images/sheet-gallery/14pphWOi0Dn9svfMX_yss9mBGCkfE-gb5.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1EgKHLrvaa4TMI_0O_JrIRnHMscwWlRyz.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1EgKHLrvaa4TMI_0O_JrIRnHMscwWlRyz.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/17DhOr_BQ10J0fxfm_AAIfQJYLOT3rs_O.jpg",
-                            "thumb": "/assets/images/sheet-gallery/17DhOr_BQ10J0fxfm_AAIfQJYLOT3rs_O.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1duJOUIcGEkn_hnEogvqjoRR8j4XWasF3.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/geometric-brass-plate-sconce.jpg",
-                "desktopSrc": "/assets/images/lighting/geometric-brass-plate-sconce-desktop.jpg",
-                "title": "GEOMETRIC BRASS PLATE SCONCE (APPLIQUE)",
-                "desc": "A wall sconce sculpted from layered rectilinear brushed brass plates, casting multi-directional warm ring illumination.",
-                "id": "lighting-item-23",
-                "sheetProductId": "TUR-LGT-011",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/geometric-brass-plate-sconce.jpg",
-                            "thumb": "/assets/images/lighting/geometric-brass-plate-sconce.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/geometric-brass-plate-sconce-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1qh53QDy-d3sHH4PNKm_vnQIowDXfSXGC.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1qh53QDy-d3sHH4PNKm_vnQIowDXfSXGC.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/11uW-T2RXkMuFMgtH9upFTstgbjSbzIPW.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1khQjrl17XBZP35WNSOj4vFI6Id1bf316.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1khQjrl17XBZP35WNSOj4vFI6Id1bf316.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1GaDCj9oX9X95n-o6z62-d0ZfgsGU19dM.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1GaDCj9oX9X95n-o6z62-d0ZfgsGU19dM.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1QFZxv8cG7Ht4xVAYODs5wm8F2FDN3-hX.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1QimYOlMHUbWpZH-h7zCRWZZL543-FfBr.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1QimYOlMHUbWpZH-h7zCRWZZL543-FfBr.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/slender-brass-torch-sconce.jpg",
-                "desktopSrc": "/assets/images/lighting/slender-brass-torch-sconce-desktop.jpg",
-                "title": "SLENDER BRASS TORCH SCONCE (APPLIQUE)",
-                "desc": "A neoclassical brass torch fixture featuring an elongated drop spindle finial and a tailored linen shade diffusing soft, glare-free light.",
-                "id": "lighting-item-24",
-                "sheetProductId": "TUR-LGT-013",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/slender-brass-torch-sconce.jpg",
-                            "thumb": "/assets/images/lighting/slender-brass-torch-sconce.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/slender-brass-torch-sconce-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/19kJwwUuKJ4-rI2PBypNircAv4dFr1QAB.jpg",
-                            "thumb": "/assets/images/sheet-gallery/19kJwwUuKJ4-rI2PBypNircAv4dFr1QAB.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1PdMxUMclstgoDDuevMAroxzYo6ML0vAb.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1DcF9KkAJ4rRfw1mTVYDkBkzqy9YpfJmW.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1DcF9KkAJ4rRfw1mTVYDkBkzqy9YpfJmW.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1qlpgMccAaNmzJdvqVGEpXIMQyW6dUFbq.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1r2xEBIopduH6meGNDDmNh8-7fdUiEUii.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1r2xEBIopduH6meGNDDmNh8-7fdUiEUii.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1mbOsa4B8PPBN5PcA7Kr2u7KA-ovjEGUX.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1Q2_i9ZhxglZ2bx0FcyLknn-Wi3lY6Ci4.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1Q2_i9ZhxglZ2bx0FcyLknn-Wi3lY6Ci4.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/cantilever-brass-orb-lamp.jpg",
-                "desktopSrc": "/assets/images/lighting/cantilever-brass-orb-lamp-desktop.jpg",
-                "title": "CANTILEVER BRASS ORB LAMP",
-                "desc": "A minimalist balance lamp featuring a calibrated brass arm and a hand-blown frosted glass illuminating sphere.",
-                "id": "lighting-item-25",
-                "sheetProductId": "TUR-LGT-016",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/cantilever-brass-orb-lamp.jpg",
-                            "thumb": "/assets/images/lighting/cantilever-brass-orb-lamp.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/cantilever-brass-orb-lamp-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/19ldcw2mNpT8rp4r3YjkRZ_D6yNTkdV0A.jpg",
-                            "thumb": "/assets/images/sheet-gallery/19ldcw2mNpT8rp4r3YjkRZ_D6yNTkdV0A.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1lEzynJG1sUmwqH3v2Zo2UhiJrG_QC3aP.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1LNnCSYzk-JeJUs-XVW6nXITh2yOxOQQN.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1LNnCSYzk-JeJUs-XVW6nXITh2yOxOQQN.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1Ceg_rxSvqZWLBOGNgfJr4TqQXEY8a40o.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1uyN-Q597c1sNDRA_8EiHFmMy7-L41AI0.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1uyN-Q597c1sNDRA_8EiHFmMy7-L41AI0.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/hammered-brass-teardrop-pendant.jpg",
-                "desktopSrc": "/assets/images/lighting/hammered-brass-teardrop-pendant-desktop.jpg",
-                "title": "HAMMERED BRASS TEARDROP PENDANT",
-                "desc": "A teardrop-shaped brass pendant hand-hammered by master Egyptian artisans, radiating an intimate, downward golden pool of light.",
-                "id": "lighting-item-26",
-                "sheetProductId": "TUR-LGT-032",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/hammered-brass-teardrop-pendant.jpg",
-                            "thumb": "/assets/images/lighting/hammered-brass-teardrop-pendant.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/hammered-brass-teardrop-pendant-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1tbe1ZObaynzHAvjoLo_AeKH8tA4ZWRo0.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1tbe1ZObaynzHAvjoLo_AeKH8tA4ZWRo0.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1_G7OQcF4j9Mn_xka-PcuV-5Cl7aKQfoO.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1ILUXWv00OKejGGsq-XVzpu7StquOja2z.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1ILUXWv00OKejGGsq-XVzpu7StquOja2z.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1sl1FgUihz7077wOIrCfN4dWcZt5_t0Co.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1EqMIXGe-0LYhW82mhy2Xc6s4cWGexfOy.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1EqMIXGe-0LYhW82mhy2Xc6s4cWGexfOy.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1IZ68bmXenUrbpUdacI57hClvPGbW8ej7.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1IZ68bmXenUrbpUdacI57hClvPGbW8ej7.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/dual-capsule-arched-brass-sconce.jpg",
-                "desktopSrc": "/assets/images/lighting/dual-capsule-arched-brass-sconce-desktop.jpg",
-                "title": "DUAL FROSTED GLASS & BRASS SCONCE (APPLIQUE)",
-                "desc": "A double-light wall sconce featuring curved brass arched arms and twin frosted glass shades mounted on a slotted brass backplate.",
-                "id": "lighting-item-27",
-                "sheetProductId": "TUR-LGT-012",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/dual-capsule-arched-brass-sconce.jpg",
-                            "thumb": "/assets/images/lighting/dual-capsule-arched-brass-sconce.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/dual-capsule-arched-brass-sconce-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1bCuMsdRMvO1WaBtgq20Oaqq_ArhkMxGv.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1bCuMsdRMvO1WaBtgq20Oaqq_ArhkMxGv.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1IN6NVPlLxeWUqQlOF16TAszd1msngmDx.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1IN6NVPlLxeWUqQlOF16TAszd1msngmDx.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1FAQgwgaYyvSw_Lq19GB3r6bxrMjtDPjY.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1FAQgwgaYyvSw_Lq19GB3r6bxrMjtDPjY.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/lighting-hero.jpg",
-                "desktopSrc": "/assets/images/lighting/lighting-hero-desktop.jpg",
-                "title": "TEXTURED SOLID BRASS WALL SCONCE (APPLIQUE)",
-                "desc": "A handcrafted brass wall sconce featuring a rich artisan-textured finish that casts a warm ambient glow.",
-                "id": "lighting-item-28",
-                "sheetProductId": "TUR-LGT-002",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/lighting-hero.jpg",
-                            "thumb": "/assets/images/lighting/lighting-hero.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/lighting-hero-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1KAR0EVHyF1HH-KguZooS-Ao1XTsTJyWv.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1KAR0EVHyF1HH-KguZooS-Ao1XTsTJyWv.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1Akr_9onKdIJ18KAAcjKzgqcBdnRAnu_o.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1FGjsZpWdeT9C6Vqnm1gqLuNSasQjBb2t.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1FGjsZpWdeT9C6Vqnm1gqLuNSasQjBb2t.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1NSxYDhPpcOs2ySnux8ao5xFcafo5zrzb.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1LDCJH-e7CelfmzFPTsDryuDgLoETrg8T.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1LDCJH-e7CelfmzFPTsDryuDgLoETrg8T.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/158r-xCqN5B1ivPEKzwq_4mR7fLMneFo6.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1UOFyS0VBTLEuFzqF19mDIlSV4y98lpkj.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1UOFyS0VBTLEuFzqF19mDIlSV4y98lpkj.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/lighting-geometric-chandelier.jpg",
-                "desktopSrc": "/assets/images/lighting/lighting-geometric-chandelier-desktop.jpg",
-                "title": "MULTI-ARM BRASS CHANDELIER",
-                "desc": "A sculptural multi-arm chandelier handcrafted in brass providing warm multidirectional ambient lighting.",
-                "id": "lighting-item-29",
-                "sheetProductId": "TUR-LGT-025",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/lighting-geometric-chandelier.jpg",
-                            "thumb": "/assets/images/lighting/lighting-geometric-chandelier.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/lighting-geometric-chandelier-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1yfUvYK05TDL-0e7yXNSOezbRBpXY-kcY.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1yfUvYK05TDL-0e7yXNSOezbRBpXY-kcY.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1BeMoi-LmsqVNxpM-6hD32CRBqwT1Lx1n.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1IBeduwKzYyZcvVQVUT5Y8D1P0_ra-v8a.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1IBeduwKzYyZcvVQVUT5Y8D1P0_ra-v8a.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1Zxfqkm5CFSgCS9CHKv7sNrTJASIf9O9g.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1Zxfqkm5CFSgCS9CHKv7sNrTJASIf9O9g.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1ak-DyhMHAT-3qfeukUaVUQQFK2H_wTQM.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1ak-DyhMHAT-3qfeukUaVUQQFK2H_wTQM.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/lighting-kinetic-pendant.jpg",
-                "desktopSrc": "/assets/images/lighting/lighting-kinetic-pendant-desktop.jpg",
-                "title": "MULTI-ARM BRASS GLOBE PENDANT",
-                "desc": "A minimalist chandelier featuring slender brass arms and glass globe illumination.",
-                "id": "lighting-item-30",
-                "sheetProductId": "TUR-LGT-024",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/lighting-kinetic-pendant.jpg",
-                            "thumb": "/assets/images/lighting/lighting-kinetic-pendant.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/lighting-kinetic-pendant-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1Q3HRtWvM37Po1o6-rqEXuFRfuP_gZRBE.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1Q3HRtWvM37Po1o6-rqEXuFRfuP_gZRBE.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1CKD9MzgE3dbRdWyNC4Wn0QuZslWxTtDq.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1x_nVk0vxjfstUDxH3ZNlaG12_cHzq61w.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1x_nVk0vxjfstUDxH3ZNlaG12_cHzq61w.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1vd9S0Mf7cLkbYbG5jU9JxazrTZMUbUB9.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1Wftdv99qaOy_qKUOEh6dqMZiSNiPepcB.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1Wftdv99qaOy_qKUOEh6dqMZiSNiPepcB.jpg",
-                            "width": 1536,
-                            "height": 2752
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/lighting-fluted-sconce.jpg",
-                "desktopSrc": "/assets/images/lighting/lighting-fluted-sconce-desktop.jpg",
-                "title": "FLUTED BRASS PIPE SCONCE (APPLIQUE)",
-                "desc": "A statement wall sconce crafted from staggered tubular brass pipes casting a warm indirect glow.",
-                "id": "lighting-item-32",
-                "sheetProductId": "TUR-LGT-005",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/lighting-fluted-sconce.jpg",
-                            "thumb": "/assets/images/lighting/lighting-fluted-sconce.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/lighting-fluted-sconce-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1gvBNXoA0HlEbZ7FX9OyQc4CkwbZ5fnh5.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1gvBNXoA0HlEbZ7FX9OyQc4CkwbZ5fnh5.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1a26auuqdcC0Oi1FeIinRCHWsunJfWMi7.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/135_N5yzRI2C20LZV1KNBjocsfuHH_z1Q.jpg",
-                            "thumb": "/assets/images/sheet-gallery/135_N5yzRI2C20LZV1KNBjocsfuHH_z1Q.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1Sth7KFW30Do0E32A4JcZLFzNbXCKQKWU.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1qhU7Tu0LlXOu4sPp53xUO159rIxWSzjx.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1qhU7Tu0LlXOu4sPp53xUO159rIxWSzjx.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1xrw54aZ1HXcjL85eK245_OUJ82Jl3h0g.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1Zlypt6P2x-MQ0OQUsIZBcnHwjBRoFrvT.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1Zlypt6P2x-MQ0OQUsIZBcnHwjBRoFrvT.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1-b119R3FFhg9wNFHTkomIhi59B81u25i.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/lighting/lighting-crown-chandelier.jpg",
-                "desktopSrc": "/assets/images/lighting/lighting-crown-chandelier-desktop.jpg",
-                "title": "CROWN RING BRASS CHANDELIER",
-                "desc": "A circular brass chandelier featuring tapered white fabric shades for refined, glare-free dining illumination.",
-                "id": "lighting-item-33",
-                "sheetProductId": "TUR-LGT-021",
-                "gallery": [
-                      {
-                            "src": "/assets/images/lighting/lighting-crown-chandelier.jpg",
-                            "thumb": "/assets/images/lighting/lighting-crown-chandelier.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/lighting/lighting-crown-chandelier-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1JjILiqLhzSf0u6JIqCVqhdNKT9lEUwFl.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1JjILiqLhzSf0u6JIqCVqhdNKT9lEUwFl.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/11SgEJe8x1DOIoxO6EPVRt9TfxF5V_Yaf.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1EgGm9GQSwSU3dNkkr9iYwgJP0YRKqIac.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1EgGm9GQSwSU3dNkkr9iYwgJP0YRKqIac.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1CsK3LN8neXk25FpKgWT9ZlV6Thscrg0c.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1i2eOF0dUNZfS-uxgeDzBrE0mrolhqH2Q.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1i2eOF0dUNZfS-uxgeDzBrE0mrolhqH2Q.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1nUkI29_4AkFzQ7Pi0onPzjMlL3uAXc4b.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "desktopSrc": "/assets/images/sheet-gallery/1WzABYQ605hKRPEkbWlbHhrOXVMajVbgW.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      }
-                ]
-          },
-          {
-                "id": "TUR-LGT-007",
-                "src": "/assets/images/sheet-gallery/1MhnAtq0883duKxU3zf5Ih5HIIuCqgtFV.jpg",
-                "desktopSrc": "/assets/images/sheet-gallery/1uEqk6r2dhCaCluvkt4VAa1AA2AzWSuBn.jpg",
-                "title": "BOLD GEOMETRIC LATTICE HALF-CYLINDER WALL SCONCE",
-                "desc": "Half-cylinder backlit wall sconce featuring bold dark geometric fretwork housing a glowing warm core.",
-                "titleEn": "BOLD GEOMETRIC LATTICE HALF-CYLINDER WALL SCONCE",
-                "titleAr": "أبليك نصف أسطواني بشبكة هندسية جريئة وإطار أسود",
-                "descEn": "Half-cylinder backlit wall sconce featuring bold dark geometric fretwork housing a glowing warm core.",
-                "descAr": "أبليك حائط بنمط شبكي هندسي عريض بلون داكن يغلف وحدة مضيئة دافئة بتباين بصري راقٍ.",
-                "sheetProductId": "TUR-LGT-007",
-                "width": 1536,
-                "height": 2752,
-                "desktopWidth": 2752,
-                "desktopHeight": 1536,
-                "gallery": [
-                      {
-                            "src": "/assets/images/sheet-gallery/1MhnAtq0883duKxU3zf5Ih5HIIuCqgtFV.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1MhnAtq0883duKxU3zf5Ih5HIIuCqgtFV.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1uEqk6r2dhCaCluvkt4VAa1AA2AzWSuBn.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1AIXKoI451ZO0MgpOf2rhKMhFy98OpuO6.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1AIXKoI451ZO0MgpOf2rhKMhFy98OpuO6.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/14dkRiyAy7aNtJ75Lzt2yEI8k4ipvzGXg.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      },
-                      {
-                            "src": "/assets/images/sheet-gallery/1gnUSyOrydQ-TDuXuBWQYDjHR7fO0XoNh.jpg",
-                            "thumb": "/assets/images/sheet-gallery/1gnUSyOrydQ-TDuXuBWQYDjHR7fO0XoNh.jpg",
-                            "width": 1536,
-                            "height": 2752,
-                            "desktopSrc": "/assets/images/sheet-gallery/1-z2bMdnZSbq1PStreRxs43Y-AV34b4Jp.jpg",
-                            "desktopWidth": 2752,
-                            "desktopHeight": 1536
-                      }
-                ]
+    /* TURATH product page payload: only this product's record is inlined.
+       The rest of the collection is fetched on demand from the category payload. */
+    window.__TURATH_PAGE = {
+      productId: "lighting-item-2",
+      categorySlug: "lighting",
+      categoryDataUrl: "/data/lighting-slides.json",
+      slideCount: 32
+    };
+    var __turathSlideCount = window.__TURATH_PAGE.slideCount;
+    window.__turathEnsureCategoryData = function () {
+      if (window.__turathCategoryPromise) return window.__turathCategoryPromise;
+      window.__turathCategoryPromise = fetch(window.__TURATH_PAGE.categoryDataUrl, { credentials: 'same-origin' })
+        .then(function (response) { return response.ok ? response.json() : null; })
+        .then(function (payload) {
+          if (!payload || !Array.isArray(payload.items) || payload.items.length < 2) return false;
+          if (typeof sliderData === 'undefined' || !sliderData || typeof sliderData.splice !== 'function') return false;
+          sliderData.splice(0, sliderData.length);
+          payload.items.forEach(function (entry) { sliderData.push(entry); });
+          if (Array.isArray(payload.catalog) && typeof __turathCatalog !== 'undefined' && __turathCatalog) {
+            __turathCatalog.length = 0;
+            payload.catalog.forEach(function (entry) { __turathCatalog.push(entry); });
           }
-    ];
+          return true;
+        })
+        .catch(function () { return false; });
+      return window.__turathCategoryPromise;
+    };
+    (function restoreRequestedProduct() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var requested = params.get('product') || params.get('item');
+        if (!requested) return;
+        if (requested.toLowerCase() === window.__TURATH_PAGE.productId.toLowerCase()) return;
+        var numbered = /-item-(\d+)$/i.exec(requested);
+        var target = numbered ? parseInt(numbered[1], 10) - 1 : parseInt(requested, 10) - 1;
+        if (isNaN(target) || target < 0) return;
+        window.addEventListener('load', function () {
+          window.__turathEnsureCategoryData().then(function (loaded) {
+            if (!loaded || target >= sliderData.length) return;
+            var ownIndex = sliderData.findIndex(function (entry) { return entry && entry.id === window.__TURATH_PAGE.productId; });
+            if (ownIndex >= 0) currentIndex = ownIndex;
+            updateSlider(target);
+          });
+        });
+      } catch (error) { /* the page still shows its own product */ }
+    })();
+  </script>
+  <script>
+    const sliderData = [{"src":"/assets/images/lighting/elongated-arabesque-teardrop-pendant.jpg","desktopSrc":"/assets/images/lighting/elongated-arabesque-teardrop-pendant-desktop.jpg","title":"ELONGATED EGYPTIAN STAR TEARDROP PENDANT","desc":"An elongated brass pendant hand-pierced with traditional eight-point star medallions, casting an enchanting concentric floor projection.","id":"lighting-item-2","sheetProductId":"TUR-LGT-029","gallery":[{"src":"/assets/images/lighting/elongated-arabesque-teardrop-pendant.jpg","thumb":"/assets/images/lighting/elongated-arabesque-teardrop-pendant.jpg","width":571,"height":1024,"desktopSrc":"/assets/images/lighting/elongated-arabesque-teardrop-pendant-desktop.jpg","desktopWidth":1376,"desktopHeight":768},{"src":"/assets/images/sheet-gallery/1mdPEiGKqsYLu3OtA34WfEE7ZZA0aakOn.jpg","thumb":"/assets/images/sheet-gallery/1mdPEiGKqsYLu3OtA34WfEE7ZZA0aakOn.jpg","width":1536,"height":2752,"desktopSrc":"/assets/images/sheet-gallery/1bT21iUvPBB6UjqGqds1Xp9HEVZf3E_5d.jpg","desktopWidth":1376,"desktopHeight":768},{"src":"/assets/images/sheet-gallery/1ciX98PQDouKMZ-vtEvROOcA_WMnvXw7W.jpg","thumb":"/assets/images/sheet-gallery/1ciX98PQDouKMZ-vtEvROOcA_WMnvXw7W.jpg","width":1536,"height":2752,"desktopSrc":"/assets/images/lighting/teardrop-filigree-brass-pendant-desktop.jpg","desktopWidth":1376,"desktopHeight":768},{"src":"/assets/images/sheet-gallery/1BboItAPZA_SWJ9xspE2Y2rduTuRgyySD.jpg","thumb":"/assets/images/sheet-gallery/1BboItAPZA_SWJ9xspE2Y2rduTuRgyySD.jpg","width":1536,"height":2752,"desktopSrc":"/assets/images/sheet-gallery/1X8ZYKYBSiP7piLlmUn0TDkdsSrrTDQa4.jpg","desktopWidth":2752,"desktopHeight":1536},{"src":"/assets/images/sheet-gallery/1KpIYywvsOBFF_0S7hwTZbCODzOdKO_Tm.jpg","thumb":"/assets/images/sheet-gallery/1KpIYywvsOBFF_0S7hwTZbCODzOdKO_Tm.jpg","width":1536,"height":2752},{"src":"/assets/images/lighting/teardrop-filigree-brass-pendant.jpg","thumb":"/assets/images/lighting/teardrop-filigree-brass-pendant.jpg","width":571,"height":1024}]}];
 
     // Read initial product from URL if present: ?product=...-item-2 or ?item=2
         const urlParams = new URLSearchParams(window.location.search);
         const productParam = urlParams.get('product') || urlParams.get('item');
-        let initialIndex = 1;
+        let initialIndex = 0;
         if (productParam) {
       let parsedIdx = -1;
       if (typeof sliderData !== 'undefined') {
@@ -2697,10 +1098,21 @@
     // END TURATH Product Multi-Image Gallery Runtime
 
     // Build Dash indicators dynamically
-    sliderData.forEach((_, idx) => {
+    const __turathDashCount = (typeof __turathSlideCount === 'number' && __turathSlideCount > 0) ? __turathSlideCount : sliderData.length;
+    Array.from({ length: __turathDashCount }).forEach((_, idx) => {
       const dash = document.createElement('span');
       dash.className = `dash-dot flex-1 max-w-[10px] min-w-[2px] h-[2px] rounded-full transition-all duration-300 cursor-pointer ${idx === currentIndex ? 'bg-[#D7C797] active' : 'bg-[#D7C797]/30'}`;
-      dash.addEventListener('click', () => updateSlider(idx));
+      dash.addEventListener('click', () => {
+        if (idx === currentIndex) return;
+        if (sliderData[idx]) { updateSlider(idx); return; }
+        if (typeof window.__turathEnsureCategoryData !== 'function') return;
+        window.__turathEnsureCategoryData().then((loaded) => {
+          if (!loaded) return;
+          const ownIndex = sliderData.findIndex((entry) => entry && entry.id === window.__TURATH_PAGE.productId);
+          if (ownIndex >= 0) currentIndex = ownIndex;
+          updateSlider(idx);
+        });
+      });
       dashesContainer.appendChild(dash);
     });
 
@@ -2710,7 +1122,7 @@
 
       // Update semantic anchor arrows for Googlebot and sequential crawling
       var __catalogArr = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));
-      if (__catalogArr && __catalogArr.length) {
+      if (__catalogArr && __catalogArr.length > 1) {
         var __prevIdx = (currentIndex - 1 + __catalogArr.length) % __catalogArr.length;
         var __nextIdx = (currentIndex + 1) % __catalogArr.length;
         var __prevItem = __catalogArr[__prevIdx];
@@ -2740,6 +1152,10 @@
 
       setTimeout(() => {
         syncSlide(currentIndex);
+
+        if (typeof updateTurathDynamicMeta === 'function' && sliderData[currentIndex]) {
+          updateTurathDynamicMeta(sliderData[currentIndex]);
+        }
 
         imgEl.style.opacity = '1';
         titleEl.style.opacity = '1';
@@ -3114,7 +1530,7 @@
   </script>
   <script>
     // Enrich slider items with metadata from catalog for instant reactive SEO
-    var __turathCatalog = [{"id":"lighting-item-1","title":"SCULPTURAL HAMMERED BRASS SCROLL SCONCE (APPLIQUE)","titleAr":"أبليك نحاسي منحوت منحوت يدوي مطروق","description":"A statement wall sconce formed from an overlapping curved scroll of brass, hand-hammered with a shimmering dimpled texture.","descriptionAr":"وحدة إضاءة جدارية فاخرة فاخرة مصنوعة من لفائف النحاس الأصفر الخالص، مطروقة يدويًا بملمس غائر عاكس للضوء بنمط إسلامي معاصر.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، الجمالية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/hammered-brass-scroll-sconce.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-2","title":"ELONGATED EGYPTIAN STAR TEARDROP PENDANT","titleAr":"ELONGATED ARABESQUE TEARDROP PENDANT","description":"An elongated brass pendant hand-pierced with traditional eight-point star medallions, casting an enchanting concentric floor projection.","descriptionAr":"An elongated solid brass pendant hand-pierced with traditional eight-point star medallions, casting an enchanting concentric floor projection.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/elongated-arabesque-teardrop-pendant.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-3","title":"EGYPTIAN HERITAGE BRASS CHANDELIER","titleAr":"EGYPTIAN CEREMONIAL BRASS CHANDELIER","description":"A grand ceremonial brass lantern inspired by classic Egyptian heritage, suspended by ornate chains with hand-pierced geometric motifs.","descriptionAr":"A monumental ceremonial brass lantern inspired by classical Egyptian architecture, suspended by ornate chains with pierced geometric and floral motifs.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/mamluk-royal-brass-chandelier.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-4","title":"FLUTED BRASS DRUM CHANDELIER","titleAr":"FLUTED BRASS DRUM CHANDELIER","description":"A circular brass chandelier featuring a vertically fluted brass collar casting a soft, glare-free downward glow.","descriptionAr":"A circular solid brass chandelier featuring a vertically fluted brass collar and an etched sunburst glass diffuser casting a soft, glare-free downward glow.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/fluted-brass-drum-chandelier.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-5","title":"NUBIAN HERITAGE PIERCED BRASS SCONCE (APPLIQUE)","titleAr":"SUNBURST PIERCED BRASS SCONCE","description":"A circular flush wall sconce crafted from brass with traditional Nubian-inspired perforations casting rich shadow patterns across the wall.","descriptionAr":"A circular flush wall sconce crafted from solid brass with concentric micro-perforations casting a dramatic, radiating sunburst shadow across the wall.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/sunburst-pierced-brass-sconce.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-6","title":"SCULPTURAL BRASS MONSTERA SCONCE (APPLIQUE)","titleAr":"SCULPTURAL BRASS MONSTERA SCONCE","description":"An organic wall fixture featuring twin hand-carved brass Monstera leaves on slender crossed stems casting dramatic botanical shadows.","descriptionAr":"An organic bespoke wall fixture featuring twin hand-carved solid brass Monstera leaves on slender crossed stems casting dramatic botanical shadows.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/sculptural-brass-monstera-sconce.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-7","title":"TRI-STEM BRASS GLOBE FLOOR LAMP","titleAr":"TRI-STEM BRASS GLOBE FLOOR LAMP","description":"A statuesque three-branch brass floor lamp featuring staggered stems topped with clear hand-blown glass illuminating spheres.","descriptionAr":"A statuesque three-branch solid brass floor lamp featuring staggered bespoke stems topped with clear hand-blown glass illuminating spheres.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/tri-stem-brass-globe-floor-lamp.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-8","title":"INTERLOCKING BRASS RIBBON CHANDELIER","titleAr":"INTERLOCKING BRASS RIBBON CHANDELIER","description":"A contemporary statement chandelier crafted from sweeping, interlocking ribbons of brushed brass concealing a warm multi-bulb core.","descriptionAr":"A contemporary statement chandelier crafted from sweeping, interlocking ribbons of brushed solid brass concealing a warm multi-bulb core.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/interlocking-brass-ribbon-chandelier.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-9","title":"STAR LATTICE CYLINDER SCONCE (APPLIQUE)","titleAr":"STAR LATTICE CYLINDER SCONCE","description":"A classical wall sconce featuring an illuminated frosted glass cylinder encased in an intricately hand-cut Islamic star lattice brass cage.","descriptionAr":"A classical wall sconce featuring an illuminated frosted glass cylinder encased in an intricately hand-cut Islamic star lattice brass cage.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/star-lattice-cylinder-sconce.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-10","title":"BRASS DOME TRIPOD FLOOR LAMP","titleAr":"BRASS DOME TRIPOD FLOOR LAMP","description":"A mid-century inspired floor lamp featuring a spun brass dome diffuser perched on a minimalist blackened tripod with brass ferrule tips.","descriptionAr":"A mid-century inspired bespoke floor lamp featuring a solid spun brass dome diffuser perched on a minimalist blackened tripod with brass ferrule tips.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/brass-dome-tripod-floor-lamp.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-11","title":"ROSETTE MEDALLION BRASS PENDANT","titleAr":"ROSETTE MEDALLION BRASS PENDANT","description":"A magnificent onion-profile brass pendant featuring a central star rosette medallion hand-perforated with exquisite Egyptian filigree.","descriptionAr":"A magnificent onion-profile solid brass pendant featuring a central star rosette medallion hand-perforated with exquisite Geometric & Floral filigree.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/rosette-medallion-brass-pendant.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-12","title":"FILIGREE CHIMNEY BRASS LAMP","titleAr":"FILIGREE CHIMNEY BRASS LAMP","description":"A traditional chimney table lamp hand-turned in brass with an intricately perforated fluted shade that casts a rich, warm amber glow.","descriptionAr":"A traditional kerosene-style chimney table lamp hand-turned in solid brass with an intricately perforated fluted shade that casts a rich, romantic amber glow.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/filigree-chimney-brass-lamp.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-13","title":"GEOMETRIC TRIANGLE BRASS SCONCE (APPLIQUE)","titleAr":"GEOMETRIC TRIANGLE BRASS SCONCE","description":"A monumental curved wall sconce crafted from textured brass with pierced triangular latticework casting dynamic geometric light rays.","descriptionAr":"A monumental curved wall sconce crafted from textured solid brass with pierced triangular latticework casting dynamic geometric light rays.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/geometric-triangle-brass-sconce.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-14","title":"DOMED HERITAGE BRASS LANTERN","titleAr":"DOMED ARABESQUE BRASS LANTERN","description":"A handcrafted brass table lantern crowned with a classic dome finial, richly detailed with intricate hand-pierced Egyptian patterns.","descriptionAr":"A handcrafted solid brass table lantern crowned with an onion dome finial, richly detailed with intricate geometric and floral filigree.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/domed-arabesque-brass-lantern.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-15","title":"PATINATED VERDIGRIS BRASS SCONCE (APPLIQUE)","titleAr":"CELESTIAL VERDIGRIS BRASS SCONCE","description":"A circular concave brass dish sconce accented with a verdigris patinated sphere, casting a warm indirect glow.","descriptionAr":"A circular concave solid brass dish sconce centered with a verdigris patinated orb, casting an eclipse-like warm bespoke halo.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/celestial-verdigris-brass-sconce.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-16","title":"TEARDROP FILIGREE BRASS PENDANT","titleAr":"TEARDROP FILIGREE BRASS PENDANT","description":"A teardrop brass pendant intricately pierced with classical Egyptian star motifs, casting a radiant shadow pattern below.","descriptionAr":"A voluptuous teardrop brass pendant intricately pierced with classical Islamic motifs, casting a radiant mandala shadow pattern below.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/teardrop-filigree-brass-pendant.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-17","title":"CASCADING BRASS CIRCLE CHANDELIER","titleAr":"CASCADING BRASS DISC CHANDELIER","description":"A multi-tier statement chandelier featuring textured brass circles and ribbed blown glass lanterns suspended at staggered heights.","descriptionAr":"A multi-tier statement chandelier featuring sunburst textured brass discs and ribbed blown glass lanterns suspended at sculpted heights.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/cascading-brass-disc-chandelier.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-18","title":"PIERCED OVOID BRASS LANTERN","titleAr":"PIERCED OVOID BRASS LANTERN","description":"An oval brass table lamp intricately perforated with traditional Egyptian filigree, casting mesmerizing geometric shadows.","descriptionAr":"An egg-shaped solid brass table lamp intricately perforated with traditional geometric and floral filigree, casting mesmerizing geometric shadows.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/pierced-ovoid-brass-lantern.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-19","title":"EGYPTIAN SPHERICAL BRASS PENDANT","titleAr":"ARABESQUE SPHERICAL PENDANT","description":"A hand-pierced spherical brass pendant light suspended by an antiqued brass chain, radiating a warm ambient glow.","descriptionAr":"A hand-pierced spherical solid brass pendant light suspended by an antiqued brass chain, radiating a warm ambient celestial glow.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/arabesque-spherical-brass-pendant.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-20","title":"PATINATED BRASS CIRCLE TRIPTYCH","titleAr":"PATINATED BRASS DISC TRIPTYCH","description":"A vertical triptych of three hand-hammered patinated brass circle sconces, each casting a soft golden indirect glow.","descriptionAr":"A vertical triptych of three hand-hammered patinated brass disc sconces, each casting a soft golden halo of indirect bespoke light.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/patinated-brass-disc-triptych.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-21","title":"CYLINDRICAL CALLIGRAPHY BRASS PENDANT","titleAr":"CYLINDRICAL FILIGREE PENDANT","description":"An elongated cylindrical brass lantern featuring alternating bands of hand-carved calligraphy and intricate openwork filigree.","descriptionAr":"An elongated cylindrical brass lantern featuring alternating bands of hand-carved calligraphy and intricate openwork filigree.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/cylindrical-filigree-brass-pendant.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-22","title":"TRIO FILIGREE CLUSTER CHANDELIER","titleAr":"TRIO FILIGREE CLUSTER CHANDELIER","description":"A staggered three-pendant chandelier in brass combining teardrop and spherical filigree lanterns suspended from a single canopy.","descriptionAr":"A staggered three-pendant chandelier in solid brass combining teardrop and spherical filigree lanterns suspended from a single canopy.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/trio-filigree-cluster-chandelier.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-23","title":"GEOMETRIC BRASS PLATE SCONCE (APPLIQUE)","titleAr":"GEOMETRIC BRASS PLATE SCONCE","description":"A wall sconce sculpted from layered rectilinear brushed brass plates, casting multi-directional warm ring illumination.","descriptionAr":"An bespoke wall sconce sculpted from layered rectilinear brushed solid brass plates, casting multi-directional warm halo illumination.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/geometric-brass-plate-sconce.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-24","title":"SLENDER BRASS TORCH SCONCE (APPLIQUE)","titleAr":"SLENDER BRASS TORCH SCONCE","description":"A neoclassical brass torch fixture featuring an elongated drop spindle finial and a tailored linen shade diffusing soft, glare-free light.","descriptionAr":"A neoclassical solid brass torch fixture featuring an elongated drop spindle finial and a tailored linen lampshade diffusing soft, glare-free light.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/slender-brass-torch-sconce.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-25","title":"CANTILEVER BRASS ORB LAMP","titleAr":"CANTILEVER BRASS ORB LAMP","description":"A minimalist balance lamp featuring a calibrated brass arm and a hand-blown frosted glass illuminating sphere.","descriptionAr":"A sculptural minimalist balance lamp featuring a precision-calibrated solid brass arm and a hand-blown frosted glass illuminating sphere.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/cantilever-brass-orb-lamp.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-26","title":"HAMMERED BRASS TEARDROP PENDANT","titleAr":"HAMMERED BRASS TEARDROP PENDANT","description":"A teardrop-shaped brass pendant hand-hammered by master Egyptian artisans, radiating an intimate, downward golden pool of light.","descriptionAr":"A teardrop-shaped solid brass pendant hand-hammered by master Egyptian artisans, radiating an intimate, downward golden pool of light.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/hammered-brass-teardrop-pendant.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-27","title":"DUAL FROSTED GLASS & BRASS SCONCE (APPLIQUE)","titleAr":"DUAL CAPSULE ARCHED BRASS SCONCE","description":"A double-light wall sconce featuring curved brass arched arms and twin frosted glass shades mounted on a slotted brass backplate.","descriptionAr":"A dramatic double-light bespoke sconce featuring curved solid brass arched arms and twin frosted glass capsules mounted on a slotted escutcheon.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/dual-capsule-arched-brass-sconce.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-28","title":"TEXTURED SOLID BRASS WALL SCONCE (APPLIQUE)","titleAr":"SOLID BRASS APPLIQUE","description":"A handcrafted brass wall sconce featuring a rich artisan-textured finish that casts a warm ambient glow.","descriptionAr":"A handcrafted solid brass wall sconce featuring a textured finish that casts a warm, bespoke glow.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/lighting-hero.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-29","title":"MULTI-ARM BRASS CHANDELIER","titleAr":"GEOMETRIC BRASS CHANDELIER","description":"A sculptural multi-arm chandelier handcrafted in brass providing warm multidirectional ambient lighting.","descriptionAr":"A sculptural multi-arm chandelier handcrafted in solid brass with warm multidirectional ambient lighting.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/lighting-geometric-chandelier.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-30","title":"MULTI-ARM BRASS GLOBE PENDANT","titleAr":"KINETIC BRASS PENDANT","description":"A minimalist chandelier featuring slender brass arms and glass globe illumination.","descriptionAr":"A minimalist bespoke chandelier featuring slender balanced brass arms and radiating globe illumination.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/lighting-kinetic-pendant.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-31","title":"ENGRAVED HERITAGE BRASS LANTERN","titleAr":"ENGRAVED ARABESQUE LANTERN","description":"A cylindrical pierced brass pendant meticulously hand-carved with traditional Egyptian geometric motifs.","descriptionAr":"A cylindrical pierced brass pendant meticulously hand-carved with traditional Islamic geometric and floral motifs.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/lighting-arabesque-lantern.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-32","title":"FLUTED BRASS PIPE SCONCE (APPLIQUE)","titleAr":"FLUTED BRASS PIPE SCONCE","description":"A statement wall sconce crafted from staggered tubular brass pipes casting a warm indirect glow.","descriptionAr":"A dramatic statement wall sconce crafted from staggered tubular brass pipes casting a sunburst halo of light.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/lighting-fluted-sconce.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"},{"id":"lighting-item-33","title":"CROWN RING BRASS CHANDELIER","titleAr":"CROWN RING CHANDELIER","description":"A circular brass chandelier featuring tapered white fabric shades for refined, glare-free dining illumination.","descriptionAr":"A majestic circular solid brass chandelier featuring tapered white shades for refined, glare-free dining illumination.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، القاهرة التاريخية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/lighting-crown-chandelier.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"}];
+    var __turathCatalog = [{"id":"lighting-item-2","title":"ELONGATED EGYPTIAN STAR TEARDROP PENDANT","titleAr":"ELONGATED  TEARDROP PENDANT","description":"An elongated brass pendant hand-pierced with traditional eight-point star medallions, casting an enchanting concentric floor projection.","descriptionAr":"An elongated brass pendant hand-pierced with traditional eight-point star medallions, casting an enchanting concentric floor projection.","keywords":"نحاس، نجف، أبليك، إضاءة فاخرة، صناعة يدوية، ورشة تراث، سامي عادل، الجمالية، Turath, Brass Lighting, Wall Sconce, Hammered Brass, Handcrafted Metalwork, Egyptian Heritage, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/lighting/elongated-arabesque-teardrop-pendant.jpg","categorySlug":"lighting","categoryTitle":"Lighting Fixtures","categoryTitleAr":"وحدات إضاءة وثريات نحاسية فاخرة","categoryFile":"lighting.html"}];
     var __dataArray = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));
     if (__dataArray && __dataArray.length) {
       __dataArray.forEach(function(item, idx) {
@@ -3136,16 +1552,16 @@
 
   <noscript>
     <div class="sr-only">
-      <h1>Lighting Fixtures — وحدات إضاءة وثريات نحاسية فاخرة | TURATH Egypt</h1>
-      <p>Handcrafted solid brass and copper bespoke collections forged in Historic Cairo for Egypt, GCC, US, and UK.</p>
+      <h2>Lighting Fixtures — وحدات إضاءة وثريات نحاسية فاخرة | TURATH Egypt</h2>
+      <p>Handcrafted brass and copper bespoke collections forged in El-Gamaliya, Cairo for Egypt, GCC, US, and UK.</p>
     </div>
   </noscript>
 
   <noscript>
     <div class="sr-only">
-      <h1>ELONGATED GEOMETRIC FILIGREE TEARDROP PENDANT — دلاية نحاسية — ELONGATED ARABESQUE TEARDROP PENDANT</h1>
-      <p>An elongated solid brass pendant hand-pierced with traditional eight-point star medallions, casting an enchanting concentric floor projection. — An elongated solid brass pendant hand-pierced with traditional eight-point star medallions, casting an enchanting concentric floor projection.</p>
-      <p>Material: Yellow Brass (النحاس الأصفر). Atelier: Historic Cairo, Egypt. Custom bespoke fabrication.</p>
+      <h2>ELONGATED GEOMETRIC FILIGREE TEARDROP PENDANT — دلاية نحاسية — ELONGATED  TEARDROP PENDANT</h2>
+      <p>An elongated brass pendant hand-pierced with traditional eight-point star medallions, casting an enchanting concentric floor projection. — دلاية طويلة من النحاس الأصفر، مفرغة يدويًا بزخارف ميداليات النجمة الثمانية التقليدية، لتلقي ظلالًا دائرية متداخلة على الأرض.</p>
+      <p>Material: Yellow Brass (النحاس الأصفر). Handcrafted at TURATH's workshop in Wekalet Kahla, Bab El-Nasr, El-Gamaliya, Cairo, Egypt. Custom bespoke fabrication.</p>
       <nav aria-label="Product Navigation">
         <a href="/products/lighting-item-1/">Previous: SCULPTURAL HAMMERED BRASS SCROLL SCONCE</a>
         <a href="/products/lighting-item-3/">Next: EGYPTIAN CEREMONIAL BRASS CHANDELIER</a>

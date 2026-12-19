@@ -168,23 +168,46 @@ for (const item of allItems) {
     assert(Boolean(video), `Action page products/${item.id}/index.html has VideoObject schema`);
     if (video) videoSchemaCount++;
   } else {
-    const page = nodes.find(n => n && n['@type'] === 'WebPage' && n.mainEntity?.['@type'] === 'Thing');
-    assert(Boolean(page), `Product page products/${item.id}/index.html has WebPage with a Thing mainEntity`);
-    assert(!nodes.some(n => n && n['@type'] === 'Product'), `Product page ${item.id} does not publish incomplete Product rich-result markup`);
-    if (page) {
+    const expectedUrl = item.isShowcaseOf || (item.canonicalUrl ? `${baseUrl}${item.canonicalUrl}` : `${baseUrl}/products/${item.id}/`);
+    const page = nodes.find(n => n && n['@type'] === 'WebPage');
+    const product = nodes.find(n => n && n['@type'] === 'Product');
+    assert(Boolean(page), `Product page products/${item.id}/index.html has a WebPage node`);
+    assert(Boolean(product), `Product page products/${item.id}/index.html publishes Product structured data`);
+    assert(page?.mainEntity?.['@id'] === `${baseUrl}/products/${item.id}/#product`, `Product page ${item.id} WebPage mainEntity points at its Product`);
+    assert(!nodes.some(n => n && n['@type'] === 'Thing'), `Product page ${item.id} no longer nests a generic Thing entity`);
+    if (product) {
       productPageSchemaCount++;
-      const entity = page.mainEntity;
-      assert(entity.name === item.title, `Product page ${item.id} entity name matches catalog`);
-      assert(entity.identifier === item.id, `Product page ${item.id} entity identifier matches catalog`);
-      assert(Boolean(entity.description), `Product page ${item.id} entity has a description`);
-      assert(Boolean(entity.image), `Product page ${item.id} entity has an image`);
-      assert(entity.url === (item.isShowcaseOf || (item.canonicalUrl ? `${baseUrl}${item.canonicalUrl}` : `${baseUrl}/products/${item.id}/`)), `Product page ${item.id} entity URL matches canonical product target`);
-      assert(page.publisher?.['@id'] === `${baseUrl}/#organization`, `Product page ${item.id} is associated with TURATH publisher`);
+      assert(product['@id'] === `${baseUrl}/products/${item.id}/#product`, `Product page ${item.id} Product @id is stable`);
+      assert(product.name === item.title, `Product page ${item.id} Product name matches catalog`);
+      const expectedSku = item.sheetProductId || catalog.galleriesById?.[item.id]?.sheetProductId || item.id;
+      assert(product.sku === expectedSku, `Product page ${item.id} Product SKU matches catalog`);
+      assert(product.productID === item.id, `Product page ${item.id} Product productID matches catalog`);
+      assert(product.url === expectedUrl, `Product page ${item.id} Product URL matches canonical product target`);
+      assert(Boolean(product.description), `Product page ${item.id} Product has a description`);
+      assert(Array.isArray(product.image) ? product.image.length > 0 : Boolean(product.image), `Product page ${item.id} Product has an image`);
+      assert(product.brand?.name === 'TURATH', `Product page ${item.id} Product brand is TURATH`);
+      assert(Boolean(product.category), `Product page ${item.id} Product carries its category`);
+      assert(!('offers' in product) && !('aggregateRating' in product) && !('review' in product), `Product page ${item.id} publishes no invented offer, price, rating or review`);
+      assert(page?.publisher?.['@id'] === `${baseUrl}/#organization`, `Product page ${item.id} is associated with TURATH publisher`);
+    }
+
+    const h1Blocks = [...html.matchAll(/<h1(?:\s[^>]*)?>([\s\S]*?)<\/h1>/gi)];
+    assert(h1Blocks.length === 1, `Product page ${item.id} has exactly one <h1> (found ${h1Blocks.length})`);
+    if (h1Blocks.length === 1) {
+      assert(/id=["']slider-title["']/i.test(h1Blocks[0][0]), `Product page ${item.id} keeps the product title as its <h1>`);
+      const normalize = (value) => String(value)
+        .replace(/&amp;/g, '&')
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'")
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .trim();
+      assert(normalize(h1Blocks[0][1]) === normalize(item.title), `Product page ${item.id} <h1> is exactly the product title`);
     }
   }
 }
 
-assert(productPageSchemaCount === physicalProducts.length, `WebPage/Thing schemas (${productPageSchemaCount}) match physical products (${physicalProducts.length})`);
+assert(productPageSchemaCount === physicalProducts.length, `Product schemas (${productPageSchemaCount}) match physical products (${physicalProducts.length})`);
 
 // 4. Sitemap & Feed
 const sitemapUrls = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
@@ -206,7 +229,7 @@ for (const [name, content] of [['llms.txt', llmsTxt], ['llms-full.txt', llmsFull
 if (failures === 0) {
   console.log(
     `SEO output validation PASSED: 2 homepages, ${categoryFiles.length} categories, ` +
-    `${productPageSchemaCount} WebPage/Thing product entities, ` +
+    `${productPageSchemaCount} Product entities with no invented offers, ` +
     `${videoSchemaCount} VideoObject schemas, ${sitemapUrls.length} sitemap URLs; no misleading Merchant feed.`
   );
 } else {
