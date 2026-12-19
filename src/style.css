@@ -3653,7 +3653,7 @@ html[lang="ar"] #faq * {
   }
 
   body:has(#product-gallery-thumbs) main > div #product-gallery-thumbs {
-    bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+    bottom: calc(96px + var(--turath-pwa-bottom)) !important;
   }
 }
 
@@ -3672,8 +3672,16 @@ html[lang="ar"] #faq * {
 /* TURATH PWA ONLY: keep product description above the existing thumbnail strip
    and pin the dash navigation to the bottom center. Do not alter image or thumbs. */
 @media (display-mode: standalone) and (max-width: 1024px) and (orientation: portrait) {
+  /* Guaranteed bottom clearance: an installed app on Android can draw the system
+     navigation bar over the last rows of an edge-to-edge page, where
+     env(safe-area-inset-bottom) still reports 0. max() keeps the system inset when it
+     is reported and lifts the whole bottom stack by a fixed minimum when it is not. */
+  body:has(#product-gallery-thumbs) {
+    --turath-pwa-bottom: max(env(safe-area-inset-bottom, 0px), 34px);
+  }
+
   body:has(#product-gallery-thumbs) main > div > div.bottom-0 {
-    padding-bottom: calc(34px + env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: calc(34px + var(--turath-pwa-bottom)) !important;
     gap: 6px !important;
   }
 
@@ -3693,7 +3701,7 @@ html[lang="ar"] #faq * {
     position: absolute !important;
     left: 50% !important;
     right: auto !important;
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    bottom: calc(12px + var(--turath-pwa-bottom)) !important;
     transform: translateX(-50%) !important;
     display: flex !important;
     align-items: center !important;
