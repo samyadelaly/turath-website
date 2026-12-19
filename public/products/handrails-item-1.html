@@ -66,13 +66,9 @@
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow">
     <!-- Geographic & Local Search Meta Tags -->
-  <meta name="geo.region" content="EG-C">
-  <meta name="geo.placename" content="Cairo, Bab El-Nasr, El-Gamaliya">
-  <meta name="geo.position" content="30.0511;31.2622">
-  <meta name="ICBM" content="30.0511, 31.2622">
+
   <title>BOTANICAL BRASS &amp; MARBLE BALUSTRADE | TURATH</title>
-  <meta name="description" content="An bespoke parapet featuring intricate pierced brass leaf screens framed by rich Italian rouge marble.">
-  <meta name="keywords" content="درابزين نحاس، هاندريل، سلالم قصور، رخام ونحاس، قواطع زخرفية، تراث، Turath, Handrail, Balustrade, Pierced Brass, Marble Architecture, Luxury Interiors, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي">
+  <meta name="description" content="A bespoke parapet featuring intricate pierced brass leaf screens framed by rich Italian rouge marble.">
 
     <!-- Favicon & Icons -->
   <link rel="icon" type="image/x-icon" href="./favicon.ico">
@@ -91,13 +87,13 @@
   <meta property="og:site_name" content="TURATH Egypt — تراث لتصنيع النحاس">
   <meta property="og:url" content="https://turath-egypt.vercel.app/products/handrails-item-1/">
   <meta property="og:title" content="BOTANICAL BRASS &amp; MARBLE BALUSTRADE | TURATH">
-  <meta property="og:description" content="An bespoke parapet featuring intricate pierced brass leaf screens framed by rich Italian rouge marble.">
+  <meta property="og:description" content="A bespoke parapet featuring intricate pierced brass leaf screens framed by rich Italian rouge marble.">
   <meta property="og:image" content="https://turath-egypt.vercel.app/assets/images/handrails/handrail-01.jpg">
   <meta property="og:image:secure_url" content="https://turath-egypt.vercel.app/assets/images/handrails/handrail-01.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="BOTANICAL BRASS &amp; MARBLE BALUSTRADE - درابزين نباتي من النحاس المفرغ والرخام الإيطالي | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر">
+  <meta property="og:image:alt" content="BOTANICAL BRASS &amp; MARBLE BALUSTRADE - درابزين نباتي من النحاس المفرغ والرخام الإيطالي | Handcrafted metalwork by TURATH">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ar_EG">
 
@@ -107,9 +103,9 @@
   <meta name="twitter:creator" content="@turath_egypt">
   <meta name="twitter:url" content="https://turath-egypt.vercel.app/products/handrails-item-1/">
   <meta name="twitter:title" content="BOTANICAL BRASS &amp; MARBLE BALUSTRADE | TURATH">
-  <meta name="twitter:description" content="An bespoke parapet featuring intricate pierced brass leaf screens framed by rich Italian rouge marble.">
+  <meta name="twitter:description" content="A bespoke parapet featuring intricate pierced brass leaf screens framed by rich Italian rouge marble.">
   <meta name="twitter:image" content="https://turath-egypt.vercel.app/assets/images/handrails/handrail-01.jpg">
-  <meta name="twitter:image:alt" content="BOTANICAL BRASS &amp; MARBLE BALUSTRADE - درابزين نباتي من النحاس المفرغ والرخام الإيطالي | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر">
+  <meta name="twitter:image:alt" content="BOTANICAL BRASS &amp; MARBLE BALUSTRADE - درابزين نباتي من النحاس المفرغ والرخام الإيطالي | Handcrafted metalwork by TURATH">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -231,7 +227,7 @@
     function updateTurathDynamicMeta(item) {
       if (!item || window.location.pathname.includes('/products/')) return;
       if (!item) return;
-      var title = (item.title || '') + (item.titleAr ? ' | ' + item.titleAr : '') + ' | TURATH — Bespoke Solid Brass & Copper';
+      var title = (item.title || '') + (item.titleAr ? ' | ' + item.titleAr : '') + ' | TURATH — Bespoke brass & Copper';
       var desc = ((item.desc || item.description || '') + (item.descAr || item.descriptionAr ? ' — ' + (item.descAr || item.descriptionAr) : '')).trim();
       var canonical = item.id ? ('https://turath-egypt.vercel.app/products/' + item.id + '/') : window.location.href.split('?')[0];
       var img = item.desktopSrc ? ('https://turath-egypt.vercel.app' + item.desktopSrc) : (item.src ? ('https://turath-egypt.vercel.app' + item.src) : (item.poster ? ('https://turath-egypt.vercel.app' + item.poster) : ''));
@@ -295,60 +291,39 @@
       ]
     },
     {
-      "@type": "Product",
-      "@id": "https://turath-egypt.vercel.app/products/handrails-item-1/",
-      "name": "BOTANICAL BRASS & MARBLE BALUSTRADE",
-      "description": "An bespoke parapet featuring intricate pierced brass leaf screens framed by rich Italian rouge marble. — حاجز معماري ودرابزين سلالم فاخر يجمع بين ألواح النحاس الأصفر المخرمة بزخارف أوراق الشجر النباتية وإطار فخم من رخام الروج الإيطالي النادر.",
-      "image": "https://turath-egypt.vercel.app/assets/images/handrails/handrail-01.jpg",
+      "@type": "WebPage",
+      "@id": "https://turath-egypt.vercel.app/products/handrails-item-1/#webpage",
       "url": "https://turath-egypt.vercel.app/products/handrails-item-1/",
-      "sku": "handrails-item-1",
-      "category": "Custom Handrails",
-      "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
+      "name": "BOTANICAL BRASS & MARBLE BALUSTRADE | TURATH",
+      "description": "A bespoke parapet featuring intricate pierced brass leaf screens framed by rich Italian rouge marble. — حاجز مخصص ودرابزين سلالم فاخر يجمع بين ألواح النحاس الأصفر المخرمة بزخارف أوراق الشجر النباتية وإطار فخم من رخام الروج الإيطالي النادر.",
+      "mainEntity": {
+        "@id": "https://turath-egypt.vercel.app/products/handrails-item-1/#product"
+      },
+      "publisher": {
+        "@id": "https://turath-egypt.vercel.app/#organization"
+      }
+    },
+    {
+      "@type": "Product",
+      "@id": "https://turath-egypt.vercel.app/products/handrails-item-1/#product",
+      "name": "BOTANICAL BRASS & MARBLE BALUSTRADE",
+      "description": "A bespoke parapet featuring intricate pierced brass leaf screens framed by rich Italian rouge marble. — حاجز مخصص ودرابزين سلالم فاخر يجمع بين ألواح النحاس الأصفر المخرمة بزخارف أوراق الشجر النباتية وإطار فخم من رخام الروج الإيطالي النادر.",
+      "image": [
+        "https://turath-egypt.vercel.app/assets/images/handrails/handrail-01.jpg",
+        "https://turath-egypt.vercel.app/assets/images/handrails/handrail-01-desktop.jpg",
+        "https://turath-egypt.vercel.app/assets/images/sheet-gallery/1goRTnkqpB3teiOjGQQoaTi2sUYK6GD16.jpg"
+      ],
+      "url": "https://turath-egypt.vercel.app/products/handrails-item-1/",
+      "sku": "TUR-RLL-001",
+      "productID": "handrails-item-1",
       "brand": {
         "@type": "Brand",
-        "name": "TURATH EGYPT"
-      },
-      "countryOfOrigin": {
-        "@type": "Country",
-        "name": "Egypt"
+        "name": "TURATH"
       },
       "manufacturer": {
-        "@type": "Organization",
-        "logo": "https://turath-egypt.vercel.app/turath-brand-logo.jpg",
-        "name": "Turath Egypt - ورشة تراث لتصنيع النحاس",
-        "url": "https://turath-egypt.vercel.app/",
-        "foundingDate": "2012",
-        "areaServed": [
-          {
-            "@type": "Country",
-            "name": "Egypt"
-          },
-          {
-            "@type": "Country",
-            "name": "Saudi Arabia"
-          },
-          {
-            "@type": "Country",
-            "name": "United Arab Emirates"
-          },
-          {
-            "@type": "Country",
-            "name": "Kuwait"
-          },
-          {
-            "@type": "Country",
-            "name": "Qatar"
-          },
-          {
-            "@type": "Country",
-            "name": "United States"
-          },
-          {
-            "@type": "Country",
-            "name": "United Kingdom"
-          }
-        ]
+        "@id": "https://turath-egypt.vercel.app/#organization"
       },
+      "category": "Custom Handrails",
       "alternateName": "درابزين نباتي من النحاس المفرغ والرخام الإيطالي",
       "material": "Yellow Brass (النحاس الأصفر)"
     }
@@ -695,7 +670,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" crossorigin href="./assets/style-CSoolo3v.css">
+  <link rel="stylesheet" crossorigin href="./assets/style-CRZWfsqC.css">
 </head>
 <body class="bg-[#050505] text-white antialiased overflow-hidden selection:bg-[#D7C797] selection:text-black loading-lock">
   <!-- Meta Pixel noscript fallback -->
@@ -775,13 +750,13 @@
       <!-- Main Product Image -->
       <picture id="slider-picture">
         <source id="slider-source-desktop" media="(min-width: 1024px)" srcset="/assets/images/handrails/handrail-01-desktop.jpg">
-        <img id="slider-image" src="/assets/images/handrails/handrail-01.jpg" alt="BOTANICAL BRASS &amp; MARBLE BALUSTRADE - درابزين نباتي من النحاس المفرغ والرخام الإيطالي | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
+        <img id="slider-image" src="/assets/images/handrails/handrail-01.jpg" alt="BOTANICAL BRASS &amp; MARBLE BALUSTRADE - درابزين نباتي من النحاس المفرغ والرخام الإيطالي | Handcrafted metalwork by TURATH" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
       </picture>
       <div id="product-gallery-thumbs" role="group" aria-label="Product image gallery" aria-hidden="true"></div>
 
       <!-- Bottom Overlay: AI Description & Dashes -->
       <div class="absolute bottom-0 left-0 w-full p-6 pb-10 bg-gradient-to-t from-black/95 via-black/60 to-transparent z-50 flex flex-col items-center gap-6">
-        <p id="slider-desc" class="text-white/90 text-sm md:text-base lg:text-lg font-light tracking-wide text-center max-w-md lg:max-w-2xl drop-shadow-md leading-relaxed min-h-[3rem]">An bespoke parapet featuring intricate pierced brass leaf screens framed by rich Italian rouge marble.</p>
+        <p id="slider-desc" class="text-white/90 text-sm md:text-base lg:text-lg font-light tracking-wide text-center max-w-md lg:max-w-2xl drop-shadow-md leading-relaxed min-h-[3rem]">A bespoke parapet featuring intricate pierced brass leaf screens framed by rich Italian rouge marble.</p>
         <div id="dashes-container" class="flex justify-center items-center gap-3">
           <span class="dash-dot w-8 h-[2px] bg-[#D7C797] rounded-full transition-all duration-300 cursor-pointer"></span>
           <span class="dash-dot w-8 h-[2px] bg-[#D7C797]/30 rounded-full transition-all duration-300 cursor-pointer"></span>
@@ -791,65 +766,57 @@
 
   </main>
 
+  
   <script>
-    const sliderData = [
-          {
-                "src": "/assets/images/handrails/handrail-01.jpg",
-                "desktopSrc": "/assets/images/handrails/handrail-01-desktop.jpg",
-                "title": "BOTANICAL PIERCED BRASS BALUSTRADE",
-                "desc": "A luxury staircase balustrade featuring intricate hand-pierced brass leaf screens and a continuous polished brass handrail.",
-                "id": "handrails-item-1",
-                "sheetProductId": "TUR-RLL-001",
-                "width": 571,
-                "height": 1024,
-                "desktopWidth": 1376,
-                "desktopHeight": 768,
-                "gallery": [
-                      {
-                            "src": "/assets/images/handrails/handrail-01.jpg",
-                            "thumb": "/assets/images/handrails/handrail-01.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/handrails/handrail-01-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "desktopSrc": "/assets/images/sheet-gallery/1goRTnkqpB3teiOjGQQoaTi2sUYK6GD16.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      }
-                ]
-          },
-          {
-                "src": "/assets/images/handrails/handrail-02.jpg",
-                "desktopSrc": "/assets/images/handrails/handrail-02-desktop.jpg",
-                "title": "FACETED BRASS SPINDLE BALUSTRADE",
-                "desc": "A custom brass balustrade showcasing articulated faceted spindles and a mirror-polished continuous brass handrail.",
-                "id": "handrails-item-2",
-                "sheetProductId": "TUR-RLL-002",
-                "width": 571,
-                "height": 1024,
-                "desktopWidth": 1376,
-                "desktopHeight": 768,
-                "gallery": [
-                      {
-                            "src": "/assets/images/handrails/handrail-02.jpg",
-                            "thumb": "/assets/images/handrails/handrail-02.jpg",
-                            "width": 571,
-                            "height": 1024,
-                            "desktopSrc": "/assets/images/handrails/handrail-02-desktop.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      },
-                      {
-                            "desktopSrc": "/assets/images/sheet-gallery/1BYBO6NiAANk8CDrcRSqgVF2re-6Kp28x.jpg",
-                            "desktopWidth": 1376,
-                            "desktopHeight": 768
-                      }
-                ]
+    /* TURATH product page payload: only this product's record is inlined.
+       The rest of the collection is fetched on demand from the category payload. */
+    window.__TURATH_PAGE = {
+      productId: "handrails-item-1",
+      categorySlug: "handrails",
+      categoryDataUrl: "/data/handrails-slides.json",
+      slideCount: 2
+    };
+    var __turathSlideCount = window.__TURATH_PAGE.slideCount;
+    window.__turathEnsureCategoryData = function () {
+      if (window.__turathCategoryPromise) return window.__turathCategoryPromise;
+      window.__turathCategoryPromise = fetch(window.__TURATH_PAGE.categoryDataUrl, { credentials: 'same-origin' })
+        .then(function (response) { return response.ok ? response.json() : null; })
+        .then(function (payload) {
+          if (!payload || !Array.isArray(payload.items) || payload.items.length < 2) return false;
+          if (typeof sliderData === 'undefined' || !sliderData || typeof sliderData.splice !== 'function') return false;
+          sliderData.splice(0, sliderData.length);
+          payload.items.forEach(function (entry) { sliderData.push(entry); });
+          if (Array.isArray(payload.catalog) && typeof __turathCatalog !== 'undefined' && __turathCatalog) {
+            __turathCatalog.length = 0;
+            payload.catalog.forEach(function (entry) { __turathCatalog.push(entry); });
           }
-    ];
+          return true;
+        })
+        .catch(function () { return false; });
+      return window.__turathCategoryPromise;
+    };
+    (function restoreRequestedProduct() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var requested = params.get('product') || params.get('item');
+        if (!requested) return;
+        if (requested.toLowerCase() === window.__TURATH_PAGE.productId.toLowerCase()) return;
+        var numbered = /-item-(\d+)$/i.exec(requested);
+        var target = numbered ? parseInt(numbered[1], 10) - 1 : parseInt(requested, 10) - 1;
+        if (isNaN(target) || target < 0) return;
+        window.addEventListener('load', function () {
+          window.__turathEnsureCategoryData().then(function (loaded) {
+            if (!loaded || target >= sliderData.length) return;
+            var ownIndex = sliderData.findIndex(function (entry) { return entry && entry.id === window.__TURATH_PAGE.productId; });
+            if (ownIndex >= 0) currentIndex = ownIndex;
+            updateSlider(target);
+          });
+        });
+      } catch (error) { /* the page still shows its own product */ }
+    })();
+  </script>
+  <script>
+    const sliderData = [{"src":"/assets/images/handrails/handrail-01.jpg","desktopSrc":"/assets/images/handrails/handrail-01-desktop.jpg","title":"BOTANICAL PIERCED BRASS BALUSTRADE","desc":"A luxury staircase balustrade featuring intricate hand-pierced brass leaf screens and a continuous  brass handrail.","id":"handrails-item-1","sheetProductId":"TUR-RLL-001","width":571,"height":1024,"desktopWidth":1376,"desktopHeight":768,"gallery":[{"src":"/assets/images/handrails/handrail-01.jpg","thumb":"/assets/images/handrails/handrail-01.jpg","width":571,"height":1024,"desktopSrc":"/assets/images/handrails/handrail-01-desktop.jpg","desktopWidth":1376,"desktopHeight":768},{"desktopSrc":"/assets/images/sheet-gallery/1goRTnkqpB3teiOjGQQoaTi2sUYK6GD16.jpg","desktopWidth":1376,"desktopHeight":768}]}];
 
     // Read initial product from URL if present: ?product=...-item-2 or ?item=2
         const urlParams = new URLSearchParams(window.location.search);
@@ -1138,7 +1105,7 @@
 
       // Update semantic anchor arrows for Googlebot and sequential crawling
       var __catalogArr = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));
-      if (__catalogArr && __catalogArr.length) {
+      if (__catalogArr && __catalogArr.length > 1) {
         var __prevIdx = (currentIndex - 1 + __catalogArr.length) % __catalogArr.length;
         var __nextIdx = (currentIndex + 1) % __catalogArr.length;
         var __prevItem = __catalogArr[__prevIdx];
@@ -1168,6 +1135,10 @@
 
       setTimeout(() => {
         syncSlide(currentIndex);
+
+        if (typeof updateTurathDynamicMeta === 'function' && sliderData[currentIndex]) {
+          updateTurathDynamicMeta(sliderData[currentIndex]);
+        }
 
         imgEl.style.opacity = '1';
         titleEl.style.opacity = '1';
@@ -1547,7 +1518,7 @@
   </script>
   <script>
     // Enrich slider items with metadata from catalog for instant reactive SEO
-    var __turathCatalog = [{"id":"handrails-item-1","title":"BOTANICAL PIERCED BRASS BALUSTRADE","titleAr":"درابزين نباتي من النحاس المفرغ والرخام الإيطالي","description":"A luxury staircase balustrade featuring intricate hand-pierced brass leaf screens and a continuous polished brass handrail.","descriptionAr":"حاجز معماري ودرابزين سلالم فاخر يجمع بين ألواح النحاس الأصفر المخرمة بزخارف أوراق الشجر النباتية وإطار فخم من رخام الروج الإيطالي النادر.","keywords":"درابزين نحاس، هاندريل، سلالم قصور، رخام ونحاس، قواطع زخرفية، تراث، Turath, Handrail, Balustrade, Pierced Brass, Marble Architecture, Luxury Interiors, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/handrails/handrail-01.jpg","categorySlug":"handrails","categoryTitle":"Custom Handrails","categoryTitleAr":"درابزين سلالم نحاسي مخصص","categoryFile":"handrails.html"},{"id":"handrails-item-2","title":"FACETED BRASS SPINDLE BALUSTRADE","titleAr":"FACETED BRASS SPINDLE BALUSTRADE","description":"A custom brass balustrade showcasing articulated faceted spindles and a mirror-polished continuous brass handrail.","descriptionAr":"Precision-machined solid brass balustrade showcasing articulated faceted spindles and a polished continuous handrail.","keywords":"درابزين نحاس، هاندريل، سلالم قصور، رخام ونحاس، قواطع زخرفية، تراث، Turath, Handrail, Balustrade, Pierced Brass, Marble Architecture, Luxury Interiors, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/handrails/handrail-02.jpg","categorySlug":"handrails","categoryTitle":"Custom Handrails","categoryTitleAr":"درابزين سلالم نحاسي مخصص","categoryFile":"handrails.html"}];
+    var __turathCatalog = [{"id":"handrails-item-1","title":"BOTANICAL PIERCED BRASS BALUSTRADE","titleAr":"درابزين نباتي من النحاس المفرغ والرخام الإيطالي","description":"A luxury staircase balustrade featuring intricate hand-pierced brass leaf screens and a continuous  brass handrail.","descriptionAr":"حاجز مخصص ودرابزين سلالم فاخر يجمع بين ألواح النحاس الأصفر المخرمة بزخارف أوراق الشجر النباتية وإطار فخم من رخام الروج الإيطالي النادر.","keywords":"درابزين نحاس، هاندريل، سلالم قصور، رخام ونحاس، قواطع زخرفية، تراث، Turath, Handrail, Balustrade, Pierced Brass, Marble Architecture, Luxury Interiors, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/handrails/handrail-01.jpg","categorySlug":"handrails","categoryTitle":"Custom Handrails","categoryTitleAr":"درابزين سلالم نحاسي مخصص","categoryFile":"handrails.html"}];
     var __dataArray = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));
     if (__dataArray && __dataArray.length) {
       __dataArray.forEach(function(item, idx) {
@@ -1569,16 +1540,16 @@
 
   <noscript>
     <div class="sr-only">
-      <h1>Custom Handrails — درابزين سلالم نحاسي مخصص | TURATH Egypt</h1>
-      <p>Handcrafted solid brass and copper bespoke collections forged in Historic Cairo for Egypt, GCC, US, and UK.</p>
+      <h2>Custom Handrails — درابزين سلالم نحاسي مخصص | TURATH Egypt</h2>
+      <p>Handcrafted brass and copper bespoke collections forged in El-Gamaliya, Cairo for Egypt, GCC, US, and UK.</p>
     </div>
   </noscript>
 
   <noscript>
     <div class="sr-only">
-      <h1>BOTANICAL BRASS &amp; MARBLE BALUSTRADE — درابزين نباتي من النحاس المفرغ والرخام الإيطالي</h1>
-      <p>An bespoke parapet featuring intricate pierced brass leaf screens framed by rich Italian rouge marble. — حاجز معماري ودرابزين سلالم فاخر يجمع بين ألواح النحاس الأصفر المخرمة بزخارف أوراق الشجر النباتية وإطار فخم من رخام الروج الإيطالي النادر.</p>
-      <p>Material: Yellow Brass (النحاس الأصفر). Atelier: Historic Cairo, Egypt. Custom bespoke fabrication.</p>
+      <h2>BOTANICAL BRASS &amp; MARBLE BALUSTRADE — درابزين نباتي من النحاس المفرغ والرخام الإيطالي</h2>
+      <p>A bespoke parapet featuring intricate pierced brass leaf screens framed by rich Italian rouge marble. — حاجز مخصص ودرابزين سلالم فاخر يجمع بين ألواح النحاس الأصفر المخرمة بزخارف أوراق الشجر النباتية وإطار فخم من رخام الروج الإيطالي النادر.</p>
+      <p>Material: Yellow Brass (النحاس الأصفر). Handcrafted at TURATH's workshop in Wekalet Kahla, Bab El-Nasr, El-Gamaliya, Cairo, Egypt. Custom bespoke fabrication.</p>
       <nav aria-label="Product Navigation">
         <a href="/products/handrails-item-2/">Previous: FACETED BRASS SPINDLE BALUSTRADE</a>
         <a href="/products/handrails-item-2/">Next: FACETED BRASS SPINDLE BALUSTRADE</a>

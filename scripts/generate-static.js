@@ -80,6 +80,207 @@ function getMimeType(filePath) {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Product page payload helpers
+//
+// Product pages are generated from a category page, so they used to inherit the
+// category's whole inline data set: sliderData / masterpiecesData / filmsData and
+// __turathCatalog (up to ~125 KB of a ~200 KB page, repeated on every product URL).
+// Each product page now keeps only its own record; the rest of the collection is
+// written once per category to /data/<slug>-slides.json and fetched only when a
+// visitor actually asks for another product.
+// ---------------------------------------------------------------------------
+const SLIDE_DECL_PATTERNS = [
+  /const\s+sliderData\s*=/,
+  /const\s+masterpiecesData\s*=/,
+  /const\s+filmsData\s*=/
+];
+
+function findJsArrayLiteral(html, declPattern) {
+  const match = declPattern.exec(html);
+  if (!match) return null;
+  const nameMatch = /(?:const|var|let)\s+([A-Za-z_$][\w$]*)\s*=/.exec(match[0]);
+  const literalStart = match.index + match[0].length;
+  if (!/^\s*\[/.test(html.slice(literalStart, literalStart + 40))) return null;
+  const start = html.indexOf('[', literalStart);
+  if (start < 0) return null;
+  let depth = 0;
+  let quote = '';
+  let escaped = false;
+  for (let i = start; i < html.length; i++) {
+    const ch = html[i];
+    if (quote) {
+      if (escaped) { escaped = false; continue; }
+      if (ch === '\\') { escaped = true; continue; }
+      if (ch === quote) quote = '';
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === '`') { quote = ch; continue; }
+    if (ch === '[') depth++;
+    else if (ch === ']') {
+      depth--;
+      if (depth === 0) {
+        return { name: nameMatch ? nameMatch[1] : '', start, end: i + 1, text: html.slice(start, i + 1) };
+      }
+    }
+  }
+  return null;
+}
+
+function parseJsArrayLiteral(text) {
+  if (!text) return null;
+  try { return JSON.parse(text); } catch (error) { /* fall through to the JS parser */ }
+  try { return vm.runInNewContext('(' + text + ')'); } catch (error) { return null; }
+}
+
+function writeCategoryDataFiles(slug, inherited) {
+  const payload = JSON.stringify({
+    category: slug,
+    count: inherited.items.length,
+    items: inherited.items,
+    catalog: inherited.catalog || []
+  });
+  const targets = [path.join(publicDir, 'data')];
+  if (fs.existsSync(distDir)) targets.push(path.join(distDir, 'data'));
+  for (const dir of targets) {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, `${slug}-slides.json`), payload, 'utf8');
+  }
+}
+
+function buildProductDataBootstrap({ productId, categorySlug, slideCount }) {
+  return `
+  <script>
+    /* TURATH product page payload: only this product's record is inlined.
+       The rest of the collection is fetched on demand from the category payload. */
+    window.__TURATH_PAGE = {
+      productId: ${JSON.stringify(productId)},
+      categorySlug: ${JSON.stringify(categorySlug)},
+      categoryDataUrl: ${JSON.stringify(`/data/${categorySlug}-slides.json`)},
+      slideCount: ${Number(slideCount) || 0}
+    };
+    var __turathSlideCount = window.__TURATH_PAGE.slideCount;
+    window.__turathEnsureCategoryData = function () {
+      if (window.__turathCategoryPromise) return window.__turathCategoryPromise;
+      window.__turathCategoryPromise = fetch(window.__TURATH_PAGE.categoryDataUrl, { credentials: 'same-origin' })
+        .then(function (response) { return response.ok ? response.json() : null; })
+        .then(function (payload) {
+          if (!payload || !Array.isArray(payload.items) || payload.items.length < 2) return false;
+          if (typeof sliderData === 'undefined' || !sliderData || typeof sliderData.splice !== 'function') return false;
+          sliderData.splice(0, sliderData.length);
+          payload.items.forEach(function (entry) { sliderData.push(entry); });
+          if (Array.isArray(payload.catalog) && typeof __turathCatalog !== 'undefined' && __turathCatalog) {
+            __turathCatalog.length = 0;
+            payload.catalog.forEach(function (entry) { __turathCatalog.push(entry); });
+          }
+          return true;
+        })
+        .catch(function () { return false; });
+      return window.__turathCategoryPromise;
+    };
+    (function restoreRequestedProduct() {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var requested = params.get('product') || params.get('item');
+        if (!requested) return;
+        if (requested.toLowerCase() === window.__TURATH_PAGE.productId.toLowerCase()) return;
+        var numbered = /-item-(\\d+)$/i.exec(requested);
+        var target = numbered ? parseInt(numbered[1], 10) - 1 : parseInt(requested, 10) - 1;
+        if (isNaN(target) || target < 0) return;
+        window.addEventListener('load', function () {
+          window.__turathEnsureCategoryData().then(function (loaded) {
+            if (!loaded || target >= sliderData.length) return;
+            var ownIndex = sliderData.findIndex(function (entry) { return entry && entry.id === window.__TURATH_PAGE.productId; });
+            if (ownIndex >= 0) currentIndex = ownIndex;
+            updateSlider(target);
+          });
+        });
+      } catch (error) { /* the page still shows its own product */ }
+    })();
+  </script>`;
+}
+
+function buildTrimmedProductPage(html, inherited, item, index, cat) {
+  const own = inherited.items.find((entry) => entry && (
+    entry.id === item.id || (item.sheetProductId && entry.sheetProductId === item.sheetProductId)
+  )) || inherited.items[index];
+  if (!own) return html;
+
+  let output = html;
+  const declPattern = new RegExp(`const\\s+${inherited.declName}\\s*=`);
+  const slideLiteral = findJsArrayLiteral(output, declPattern);
+  if (!slideLiteral) return html;
+
+  const scriptStart = output.lastIndexOf('<script', slideLiteral.start);
+  if (scriptStart >= 0) {
+    output = output.slice(0, scriptStart)
+      + buildProductDataBootstrap({ productId: item.id, categorySlug: cat.slug, slideCount: inherited.items.length })
+      + '\n  ' + output.slice(scriptStart);
+  }
+
+  const slideAfterBootstrap = findJsArrayLiteral(output, declPattern);
+  if (slideAfterBootstrap) {
+    output = output.slice(0, slideAfterBootstrap.start)
+      + '[' + JSON.stringify(own) + ']'
+      + output.slice(slideAfterBootstrap.end);
+  }
+
+  const catalogLiteral = findJsArrayLiteral(output, /var\s+__turathCatalog\s*=/);
+  if (catalogLiteral) {
+    const ownCatalog = Array.isArray(inherited.catalog)
+      ? (inherited.catalog.find((entry) => entry && entry.id === item.id) || inherited.catalog[index] || null)
+      : null;
+    output = output.slice(0, catalogLiteral.start)
+      + (ownCatalog ? '[' + JSON.stringify(ownCatalog) + ']' : '[]')
+      + output.slice(catalogLiteral.end);
+  }
+
+  const hasDashLoop = output.includes('sliderData.forEach((_, idx) => {');
+  // Keep the dash row identical: one dash per product in the collection, not per inlined record.
+  output = output.replace(
+    'sliderData.forEach((_, idx) => {',
+    "const __turathDashCount = (typeof __turathSlideCount === 'number' && __turathSlideCount > 0) ? __turathSlideCount : sliderData.length;\n    Array.from({ length: __turathDashCount }).forEach((_, idx) => {"
+  );
+
+  // A dash that points outside the inlined record loads the rest of the collection on demand.
+  output = output.replace(
+    "dash.addEventListener('click', () => updateSlider(idx));",
+    `dash.addEventListener('click', () => {
+        if (idx === currentIndex) return;
+        if (sliderData[idx]) { updateSlider(idx); return; }
+        if (typeof window.__turathEnsureCategoryData !== 'function') return;
+        window.__turathEnsureCategoryData().then((loaded) => {
+          if (!loaded) return;
+          const ownIndex = sliderData.findIndex((entry) => entry && entry.id === window.__TURATH_PAGE.productId);
+          if (ownIndex >= 0) currentIndex = ownIndex;
+          updateSlider(idx);
+        });
+      });`
+  );
+
+  // Never rewrite the pre-rendered neighbour links from a one-record array.
+  output = output.replace(
+    'if (__catalogArr && __catalogArr.length) {',
+    'if (__catalogArr && __catalogArr.length > 1) {'
+  );
+
+  if (hasDashLoop && !output.includes('__turathDashCount')) {
+    throw new Error(`[generate-static] Product page dash guard did not apply for ${item.id}`);
+  }
+  if (hasDashLoop && !output.includes('__turathEnsureCategoryData().then')) {
+    throw new Error(`[generate-static] Product page lazy loader did not attach for ${item.id}`);
+  }
+
+  return output;
+}
+
+function demoteExtraH1Headings(html) {
+  return html.replace(/<h1(\s[^>]*)?>([\s\S]*?)<\/h1>/gi, (match, attrs, inner) => {
+    if (attrs && /id\s*=\s*["']slider-title["']/i.test(attrs)) return match;
+    return `<h2${attrs || ''}>${inner}</h2>`;
+  });
+}
+
 // Categories definitions matching all HTML pages and metadata
 const CATEGORIES = [
   {
@@ -237,6 +438,26 @@ for (const cat of CATEGORIES) {
     }
   }
 
+  // Parse the category-wide data arrays once. They are identical on every product page,
+  // and every product page now keeps only its own record.
+  let inheritedData = null;
+  if (cat.slug !== 'action') {
+    for (const pattern of SLIDE_DECL_PATTERNS) {
+      const found = findJsArrayLiteral(baseHtml, pattern);
+      if (!found) continue;
+      const items = parseJsArrayLiteral(found.text);
+      if (!Array.isArray(items) || items.length < 2) continue;
+      const catalogFound = findJsArrayLiteral(baseHtml, /var\s+__turathCatalog\s*=/);
+      inheritedData = {
+        declName: found.name,
+        items,
+        catalog: catalogFound ? parseJsArrayLiteral(catalogFound.text) : null
+      };
+      break;
+    }
+    if (inheritedData) writeCategoryDataFiles(cat.slug, inheritedData);
+  }
+
   for (let idx = 0; idx < catItems.length; idx++) {
     const item = catItems[idx];
     const productId = item.id;
@@ -276,6 +497,11 @@ for (const cat of CATEGORIES) {
 
     // Start from the category baseHtml so it retains the exact full-screen luxury UI
     let pageHtml = baseHtml;
+
+    // (a) Keep only this product's record inline; the collection payload loads on demand.
+    if (inheritedData) {
+      pageHtml = buildTrimmedProductPage(pageHtml, inheritedData, item, idx, cat);
+    }
 
     // Standalone product pages must not inherit the category-wide hidden catalog (from main PR #21).
     pageHtml = pageHtml.replace(
@@ -339,20 +565,40 @@ for (const cat of CATEGORIES) {
         { "@type": "ListItem", "position": 3, "name": item.title, "item": canonicalTargetUrl }
       ]
     };
-    // Quote-based bespoke products have no public price or genuine on-page reviews.
-    // Keep their entity information as a generic Thing nested in WebPage so Google
-    // does not treat incomplete Product markup as an eligible Product rich result.
+    // Quote-based bespoke products have no public price and no genuine on-page reviews,
+    // so the Product node carries only facts that exist in the catalog (name, images,
+    // description, SKU, brand, material, category). No Offer, price, rating, review or
+    // availability is ever invented.
+    const schemaImages = [];
+    const addSchemaImage = (src) => {
+      if (!src) return;
+      const absolute = /^https?:/i.test(src) ? src : `${BASE_URL}${src}`;
+      if (!schemaImages.includes(absolute)) schemaImages.push(absolute);
+    };
+    addSchemaImage(item.image || item.src);
+    const galleryEntry = productsData.galleriesById?.[item.id] || (item.sheetProductId ? productsData.galleriesById?.[item.sheetProductId] : null) || null;
+    const schemaGallery = galleryEntry?.gallery || [];
+    schemaGallery.slice(0, 4).forEach((media) => addSchemaImage(media?.desktopSrc || media?.src));
+    if (!schemaImages.length) addSchemaImage(fullImageUrl);
+
     const productEntitySchema = {
-      "@type": "Thing",
-      "@id": `${fullProductUrl}#item`,
+      "@type": "Product",
+      "@id": `${fullProductUrl}#product`,
       "name": item.title,
       "description": bilingualDesc,
-      "image": fullImageUrl,
+      "image": schemaImages,
       "url": canonicalTargetUrl,
-      "identifier": productId
+      "sku": item.sheetProductId || galleryEntry?.sheetProductId || productId,
+      "productID": productId,
+      "brand": { "@type": "Brand", "name": "TURATH" },
+      "manufacturer": { "@id": `${BASE_URL}/#organization` },
+      "category": cat.title
     };
     if (item.titleAr) {
       productEntitySchema.alternateName = item.titleAr;
+    }
+    if (item.material) {
+      productEntitySchema.material = item.material;
     }
 
     const productPageSchema = {
@@ -361,7 +607,7 @@ for (const cat of CATEGORIES) {
       "url": canonicalTargetUrl,
       "name": seoTitle,
       "description": bilingualDesc,
-      "mainEntity": productEntitySchema,
+      "mainEntity": { "@id": `${fullProductUrl}#product` },
       "publisher": { "@id": `${BASE_URL}/#organization` }
     };
 
@@ -380,11 +626,9 @@ for (const cat of CATEGORIES) {
       videoSchema.alternateName = item.titleAr;
     }
 
-    const pageContentSchema = isActionVideo ? videoSchema : productPageSchema;
-    const jsonLdGraph = {
-      "@context": "https://schema.org",
-      "@graph": [breadcrumbSchema, pageContentSchema]
-    };
+    const jsonLdGraph = isActionVideo
+      ? { "@context": "https://schema.org", "@graph": [breadcrumbSchema, videoSchema] }
+      : { "@context": "https://schema.org", "@graph": [breadcrumbSchema, productPageSchema, productEntitySchema] };
 
     const productJsonLd = `
   <!-- Product & Manufacturer JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
@@ -496,7 +740,7 @@ for (const cat of CATEGORIES) {
     } else {
       pageHtml = pageHtml.replace(
         /let\s+initialIndex\s*=\s*0;/,
-        `let initialIndex = ${idx};`
+        `let initialIndex = ${inheritedData ? 0 : idx};`
       );
     }
 
@@ -556,6 +800,10 @@ for (const cat of CATEGORIES) {
     if (item._cmsManaged && productId === 'lighting-item-1') {
 
     }
+
+    // (b) Exactly one <h1> per product page: the product title. The inherited category
+    // heading and the noscript fallback keep their markup but become <h2>.
+    pageHtml = demoteExtraH1Headings(pageHtml);
 
     // 1. Write file to public/products/${productId}/index.html AND public/products/${productId}.html
     const itemDir = path.join(productsOutputDir, productId);
