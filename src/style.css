@@ -3827,3 +3827,28 @@ html[lang="ar"] #faq * {
     z-index: 3 !important;
   }
 }
+
+/* copy-preview: the longer product description must not be clipped.
+   Matches the existing clamp rule's specificity (main>div:has(#slider-image) #slider-desc)
+   and beats it with one extra element, so it wins regardless of order. */
+html main > div:has(#slider-image) #slider-desc,
+html body:has(#product-gallery-thumbs) main > div #slider-desc {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+/* wider measure so the longer copy reads as two lines instead of four */
+@media (min-width: 768px) {
+  html main > div:has(#slider-image) #slider-desc,
+  html body:has(#product-gallery-thumbs) main > div #slider-desc {
+    max-width: min(1100px, calc(100vw - 120px)) !important;
+  }
+}
+
+/* mobile: the longer caption needs the room the thumbnail strip was using */
+@media (max-width: 767px) {
+  html body:has(#product-gallery-thumbs) #product-gallery-thumbs {
+    transform: translate(-50%, -22px) !important;
+  }
+}
