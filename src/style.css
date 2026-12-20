@@ -3714,3 +3714,27 @@ html[lang="ar"] #faq * {
     padding: 0 !important;
   }
 }
+
+/* ==========================================================================
+   TURATH: uniform bottom stack across the nine collection templates (phone)
+   Normalizes exactly two things, nothing else:
+   1. the description block reserves three lines, so its top edge is the same on
+      every collection regardless of a 2-line or 3-line text;
+   2. the dash row uses one width, gap and side padding for every collection
+      (the templates ship three different sets of utility classes).
+   ========================================================================== */
+@media (max-width: 767px) and (orientation: portrait) {
+  main > div #slider-desc,
+  body:has(#product-gallery-thumbs) main > div #slider-desc {
+    min-height: calc(3 * 1.38 * 12.5px) !important;
+  }
+
+  main > div #dashes-container,
+  body:has(#product-gallery-thumbs) main > div #dashes-container {
+    width: 320px !important;
+    max-width: 100% !important;
+    gap: 8px !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
