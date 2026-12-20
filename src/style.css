@@ -3763,3 +3763,41 @@ html[lang="ar"] #faq * {
     object-position: center center !important;
   }
 }
+
+/* ==========================================================================
+   TURATH: fixed heights for the three bottom blocks on collection pages (phone)
+   Measured at 369x779 CSS today: description 51.75px (three lines), dash row
+   2px, thumbnail row 42.8px. The first two are already identical on all nine;
+   the thumbnail row is the one that varies, because a collection with a single
+   photo ships an empty strip (display:none). Give all three an explicit height
+   and reserve the strip's slot when it is empty. No visual redesign.
+   ========================================================================== */
+@media (max-width: 767px) and (orientation: portrait) {
+  main > div #slider-desc,
+  body:has(#product-gallery-thumbs) main > div #slider-desc {
+    height: calc(3 * 1.38 * 12.5px) !important;
+    min-height: calc(3 * 1.38 * 12.5px) !important;
+    max-height: calc(3 * 1.38 * 12.5px) !important;
+    overflow: hidden !important;
+  }
+
+  main > div #dashes-container,
+  body:has(#product-gallery-thumbs) main > div #dashes-container {
+    height: 2px !important;
+    min-height: 2px !important;
+  }
+
+  main > div #product-gallery-thumbs,
+  body:has(#product-gallery-thumbs) main > div #product-gallery-thumbs {
+    box-sizing: border-box !important;
+    height: 43px !important;
+    min-height: 43px !important;
+    max-height: 43px !important;
+  }
+
+  main > div #product-gallery-thumbs:not(.is-visible),
+  body:has(#product-gallery-thumbs) main > div #product-gallery-thumbs:not(.is-visible) {
+    display: block !important;
+    visibility: hidden !important;
+  }
+}
