@@ -3773,11 +3773,23 @@ html[lang="ar"] #faq * {
    and reserve the strip's slot when it is empty. No visual redesign.
    ========================================================================== */
 @media (max-width: 767px) and (orientation: portrait) {
-  main > div #slider-desc,
+  main > div:has(#slider-image) #slider-desc,
   body:has(#product-gallery-thumbs) main > div #slider-desc {
     height: calc(3 * 1.38 * 12.5px) !important;
     min-height: calc(3 * 1.38 * 12.5px) !important;
     max-height: calc(3 * 1.38 * 12.5px) !important;
+    overflow: hidden !important;
+  }
+
+  /* Video pages: the description runs 3 or 4 lines at 14px, so fix the block at
+     four lines (91px) and sit the text on the bottom edge, next to the dashes. */
+  main > div:has(#slider-video) #slider-desc {
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+    height: calc(4 * 22.75px) !important;
+    min-height: calc(4 * 22.75px) !important;
+    max-height: calc(4 * 22.75px) !important;
     overflow: hidden !important;
   }
 
@@ -3799,5 +3811,26 @@ html[lang="ar"] #faq * {
   body:has(#product-gallery-thumbs) main > div #product-gallery-thumbs:not(.is-visible) {
     display: block !important;
     visibility: hidden !important;
+  }
+}
+
+/* ==========================================================================
+   TURATH: soften the photo's bottom edge on collection pages (phone portrait)
+   The photo frame ends at a hard line; this fades the last 48px into the page
+   background (#050505, sampled from the live page: the band below the photo
+   measures rgb(5,5,5)). Overlay only: no markup, no change to the frame.
+   ========================================================================== */
+@media (max-width: 767px) and (orientation: portrait) {
+  main > div > picture::after,
+  main > div #slider-picture::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    height: 48px !important;
+    background: linear-gradient(to bottom, rgba(5, 5, 5, 0) 0%, rgba(5, 5, 5, 0.55) 55%, rgba(5, 5, 5, 0.92) 85%, #050505 100%) !important;
+    pointer-events: none !important;
+    z-index: 3 !important;
   }
 }
