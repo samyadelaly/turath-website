@@ -3781,18 +3781,6 @@ html[lang="ar"] #faq * {
     overflow: hidden !important;
   }
 
-  /* Video pages: the description runs 3 or 4 lines at 14px, so fix the block at
-     four lines (91px) and sit the text on the bottom edge, next to the dashes. */
-  main > div:has(#slider-video) #slider-desc {
-    display: flex !important;
-    align-items: flex-end !important;
-    justify-content: center !important;
-    height: calc(4 * 22.75px) !important;
-    min-height: calc(4 * 22.75px) !important;
-    max-height: calc(4 * 22.75px) !important;
-    overflow: hidden !important;
-  }
-
   main > div #dashes-container,
   body:has(#product-gallery-thumbs) main > div #dashes-container {
     height: 2px !important;
