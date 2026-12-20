@@ -1305,9 +1305,10 @@ function initCollectionsHorizontalScroll() {
     function scrollCollections(direction) {
       const card = collectionsTrack.querySelector('.collection-card');
       const scrollStep = card ? (card.offsetWidth + 16) : (collectionsTrack.clientWidth * 0.8);
-      const isRTL = document.documentElement.dir === 'rtl' || document.documentElement.lang === 'ar' || window.getComputedStyle(collectionsTrack).direction === 'rtl';
-      // Invert card movement direction for Arabic site per user specification
-      const dirMultiplier = isRTL ? direction : -direction;
+      // Card movement follows the arrow in both languages. English used to invert
+      // this multiplier while Arabic did not, which sent the English cards the
+      // other way from the arrow. Arabic keeps the mapping it always had.
+      const dirMultiplier = direction;
       collectionsTrack.scrollBy({
         left: dirMultiplier * scrollStep,
         behavior: 'smooth'
