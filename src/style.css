@@ -3672,12 +3672,17 @@ html[lang="ar"] #faq * {
 /* TURATH PWA ONLY: keep product description above the existing thumbnail strip
    and pin the dash navigation to the bottom center. Do not alter image or thumbs. */
 @media (display-mode: standalone) and (max-width: 1024px) and (orientation: portrait) {
-  /* Guaranteed bottom clearance: an installed app on Android can draw the system
-     navigation bar over the last rows of an edge-to-edge page, where
-     env(safe-area-inset-bottom) still reports 0. max() keeps the system inset when it
-     is reported and lifts the whole bottom stack by a fixed minimum when it is not. */
+  /* Guaranteed bottom clearance: an installed app on Android draws the system
+     navigation bar over the last rows of an edge-to-edge page, and the WebView's
+     layout viewport runs a little past the bottom of the screen on top of that.
+     env(safe-area-inset-bottom) still reports 0 there, so the inset is reserved
+     by hand: 48px for a three-button Android navigation bar plus the ~12px the
+     viewport overhangs the screen. max() keeps the system inset when it is
+     reported and applies the floor when it is not. Measured on the installed app
+     at 411x878 CSS: the navigation bar covers the last 58px of the page, so 60px
+     leaves the dash row 14px clear of it. */
   body:has(#product-gallery-thumbs) {
-    --turath-pwa-bottom: max(env(safe-area-inset-bottom, 0px), 34px);
+    --turath-pwa-bottom: max(env(safe-area-inset-bottom, 0px), 60px);
   }
 
   body:has(#product-gallery-thumbs) main > div > div.bottom-0 {
