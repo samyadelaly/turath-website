@@ -3714,26 +3714,3 @@ html[lang="ar"] #faq * {
     padding: 0 !important;
   }
 }
-
-/* ==========================================================================
-   TURATH MOBILE BROWSER: BOTTOM CLEARANCE ON PHONES
-   On a phone the browser toolbar and the system navigation bar can cover the
-   last rows of an edge-to-edge page even when env(safe-area-inset-bottom)
-   reports 0, which hid the description and the dash row in normal browsing.
-   This block lifts the bottom stack by the same guaranteed minimum used by the
-   installed-app rules, on phones in portrait only. Tablets, desktop and the
-   desktop layout keep their current geometry.
-   ========================================================================== */
-@media (max-width: 767px) and (orientation: portrait) {
-  body:has(#product-gallery-thumbs) {
-    --turath-pwa-bottom: max(env(safe-area-inset-bottom, 0px), 56px);
-  }
-
-  body:has(#product-gallery-thumbs) main > div > div.bottom-0 {
-    padding-bottom: calc(14px + var(--turath-pwa-bottom)) !important;
-  }
-
-  body:has(#product-gallery-thumbs) main > div #product-gallery-thumbs {
-    bottom: calc(92px + var(--turath-pwa-bottom)) !important;
-  }
-}
