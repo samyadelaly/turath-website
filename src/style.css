@@ -3737,4 +3737,29 @@ html[lang="ar"] #faq * {
     padding-left: 16px !important;
     padding-right: 16px !important;
   }
+
+  /* The product photos are 9:16; give the frame the same ratio so the photo
+     fills it exactly: no zoom, no crop, no stretch, no letterbox. Height comes
+     from the width, not from the viewport. */
+  main > div > picture,
+  main > div #slider-picture {
+    position: relative !important;
+    inset: auto !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 9 / 16 !important;
+  }
+
+  main > div > picture #slider-image,
+  main > div #slider-picture #slider-image,
+  main > div #slider-image {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+  }
 }
