@@ -142,7 +142,7 @@ for (const file of categoryFiles) {
   }
 }
 
-// 3. Dynamic Catalog SSG pages (123 physical products + 9 action videos = 132)
+// 3. Dynamic Catalog SSG pages (counts are derived from the active merged catalog)
 const allItems = Object.entries(catalog.categories || {}).flatMap(([catSlug, catObj]) =>
   (catObj.items || []).map(item => ({ ...item, _catSlug: catSlug }))
 );
@@ -185,6 +185,8 @@ for (const item of allItems) {
   if (item._catSlug === 'action') {
     const video = nodes.find(n => n && n['@type'] === 'VideoObject');
     assert(Boolean(video), `Action page products/${item.id}/index.html has VideoObject schema`);
+    assert(Boolean(video?.contentUrl), `Video page ${item.id} has a non-empty content URL`);
+    assert(Boolean(video?.thumbnailUrl?.length), `Video page ${item.id} has a thumbnail URL`);
     if (video) videoSchemaCount++;
   } else {
     const expectedUrl = item.isShowcaseOf || (item.canonicalUrl ? `${baseUrl}${item.canonicalUrl}` : `${baseUrl}/products/${item.id}/`);
@@ -250,6 +252,11 @@ assert(portfolioCollection?.mainEntity?.['@type'] === 'ItemList', 'Portfolio ind
 assert(portfolioCollection?.mainEntity?.numberOfItems > 0, 'Portfolio index ItemList contains portfolio entries');
 
 // 6. llms.txt & llms-full.txt
+const expectedPhysicalCount = physicalProducts.length;
+const expectedActionCount = actionVideos.length;
+assert(llmsFullTxt.includes(`Total physical portfolio designs: ${expectedPhysicalCount}`), 'llms-full.txt physical catalog count matches the active catalog');
+assert(llmsFullTxt.includes(`Total workshop action videos: ${expectedActionCount}`), 'llms-full.txt workshop video count matches the active catalog');
+assert(llmsFullTxt.includes(`Total standalone SSG pages: ${allItems.length}`), 'llms-full.txt standalone page count matches the active catalog');
 for (const [name, content] of [['llms.txt', llmsTxt], ['llms-full.txt', llmsFullTxt]]) {
   assert(content.includes('Wekalet Kahla, Bab El-Nasr'), `${name} includes Wekalet Kahla, Bab El-Nasr`);
   assert(content.includes('Devoted to creativity.'), `${name} includes slogan "Devoted to creativity."`);
