@@ -113,6 +113,13 @@ for (const file of categoryFiles) {
   assert(html.includes(`hreflang="en" href="${expectedEnglish}"`), `Category ${file} links its English language counterpart`);
   assert(html.includes(`hreflang="ar" href="${expectedArabic}"`), `Category ${file} links its Arabic language counterpart`);
   assert(html.includes(`hreflang="x-default" href="${expectedEnglish}"`), `Category ${file} has the English x-default URL`);
+  const dynamicMetaStart = html.indexOf('function updateTurathDynamicMeta');
+  if (dynamicMetaStart >= 0) {
+    const slideUrlUpdate = html.indexOf("selectedUrl.searchParams.set('product', item.id)", dynamicMetaStart);
+    const metadataReturn = html.indexOf('return;', slideUrlUpdate);
+    const metadataMutation = html.indexOf('document.title = title;', dynamicMetaStart);
+    assert(slideUrlUpdate > dynamicMetaStart && metadataReturn > slideUrlUpdate && metadataMutation > metadataReturn, `Category ${file} keeps its canonical and category metadata stable while preserving slide selection`);
+  }
   assert(!html.includes(`${baseUrl}/${file}`), `Category ${file} does not advertise redirected .html URL`);
   assert(!/Solid Brass Mirrors|مرايا نحاس أصفر/.test(html), `Category ${file} uses updated "Brass & Copper Mirrors" label`);
   assert(!/<meta\s+name=["']keywords["']/i.test(html), `Category ${file} does not use obsolete meta keywords`);
