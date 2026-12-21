@@ -173,13 +173,12 @@ for (const item of allItems) {
     const product = nodes.find(n => n && n['@type'] === 'Thing');
     assert(Boolean(page), `Product page products/${item.id}/index.html has a WebPage node`);
     assert(Boolean(product), `Product page products/${item.id}/index.html publishes Thing structured data`);
-    assert(page?.mainEntity?.['@id'] === `${baseUrl}/products/${item.id}/#product`, `Product page ${item.id} WebPage mainEntity points at its Product`);
-    assert(!nodes.some(n => n && n['@type'] === 'Thing'), `Product page ${item.id} does not publish retail Product structured data`);
+    assert(page?.mainEntity?.['@id'] === `${baseUrl}/products/${item.id}/#thing`, `Portfolio page ${item.id} WebPage mainEntity points at its Thing`);
+    assert(!nodes.some(n => n && n['@type'] === 'Product'), `Portfolio page ${item.id} does not publish retail Product structured data`);
     if (product) {
       productPageSchemaCount++;
-      assert(product['@id'] === `${baseUrl}/products/${item.id}/#product`, `Product page ${item.id} Thing @id is stable`);
+      assert(product['@id'] === `${baseUrl}/products/${item.id}/#thing`, `Portfolio page ${item.id} Thing @id is stable`);
       assert(product.name === item.title, `Product page ${item.id} Thing name matches catalog`);
-      const expectedSku = item.sheetProductId || catalog.galleriesById?.[item.id]?.sheetProductId || item.id;
       assert(!('sku' in product), `Product page ${item.id} Thing does not expose retail SKU`);
       assert(!('productID' in product), `Product page ${item.id} Thing does not expose retail productID`);
       assert(product.url === expectedUrl, `Portfolio page ${item.id} Thing URL matches canonical product target`);
