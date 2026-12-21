@@ -170,16 +170,16 @@ for (const item of allItems) {
   const pageTitle = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
   const pageDescription = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i)?.[1] || '';
   assert(pageTitle.length > 0 && pageTitle.length <= 60, `Product page ${item.id} has a concise title (60 characters or fewer)`);
-  const pageCanonical = html.match(/<link\\s+rel="canonical"\\s+href="([^"]+)"/i)?.[1] || '';
-  const pageOgUrl = html.match(/<meta\\s+property="og:url"\\s+content="([^"]+)"/i)?.[1] || '';
-  const pageTwitterUrl = html.match(/<meta\\s+name="twitter:url"\\s+content="([^"]+)"/i)?.[1] || '';
-  const pageOgType = html.match(/<meta\\s+property="og:type"\\s+content="([^"]+)"/i)?.[1] || '';
+  const pageCanonical = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1] || '';
+  const pageOgUrl = html.match(/<meta\s+property="og:url"\s+content="([^"]+)"/i)?.[1] || '';
+  const pageTwitterUrl = html.match(/<meta\s+name="twitter:url"\s+content="([^"]+)"/i)?.[1] || '';
+  const pageOgType = html.match(/<meta\s+property="og:type"\s+content="([^"]+)"/i)?.[1] || '';
   const expectedPageCanonical = item.isShowcaseOf || (item.canonicalUrl ? `${baseUrl}${item.canonicalUrl}` : `${baseUrl}/products/${item.id}/`);
   assert(pageCanonical === expectedPageCanonical, `Page ${item.id} canonical matches its primary portfolio URL`);
   assert(pageOgUrl === expectedPageCanonical, `Page ${item.id} Open Graph URL matches canonical`);
   assert(pageTwitterUrl === expectedPageCanonical, `Page ${item.id} Twitter URL matches canonical`);
   assert(pageOgType === (item._catSlug === 'action' ? 'video.other' : 'website'), `Page ${item.id} uses a non-commerce Open Graph type`);
-  assert(/<meta\\s+name="robots"\\s+content="index, follow/i.test(html), `Page ${item.id} is indexable`);
+  assert(/<meta\s+name="robots"\s+content="index, follow/i.test(html), `Page ${item.id} is indexable`);
   assert(pageDescription.length > 0 && pageDescription.length <= 155, `Product page ${item.id} has a concise meta description (155 characters or fewer)`);
   const nodes = getSchemas(html, `products/${item.id}/index.html`).flatMap(s => s['@graph'] || [s]);
   if (item._catSlug === 'action') {
