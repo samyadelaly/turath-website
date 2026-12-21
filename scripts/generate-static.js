@@ -368,7 +368,7 @@ function preserveCategorySeoMetadata(html) {
       }
       return;`;
   return html.replace(
-    /function\\s+updateTurathDynamicMeta\\s*\\(\\s*item\\s*\\)\\s*\\{\\s*if\\s*\\(!item\\)\\s*return;/,
+    /function\s+updateTurathDynamicMeta\s*\(\s*item\s*\)\s*\{\s*if\s*\(!item\)\s*return;/,
     `function updateTurathDynamicMeta(item) {
       ${guard}`
   );
