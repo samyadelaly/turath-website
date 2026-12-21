@@ -18,9 +18,6 @@ const sitemapDistPath = path.join(distDir, 'sitemap.xml');
 const robotsPublicPath = path.join(publicDir, 'robots.txt');
 const robotsDistPath = path.join(distDir, 'robots.txt');
 
-// Current date in YYYY-MM-DD format for lastmod
-const today = new Date().toISOString().split('T')[0];
-
 if (!fs.existsSync(productsDataPath)) {
   console.error(`Error: Products data file not found at ${productsDataPath}`);
   process.exit(1);
@@ -33,23 +30,14 @@ const urls = [];
 // 1. Homepages (English & Arabic) & Catalog Hub
 urls.push({
   loc: `${BASE_URL}/`,
-  lastmod: today,
-  changefreq: 'daily',
-  priority: '1.0'
 });
 
 urls.push({
   loc: `${BASE_URL}/ar`,
-  lastmod: today,
-  changefreq: 'daily',
-  priority: '1.0'
 });
 
 urls.push({
   loc: `${BASE_URL}/products/`,
-  lastmod: today,
-  changefreq: 'weekly',
-  priority: '0.9'
 });
 
 // 2. Category Pages (English + Arabic)
@@ -70,9 +58,6 @@ const categoryFiles = [
 for (const catFile of categoryFiles) {
   urls.push({
     loc: `${BASE_URL}/${catFile.replace(/\.html$/, '')}`,
-    lastmod: today,
-    changefreq: 'weekly',
-    priority: '0.9'
   });
 }
 
@@ -96,9 +81,6 @@ for (const [categoryKey, categoryData] of Object.entries(data.categories)) {
 
     urls.push({
       loc,
-      lastmod: today,
-      changefreq: 'weekly',
-      priority: '0.8'
     });
     productCount++;
   }
@@ -111,9 +93,6 @@ ${urls
   .map(
     url => `  <url>
     <loc>${url.loc}</loc>
-    <lastmod>${url.lastmod}</lastmod>
-    <changefreq>${url.changefreq}</changefreq>
-    <priority>${url.priority}</priority>
   </url>`
   )
   .join('\n')}
