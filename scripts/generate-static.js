@@ -357,6 +357,23 @@ if (!fs.existsSync(productsDataPath)) {
 }
 
 const productsData = loadMergedCatalog(rootDir);
+function preserveCategorySeoMetadata(html) {
+  // Category pages retain their own canonical/title/description. Product-specific
+  // metadata lives on the dedicated /products/<id>/ SSG page instead.
+  const guard = `if (!item) return;
+      if (window.history && window.history.replaceState && item.id) {
+        var selectedUrl = new URL(window.location.href);
+        selectedUrl.searchParams.set('product', item.id);
+        window.history.replaceState({ productId: item.id }, '', selectedUrl.toString());
+      }
+      return;`;
+  return html.replace(
+    /function\\s+updateTurathDynamicMeta\\s*\\(\\s*item\\s*\\)\\s*\\{\\s*if\\s*\\(!item\\)\\s*return;/,
+    `function updateTurathDynamicMeta(item) {
+      ${guard}`
+  );
+}
+
 function rebuildCategoryCollectionSchema(html, cat, catItems, isArabic = false) {
   if (cat.slug === 'action') return html;
 
@@ -424,18 +441,23 @@ for (const cat of CATEGORIES) {
   const categoryFilePath = fs.existsSync(distCatPath) ? distCatPath : rootCatPath;
   if (!fs.existsSync(categoryFilePath)) continue;
 
-  let baseHtml = fs.readFileSync(categoryFilePath, 'utf8');
+  let baseHtml = preserveCategorySeoMetadata(fs.readFileSync(categoryFilePath, 'utf8'));
   const catItems = (productsData.categories[cat.slug] && productsData.categories[cat.slug].items) || [];
 
-  // Rebuild category ItemList from the active merged catalog; never embed Product/Offer nodes here.
+  // Keep category metadata canonical and static; the query parameter still selects
+  // the requested slide, while each work has its own standalone SSG URL.
   if (cat.slug !== 'action') {
     baseHtml = rebuildCategoryCollectionSchema(baseHtml, cat, catItems, false);
-    if (fs.existsSync(distCatPath)) fs.writeFileSync(distCatPath, baseHtml, 'utf8');
-    const arabicCategoryPath = path.join(distDir, cat.slug + '-ar.html');
-    if (fs.existsSync(arabicCategoryPath)) {
-      const arabicHtml = fs.readFileSync(arabicCategoryPath, 'utf8');
-      fs.writeFileSync(arabicCategoryPath, rebuildCategoryCollectionSchema(arabicHtml, cat, catItems, true), 'utf8');
+  }
+  if (fs.existsSync(distCatPath)) fs.writeFileSync(distCatPath, baseHtml, 'utf8');
+
+  const arabicCategoryPath = path.join(distDir, cat.slug + '-ar.html');
+  if (fs.existsSync(arabicCategoryPath)) {
+    let arabicHtml = preserveCategorySeoMetadata(fs.readFileSync(arabicCategoryPath, 'utf8'));
+    if (cat.slug !== 'action') {
+      arabicHtml = rebuildCategoryCollectionSchema(arabicHtml, cat, catItems, true);
     }
+    fs.writeFileSync(arabicCategoryPath, arabicHtml, 'utf8');
   }
 
   // Parse the category-wide data arrays once. They are identical on every product page,
