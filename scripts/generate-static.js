@@ -150,15 +150,15 @@ function writeCategoryDataFiles(slug, inherited) {
 
 // Keep the visible slider copy, product-page metadata, and lazy-loaded category
 // payload on the same approved catalog source. Preserve every media/gallery field
-// from the template; only replace the text fields used by syncSlide().
+// and leave legacy-only slider entries untouched; they are outside the active catalog.
 function mergeCatalogCopyIntoSlides(slides, catalogItems, categorySlug) {
   const catalogById = new Map((catalogItems || []).map((item) => [item && item.id, item]));
+  const matchedIds = new Set();
   const merged = slides.map((slide) => {
     const catalogItem = catalogById.get(slide && slide.id)
       || ((catalogItems || []).find((item) => item && slide && item.sheetProductId && item.sheetProductId === slide.sheetProductId));
-    if (!catalogItem) {
-      throw new Error(`[generate-static] No approved catalog record matches slider item ${slide && slide.id} in ${categorySlug}`);
-    }
+    if (!catalogItem) return slide;
+    matchedIds.add(catalogItem.id);
 
     const title = catalogItem.title || slide.titleEn || slide.title || '';
     const titleAr = catalogItem.titleAr || slide.titleAr || '';
@@ -178,8 +178,11 @@ function mergeCatalogCopyIntoSlides(slides, catalogItems, categorySlug) {
     };
   });
 
-  if (merged.length !== (catalogItems || []).length) {
-    throw new Error(`[generate-static] Slider/catalog count mismatch in ${categorySlug}: ${merged.length} vs ${(catalogItems || []).length}`);
+  const unmatchedCatalogIds = (catalogItems || [])
+    .filter((item) => item && !matchedIds.has(item.id))
+    .map((item) => item.id);
+  if (unmatchedCatalogIds.length) {
+    throw new Error(`[generate-static] Approved catalog records missing from ${categorySlug} slider: ${unmatchedCatalogIds.join(', ')}`);
   }
   return merged;
 }
