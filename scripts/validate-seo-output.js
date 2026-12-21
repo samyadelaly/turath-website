@@ -42,6 +42,7 @@ const arabicHtml = readDist('ar.html');
 const sitemapXml = readDist('sitemap.xml');
 const llmsTxt = readDist('llms.txt');
 const llmsFullTxt = readDist('llms-full.txt');
+const portfolioIndexHtml = readDist('products/index.html');
 
 // 1. Homepages canonical, hreflang, and Organization/LocalBusiness
 assert(englishHtml.includes(`<link rel="canonical" href="${baseUrl}/">`), 'English homepage uses the root canonical URL');
@@ -104,6 +105,14 @@ for (const file of categoryFiles) {
   const expectedCanonical = `${baseUrl}/${slug}`;
   const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1];
   assert(canonical === expectedCanonical, `Category ${file} uses clean canonical URL (${expectedCanonical})`);
+  const isArabicPage = slug.endsWith('-ar');
+  const baseSlug = isArabicPage ? slug.slice(0, -3) : slug;
+  const expectedEnglish = `${baseUrl}/${baseSlug}`;
+  const expectedArabic = `${baseUrl}/${baseSlug}-ar`;
+  assert(new RegExp(`<html[^>]*lang=["']${isArabicPage ? 'ar' : 'en'}["']`, 'i').test(html), `Category ${file} declares the correct document language`);
+  assert(html.includes(`hreflang="en" href="${expectedEnglish}"`), `Category ${file} links its English language counterpart`);
+  assert(html.includes(`hreflang="ar" href="${expectedArabic}"`), `Category ${file} links its Arabic language counterpart`);
+  assert(html.includes(`hreflang="x-default" href="${expectedEnglish}"`), `Category ${file} has the English x-default URL`);
   assert(!html.includes(`${baseUrl}/${file}`), `Category ${file} does not advertise redirected .html URL`);
   assert(!/Solid Brass Mirrors|مرايا نحاس أصفر/.test(html), `Category ${file} uses updated "Brass & Copper Mirrors" label`);
   assert(!/<meta\s+name=["']keywords["']/i.test(html), `Category ${file} does not use obsolete meta keywords`);
@@ -161,6 +170,16 @@ for (const item of allItems) {
   const pageTitle = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
   const pageDescription = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i)?.[1] || '';
   assert(pageTitle.length > 0 && pageTitle.length <= 60, `Product page ${item.id} has a concise title (60 characters or fewer)`);
+  const pageCanonical = html.match(/<link\\s+rel="canonical"\\s+href="([^"]+)"/i)?.[1] || '';
+  const pageOgUrl = html.match(/<meta\\s+property="og:url"\\s+content="([^"]+)"/i)?.[1] || '';
+  const pageTwitterUrl = html.match(/<meta\\s+name="twitter:url"\\s+content="([^"]+)"/i)?.[1] || '';
+  const pageOgType = html.match(/<meta\\s+property="og:type"\\s+content="([^"]+)"/i)?.[1] || '';
+  const expectedPageCanonical = item.isShowcaseOf || (item.canonicalUrl ? `${baseUrl}${item.canonicalUrl}` : `${baseUrl}/products/${item.id}/`);
+  assert(pageCanonical === expectedPageCanonical, `Page ${item.id} canonical matches its primary portfolio URL`);
+  assert(pageOgUrl === expectedPageCanonical, `Page ${item.id} Open Graph URL matches canonical`);
+  assert(pageTwitterUrl === expectedPageCanonical, `Page ${item.id} Twitter URL matches canonical`);
+  assert(pageOgType === (item._catSlug === 'action' ? 'video.other' : 'website'), `Page ${item.id} uses a non-commerce Open Graph type`);
+  assert(/<meta\\s+name="robots"\\s+content="index, follow/i.test(html), `Page ${item.id} is indexable`);
   assert(pageDescription.length > 0 && pageDescription.length <= 155, `Product page ${item.id} has a concise meta description (155 characters or fewer)`);
   const nodes = getSchemas(html, `products/${item.id}/index.html`).flatMap(s => s['@graph'] || [s]);
   if (item._catSlug === 'action') {
@@ -214,10 +233,23 @@ const expectedSitemapCount = 2 + 1 + categoryFiles.length + canonicalProducts.le
 assert(sitemapUrls.length === expectedSitemapCount, `Sitemap URL count (${sitemapUrls.length}) matches expected (${expectedSitemapCount})`);
 assert(new Set(sitemapUrls).size === sitemapUrls.length, 'Sitemap URLs are all unique');
 assert(!sitemapUrls.some(url => /\.html(?:$|[?#])/i.test(url)), 'Sitemap contains only clean URLs (no .html)');
+assert(!/<lastmod>|<changefreq>|<priority>/i.test(sitemapXml), 'Sitemap does not publish synthetic modification dates or ignored priority hints');
+assert(sitemapUrls.every(url => url.startsWith(baseUrl + '/')), 'Sitemap contains only absolute canonical URLs on the production host');
 
 assert(!fs.existsSync(path.join(distDir, 'feed.xml')), 'No misleading Merchant feed is generated for quotation-based products');
 
-// 5. llms.txt & llms-full.txt
+// 5. Portfolio index: descriptive page semantics, not a retail offer catalog
+assert(/<title>TURATH Portfolio/i.test(portfolioIndexHtml), 'Portfolio index has a portfolio-focused title');
+assert(portfolioIndexHtml.includes(`<link rel="canonical" href="${baseUrl}/products/">`), 'Portfolio index has a clean canonical URL');
+assert(!/OfferCatalog|<meta[^>]+name="product:price/i.test(portfolioIndexHtml), 'Portfolio index does not imply retail offers or prices');
+assert(!/Bespoke Solid Brass|solid brass/i.test(portfolioIndexHtml), 'Portfolio index avoids unsupported solid-brass claims');
+const portfolioSchemas = getSchemas(portfolioIndexHtml, 'products/index.html').flatMap(s => s['@graph'] || [s]);
+const portfolioCollection = portfolioSchemas.find(s => s && s['@type'] === 'CollectionPage');
+assert(Boolean(portfolioCollection), 'Portfolio index has CollectionPage schema');
+assert(portfolioCollection?.mainEntity?.['@type'] === 'ItemList', 'Portfolio index describes work with ItemList rather than OfferCatalog');
+assert(portfolioCollection?.mainEntity?.numberOfItems > 0, 'Portfolio index ItemList contains portfolio entries');
+
+// 6. llms.txt & llms-full.txt
 for (const [name, content] of [['llms.txt', llmsTxt], ['llms-full.txt', llmsFullTxt]]) {
   assert(content.includes('Wekalet Kahla, Bab El-Nasr'), `${name} includes Wekalet Kahla, Bab El-Nasr`);
   assert(content.includes('Devoted to creativity.'), `${name} includes slogan "Devoted to creativity."`);
