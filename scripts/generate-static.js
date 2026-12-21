@@ -357,6 +357,23 @@ if (!fs.existsSync(productsDataPath)) {
 }
 
 const productsData = loadMergedCatalog(rootDir);
+function preserveCategorySeoMetadata(html) {
+  // Category pages retain their own canonical/title/description. Product-specific
+  // metadata lives on the dedicated /products/<id>/ SSG page instead.
+  const guard = `if (!item) return;
+      if (window.history && window.history.replaceState && item.id) {
+        var selectedUrl = new URL(window.location.href);
+        selectedUrl.searchParams.set('product', item.id);
+        window.history.replaceState({ productId: item.id }, '', selectedUrl.toString());
+      }
+      return;`;
+  return html.replace(
+    /function\s+updateTurathDynamicMeta\s*\(\s*item\s*\)\s*\{\s*if\s*\(!item\)\s*return;/,
+    `function updateTurathDynamicMeta(item) {
+      ${guard}`
+  );
+}
+
 function rebuildCategoryCollectionSchema(html, cat, catItems, isArabic = false) {
   if (cat.slug === 'action') return html;
 
@@ -424,18 +441,23 @@ for (const cat of CATEGORIES) {
   const categoryFilePath = fs.existsSync(distCatPath) ? distCatPath : rootCatPath;
   if (!fs.existsSync(categoryFilePath)) continue;
 
-  let baseHtml = fs.readFileSync(categoryFilePath, 'utf8');
+  let baseHtml = preserveCategorySeoMetadata(fs.readFileSync(categoryFilePath, 'utf8'));
   const catItems = (productsData.categories[cat.slug] && productsData.categories[cat.slug].items) || [];
 
-  // Rebuild category ItemList from the active merged catalog; never embed Product/Offer nodes here.
+  // Keep category metadata canonical and static; the query parameter still selects
+  // the requested slide, while each work has its own standalone SSG URL.
   if (cat.slug !== 'action') {
     baseHtml = rebuildCategoryCollectionSchema(baseHtml, cat, catItems, false);
-    if (fs.existsSync(distCatPath)) fs.writeFileSync(distCatPath, baseHtml, 'utf8');
-    const arabicCategoryPath = path.join(distDir, cat.slug + '-ar.html');
-    if (fs.existsSync(arabicCategoryPath)) {
-      const arabicHtml = fs.readFileSync(arabicCategoryPath, 'utf8');
-      fs.writeFileSync(arabicCategoryPath, rebuildCategoryCollectionSchema(arabicHtml, cat, catItems, true), 'utf8');
+  }
+  if (fs.existsSync(distCatPath)) fs.writeFileSync(distCatPath, baseHtml, 'utf8');
+
+  const arabicCategoryPath = path.join(distDir, cat.slug + '-ar.html');
+  if (fs.existsSync(arabicCategoryPath)) {
+    let arabicHtml = preserveCategorySeoMetadata(fs.readFileSync(arabicCategoryPath, 'utf8'));
+    if (cat.slug !== 'action') {
+      arabicHtml = rebuildCategoryCollectionSchema(arabicHtml, cat, catItems, true);
     }
+    fs.writeFileSync(arabicCategoryPath, arabicHtml, 'utf8');
   }
 
   // Parse the category-wide data arrays once. They are identical on every product page,
@@ -547,7 +569,7 @@ for (const cat of CATEGORIES) {
     pageHtml = pageHtml.replace(/<meta\s+property="og:image"\s+content="[^"]*"/i, `<meta property="og:image" content="${fullImageUrl}"`);
     pageHtml = pageHtml.replace(/<meta\s+property="og:image:secure_url"\s+content="[^"]*"/i, `<meta property="og:image:secure_url" content="${fullImageUrl}"`);
     pageHtml = pageHtml.replace(/<meta\s+property="og:image:alt"\s+content="[^"]*"/i, `<meta property="og:image:alt" content="${escapeHtml(imageAlt)}"`);
-    const ogType = isActionVideo ? 'video.other' : 'product';
+    const ogType = isActionVideo ? 'video.other' : 'website';
     pageHtml = pageHtml.replace(/<meta\s+property="og:type"\s+content="[^"]*"/i, `<meta property="og:type" content="${ogType}"`);
 
     pageHtml = pageHtml.replace(/<meta\s+name="twitter:url"\s+content="[^"]*"/i, `<meta name="twitter:url" content="${canonicalTargetUrl}"`);
@@ -565,10 +587,9 @@ for (const cat of CATEGORIES) {
         { "@type": "ListItem", "position": 3, "name": item.title, "item": canonicalTargetUrl }
       ]
     };
-    // Quote-based bespoke products have no public price and no genuine on-page reviews,
-    // so the Product node carries only facts that exist in the catalog (name, images,
-    // description, SKU, brand, material, category). No Offer, price, rating, review or
-    // availability is ever invented.
+    // TURATH pages document portfolio work, not retail offers. Use a generic Thing
+    // rather than Product so search engines are not told these are purchasable listings.
+    // Only verified descriptive facts are included; no SKU, Offer, price, rating or review.
     const schemaImages = [];
     const addSchemaImage = (src) => {
       if (!src) return;
@@ -582,23 +603,18 @@ for (const cat of CATEGORIES) {
     if (!schemaImages.length) addSchemaImage(fullImageUrl);
 
     const productEntitySchema = {
-      "@type": "Product",
-      "@id": `${fullProductUrl}#product`,
+      "@type": "Thing",
+      "@id": `${fullProductUrl}#thing`,
       "name": item.title,
       "description": bilingualDesc,
       "image": schemaImages,
-      "url": canonicalTargetUrl,
-      "sku": item.sheetProductId || galleryEntry?.sheetProductId || productId,
-      "productID": productId,
-      "brand": { "@type": "Brand", "name": "TURATH" },
-      "manufacturer": { "@id": `${BASE_URL}/#organization` },
-      "category": cat.title
+      "url": canonicalTargetUrl
     };
     if (item.titleAr) {
       productEntitySchema.alternateName = item.titleAr;
     }
     if (item.material) {
-      productEntitySchema.material = item.material;
+      productEntitySchema.disambiguatingDescription = `Material recorded in the TURATH catalog: ${item.material}.`;
     }
 
     const productPageSchema = {
@@ -607,7 +623,7 @@ for (const cat of CATEGORIES) {
       "url": canonicalTargetUrl,
       "name": seoTitle,
       "description": bilingualDesc,
-      "mainEntity": { "@id": `${fullProductUrl}#product` },
+      "mainEntity": { "@id": `${fullProductUrl}#thing` },
       "publisher": { "@id": `${BASE_URL}/#organization` }
     };
 
@@ -631,13 +647,13 @@ for (const cat of CATEGORIES) {
       : { "@context": "https://schema.org", "@graph": [breadcrumbSchema, productPageSchema, productEntitySchema] };
 
     const productJsonLd = `
-  <!-- Product & Manufacturer JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
+  <!-- WebPage & Thing JSON-LD Schema for portfolio work -->
   <script type="application/ld+json">
   ${JSON.stringify(jsonLdGraph, null, 2)}
   </script>
 `;
 
-    // Replace category CollectionPage schema with Product schema
+    // Replace category CollectionPage schema with portfolio WebPage/Thing schema
     if (/<!-- CollectionPage[\s\S]*?<\/script>/i.test(pageHtml)) {
       pageHtml = pageHtml.replace(/<!-- CollectionPage[\s\S]*?<\/script>/i, productJsonLd.trim());
     } else {
@@ -859,7 +875,8 @@ for (const cat of CATEGORIES) {
       titleAr: item.titleAr,
       categoryTitle: cat.title,
       categoryFile: cat.file,
-      image: item.image || item.src || ''
+      image: item.image || item.src || '',
+      url: item.isShowcaseOf || (item.canonicalUrl ? (String(item.canonicalUrl).startsWith('http') ? item.canonicalUrl : BASE_URL + item.canonicalUrl) : BASE_URL + '/products/' + item.id + '/')
     });
   }
 }
@@ -885,17 +902,23 @@ const masterCatalogHtml = `<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0A0A0A">
-  <title>TURATH Bespoke Brass &amp; Copper Collections | TURATH Egypt</title>
-  <meta name="description" content="Explore TURATH’s made-to-order handcrafted brass and red copper lighting, mirrors, furniture, architectural metalwork and decorative objects, made in Cairo, Egypt.">
+  <title>TURATH Portfolio | Handcrafted Brass &amp; Copper from Egypt</title>
+  <meta name="description" content="Explore TURATH’s handcrafted brass and red copper lighting, mirrors, furniture and architectural metalwork, made to order in Cairo, Egypt.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="${BASE_URL}/products/">
 
-  <!-- Open Graph -->
+  <!-- Open Graph and social sharing -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="${BASE_URL}/products/">
-  <meta property="og:title" content="TURATH Bespoke Brass &amp; Copper Collections | TURATH Egypt">
-  <meta property="og:description" content="Made-to-order brass and red copper lighting, mirrors, furniture, architectural metalwork and decorative objects, handcrafted in Cairo, Egypt.">
-  <meta property="og:image" content="${BASE_URL}/turath-brand-logo.jpg">
+  <meta property="og:title" content="TURATH Portfolio | Handcrafted Brass &amp; Copper from Egypt">
+  <meta property="og:description" content="Explore TURATH’s handcrafted brass and red copper lighting, mirrors, furniture and architectural metalwork, made to order in Cairo, Egypt.">
+  <meta property="og:image" content="${BASE_URL}/assets/images/hero-turath-1.jpg">
+  <meta property="og:image:alt" content="Handcrafted brass and copper work by TURATH Egypt">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="${BASE_URL}/products/">
+  <meta name="twitter:title" content="TURATH Portfolio | Handcrafted Brass &amp; Copper from Egypt">
+  <meta name="twitter:description" content="Explore TURATH’s handcrafted brass and red copper lighting, mirrors, furniture and architectural metalwork, made to order in Cairo, Egypt.">
+  <meta name="twitter:image" content="${BASE_URL}/assets/images/hero-turath-1.jpg">
 
   <!-- Favicon & Icons -->
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -924,17 +947,19 @@ const masterCatalogHtml = `<!DOCTYPE html>
     "@type": "CollectionPage",
     "name": "TURATH Bespoke Brass & Copper Collections",
     "url": "${BASE_URL}/products/",
-    "description": "Browse TURATH's made-to-order brass and red copper lighting, mirrors, furniture, architectural metalwork and decorative objects, handcrafted in Cairo, Egypt.",
-    "publisher": {
-      "@type": "Organization",
-      "logo": "${BASE_URL}/turath-brand-logo.jpg",
-      "name": "Turath Egypt - ورشة تراث",
-      "url": "${BASE_URL}/"
-    },
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "TURATH Handcrafted Brass & Copper Collections",
-      "numberOfItems": ${catalogItemsList.length}
+    "description": "Explore TURATH's handcrafted brass and red copper lighting, mirrors, furniture and architectural metalwork, made to order in Cairo, Egypt.",
+    "inLanguage": "en",
+    "publisher": { "@id": "${BASE_URL}/#organization" },
+    "mainEntity": {
+      "@type": "ItemList",
+      "name": "TURATH Portfolio",
+      "numberOfItems": ${catalogItemsList.length},
+      "itemListElement": ${JSON.stringify(catalogItemsList.map((item, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "name": item.title,
+        "item": item.url
+      })))}
     }
   }
   </script>
@@ -957,7 +982,7 @@ const masterCatalogHtml = `<!DOCTYPE html>
   <main class="max-w-7xl mx-auto px-6 py-12 md:py-16">
     <div class="text-center max-w-3xl mx-auto mb-16">
       <p class="text-xs md:text-sm font-semibold tracking-[0.3em] uppercase text-[#D7C797] mb-3">CAIRO WORKSHOP</p>
-      <h1 class="text-3xl md:text-5xl font-bold tracking-wider uppercase text-white mb-6">Complete Product Catalog</h1>
+      <h1 class="text-3xl md:text-5xl font-bold tracking-wider uppercase text-white mb-6">TURATH Portfolio</h1>
       <p class="text-white/70 text-sm md:text-base leading-relaxed">
         Browse TURATH's bespoke brass and red copper lighting, mirrors, furniture, partitions and tableware, made to order in Cairo, Egypt.
       </p>
@@ -979,7 +1004,7 @@ const masterCatalogHtml = `<!DOCTYPE html>
     <section>
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         ${catalogItemsList.map(item => `
-          <a href="/products/${item.id}/" class="group block border border-white/10 bg-white/[0.02] hover:border-[#D7C797]/60 rounded-lg overflow-hidden transition-all duration-300 hover:-translate-y-1">
+          <a href="${item.url}" class="group block border border-white/10 bg-white/[0.02] hover:border-[#D7C797]/60 rounded-lg overflow-hidden transition-all duration-300 hover:-translate-y-1">
             <div class="aspect-square w-full overflow-hidden bg-black/40">
               <img src="${item.image}" alt="${escapeHtml(item.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             </div>
@@ -995,7 +1020,7 @@ const masterCatalogHtml = `<!DOCTYPE html>
   </main>
 
   <footer class="border-t border-white/10 py-8 px-6 text-center text-xs text-white/40 tracking-wider">
-    &copy; ${new Date().getFullYear()} TURATH EGYPT — Bespoke Solid Brass &amp; Copper Bespoke Metalwork. All rights reserved.
+    &copy; ${new Date().getFullYear()} TURATH EGYPT — Handcrafted Brass &amp; Copper Metalwork. All rights reserved.
   </footer>
 </body>
 </html>
@@ -1014,6 +1039,6 @@ console.log(`Successfully generated ${totalGenerated} full-screen product SSG pa
 console.log(`- Exact minimalist full-screen luxury UI preserved.`);
 console.log(`- Self-referencing canonical tags, unique titles, and descriptions.`);
 console.log(`- Semantic <a href> anchor arrows with descriptive aria-label.`);
-console.log(`- Product + Manufacturer multi-market JSON-LD schema injected.`);
+console.log(`- Portfolio WebPage + Thing and VideoObject JSON-LD schemas injected.`);
 console.log(`- Semantic fallback text inside <noscript>.`);
 console.log(`======================================================\n`);
