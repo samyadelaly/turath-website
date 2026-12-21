@@ -38,13 +38,13 @@ const catalogSummary = [
   `- Total physical portfolio designs: ${physicalCount}`,
   `- Total workshop action videos: ${actionCount}`,
   `- Total standalone SSG pages: ${physicalCount + actionCount}`
-].join('\\n');
+].join('\n');
 const llmsFullPublicPath = path.join(publicDir, 'llms-full.txt');
 if (fs.existsSync(llmsFullPublicPath)) {
   const existingLlmsFull = fs.readFileSync(llmsFullPublicPath, 'utf8');
-  const updatedLlmsFull = /## Current Catalog Summary[\\s\\S]*$/m.test(existingLlmsFull)
-    ? existingLlmsFull.replace(/## Current Catalog Summary[\\s\\S]*$/m, catalogSummary)
-    : existingLlmsFull.trimEnd() + '\\n\\n' + catalogSummary + '\\n';
+  const updatedLlmsFull = /## Current Catalog Summary[\s\S]*$/m.test(existingLlmsFull)
+    ? existingLlmsFull.replace(/## Current Catalog Summary[\s\S]*$/m, catalogSummary)
+    : existingLlmsFull.trimEnd() + '\n\n' + catalogSummary + '\n';
   fs.writeFileSync(llmsFullPublicPath, updatedLlmsFull, 'utf8');
 }
 
