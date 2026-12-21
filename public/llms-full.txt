@@ -50,6 +50,8 @@ TURATH is an Egyptian workshop based in Cairo, founded in 2012 by Samy Adel. The
 - Clients can share technical drawings, sketches or reference photos.
 - Useful enquiry details include dimensions, required quantity, material, preferred finish and intended use.
 - Designs, dimensions and finishes are discussed according to each project's requirements.
+- Products can be manufactured in the dimensions requested by the client.
+- The stated delivery timeframe is 10 to 25 days.
 - International shipping arrangements are discussed according to the product and destination.
 - No public product prices are listed; customers should contact TURATH for a bespoke enquiry.
 
@@ -78,17 +80,19 @@ These are examples documented in TURATH's own workshop and project media; they a
 - Instagram: https://www.instagram.com/turath_egypt/
 
 ## Current Catalog Summary
+Catalog counts below reflect the active merged site catalog at the time this file was generated.
+
 - lighting: 32 items (https://turath-egypt.vercel.app/lighting)
-- mirrors: 18 items (https://turath-egypt.vercel.app/mirrors)
+- mirrors: 21 items (https://turath-egypt.vercel.app/mirrors)
 - tables: 10 items (https://turath-egypt.vercel.app/tables)
-- handles: 11 items (https://turath-egypt.vercel.app/handles)
+- handles: 12 items (https://turath-egypt.vercel.app/handles)
 - handrails: 2 items (https://turath-egypt.vercel.app/handrails)
 - decor: 18 items (https://turath-egypt.vercel.app/decor)
 - wall-art: 9 items (https://turath-egypt.vercel.app/wall-art)
 - partitions: 7 items (https://turath-egypt.vercel.app/partitions)
 - tableware: 7 items (https://turath-egypt.vercel.app/tableware)
 - masterpieces: 9 items (https://turath-egypt.vercel.app/masterpieces)
-- action: 9 items (https://turath-egypt.vercel.app/action)
-- Total physical product designs: 123
+- action: 9 workshop videos (https://turath-egypt.vercel.app/action)
+- Total physical portfolio designs: 127
 - Total workshop action videos: 9
-- Total standalone SSG pages: 132
+- Total standalone SSG pages: 136
