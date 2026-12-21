@@ -565,10 +565,9 @@ for (const cat of CATEGORIES) {
         { "@type": "ListItem", "position": 3, "name": item.title, "item": canonicalTargetUrl }
       ]
     };
-    // Quote-based bespoke products have no public price and no genuine on-page reviews,
-    // so the Product node carries only facts that exist in the catalog (name, images,
-    // description, SKU, brand, material, category). No Offer, price, rating, review or
-    // availability is ever invented.
+    // TURATH pages document portfolio work, not retail offers. Use a generic Thing
+    // rather than Product so search engines are not told these are purchasable listings.
+    // Only verified descriptive facts are included; no SKU, Offer, price, rating or review.
     const schemaImages = [];
     const addSchemaImage = (src) => {
       if (!src) return;
@@ -582,23 +581,18 @@ for (const cat of CATEGORIES) {
     if (!schemaImages.length) addSchemaImage(fullImageUrl);
 
     const productEntitySchema = {
-      "@type": "Product",
-      "@id": `${fullProductUrl}#product`,
+      "@type": "Thing",
+      "@id": `${fullProductUrl}#thing`,
       "name": item.title,
       "description": bilingualDesc,
       "image": schemaImages,
-      "url": canonicalTargetUrl,
-      "sku": item.sheetProductId || galleryEntry?.sheetProductId || productId,
-      "productID": productId,
-      "brand": { "@type": "Brand", "name": "TURATH" },
-      "manufacturer": { "@id": `${BASE_URL}/#organization` },
-      "category": cat.title
+      "url": canonicalTargetUrl
     };
     if (item.titleAr) {
       productEntitySchema.alternateName = item.titleAr;
     }
     if (item.material) {
-      productEntitySchema.material = item.material;
+      productEntitySchema.disambiguatingDescription = `Material recorded in the TURATH catalog: ${item.material}.`;
     }
 
     const productPageSchema = {
@@ -607,7 +601,7 @@ for (const cat of CATEGORIES) {
       "url": canonicalTargetUrl,
       "name": seoTitle,
       "description": bilingualDesc,
-      "mainEntity": { "@id": `${fullProductUrl}#product` },
+      "mainEntity": { "@id": `${fullProductUrl}#thing` },
       "publisher": { "@id": `${BASE_URL}/#organization` }
     };
 
@@ -631,13 +625,13 @@ for (const cat of CATEGORIES) {
       : { "@context": "https://schema.org", "@graph": [breadcrumbSchema, productPageSchema, productEntitySchema] };
 
     const productJsonLd = `
-  <!-- Product & Manufacturer JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
+  <!-- WebPage & Thing JSON-LD Schema for portfolio work -->
   <script type="application/ld+json">
   ${JSON.stringify(jsonLdGraph, null, 2)}
   </script>
 `;
 
-    // Replace category CollectionPage schema with Product schema
+    // Replace category CollectionPage schema with portfolio WebPage/Thing schema
     if (/<!-- CollectionPage[\s\S]*?<\/script>/i.test(pageHtml)) {
       pageHtml = pageHtml.replace(/<!-- CollectionPage[\s\S]*?<\/script>/i, productJsonLd.trim());
     } else {
