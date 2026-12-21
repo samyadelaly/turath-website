@@ -477,7 +477,42 @@ for (const cat of CATEGORIES) {
       };
       break;
     }
-    if (inheritedData) writeCategoryDataFiles(cat.slug, inheritedData);
+    if (inheritedData) {
+      // The category HTML contains legacy slide descriptions. Product data is the
+      // source of truth: synchronize every matching slide before writing the lazy
+      // category payload used by standalone product pages and gallery navigation.
+      const productsById = new Map(catItems.filter((product) => product && product.id).map((product) => [product.id, product]));
+      const productsBySheetId = new Map(catItems.filter((product) => product && product.sheetProductId).map((product) => [product.sheetProductId, product]));
+      const syncDescription = (entry) => {
+        if (!entry) return false;
+        const product = productsById.get(entry.id)
+          || (entry.sheetProductId && productsBySheetId.get(entry.sheetProductId));
+        if (!product) return false;
+
+        const english = product.description || product.desc || '';
+        const arabic = product.descriptionAr || product.descAr || '';
+        if (english) {
+          entry.desc = english;
+          entry.description = english;
+          entry.descEn = english;
+          entry.descriptionEn = english;
+        }
+        if (arabic) {
+          entry.descAr = arabic;
+          entry.descriptionAr = arabic;
+        }
+        return true;
+      };
+
+      const syncedSlides = inheritedData.items.filter(syncDescription).length;
+      if (syncedSlides !== catItems.length) {
+        throw new Error(`[generate-static] Description sync mismatch for ${cat.slug}: matched ${syncedSlides} of ${catItems.length} catalog products`);
+      }
+      if (Array.isArray(inheritedData.catalog)) {
+        inheritedData.catalog.forEach(syncDescription);
+      }
+      writeCategoryDataFiles(cat.slug, inheritedData);
+    }
   }
 
   for (let idx = 0; idx < catItems.length; idx++) {
