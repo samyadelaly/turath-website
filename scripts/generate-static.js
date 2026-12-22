@@ -360,13 +360,13 @@ const productsData = loadMergedCatalog(rootDir);
 
 function sanitizeUnsupportedMaterialClaims(value) {
   return String(value || '')
-    .replace(/\\b99\\.9%\\s*(?:pure\\s*)?(?:red\\s*)?copper\\b/gi, 'Red Copper')
-    .replace(/\\bhigh[-\\s]?purity\\s+brass\\b/gi, 'Yellow Brass')
-    .replace(/\\bbrass\\s*\\(\\s*CuZn40\\s*\\)/gi, 'Yellow Brass')
-    .replace(/\\s*\\(\\s*CuZn40\\s*\\)/gi, '')
-    .replace(/\\s*\\(\\s*99\\.9%\\s*\\)/gi, '')
-    .replace(/\\b(?:pure|solid)\\s+(?:pure\\s+)?(?:red\\s+)?copper\\b/gi, 'Red Copper')
-    .replace(/\\b(?:pure|solid)\\s+brass\\b/gi, 'Yellow Brass')
+    .replace(/\b99\.9%\s*(?:pure\s*)?(?:red\s*)?copper\b/gi, 'Red Copper')
+    .replace(/\bhigh[-\s]?purity\s+brass\b/gi, 'Yellow Brass')
+    .replace(/\bbrass\s*\(\s*CuZn40\s*\)/gi, 'Yellow Brass')
+    .replace(/\s*\(\s*CuZn40\s*\)/gi, '')
+    .replace(/\s*\(\s*99\.9%\s*\)/gi, '')
+    .replace(/\b(?:pure|solid)\s+(?:pure\s+)?(?:red\s+)?copper\b/gi, 'Red Copper')
+    .replace(/\b(?:pure|solid)\s+brass\b/gi, 'Yellow Brass')
     .replace(/نحاس خالص/g, 'نحاس')
     .replace(/نحاس أحمر نقي/g, 'نحاس أحمر')
     .replace(/القاهرة التاريخية/g, 'الجمالية، القاهرة')
@@ -492,7 +492,7 @@ for (const cat of CATEGORIES) {
   // catalog when the canonical record still contains a generic SEO placeholder.
   // Product IDs remain the only matching key; no images, routes or gallery order change.
   if (cat.slug !== 'action') {
-    const catalogDecl = findJsArrayLiteral(baseHtml, /var\\s+__turathCatalog\\s*=/);
+    const catalogDecl = findJsArrayLiteral(baseHtml, /var\s+__turathCatalog\s*=/);
     const legacyCatalog = catalogDecl ? parseJsArrayLiteral(catalogDecl.text) : [];
     const legacyById = new Map((legacyCatalog || []).filter(item => item && item.id).map(item => [item.id, item]));
     for (const product of catItems) {
@@ -1136,7 +1136,7 @@ function sanitizeOutputTree(directory) {
       sanitizeOutputTree(target);
       continue;
     }
-    if (!/\\.(?:html|json|txt|xml)$/i.test(entry.name)) continue;
+    if (!/\.(?:html|json|txt|xml)$/i.test(entry.name)) continue;
     const original = fs.readFileSync(target, 'utf8');
     const sanitized = sanitizeUnsupportedMaterialClaims(original);
     if (sanitized !== original) fs.writeFileSync(target, sanitized, 'utf8');
