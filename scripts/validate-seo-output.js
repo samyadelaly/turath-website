@@ -114,10 +114,11 @@ for (const file of categoryFiles) {
   assert(html.includes(`hreflang="ar" href="${expectedArabic}"`), `Category ${file} links its Arabic language counterpart`);
   assert(html.includes(`hreflang="x-default" href="${expectedEnglish}"`), `Category ${file} has the English x-default URL`);
   const returnHandler = html.match(/<script>\s*window\.addEventListener\('pageshow', function \(event\) \{[\s\S]*?<\/script>/i)?.[0] || '';
-  assert(returnHandler.includes('isBackForward'), `Category ${file} detects browser back/forward restoration`);
-  assert(returnHandler.includes('hideLoaderSmoothly()'), `Category ${file} keeps the loader until restored content settles`);
-  assert(!returnHandler.includes('display: none !important'), `Category ${file} does not instantly hide the loader on return`);
-  assert(!html.includes('id="turath-preloader-dismissal"'), `Category ${file} has no premature 300–400ms loader dismissal`);
+  assert(returnHandler.includes('event.persisted') && returnHandler.includes('performance.navigation.type === 2'), `Category ${file} preserves the original browser back/forward handler`);
+  assert(returnHandler.includes('display: none !important'), `Category ${file} preserves the original instant preloader hide on history return`);
+  assert(returnHandler.includes('}, 500);'), `Category ${file} preserves the original 500ms return fade`);
+  const originalDismissal = html.match(/<script id="turath-preloader-dismissal">[\s\S]*?<\/script>/i)?.[0] || '';
+  assert(originalDismissal.includes('setTimeout(dismissPreloader, 250)') && originalDismissal.includes('setTimeout(dismissPreloader, 400)'), `Category ${file} preserves the original preloader dismissal timing`);
   if (isArabicPage && !slug.startsWith('action')) {
     assert(html.includes("prevBtn.href = '/products/' + __prevItem.id + '/?lang=ar';"), `Arabic category ${file} opens product details in Arabic`);
     assert(html.includes("nextBtn.href = '/products/' + __nextItem.id + '/?lang=ar';"), `Arabic category ${file} preserves Arabic on next product navigation`);
