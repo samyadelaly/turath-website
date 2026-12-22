@@ -114,13 +114,13 @@ for (const file of categoryFiles) {
   assert(html.includes(`hreflang="ar" href="${expectedArabic}"`), `Category ${file} links its Arabic language counterpart`);
   assert(html.includes(`hreflang="x-default" href="${expectedEnglish}"`), `Category ${file} has the English x-default URL`);
   const returnHandler = html.match(/<script>\s*window\.addEventListener\('pageshow', function \(event\) \{[\s\S]*?<\/script>/i)?.[0] || '';
-  assert(returnHandler.includes('isBackForward'), \`Category \${file} detects browser back/forward restoration\`);
-  assert(returnHandler.includes('hideLoaderSmoothly()'), \`Category \${file} keeps the loader until restored content settles\`);
-  assert(!returnHandler.includes('display: none !important'), \`Category \${file} does not instantly hide the loader on return\`);
-  assert(!html.includes('id="turath-preloader-dismissal"'), \`Category \${file} has no premature 300–400ms loader dismissal\`);
+  assert(returnHandler.includes('isBackForward'), `Category ${file} detects browser back/forward restoration`);
+  assert(returnHandler.includes('hideLoaderSmoothly()'), `Category ${file} keeps the loader until restored content settles`);
+  assert(!returnHandler.includes('display: none !important'), `Category ${file} does not instantly hide the loader on return`);
+  assert(!html.includes('id="turath-preloader-dismissal"'), `Category ${file} has no premature 300–400ms loader dismissal`);
   if (isArabicPage && !slug.startsWith('action')) {
-    assert(html.includes("prevBtn.href = '/products/' + __prevItem.id + '/?lang=ar';"), \`Arabic category \${file} opens product details in Arabic\`);
-    assert(html.includes("nextBtn.href = '/products/' + __nextItem.id + '/?lang=ar';"), \`Arabic category \${file} preserves Arabic on next product navigation\`);
+    assert(html.includes("prevBtn.href = '/products/' + __prevItem.id + '/?lang=ar';"), `Arabic category ${file} opens product details in Arabic`);
+    assert(html.includes("nextBtn.href = '/products/' + __nextItem.id + '/?lang=ar';"), `Arabic category ${file} preserves Arabic on next product navigation`);
   }
   const dynamicMetaStart = html.indexOf('function updateTurathDynamicMeta');
   if (dynamicMetaStart >= 0) {
@@ -192,8 +192,8 @@ for (const item of allItems) {
   const html = readDist(path.join('products', item.id, 'index.html'));
   assert(!html.includes('<!-- Semantic Crawlable Catalog Index'), `Product page products/${item.id}/index.html does not inherit category catalog`);
   const productReturnHandler = html.match(/<script>\s*window\.addEventListener\('pageshow', function \(event\) \{[\s\S]*?<\/script>/i)?.[0] || '';
-  assert(productReturnHandler.includes('isBackForward') && productReturnHandler.includes('hideLoaderSmoothly()'), \`Product page \${item.id} shares the corrected return-loader behavior\`);
-  assert(!html.includes('id="turath-preloader-dismissal"'), \`Product page \${item.id} has no premature loader dismissal\`);
+  assert(productReturnHandler.includes('isBackForward') && productReturnHandler.includes('hideLoaderSmoothly()'), `Product page ${item.id} shares the corrected return-loader behavior`);
+  assert(!html.includes('id="turath-preloader-dismissal"'), `Product page ${item.id} has no premature loader dismissal`);
   const pageTitle = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
   const pageDescription = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i)?.[1] || '';
   assert(pageTitle.length > 0 && pageTitle.length <= 60, `Product page ${item.id} has a concise title (60 characters or fewer)`);
@@ -214,14 +214,14 @@ for (const item of allItems) {
   if (item._catSlug !== 'action') {
     assert(visibleWordCount >= 25, `Portfolio page ${item.id} has useful visible descriptive copy (at least 25 words; found ${visibleWordCount})`);
     assert(!/design defined by|design centres on|design details of|this lighting piece brings together/i.test(visibleDescriptionText), `Portfolio page ${item.id} does not use generic description placeholders`);
-    assert(!html.includes('turath-product-language-toggle') && !html.includes('data-turath-language'), \`Portfolio page \${item.id} has no redundant in-page language switch\`);
-    assert(html.includes('id="turath-product-language-context"'), \`Portfolio page \${item.id} inherits language from the main navigation\`);
-    assert(html.includes("new URLSearchParams(window.location.search).get('lang') === 'ar'"), \`Portfolio page \${item.id} reads the Arabic language route state\`);
-    assert(html.includes("window.__turathProductLanguage === 'ar'"), \`Portfolio page \${item.id} renders its title and description in the inherited language\`);
-    assert(html.includes("backLink.href = language === 'ar' ? '/" + item._catSlug + "-ar' : '/" + item._catSlug + "';"), \`Portfolio page \${item.id} returns to the matching language collection\`);
-    assert(html.includes("url.searchParams.set('lang', 'ar')"), \`Portfolio page \${item.id} preserves Arabic when moving between products\`);
-    assert(html.includes('id="turath-product-language-navigation"'), \`Portfolio page \${item.id} includes language-aware product navigation\`);
-    assert(/"descriptionAr"\s*:\s*"[^"]*[\u0600-\u06FF]/.test(html), \`Portfolio page \${item.id} embeds an Arabic product description\`);
+    assert(!html.includes('turath-product-language-toggle') && !html.includes('data-turath-language'), `Portfolio page ${item.id} has no redundant in-page language switch`);
+    assert(html.includes('id="turath-product-language-context"'), `Portfolio page ${item.id} inherits language from the main navigation`);
+    assert(html.includes("new URLSearchParams(window.location.search).get('lang') === 'ar'"), `Portfolio page ${item.id} reads the Arabic language route state`);
+    assert(html.includes("window.__turathProductLanguage === 'ar'"), `Portfolio page ${item.id} renders its title and description in the inherited language`);
+    assert(html.includes("backLink.href = language === 'ar' ? '/" + item._catSlug + "-ar' : '/" + item._catSlug + "';"), `Portfolio page ${item.id} returns to the matching language collection`);
+    assert(html.includes("url.searchParams.set('lang', 'ar')"), `Portfolio page ${item.id} preserves Arabic when moving between products`);
+    assert(html.includes('id="turath-product-language-navigation"'), `Portfolio page ${item.id} includes language-aware product navigation`);
+    assert(/"descriptionAr"\s*:\s*"[^"]*[\u0600-\u06FF]/.test(html), `Portfolio page ${item.id} embeds an Arabic product description`);
   }
   const nodes = getSchemas(html, `products/${item.id}/index.html`).flatMap(s => s['@graph'] || [s]);
   if (item._catSlug === 'action') {
