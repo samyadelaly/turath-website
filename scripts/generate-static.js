@@ -114,13 +114,13 @@ function appendProductNavigationLoader(html) {
       try { destination = new URL(link.href, window.location.href); } catch (error) { return; }
       if (destination.origin !== window.location.origin) return;
       if (destination.pathname === window.location.pathname && destination.search === window.location.search && destination.hash) return;
-      if (!(/^\\/products\\//.test(destination.pathname) || destination.pathname === '/' || /\\.html?$/.test(destination.pathname) || /^\\/[^/]+-ar\\/?$/.test(destination.pathname) || /^\\/[^/]+\\/?$/.test(destination.pathname))) return;
+      if (destination.pathname.charAt(0) !== '/') return;
       showLoader();
     }, true);
     window.addEventListener('pagehide', showLoader);
   })();
   </script>`;
-  return html.replace('</body>', script + '\\n</body>');
+  return html.replace('</body>', script + '\n</body>');
 }
 
 function appendMobileBottomStack(html) {
