@@ -253,12 +253,12 @@ function collectOutputFiles(directory, files = []) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
     const target = path.join(directory, entry.name);
     if (entry.isDirectory()) collectOutputFiles(target, files);
-    else if (/\\.(?:html|json|txt|xml)$/i.test(entry.name)) files.push(target);
+    else if (/\.(?:html|json|txt|xml)$/i.test(entry.name)) files.push(target);
   }
   return files;
 }
 const generatedCopyFiles = collectOutputFiles(distDir);
-const unsupportedMaterialClaim = /\\b(?:pure|solid)\\s+(?:red\\s+)?(?:brass|copper)\\b|\\bhigh[-\\s]?purity\\s+brass\\b|\\b99\\.9%\\s*(?:pure\\s*)?(?:red\\s*)?copper\\b|\\bCuZn40\\b|نحاس خالص|أعلى درجات النقاء|القاهرة التاريخية|القاهرة المعز/i;
+const unsupportedMaterialClaim = /\b(?:pure|solid)\s+(?:red\s+)?(?:brass|copper)\b|\bhigh[-\s]?purity\s+brass\b|\b99\.9%\s*(?:pure\s*)?(?:red\s*)?copper\b|\bCuZn40\b|نحاس خالص|أعلى درجات النقاء|القاهرة التاريخية|القاهرة المعز/i;
 for (const filePath of generatedCopyFiles) {
   const content = fs.readFileSync(filePath, 'utf8');
   assert(!unsupportedMaterialClaim.test(content), `Generated output ${path.relative(distDir, filePath)} contains no unsupported material or location claims`);
