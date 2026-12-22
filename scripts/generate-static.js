@@ -357,6 +357,50 @@ if (!fs.existsSync(productsDataPath)) {
 }
 
 const productsData = loadMergedCatalog(rootDir);
+
+function sanitizeUnsupportedMaterialClaims(value) {
+  return String(value || '')
+    .replace(/\\b99\\.9%\\s*(?:pure\\s*)?(?:red\\s*)?copper\\b/gi, 'Red Copper')
+    .replace(/\\bhigh[-\\s]?purity\\s+brass\\b/gi, 'Yellow Brass')
+    .replace(/\\bbrass\\s*\\(\\s*CuZn40\\s*\\)/gi, 'Yellow Brass')
+    .replace(/\\s*\\(\\s*CuZn40\\s*\\)/gi, '')
+    .replace(/\\s*\\(\\s*99\\.9%\\s*\\)/gi, '')
+    .replace(/\\b(?:pure|solid)\\s+(?:pure\\s+)?(?:red\\s+)?copper\\b/gi, 'Red Copper')
+    .replace(/\\b(?:pure|solid)\\s+brass\\b/gi, 'Yellow Brass')
+    .replace(/نحاس خالص/g, 'نحاس')
+    .replace(/نحاس أحمر نقي/g, 'نحاس أحمر')
+    .replace(/القاهرة التاريخية/g, 'الجمالية، القاهرة')
+    .replace(/القاهرة المعز/g, 'القاهرة')
+    .replace(/Historic Cairo/gi, 'El-Gamaliya, Cairo');
+}
+
+function sanitizeObjectStrings(value) {
+  if (Array.isArray(value)) {
+    value.forEach(sanitizeObjectStrings);
+    return;
+  }
+  if (!value || typeof value !== 'object') return;
+  for (const key of Object.keys(value)) {
+    if (typeof value[key] === 'string') {
+      value[key] = sanitizeUnsupportedMaterialClaims(value[key]);
+    } else {
+      sanitizeObjectStrings(value[key]);
+    }
+  }
+}
+
+function isGenericProductDescription(value) {
+  return /defined by|defining feature of this|design details of|design centres on|brings together the design details|created as a distinctive lighting piece|hand-made brass-framed mirror, made to order|made to order in any size you need/i.test(String(value || ''));
+}
+
+function isSubstantiveLegacyDescription(value) {
+  const description = sanitizeUnsupportedMaterialClaims(value).trim();
+  if (description.length < 70) return false;
+  if (/hand-made brass-framed mirror, made to order|hand-forged brass (?:ceiling light|chandelier|wall light), made to order|made to order in any size you need/i.test(description)) return false;
+  return true;
+}
+
+sanitizeObjectStrings(productsData);
 function preserveCategorySeoMetadata(html) {
   // Category pages retain their own canonical/title/description. Product-specific
   // metadata lives on the dedicated /products/<id>/ SSG page instead.
@@ -441,8 +485,23 @@ for (const cat of CATEGORIES) {
   const categoryFilePath = fs.existsSync(distCatPath) ? distCatPath : rootCatPath;
   if (!fs.existsSync(categoryFilePath)) continue;
 
-  let baseHtml = preserveCategorySeoMetadata(fs.readFileSync(categoryFilePath, 'utf8'));
+  let baseHtml = sanitizeUnsupportedMaterialClaims(preserveCategorySeoMetadata(fs.readFileSync(categoryFilePath, 'utf8')));
   const catItems = (productsData.categories[cat.slug] && productsData.categories[cat.slug].items) || [];
+
+  // Restore substantive, product-specific descriptions from the existing category
+  // catalog when the canonical record still contains a generic SEO placeholder.
+  // Product IDs remain the only matching key; no images, routes or gallery order change.
+  if (cat.slug !== 'action') {
+    const catalogDecl = findJsArrayLiteral(baseHtml, /var\\s+__turathCatalog\\s*=/);
+    const legacyCatalog = catalogDecl ? parseJsArrayLiteral(catalogDecl.text) : [];
+    const legacyById = new Map((legacyCatalog || []).filter(item => item && item.id).map(item => [item.id, item]));
+    for (const product of catItems) {
+      const legacy = legacyById.get(product.id);
+      if (isGenericProductDescription(product.description) && legacy && isSubstantiveLegacyDescription(legacy.description)) {
+        product.description = sanitizeUnsupportedMaterialClaims(legacy.description).trim();
+      }
+    }
+  }
 
   // Keep category metadata canonical and static; the query parameter still selects
   // the requested slide, while each work has its own standalone SSG URL.
@@ -453,7 +512,7 @@ for (const cat of CATEGORIES) {
 
   const arabicCategoryPath = path.join(distDir, cat.slug + '-ar.html');
   if (fs.existsSync(arabicCategoryPath)) {
-    let arabicHtml = preserveCategorySeoMetadata(fs.readFileSync(arabicCategoryPath, 'utf8'));
+    let arabicHtml = sanitizeUnsupportedMaterialClaims(preserveCategorySeoMetadata(fs.readFileSync(arabicCategoryPath, 'utf8')));
     if (cat.slug !== 'action') {
       arabicHtml = rebuildCategoryCollectionSchema(arabicHtml, cat, catItems, true);
     }
@@ -1068,6 +1127,26 @@ if (fs.existsSync(distDir)) {
   fs.writeFileSync(path.join(distProductsOutputDir, 'index.html'), masterCatalogHtml, 'utf8');
   fs.writeFileSync(path.join(distDir, 'products.html'), masterCatalogHtml, 'utf8');
 }
+
+function sanitizeOutputTree(directory) {
+  if (!fs.existsSync(directory)) return;
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const target = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      sanitizeOutputTree(target);
+      continue;
+    }
+    if (!/\\.(?:html|json|txt|xml)$/i.test(entry.name)) continue;
+    const original = fs.readFileSync(target, 'utf8');
+    const sanitized = sanitizeUnsupportedMaterialClaims(original);
+    if (sanitized !== original) fs.writeFileSync(target, sanitized, 'utf8');
+  }
+}
+
+// Final output guard covers homepages, category templates, product pages, lazy data
+// payloads and crawler-facing text files, including legacy embedded catalog strings.
+sanitizeOutputTree(distDir);
+sanitizeOutputTree(productsOutputDir);
 
 console.log(`\n======================================================`);
 console.log(`Successfully generated ${totalGenerated} full-screen product SSG pages!`);
