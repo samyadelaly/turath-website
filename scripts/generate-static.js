@@ -489,17 +489,17 @@ function parseCsvRows(input) {
       else value += ch;
     } else if (ch === '"') quoted = true;
     else if (ch === ',') { row.push(value); value = ''; }
-    else if (ch === '\\n') { row.push(value.replace(/\\r$/, '')); rows.push(row); row = []; value = ''; }
+    else if (ch === '\n') { row.push(value.replace(/\r$/, '')); rows.push(row); row = []; value = ''; }
     else value += ch;
   }
-  if (value || row.length) { row.push(value.replace(/\\r$/, '')); rows.push(row); }
+  if (value || row.length) { row.push(value.replace(/\r$/, '')); rows.push(row); }
   return rows;
 }
 
 function loadCuratedArabicDescriptions() {
   const csvPath = path.join(rootDir, 'تراث_كتالوج_المنتجات_العربي.csv');
   if (!fs.existsSync(csvPath)) return new Map();
-  const rows = parseCsvRows(fs.readFileSync(csvPath, 'utf8').replace(/^\\uFEFF/, ''));
+  const rows = parseCsvRows(fs.readFileSync(csvPath, 'utf8').replace(/^\uFEFF/, ''));
   const headers = (rows.shift() || []).map(value => value.trim());
   const idIndex = headers.indexOf('معرف المنتج');
   const descriptionIndex = headers.indexOf('الوصف');
@@ -1090,14 +1090,14 @@ for (const cat of CATEGORIES) {
         throw new Error(`[generate-static] Could not attach bilingual product text runtime for ${productId}`);
       }
       pageHtml = pageHtml.replace(titleAssignment,
-        "titleEl.innerText = (window.__turathProductLanguage === 'ar') ? (currentItem.titleAr || currentItem.title) : (currentItem.titleEn || currentItem.title);\\n        titleEl.setAttribute('lang', window.__turathProductLanguage === 'ar' ? 'ar' : 'en');\\n        titleEl.setAttribute('dir', window.__turathProductLanguage === 'ar' ? 'rtl' : 'ltr');");
+        "titleEl.innerText = (window.__turathProductLanguage === 'ar') ? (currentItem.titleAr || currentItem.title) : (currentItem.titleEn || currentItem.title);\n        titleEl.setAttribute('lang', window.__turathProductLanguage === 'ar' ? 'ar' : 'en');\n        titleEl.setAttribute('dir', window.__turathProductLanguage === 'ar' ? 'rtl' : 'ltr');");
       pageHtml = pageHtml.replace(descAssignment,
-        "descEl.innerText = (window.__turathProductLanguage === 'ar') ? (currentItem.descAr || currentItem.descriptionAr || currentItem.desc || currentItem.description) : (currentItem.descEn || currentItem.descriptionEn || currentItem.desc || currentItem.description);\\n        descEl.setAttribute('lang', window.__turathProductLanguage === 'ar' ? 'ar' : 'en');\\n        descEl.setAttribute('dir', window.__turathProductLanguage === 'ar' ? 'rtl' : 'ltr');");
+        "descEl.innerText = (window.__turathProductLanguage === 'ar') ? (currentItem.descAr || currentItem.descriptionAr || currentItem.desc || currentItem.description) : (currentItem.descEn || currentItem.descriptionEn || currentItem.desc || currentItem.description);\n        descEl.setAttribute('lang', window.__turathProductLanguage === 'ar' ? 'ar' : 'en');\n        descEl.setAttribute('dir', window.__turathProductLanguage === 'ar' ? 'rtl' : 'ltr');");
       const toggle = `<button id="turath-product-language-toggle" type="button" aria-pressed="false" class="absolute top-3 right-4 z-[60] rounded-sm border border-[#C5A059]/60 bg-black/50 px-3 py-1.5 text-[10px] tracking-widest text-[#D7C797] transition-colors hover:bg-black/80">العربية</button>`;
-      if (!/<p\\s+id="slider-desc"[^>]*>[\\s\\S]*?<\\/p>/i.test(pageHtml)) {
+      if (!/<p\s+id="slider-desc"[^>]*>[\s\S]*?<\/p>/i.test(pageHtml)) {
         throw new Error(`[generate-static] Missing visible description slot for Arabic toggle on ${productId}`);
       }
-      pageHtml = pageHtml.replace(/(<p\\s+id="slider-desc"[^>]*>[\\s\\S]*?<\\/p>)/i, '$1\\n' + toggle);
+      pageHtml = pageHtml.replace(/(<p\s+id="slider-desc"[^>]*>[\s\S]*?<\/p>)/i, '$1\n' + toggle);
       const toggleRuntime = `<script id="turath-product-language-runtime">
 (function () {
   window.__turathProductLanguage = 'en';
@@ -1112,7 +1112,7 @@ for (const cat of CATEGORIES) {
   });
 })();
 </script>`;
-      pageHtml = pageHtml.replace('</body>', toggleRuntime + '\\n</body>');
+      pageHtml = pageHtml.replace('</body>', toggleRuntime + '\n</body>');
     }
 
     // Mobile, installed app only: keep the card strip clear of a long description.
