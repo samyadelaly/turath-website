@@ -390,7 +390,7 @@ function sanitizeObjectStrings(value) {
 }
 
 function isGenericProductDescription(value) {
-  return /defined by|defining feature of this|design details of|design centres on|brings together the design details|created as a distinctive lighting piece|hand-made brass-framed mirror, made to order|made to order in any size you need/i.test(String(value || ''));
+  return /defined by|defining feature of this|design details of|design centres on|brings together the design details|created as a distinctive lighting piece|hand-made brass-framed mirror, made to order|made to order in any size you need|this mirror centres on|this mirror design centres on|this table or console is distinguished by|this balustrade design is distinguished|this door pull is distinguished|this screen or shelving design is distinguished|this signature piece is distinguished|this featured turath design defined|this handcrafted decorative object defined|this interior feature defined|this tableware design defined|this wall piece is distinguished/i.test(String(value || ''));
 }
 
 function isSubstantiveLegacyDescription(value) {
