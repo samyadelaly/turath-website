@@ -350,6 +350,60 @@ function demoteExtraH1Headings(html) {
   });
 }
 
+function repairCollectionLoading(html, label) {
+  const pageshowHandler = [
+    '<script>',
+    "window.addEventListener('pageshow', function (event) {",
+    "  var navigationEntry = window.performance && typeof window.performance.getEntriesByType === 'function' ? window.performance.getEntriesByType('navigation')[0] : null;",
+    "  var isBackForward = !!event.persisted || !!(navigationEntry && navigationEntry.type === 'back_forward') || !!(window.performance && window.performance.navigation && window.performance.navigation.type === 2);",
+    '  if (!isBackForward) return;',
+    "  var loader = document.getElementById('loader') || document.getElementById('preloader') || document.querySelector('.loader, .preloader, .loader-wrapper');",
+    '  if (loader) {',
+    "    loader.classList.remove('opacity-0', 'preloader-hidden');",
+    "    loader.style.removeProperty('display');",
+    "    loader.style.opacity = '1';",
+    "    loader.style.visibility = 'visible';",
+    "    loader.style.pointerEvents = 'auto';",
+    "    document.body.classList.add('loading-lock');",
+    '  }',
+    "  var mobileMenu = document.querySelector('.nav-drawer, #mobile-menu, [data-menu-drawer], #nav-drawer');",
+    '  if (mobileMenu) {',
+    "    mobileMenu.classList.remove('active', 'open', 'opacity-100', 'is-open', 'hidden', 'opacity-0', 'pointer-events-none');",
+    "    mobileMenu.style.removeProperty('display');",
+    "    mobileMenu.style.removeProperty('opacity');",
+    "    mobileMenu.style.visibility = 'hidden';",
+    "    mobileMenu.style.pointerEvents = 'none';",
+    "    mobileMenu.style.transform = 'translateY(100%)';",
+    "    document.body.classList.remove('overflow-hidden', 'menu-open');",
+    "    var trigger = document.getElementById('menu-trigger');",
+    "    if (trigger) trigger.setAttribute('aria-expanded', 'false');",
+    '  }',
+    '  if (loader) {',
+    '    var releaseLoader = function () {',
+    "      if (typeof hideLoaderSmoothly === 'function') hideLoaderSmoothly();",
+    '      else setTimeout(function () {',
+    "        loader.style.opacity = '0';",
+    "        loader.style.visibility = 'hidden';",
+    "        loader.style.pointerEvents = 'none';",
+    "        document.body.classList.remove('loading-lock');",
+    '      }, 900);',
+    '    };',
+    "    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(function () { requestAnimationFrame(releaseLoader); });",
+    '    else setTimeout(releaseLoader, 0);',
+    '  }',
+    '});',
+    '</script>'
+  ].join('\n');
+
+  const firstPageshowScript = /<script>\s*window\.addEventListener\('pageshow', function \(event\) \{[\s\S]*?<\/script>/i;
+  if (!firstPageshowScript.test(html)) {
+    throw new Error('[generate-static] Missing initial pageshow handler in ' + label);
+  }
+  html = html.replace(firstPageshowScript, pageshowHandler);
+  html = html.replace(/<script id=["']turath-preloader-dismissal["'][\s\S]*?<\/script>\s*/i, '');
+  return html;
+}
+
 // Categories definitions matching all HTML pages and metadata
 const CATEGORIES = [
   {
@@ -613,7 +667,7 @@ for (const cat of CATEGORIES) {
   const categoryFilePath = fs.existsSync(distCatPath) ? distCatPath : rootCatPath;
   if (!fs.existsSync(categoryFilePath)) continue;
 
-  let baseHtml = sanitizeUnsupportedMaterialClaims(preserveCategorySeoMetadata(fs.readFileSync(categoryFilePath, 'utf8')));
+  let baseHtml = repairCollectionLoading(sanitizeUnsupportedMaterialClaims(preserveCategorySeoMetadata(fs.readFileSync(categoryFilePath, 'utf8'))), cat.file);
   const catItems = (productsData.categories[cat.slug] && productsData.categories[cat.slug].items) || [];
 
   // Restore substantive, product-specific descriptions from the existing category
@@ -667,7 +721,12 @@ for (const cat of CATEGORIES) {
 
   const arabicCategoryPath = path.join(distDir, cat.slug + '-ar.html');
   if (fs.existsSync(arabicCategoryPath)) {
-    let arabicHtml = sanitizeUnsupportedMaterialClaims(preserveCategorySeoMetadata(fs.readFileSync(arabicCategoryPath, 'utf8')));
+    let arabicHtml = repairCollectionLoading(sanitizeUnsupportedMaterialClaims(preserveCategorySeoMetadata(fs.readFileSync(arabicCategoryPath, 'utf8'))), cat.slug + '-ar.html');
+    if (cat.slug !== 'action') {
+      arabicHtml = arabicHtml
+        .replace(/prevBtn\.href = '\/products\/' \+ __prevItem\.id \+ '\/';/g, "prevBtn.href = '/products/' + __prevItem.id + '/?lang=ar';")
+        .replace(/nextBtn\.href = '\/products\/' \+ __nextItem\.id \+ '\/';/g, "nextBtn.href = '/products/' + __nextItem.id + '/?lang=ar';");
+    }
     if (cat.slug !== 'action') {
       arabicHtml = rebuildCategoryCollectionSchema(arabicHtml, cat, catItems, true);
     }
@@ -1083,55 +1142,56 @@ for (const cat of CATEGORIES) {
     // heading and the noscript fallback keep their markup but become <h2>.
     pageHtml = demoteExtraH1Headings(pageHtml);
 
-    // Product detail pages keep English as the default and expose the matched Arabic
-    // title/description through a compact toggle. It is positioned over the gradient so
-    // the description and mobile dash layout do not gain extra height.
+    // Physical product pages inherit the language selected in the main navigation.
+    // Arabic collection links carry ?lang=ar; English remains the canonical default.
     if (!isActionVideo) {
       const titleAssignment = 'titleEl.innerText = (currentItem.titleEn || currentItem.title);';
       const descAssignment = 'descEl.innerText = (currentItem.descEn || currentItem.descriptionEn || currentItem.desc || currentItem.description);';
       if (!pageHtml.includes(titleAssignment) || !pageHtml.includes(descAssignment)) {
-        throw new Error(`[generate-static] Could not attach bilingual product text runtime for ${productId}`);
+        throw new Error('[generate-static] Could not attach inherited product language for ' + productId);
       }
       pageHtml = pageHtml.replace(titleAssignment,
-        "titleEl.innerText = (window.__turathProductLanguage === 'ar') ? (currentItem.titleAr || currentItem.title) : (currentItem.titleEn || currentItem.title);\n        titleEl.setAttribute('lang', window.__turathProductLanguage === 'ar' ? 'ar' : 'en');\n        titleEl.setAttribute('dir', window.__turathProductLanguage === 'ar' ? 'rtl' : 'ltr');");
+        "titleEl.innerText = (window.__turathProductLanguage === 'ar') ? (currentItem.titleAr || currentItem.title) : (currentItem.titleEn || currentItem.title);\n        titleEl.setAttribute('lang', window.__turathProductLanguage === 'ar' ? 'ar' : 'en');\n        titleEl.setAttribute('dir', window.__turathProductLanguage === 'ar' ? 'rtl' : 'ltr');\n        if (window.location.pathname.includes('/products/')) document.title = titleEl.innerText + ' | TURATH';");
       pageHtml = pageHtml.replace(descAssignment,
         "descEl.innerText = (window.__turathProductLanguage === 'ar') ? (currentItem.descAr || currentItem.descriptionAr || currentItem.desc || currentItem.description) : (currentItem.descEn || currentItem.descriptionEn || currentItem.desc || currentItem.description);\n        descEl.setAttribute('lang', window.__turathProductLanguage === 'ar' ? 'ar' : 'en');\n        descEl.setAttribute('dir', window.__turathProductLanguage === 'ar' ? 'rtl' : 'ltr');");
-      const languageSwitch = `<div id="turath-product-language-toggle" role="group" aria-label="Choose product language" class="pointer-events-auto mb-3 flex items-center justify-center gap-2 text-[10px] md:text-xs tracking-[0.18em]">
-          <button type="button" data-turath-language="en" lang="en" aria-pressed="true" class="border-b border-[#C5A059] pb-0.5 text-[#D7C797] transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#C5A059]">EN</button>
-          <span aria-hidden="true" class="text-white/40">|</span>
-          <button type="button" data-turath-language="ar" lang="ar" aria-pressed="false" class="border-b border-transparent pb-0.5 text-white/65 transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#C5A059]">عربي</button>
-        </div>`;
-      const titleWrapper = /(<div class="absolute top-\[15%\] md:top-\[20%\] left-0 w-full flex justify-center items-center z-40 px-4 pointer-events-none">\s*)(<h1 id="slider-title"[\s\S]*?<\/h1>)(\s*<\/div>)/i;
-      if (!titleWrapper.test(pageHtml)) {
-        throw new Error(`[generate-static] Missing centered product title wrapper for language switch on ${productId}`);
-      }
-      pageHtml = pageHtml.replace(titleWrapper, `$1${languageSwitch}\n        $2$3`);
-      const toggleRuntime = `<script id="turath-product-language-runtime">
-(function () {
-  window.__turathProductLanguage = 'en';
-  var buttons = Array.from(document.querySelectorAll('[data-turath-language]'));
-  if (!buttons.length) return;
-  function setLanguage(language) {
-    window.__turathProductLanguage = language;
-    buttons.forEach(function (button) {
-      var active = button.getAttribute('data-turath-language') === language;
-      button.setAttribute('aria-pressed', active ? 'true' : 'false');
-      button.classList.toggle('text-[#D7C797]', active);
-      button.classList.toggle('text-white/65', !active);
-      button.classList.toggle('border-[#C5A059]', active);
-      button.classList.toggle('border-transparent', !active);
-    });
-    if (typeof syncSlide === 'function' && typeof currentIndex !== 'undefined') syncSlide(currentIndex);
-  }
-  buttons.forEach(function (button) {
-    button.addEventListener('click', function () {
-      setLanguage(button.getAttribute('data-turath-language'));
-    });
-  });
-  setLanguage('en');
-})();
-</script>`;
-      pageHtml = pageHtml.replace('</body>', toggleRuntime + '\n</body>');
+
+      const languageContext = [
+        '<script id="turath-product-language-context">',
+        '(function () {',
+        "  var language = new URLSearchParams(window.location.search).get('lang') === 'ar' ? 'ar' : 'en';",
+        '  window.__turathProductLanguage = language;',
+        '  document.documentElement.lang = language;',
+        "  document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';",
+        "  document.documentElement.classList.toggle('is-rtl', language === 'ar');",
+        '})();',
+        '</script>'
+      ].join('\n');
+      pageHtml = pageHtml.replace('</head>', languageContext + '\n</head>');
+
+      const languageNavigation = [
+        '<script id="turath-product-language-navigation">',
+        '(function () {',
+        "  var language = window.__turathProductLanguage || 'en';",
+        "  var backLink = document.querySelector('a.arrow-turath');",
+        '  if (backLink) {',
+        "    backLink.href = language === 'ar' ? '/" + cat.slug + "-ar' : '/" + cat.slug + "';",
+        "    backLink.setAttribute('aria-label', language === 'ar' ? 'العودة إلى مجموعة " + escapeHtml(cat.titleAr) + "' : 'Back to " + escapeHtml(cat.title) + " Collection');",
+        '  }',
+        "  if (language === 'ar') {",
+        "    ['prev-btn', 'next-btn'].forEach(function (id) {",
+        "      var link = document.getElementById(id);",
+        '      if (!link || !link.href) return;',
+        '      var url = new URL(link.href, window.location.origin);',
+        "      url.searchParams.set('lang', 'ar');",
+        '      link.href = url.pathname + url.search + url.hash;',
+        '    });',
+        '  }',
+        "  var title = document.getElementById('slider-title');",
+        "  if (title) document.title = title.textContent.trim() + ' | TURATH';",
+        '})();',
+        '</script>'
+      ].join('\n');
+      pageHtml = pageHtml.replace('</body>', languageNavigation + '\n</body>');
     }
 
     // Mobile, installed app only: keep the card strip clear of a long description.
