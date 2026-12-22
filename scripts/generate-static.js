@@ -764,6 +764,13 @@ for (const cat of CATEGORIES) {
 
         const english = product.description || product.desc || '';
         const arabic = product.descriptionAr || product.descAr || '';
+        if (product.title) {
+          entry.title = product.title;
+          entry.titleEn = product.title;
+        }
+        if (product.titleAr) {
+          entry.titleAr = product.titleAr;
+        }
         if (english) {
           entry.desc = english;
           entry.description = english;
