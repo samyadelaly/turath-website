@@ -867,7 +867,7 @@ for (const cat of CATEGORIES) {
     // Back button in Top Navbar points to category collection
     pageHtml = pageHtml.replace(
       /<a\s+href="[^"]*"\s+class="[^"]*arrow-turath[^"]*"\s+aria-label="[^"]*">/,
-      `<a href="/${cat.file}" class="justify-self-start arrow-turath text-[#D7C797] text-3xl font-light hover:opacity-70 transition-opacity cursor-pointer leading-none" aria-label="Back to ${escapeHtml(cat.title)} Collection">`
+      `<a href="/${cat.slug}" class="justify-self-start arrow-turath text-[#D7C797] text-3xl font-light hover:opacity-70 transition-opacity cursor-pointer leading-none" aria-label="Back to ${escapeHtml(cat.title)} Collection">`
     );
 
     const itemSrc = item.image || item.src || '';
