@@ -16,6 +16,75 @@ const distDir = path.join(rootDir, 'dist');
 const distProductsOutputDir = path.join(distDir, 'products');
 const productsDataPath = path.join(rootDir, 'data', 'products.json');
 
+// Mobile, installed app only: the card strip rises by exactly the amount the description
+// grows past the standard four lines, and sits back at the standard height when shorter.
+// Position only: the dash row, its width, its count and the text are untouched, and the
+// rule is inert in a normal browser tab. Appended to every generated product page so a
+// rebuild cannot drop it.
+const MOBILE_BOTTOM_STACK_CSS = `/* turath-bottom-stack: installed app only. Cards rise by exactly the description's growth.
+       -22px is the offset the page already applies (@media max-width:767px); it is kept
+       verbatim so a short description renders exactly as it does today. */
+    @media (display-mode: standalone) and (max-width: 1024px) and (orientation: portrait) {
+      body:has(#product-gallery-thumbs) main > div #product-gallery-thumbs {
+        transform: translate(-50%, calc(-22px - var(--turath-desc-extra, 0px))) !important;
+      }
+    }`;
+const MOBILE_BOTTOM_STACK_JS = `/* turath-bottom-stack: installed app only. Raises the card strip when the description grows past
+   the standard 4-line height, and lets it sit back at the standard height when shorter.
+   The dash row is never touched. No-op in a normal browser tab. */
+(function () {
+  var MQ = '(display-mode: standalone) and (max-width: 1024px) and (orientation: portrait)';
+  var BASE = 69; /* px — 4 lines at 12.5px font / 1.38 line-height */
+  var mq = window.matchMedia ? window.matchMedia(MQ) : null;
+
+  function rootEl() { return document.querySelector('main > div'); }
+  function descEl() { return document.getElementById('slider-desc'); }
+
+  function sync() {
+    var root = rootEl();
+    var desc = descEl();
+    if (!root || !desc) return;
+    if (!mq || !mq.matches) {
+      root.style.removeProperty('--turath-desc-extra');
+      return;
+    }
+    var h = Math.round(desc.getBoundingClientRect().height * 100) / 100;
+    var extra = h - BASE;
+    if (!(extra > 0)) extra = 0;
+    root.style.setProperty('--turath-desc-extra', extra + 'px');
+  }
+
+  function start() {
+    sync();
+    var desc = descEl();
+    if (window.ResizeObserver && desc) {
+      try { new ResizeObserver(sync).observe(desc); } catch (e) {}
+    }
+    window.addEventListener('resize', sync);
+    window.addEventListener('orientationchange', sync);
+    if (mq && mq.addEventListener) mq.addEventListener('change', sync);
+    /* the slider swaps the text without a resize */
+    document.addEventListener('click', function () {
+      setTimeout(sync, 60);
+      setTimeout(sync, 320);
+    }, true);
+    document.addEventListener('keydown', function () { setTimeout(sync, 60); }, true);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+  window.addEventListener('load', sync);
+})();`;
+function appendMobileBottomStack(html) {
+  if (html.includes('id="turath-bottom-stack"')) return html;
+  const styleTag = `<style id="turath-bottom-stack-css">${MOBILE_BOTTOM_STACK_CSS}</style>`;
+  const scriptTag = `<script id="turath-bottom-stack">${MOBILE_BOTTOM_STACK_JS}</script>`;
+  return html.replace('</body>', `${styleTag}\n${scriptTag}\n</body>`);
+}
+
 // Ensure output directories exist
 fs.mkdirSync(productsOutputDir, { recursive: true });
 if (fs.existsSync(distDir)) {
@@ -954,6 +1023,9 @@ for (const cat of CATEGORIES) {
     // (b) Exactly one <h1> per product page: the product title. The inherited category
     // heading and the noscript fallback keep their markup but become <h2>.
     pageHtml = demoteExtraH1Headings(pageHtml);
+
+    // Mobile, installed app only: keep the card strip clear of a long description.
+    pageHtml = appendMobileBottomStack(pageHtml);
 
     // 1. Write file to public/products/${productId}/index.html AND public/products/${productId}.html
     const itemDir = path.join(productsOutputDir, productId);
