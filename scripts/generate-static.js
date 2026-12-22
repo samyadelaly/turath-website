@@ -350,60 +350,6 @@ function demoteExtraH1Headings(html) {
   });
 }
 
-function repairCollectionLoading(html, label) {
-  const pageshowHandler = [
-    '<script>',
-    "window.addEventListener('pageshow', function (event) {",
-    "  var navigationEntry = window.performance && typeof window.performance.getEntriesByType === 'function' ? window.performance.getEntriesByType('navigation')[0] : null;",
-    "  var isBackForward = !!event.persisted || !!(navigationEntry && navigationEntry.type === 'back_forward') || !!(window.performance && window.performance.navigation && window.performance.navigation.type === 2);",
-    '  if (!isBackForward) return;',
-    "  var loader = document.getElementById('loader') || document.getElementById('preloader') || document.querySelector('.loader, .preloader, .loader-wrapper');",
-    '  if (loader) {',
-    "    loader.classList.remove('opacity-0', 'preloader-hidden');",
-    "    loader.style.removeProperty('display');",
-    "    loader.style.opacity = '1';",
-    "    loader.style.visibility = 'visible';",
-    "    loader.style.pointerEvents = 'auto';",
-    "    document.body.classList.add('loading-lock');",
-    '  }',
-    "  var mobileMenu = document.querySelector('.nav-drawer, #mobile-menu, [data-menu-drawer], #nav-drawer');",
-    '  if (mobileMenu) {',
-    "    mobileMenu.classList.remove('active', 'open', 'opacity-100', 'is-open', 'hidden', 'opacity-0', 'pointer-events-none');",
-    "    mobileMenu.style.removeProperty('display');",
-    "    mobileMenu.style.removeProperty('opacity');",
-    "    mobileMenu.style.visibility = 'hidden';",
-    "    mobileMenu.style.pointerEvents = 'none';",
-    "    mobileMenu.style.transform = 'translateY(100%)';",
-    "    document.body.classList.remove('overflow-hidden', 'menu-open');",
-    "    var trigger = document.getElementById('menu-trigger');",
-    "    if (trigger) trigger.setAttribute('aria-expanded', 'false');",
-    '  }',
-    '  if (loader) {',
-    '    var releaseLoader = function () {',
-    "      if (typeof hideLoaderSmoothly === 'function') hideLoaderSmoothly();",
-    '      else setTimeout(function () {',
-    "        loader.style.opacity = '0';",
-    "        loader.style.visibility = 'hidden';",
-    "        loader.style.pointerEvents = 'none';",
-    "        document.body.classList.remove('loading-lock');",
-    '      }, 900);',
-    '    };',
-    "    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(function () { requestAnimationFrame(releaseLoader); });",
-    '    else setTimeout(releaseLoader, 0);',
-    '  }',
-    '});',
-    '</script>'
-  ].join('\n');
-
-  const firstPageshowScript = /<script>\s*window\.addEventListener\('pageshow', function \(event\) \{[\s\S]*?<\/script>/i;
-  if (!firstPageshowScript.test(html)) {
-    throw new Error('[generate-static] Missing initial pageshow handler in ' + label);
-  }
-  html = html.replace(firstPageshowScript, pageshowHandler);
-  html = html.replace(/<script id=["']turath-preloader-dismissal["'][\s\S]*?<\/script>\s*/i, '');
-  return html;
-}
-
 // Categories definitions matching all HTML pages and metadata
 const CATEGORIES = [
   {
@@ -667,7 +613,7 @@ for (const cat of CATEGORIES) {
   const categoryFilePath = fs.existsSync(distCatPath) ? distCatPath : rootCatPath;
   if (!fs.existsSync(categoryFilePath)) continue;
 
-  let baseHtml = repairCollectionLoading(sanitizeUnsupportedMaterialClaims(preserveCategorySeoMetadata(fs.readFileSync(categoryFilePath, 'utf8'))), cat.file);
+  let baseHtml = sanitizeUnsupportedMaterialClaims(preserveCategorySeoMetadata(fs.readFileSync(categoryFilePath, 'utf8')));
   const catItems = (productsData.categories[cat.slug] && productsData.categories[cat.slug].items) || [];
 
   // Restore substantive, product-specific descriptions from the existing category
@@ -721,7 +667,7 @@ for (const cat of CATEGORIES) {
 
   const arabicCategoryPath = path.join(distDir, cat.slug + '-ar.html');
   if (fs.existsSync(arabicCategoryPath)) {
-    let arabicHtml = repairCollectionLoading(sanitizeUnsupportedMaterialClaims(preserveCategorySeoMetadata(fs.readFileSync(arabicCategoryPath, 'utf8'))), cat.slug + '-ar.html');
+    let arabicHtml = sanitizeUnsupportedMaterialClaims(preserveCategorySeoMetadata(fs.readFileSync(arabicCategoryPath, 'utf8')));
     if (cat.slug !== 'action') {
       arabicHtml = arabicHtml
         .replace(/prevBtn\.href = '\/products\/' \+ __prevItem\.id \+ '\/';/g, "prevBtn.href = '/products/' + __prevItem.id + '/?lang=ar';")
