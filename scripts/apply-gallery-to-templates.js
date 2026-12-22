@@ -340,15 +340,6 @@ function buildGalleryRuntimeJs(isArabic) {
     if (galleryThumbsEl) {
       galleryThumbsEl.addEventListener('pointerenter', function () { galleryAutoPaused = true; clearTimeout(galleryAutoTimer); });
       galleryThumbsEl.addEventListener('pointerleave', function () { galleryAutoPaused = false; scheduleGalleryAutoPlay(); });
-      galleryThumbsEl.addEventListener('focusin', function () { galleryAutoPaused = true; clearTimeout(galleryAutoTimer); });
-      galleryThumbsEl.addEventListener('focusout', function () {
-        setTimeout(function () {
-          if (!galleryThumbsEl.contains(document.activeElement)) {
-            galleryAutoPaused = false;
-            scheduleGalleryAutoPlay();
-          }
-        }, 0);
-      });
       ['touchstart', 'touchend', 'mousedown'].forEach((evtName) => {
         galleryThumbsEl.addEventListener(evtName, (e) => { e.stopPropagation(); }, { passive: true });
       });
