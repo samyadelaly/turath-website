@@ -668,7 +668,16 @@
         border-radius: 5px;
       }
     }
-  </style>
+  
+    /* turath-bottom-stack: installed app only. Cards rise by exactly the description's growth.
+       -22px is the offset the page already applies (@media max-width:767px); it is kept
+       verbatim so a short description renders exactly as it does today. */
+    @media (display-mode: standalone) and (max-width: 1024px) and (orientation: portrait) {
+      body:has(#product-gallery-thumbs) main > div #product-gallery-thumbs {
+        transform: translate(-50%, calc(-22px - var(--turath-desc-extra, 0px))) !important;
+      }
+    }
+</style>
   <link rel="stylesheet" crossorigin href="./assets/style--9gId9U0.css">
 </head>
 <body class="bg-[#050505] text-white antialiased overflow-hidden selection:bg-[#D7C797] selection:text-black loading-lock">
@@ -1561,5 +1570,57 @@
     </div>
   </noscript>
 
+
+<script id="turath-bottom-stack">
+/* turath-bottom-stack: installed app only. Raises the card strip when the description grows past
+   the standard 4-line height, and lets it sit back at the standard height when shorter.
+   The dash row is never touched. No-op in a normal browser tab. */
+(function () {
+  var MQ = '(display-mode: standalone) and (max-width: 1024px) and (orientation: portrait)';
+  var BASE = 69; /* px — 4 lines at 12.5px font / 1.38 line-height */
+  var mq = window.matchMedia ? window.matchMedia(MQ) : null;
+
+  function rootEl() { return document.querySelector('main > div'); }
+  function descEl() { return document.getElementById('slider-desc'); }
+
+  function sync() {
+    var root = rootEl();
+    var desc = descEl();
+    if (!root || !desc) return;
+    if (!mq || !mq.matches) {
+      root.style.removeProperty('--turath-desc-extra');
+      return;
+    }
+    var h = Math.round(desc.getBoundingClientRect().height * 100) / 100;
+    var extra = h - BASE;
+    if (!(extra > 0)) extra = 0;
+    root.style.setProperty('--turath-desc-extra', extra + 'px');
+  }
+
+  function start() {
+    sync();
+    var desc = descEl();
+    if (window.ResizeObserver && desc) {
+      try { new ResizeObserver(sync).observe(desc); } catch (e) {}
+    }
+    window.addEventListener('resize', sync);
+    window.addEventListener('orientationchange', sync);
+    if (mq && mq.addEventListener) mq.addEventListener('change', sync);
+    /* the slider swaps the text without a resize */
+    document.addEventListener('click', function () {
+      setTimeout(sync, 60);
+      setTimeout(sync, 320);
+    }, true);
+    document.addEventListener('keydown', function () { setTimeout(sync, 60); }, true);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+  window.addEventListener('load', sync);
+})();
+</script>
 </body>
 </html>

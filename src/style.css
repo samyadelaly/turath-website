@@ -3852,3 +3852,6 @@ html body:has(#product-gallery-thumbs) main > div #slider-desc {
     transform: translate(-50%, -22px) !important;
   }
 }
+
+/* turath-bottom-stack */
+@media (display-mode:standalone) and (max-width:1024px) and (orientation:portrait){body:has(#product-gallery-thumbs) main>div #product-gallery-thumbs{transform:translate(-50%,calc(-22px - var(--turath-desc-extra, 0px)))!important}}
