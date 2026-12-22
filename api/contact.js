@@ -1,5 +1,10 @@
 import nodemailer from 'nodemailer';
 
+// Best-effort per-instance rate limiting; Vercel instances are ephemeral.
+const contactRateBuckets = new Map();
+const CONTACT_RATE_WINDOW_MS = 15 * 60 * 1000;
+const CONTACT_RATE_MAX = 5;
+
 /**
  * Vercel Serverless Function: /api/contact
  * Handles contact & bespoke inquiries via Nodemailer and Gmail App Password.
@@ -58,13 +63,45 @@ export default async function handler(req, res) {
       }
     }
 
+    if (typeof body?.website === 'string' && body.website.trim()) {
+      // Silently accept bot submissions without sending mail.
+      return sendJson(200, { success: true, message: 'Inquiry received.' });
+    }
+
     const name = String(body?.name || body?.fullName || 'Anonymous Client').trim();
     const email = String(body?.email || '').trim().toLowerCase();
     const phone = String(body?.phone || 'Not provided').trim();
     const material = String(body?.material || '').trim();
     const message = String(body?.message || 'No additional project details provided.').trim();
 
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    const fieldLimits = [
+      ['Name', name, 120], ['Email', email, 254], ['Phone', phone, 40],
+      ['Material', material, 80], ['Message', message, 5000]
+    ];
+    const oversized = fieldLimits.find(([, value, max]) => value.length > max);
+    if (oversized) {
+      return sendJson(400, { success: false, error: oversized[0] + ' exceeds the maximum allowed length.' });
+    }
+
+    const forwardedFor = req.headers?.['x-forwarded-for'];
+    const clientIp = (Array.isArray(forwardedFor) ? forwardedFor[0] : String(forwardedFor || 'unknown').split(',')[0]).trim() || 'unknown';
+    const now = Date.now();
+    const bucket = contactRateBuckets.get(clientIp);
+    if (bucket && now - bucket.startedAt < CONTACT_RATE_WINDOW_MS && bucket.count >= CONTACT_RATE_MAX) {
+      return sendJson(429, { success: false, error: 'Too many inquiries from this connection. Please try again later.' });
+    }
+    if (!bucket || now - bucket.startedAt >= CONTACT_RATE_WINDOW_MS) {
+      contactRateBuckets.set(clientIp, { startedAt: now, count: 1 });
+    } else {
+      bucket.count += 1;
+    }
+    if (contactRateBuckets.size > 1000) {
+      for (const [key, value] of contactRateBuckets) {
+        if (now - value.startedAt >= CONTACT_RATE_WINDOW_MS) contactRateBuckets.delete(key);
+      }
+    }
+
+    if (!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
       return sendJson(400, {
         success: false,
         error: 'A valid email address is required.'
