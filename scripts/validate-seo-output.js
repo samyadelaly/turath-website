@@ -26,7 +26,7 @@ function readDist(relativePath) {
 }
 
 function getVisibleSlideData(html) {
-  const match = html.match(/(?:const|var|let)\\s+(?:sliderData|masterpiecesData)\\s*=\\s*(\\[[\\s\\S]*?\\]);/);
+  const match = html.match(/(?:const|var|let)\s+(?:sliderData|masterpiecesData)\s*=\s*(\[[\s\S]*?\]);/);
   if (!match) return [];
   try { return JSON.parse(match[1]); } catch (error) { return []; }
 }
@@ -158,9 +158,9 @@ for (const file of categoryFiles) {
         const visibleArabic = String(slide.descAr || slide.descriptionAr || '').trim();
         assert(slide.title === item.title, `Category ${file} visible title for ${item.id} matches the approved catalog`);
         assert(slide.titleAr === item.titleAr, `Category ${file} visible Arabic title for ${item.id} matches the approved catalog`);
-        assert(visibleEnglish.split(/\\s+/).filter(Boolean).length >= 25, `Category ${file} visible English description for ${item.id} has at least 25 words`);
+        assert(visibleEnglish.split(/\s+/).filter(Boolean).length >= 25, `Category ${file} visible English description for ${item.id} has at least 25 words`);
         assert(!/defined by|design details of|design centres on|brings together the design details|created as a distinctive lighting piece|this mirror centres on|this door pull is distinguished/i.test(visibleEnglish), `Category ${file} visible English description for ${item.id} is not generic placeholder copy`);
-        assert(visibleArabic.length >= 40 && /[\\u0600-\\u06FF]/.test(visibleArabic), `Category ${file} visible Arabic description for ${item.id} is present`);
+        assert(visibleArabic.length >= 40 && /[\u0600-\u06FF]/.test(visibleArabic), `Category ${file} visible Arabic description for ${item.id} is present`);
       }
     }
     const itemList = collectionPage?.mainEntity;
