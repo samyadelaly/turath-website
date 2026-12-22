@@ -25,6 +25,12 @@ function readDist(relativePath) {
   return fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf8') : '';
 }
 
+function getVisibleSlideData(html) {
+  const match = html.match(/(?:const|var|let)\s+(?:sliderData|masterpiecesData)\s*=\s*(\[[\s\S]*?\]);/);
+  if (!match) return [];
+  try { return JSON.parse(match[1]); } catch (error) { return []; }
+}
+
 function getSchemas(html, fileLabel) {
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
   return blocks.map((match, index) => {
@@ -142,6 +148,21 @@ for (const file of categoryFiles) {
     const categorySlug = slug.replace(/-ar$/i, '');
     const isArabic = slug.endsWith('-ar');
     const expectedItems = catalog.categories[categorySlug]?.items || [];
+    const visibleSlides = getVisibleSlideData(html);
+    const visibleById = new Map(visibleSlides.filter(item => item && item.id).map(item => [item.id, item]));
+    for (const item of expectedItems) {
+      const slide = visibleById.get(item.id);
+      assert(Boolean(slide), `Category ${file} exposes visible slide data for ${item.id}`);
+      if (slide) {
+        const visibleEnglish = String(slide.desc || slide.description || slide.descEn || '').trim();
+        const visibleArabic = String(slide.descAr || slide.descriptionAr || '').trim();
+        assert(slide.title === item.title, `Category ${file} visible title for ${item.id} matches the approved catalog`);
+        assert(slide.titleAr === item.titleAr, `Category ${file} visible Arabic title for ${item.id} matches the approved catalog`);
+        assert(visibleEnglish.split(/\s+/).filter(Boolean).length >= 25, `Category ${file} visible English description for ${item.id} has at least 25 words`);
+        assert(!/defined by|design details of|design centres on|brings together the design details|created as a distinctive lighting piece|this mirror centres on|this door pull is distinguished/i.test(visibleEnglish), `Category ${file} visible English description for ${item.id} is not generic placeholder copy`);
+        assert(visibleArabic.length >= 40 && /[\u0600-\u06FF]/.test(visibleArabic), `Category ${file} visible Arabic description for ${item.id} is present`);
+      }
+    }
     const itemList = collectionPage?.mainEntity;
     assert(itemList?.['@type'] === 'ItemList', `Category ${file} uses ItemList as its mainEntity`);
     assert(itemList?.numberOfItems === expectedItems.length, `Category ${file} ItemList count matches the active catalog`);

@@ -202,6 +202,79 @@ function parseJsArrayLiteral(text) {
   try { return vm.runInNewContext('(' + text + ')'); } catch (error) { return null; }
 }
 
+function mergeApprovedCopyIntoSlides(slides, catalogItems, categorySlug, requireAll = true) {
+  const byId = new Map((catalogItems || []).filter(item => item && item.id).map(item => [item.id, item]));
+  const bySheetId = new Map((catalogItems || []).filter(item => item && item.sheetProductId).map(item => [item.sheetProductId, item]));
+  const matched = new Set();
+
+  const merged = slides.map(slide => {
+    if (!slide) return slide;
+    const product = byId.get(slide.id)
+      || (slide.sheetProductId && bySheetId.get(slide.sheetProductId));
+    if (!product) return slide;
+    matched.add(product.id);
+
+    const title = product.title || slide.titleEn || slide.title || '';
+    const titleAr = product.titleAr || slide.titleAr || '';
+    const description = product.description || product.desc || slide.descEn || slide.desc || '';
+    const descriptionAr = product.descriptionAr || product.descAr || slide.descAr || slide.descriptionAr || '';
+
+    return {
+      ...slide,
+      title,
+      titleEn: title,
+      titleAr,
+      desc: description,
+      description,
+      descEn: description,
+      descriptionEn: description,
+      descAr: descriptionAr,
+      descriptionAr
+    };
+  });
+
+  if (requireAll) {
+    const missing = (catalogItems || []).filter(item => item && item.id && !matched.has(item.id)).map(item => item.id);
+    if (missing.length) {
+      throw new Error('[generate-static] Visible slide copy sync mismatch for ' + categorySlug + ': ' + missing.join(', '));
+    }
+  }
+  return merged;
+}
+
+// Update only the text fields in the category's existing data arrays. All image,
+// desktop image, gallery, ordering, and navigation fields remain exactly as authored.
+function syncCategoryVisibleCopy(html, catalogItems, categorySlug) {
+  if (categorySlug === 'action') return html;
+
+  let slideDecl = null;
+  for (const pattern of SLIDE_DECL_PATTERNS) {
+    slideDecl = findJsArrayLiteral(html, pattern);
+    if (slideDecl) break;
+  }
+  if (!slideDecl) {
+    throw new Error('[generate-static] Missing visible slide data in ' + categorySlug);
+  }
+
+  const slides = parseJsArrayLiteral(slideDecl.text);
+  if (!Array.isArray(slides)) {
+    throw new Error('[generate-static] Invalid visible slide data in ' + categorySlug);
+  }
+  const syncedSlides = mergeApprovedCopyIntoSlides(slides, catalogItems, categorySlug, true);
+  html = html.slice(0, slideDecl.start) + JSON.stringify(syncedSlides) + html.slice(slideDecl.end);
+
+  // Keep the auxiliary catalog in step with the visible slides as well.
+  const catalogDecl = findJsArrayLiteral(html, /var\s+__turathCatalog\s*=/);
+  if (catalogDecl) {
+    const catalog = parseJsArrayLiteral(catalogDecl.text);
+    if (Array.isArray(catalog)) {
+      const syncedCatalog = mergeApprovedCopyIntoSlides(catalog, catalogItems, categorySlug, false);
+      html = html.slice(0, catalogDecl.start) + JSON.stringify(syncedCatalog) + html.slice(catalogDecl.end);
+    }
+  }
+  return html;
+}
+
 function writeCategoryDataFiles(slug, inherited) {
   const payload = JSON.stringify({
     category: slug,
@@ -441,7 +514,7 @@ function sanitizeUnsupportedMaterialClaims(value) {
     .replace(/النحاس الأصفر المصمت|نحاس أصفر مصمت/g, 'النحاس الأصفر')
     .replace(/النحاس الأحمر المصمت|نحاس أحمر مصمت/g, 'النحاس الأحمر')
     .replace(/\s*مصمت(?:\s*100\s*%?)?/g, '')
-    .replace(/\s*100\s*%/g, '')
+    .replace(/(?<!["'])\s*100\s*%(?!["'])/g, '')
     .replace(/عضوي(?:ة)?/g, 'انسيابي')
     .replace(/قرصة زجاجية/g, 'سطح زجاجي')
     .replace(/القاهرة التاريخية/g, 'الجمالية، القاهرة')
@@ -661,6 +734,7 @@ for (const cat of CATEGORIES) {
   // Keep category metadata canonical and static; the query parameter still selects
   // the requested slide, while each work has its own standalone SSG URL.
   if (cat.slug !== 'action') {
+    baseHtml = syncCategoryVisibleCopy(baseHtml, catItems, cat.slug);
     baseHtml = rebuildCategoryCollectionSchema(baseHtml, cat, catItems, false);
   }
   if (fs.existsSync(distCatPath)) fs.writeFileSync(distCatPath, baseHtml, 'utf8');
@@ -674,6 +748,7 @@ for (const cat of CATEGORIES) {
         .replace(/nextBtn\.href = '\/products\/' \+ __nextItem\.id \+ '\/';/g, "nextBtn.href = '/products/' + __nextItem.id + '/?lang=ar';");
     }
     if (cat.slug !== 'action') {
+      arabicHtml = syncCategoryVisibleCopy(arabicHtml, catItems, cat.slug);
       arabicHtml = rebuildCategoryCollectionSchema(arabicHtml, cat, catItems, true);
     }
     fs.writeFileSync(arabicCategoryPath, arabicHtml, 'utf8');
