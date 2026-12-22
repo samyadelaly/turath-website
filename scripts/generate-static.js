@@ -390,7 +390,7 @@ function sanitizeObjectStrings(value) {
 }
 
 function isGenericProductDescription(value) {
-  return /defined by|defining feature of this|design details of|design centres on|brings together the design details|created as a distinctive lighting piece|hand-made brass-framed mirror, made to order|made to order in any size you need/i.test(String(value || ''));
+  return /defined by|defining feature of this|design details of|design centres on|brings together the design details|created as a distinctive lighting piece|hand-made brass-framed mirror, made to order|made to order in any size you need|this mirror centres on|this mirror design centres on|this table or console is distinguished by|this balustrade design is distinguished|this door pull is distinguished|this screen or shelving design is distinguished|this signature piece is distinguished|this featured turath design defined|this handcrafted decorative object defined|this interior feature defined|this tableware design defined|this wall piece is distinguished/i.test(String(value || ''));
 }
 
 function isSubstantiveLegacyDescription(value) {
@@ -500,6 +500,33 @@ for (const cat of CATEGORIES) {
       if (isGenericProductDescription(product.description) && legacy && isSubstantiveLegacyDescription(legacy.description)) {
         product.description = sanitizeUnsupportedMaterialClaims(legacy.description).trim();
       }
+
+      // Replace unresolved template copy with a factual title/category description.
+      // Do not invent visual features when the legacy catalog has no reliable detail.
+      let english = sanitizeUnsupportedMaterialClaims(product.description || product.desc || '').trim();
+      let arabic = sanitizeUnsupportedMaterialClaims(product.descriptionAr || product.descAr || '').trim();
+      const genericArabic = /تقوم فكرة|يرتكز تصميم|تتميز هذه القطعة بتفاصيل|تتميز هذه الوحدة بتفاصيل|تقدم هذه القطعة|يرتكز هذا العمل|تتميز هذه المرآة بتكوين|يتميز هذا الدرابزين بتفاصيل|تتميز هذه القطعة من الإضاءة/.test(arabic);
+      const englishContext = "Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.";
+      const arabicContext = "تُنفذ يدويًا في ورشة تراث بالقاهرة، ويمكن تصنيعها بالمقاسات المطلوبة بما يلائم المشروع، ومدة التسليم التقديرية من 10 إلى 25 يومًا.";
+
+      if (isGenericProductDescription(english)) {
+        english = `${product.title} is part of TURATH's ${cat.title.toLowerCase()} portfolio, handcrafted in our Cairo workshop. It can be made in dimensions tailored to the project, with an estimated delivery time of 10–25 days.`;
+      } else if (english && !(/TURATH.?s? workshop in Cairo|workshop in Cairo/i.test(english) && /custom dimensions|dimensions tailored|made to measure|made to order/i.test(english) && /10\s*(?:to|–|-)\s*25 days/i.test(english))) {
+        english = `${english} ${englishContext}`;
+      } else if (!english) {
+        english = `${product.title} is part of TURATH's ${cat.title.toLowerCase()} portfolio. ${englishContext}`;
+      }
+
+      if (genericArabic) {
+        arabic = `«${product.titleAr || product.title}» من أعمال تراث ضمن مجموعة ${cat.titleAr}. ${arabicContext}`;
+      } else if (arabic && !(/ورشة تراث بالقاهرة/.test(arabic) && /المقاسات المطلوبة|مقاسات مخصصة|حسب المقاس/.test(arabic) && /10\s*(?:إلى|لـ|-)\s*25/.test(arabic))) {
+        arabic = `${arabic} ${arabicContext}`;
+      } else if (!arabic) {
+        arabic = `«${product.titleAr || product.title}» من أعمال تراث. ${arabicContext}`;
+      }
+
+      product.description = english;
+      product.descriptionAr = arabic;
     }
   }
 
@@ -602,9 +629,13 @@ for (const cat of CATEGORIES) {
     }
     const seoTitle = `${seoTitleBase}${titleSuffix}`;
     const rawSeoDescription = (item.desc || item.description || '').trim();
-    const seoDescription = rawSeoDescription.length <= 155
-      ? rawSeoDescription
-      : `${rawSeoDescription.slice(0, 152).replace(/\s+\S*$/, '').trimEnd()}…`;
+    let seoDescription = rawSeoDescription;
+    // HTML entities expand when escaped; keep the actual emitted meta value within
+    // the 155-character limit, not merely the unescaped source string.
+    while (seoDescription && escapeHtml(seoDescription).length > 155) {
+      const lastSpace = seoDescription.lastIndexOf(' ');
+      seoDescription = lastSpace > 0 ? seoDescription.slice(0, lastSpace).trimEnd() : seoDescription.slice(0, 150);
+    }
     const imageAlt = `${item.title} - ${item.titleAr} | Handcrafted metalwork by TURATH`;
 
     // WhatsApp pre-filled text
@@ -702,8 +733,12 @@ for (const cat of CATEGORIES) {
       "name": item.title,
       "description": bilingualDesc,
       "image": schemaImages,
-      "url": canonicalTargetUrl
+      "url": canonicalTargetUrl,
+      "mainEntityOfPage": { "@id": `${fullProductUrl}#webpage` }
     };
+    if (item.material) {
+      productEntitySchema.material = item.material;
+    }
     if (item.titleAr) {
       productEntitySchema.alternateName = item.titleAr;
     }
@@ -717,6 +752,11 @@ for (const cat of CATEGORIES) {
       "url": canonicalTargetUrl,
       "name": seoTitle,
       "description": bilingualDesc,
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": `${BASE_URL}/${cat.file.replace(/\.html$/, '')}`
+      },
       "mainEntity": { "@id": `${fullProductUrl}#thing` },
       "publisher": { "@id": `${BASE_URL}/#organization` }
     };
