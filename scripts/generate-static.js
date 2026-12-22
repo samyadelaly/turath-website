@@ -501,23 +501,32 @@ for (const cat of CATEGORIES) {
         product.description = sanitizeUnsupportedMaterialClaims(legacy.description).trim();
       }
 
-      // Every physical portfolio page needs useful visible context beyond a short
-      // legacy caption. Keep the original product-specific description first, then
-      // add only verified workshop, custom-dimension and delivery information.
-      const english = sanitizeUnsupportedMaterialClaims(product.description || product.desc || '').trim();
-      const arabic = sanitizeUnsupportedMaterialClaims(product.descriptionAr || product.descAr || '').trim();
+      // Replace unresolved template copy with a factual title/category description.
+      // Do not invent visual features when the legacy catalog has no reliable detail.
+      let english = sanitizeUnsupportedMaterialClaims(product.description || product.desc || '').trim();
+      let arabic = sanitizeUnsupportedMaterialClaims(product.descriptionAr || product.descAr || '').trim();
+      const genericArabic = /تقوم فكرة|يرتكز تصميم|تتميز هذه القطعة بتفاصيل|تتميز هذه الوحدة بتفاصيل|تقدم هذه القطعة|يرتكز هذا العمل|تتميز هذه المرآة بتكوين|يتميز هذا الدرابزين بتفاصيل|تتميز هذه القطعة من الإضاءة/.test(arabic);
       const englishContext = "Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.";
       const arabicContext = "تُنفذ يدويًا في ورشة تراث بالقاهرة، ويمكن تصنيعها بالمقاسات المطلوبة بما يلائم المشروع، ومدة التسليم التقديرية من 10 إلى 25 يومًا.";
-      product.description = english
-        ? (/TURATH.?s? workshop in Cairo|workshop in Cairo/i.test(english) && /custom dimensions|dimensions tailored|made to measure|made to order/i.test(english) && /10\s*(?:to|–|-)\s*25 days/i.test(english)
-          ? english
-          : `${english} ${englishContext}`)
-        : `${product.title}. ${englishContext}`;
-      product.descriptionAr = arabic
-        ? (/ورشة تراث بالقاهرة/.test(arabic) && /المقاسات المطلوبة|مقاسات مخصصة|حسب المقاس/.test(arabic) && /10\s*(?:إلى|لـ|-)\s*25/.test(arabic)
-          ? arabic
-          : `${arabic} ${arabicContext}`)
-        : `«${product.titleAr || product.title}» من أعمال تراث. ${arabicContext}`;
+
+      if (isGenericProductDescription(english)) {
+        english = `${product.title} is part of TURATH's ${cat.title.toLowerCase()} portfolio, handcrafted in our Cairo workshop. It can be made in dimensions tailored to the project, with an estimated delivery time of 10–25 days.`;
+      } else if (english && !(/TURATH.?s? workshop in Cairo|workshop in Cairo/i.test(english) && /custom dimensions|dimensions tailored|made to measure|made to order/i.test(english) && /10\s*(?:to|–|-)\s*25 days/i.test(english))) {
+        english = `${english} ${englishContext}`;
+      } else if (!english) {
+        english = `${product.title} is part of TURATH's ${cat.title.toLowerCase()} portfolio. ${englishContext}`;
+      }
+
+      if (genericArabic) {
+        arabic = `«${product.titleAr || product.title}» من أعمال تراث ضمن مجموعة ${cat.titleAr}. ${arabicContext}`;
+      } else if (arabic && !(/ورشة تراث بالقاهرة/.test(arabic) && /المقاسات المطلوبة|مقاسات مخصصة|حسب المقاس/.test(arabic) && /10\s*(?:إلى|لـ|-)\s*25/.test(arabic))) {
+        arabic = `${arabic} ${arabicContext}`;
+      } else if (!arabic) {
+        arabic = `«${product.titleAr || product.title}» من أعمال تراث. ${arabicContext}`;
+      }
+
+      product.description = english;
+      product.descriptionAr = arabic;
     }
   }
 
@@ -620,9 +629,13 @@ for (const cat of CATEGORIES) {
     }
     const seoTitle = `${seoTitleBase}${titleSuffix}`;
     const rawSeoDescription = (item.desc || item.description || '').trim();
-    const seoDescription = rawSeoDescription.length <= 155
-      ? rawSeoDescription
-      : `${rawSeoDescription.slice(0, 152).replace(/\s+\S*$/, '').trimEnd()}…`;
+    let seoDescription = rawSeoDescription;
+    // HTML entities expand when escaped; keep the actual emitted meta value within
+    // the 155-character limit, not merely the unescaped source string.
+    while (seoDescription && escapeHtml(seoDescription).length > 155) {
+      const lastSpace = seoDescription.lastIndexOf(' ');
+      seoDescription = lastSpace > 0 ? seoDescription.slice(0, lastSpace).trimEnd() : seoDescription.slice(0, 150);
+    }
     const imageAlt = `${item.title} - ${item.titleAr} | Handcrafted metalwork by TURATH`;
 
     // WhatsApp pre-filled text
