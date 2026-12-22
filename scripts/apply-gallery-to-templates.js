@@ -320,8 +320,26 @@ function buildGalleryRuntimeJs(isArabic) {
     let activeOrigGalleryIndex = 0;
     let galleryFadeTimer = null;
     let galleryFadeToken = 0;
+    let galleryAutoTimer = null;
+    let galleryAutoPaused = false;
+
+    function scheduleGalleryAutoPlay() {
+      clearTimeout(galleryAutoTimer);
+      if (galleryAutoPaused) return;
+      var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
+      var item = data[currentIndex];
+      var gallery = getProductGalleryItems(item);
+      if (gallery.length < 2) return;
+      galleryAutoTimer = setTimeout(function () {
+        if (galleryAutoPaused) return;
+        var nextIndex = (activeGalleryIndex + 1) % gallery.length;
+        selectGalleryImage(nextIndex, true);
+      }, 5000);
+    }
 
     if (galleryThumbsEl) {
+      galleryThumbsEl.addEventListener('pointerenter', function () { galleryAutoPaused = true; clearTimeout(galleryAutoTimer); });
+      galleryThumbsEl.addEventListener('pointerleave', function () { galleryAutoPaused = false; scheduleGalleryAutoPlay(); });
       ['touchstart', 'touchend', 'mousedown'].forEach((evtName) => {
         galleryThumbsEl.addEventListener(evtName, (e) => { e.stopPropagation(); }, { passive: true });
       });
@@ -459,7 +477,7 @@ function buildGalleryRuntimeJs(isArabic) {
       });
     }
 
-    function selectGalleryImage(thumbIdx) {
+    function selectGalleryImage(thumbIdx, fromAutoPlay) {
       var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
       var currentItem = data[currentIndex];
       var gallery = getProductGalleryItems(currentItem);
@@ -468,6 +486,7 @@ function buildGalleryRuntimeJs(isArabic) {
       activeGalleryIndex = thumbIdx;
       activeOrigGalleryIndex = (gallery[activeGalleryIndex] && typeof gallery[activeGalleryIndex].__origIdx === 'number') ? gallery[activeGalleryIndex].__origIdx : thumbIdx;
       updateActiveGalleryThumbUI();
+      scheduleGalleryAutoPlay();
 
       if (!imgEl) return;
       clearTimeout(galleryFadeTimer);
@@ -546,6 +565,7 @@ function buildGalleryRuntimeJs(isArabic) {
       });
       galleryThumbsEl.classList.add('is-visible');
       galleryThumbsEl.setAttribute('aria-hidden', 'false');
+      scheduleGalleryAutoPlay();
     }
 
     function syncSlide(idx) {
@@ -553,6 +573,7 @@ function buildGalleryRuntimeJs(isArabic) {
       if (!data || !data[idx]) return;
       var currentItem = data[idx];
       clearTimeout(galleryFadeTimer);
+      clearTimeout(galleryAutoTimer);
       galleryFadeToken++;
       activeGalleryIndex = 0;
       var slides = getEffectiveSlides(currentItem, isDesktopViewport());

@@ -88,7 +88,8 @@ export function setupFormHandler(formElement, options = {}) {
       email: formElement.querySelector('#email')?.value || formElement.querySelector('[name="email"]')?.value || '',
       phone: formElement.querySelector('#phone')?.value || formElement.querySelector('[name="phone"]')?.value || '',
       material: formElement.querySelector('#material')?.value || formElement.querySelector('[name="material"]')?.value || '',
-      message: formElement.querySelector('#message')?.value || formElement.querySelector('[name="message"]')?.value || ''
+      message: formElement.querySelector('#message')?.value || formElement.querySelector('[name="message"]')?.value || '',
+      website: formElement.querySelector('#website')?.value || formElement.querySelector('[name="website"]')?.value || ''
     };
 
     try {

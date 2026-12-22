@@ -1600,6 +1600,10 @@
       <p class="bespoke-text-anim text-white text-sm md:text-base lg:text-sm max-w-xl font-medium drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] text-center lg:text-left">Tell us about your custom project details</p>
 
       <form id="bespoke-form" class="relative z-[9999] pointer-events-auto select-auto w-full max-w-2xl lg:max-w-[944px] lg:mx-0 mt-6 lg:mt-3 text-left space-y-4 lg:space-y-2.5">
+        <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;" tabindex="-1">
+          <label for="website">Leave this field empty</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
         <div class="relative z-[9999] pointer-events-auto select-auto flex flex-col gap-2">
           <label for="fullName" class="text-xs uppercase tracking-widest text-[#D7C797] drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] font-medium">Full Name</label>
           <input type="text" id="fullName" name="fullName" required placeholder="Your full name" class="relative z-[9999] pointer-events-auto select-auto bg-white/10 backdrop-blur-md border-none text-white placeholder-gray-400 focus:bg-[#D7C797]/10 focus:text-[#D7C797] focus:outline-none focus:ring-0 w-full p-3 lg:py-2 lg:px-3 transition-all rounded-none" />
