@@ -78,6 +78,51 @@ const MOBILE_BOTTOM_STACK_JS = `/* turath-bottom-stack: installed app only. Rais
   }
   window.addEventListener('load', sync);
 })();`;
+function appendProductNavigationLoader(html) {
+  if (html.includes('id="turath-product-navigation-loader"')) return html;
+  const script = `
+  <script id="turath-product-navigation-loader">
+  (function () {
+    function closeMobileMenu() {
+      var menu = document.querySelector('.nav-drawer, #mobile-menu, [data-menu-drawer], #nav-drawer');
+      if (menu) {
+        menu.classList.remove('active', 'open', 'opacity-100', 'is-open');
+        menu.style.visibility = 'hidden';
+        menu.style.pointerEvents = 'none';
+        menu.style.transform = 'translateY(100%)';
+      }
+      document.body.classList.remove('overflow-hidden', 'menu-open');
+      var trigger = document.getElementById('menu-trigger');
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    }
+    function showLoader() {
+      var loader = document.getElementById('loader') || document.getElementById('preloader') || document.querySelector('.loader, .preloader, .loader-wrapper');
+      if (!loader) return;
+      closeMobileMenu();
+      loader.classList.remove('opacity-0', 'preloader-hidden');
+      loader.style.setProperty('display', 'block', 'important');
+      loader.style.setProperty('visibility', 'visible', 'important');
+      loader.style.setProperty('opacity', '1', 'important');
+      loader.style.setProperty('pointer-events', 'auto', 'important');
+      loader.style.setProperty('z-index', '999999', 'important');
+      document.body.classList.add('loading-lock');
+    }
+    document.addEventListener('click', function (event) {
+      var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+      if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
+      var destination;
+      try { destination = new URL(link.href, window.location.href); } catch (error) { return; }
+      if (destination.origin !== window.location.origin) return;
+      if (destination.pathname === window.location.pathname && destination.search === window.location.search && destination.hash) return;
+      if (!(/^\\/products\\//.test(destination.pathname) || destination.pathname === '/' || /\\.html?$/.test(destination.pathname) || /^\\/[^/]+-ar\\/?$/.test(destination.pathname) || /^\\/[^/]+\\/?$/.test(destination.pathname))) return;
+      showLoader();
+    }, true);
+    window.addEventListener('pagehide', showLoader);
+  })();
+  </script>`;
+  return html.replace('</body>', script + '\\n</body>');
+}
+
 function appendMobileBottomStack(html) {
   if (html.includes('id="turath-bottom-stack"')) return html;
   const styleTag = `<style id="turath-bottom-stack-css">${MOBILE_BOTTOM_STACK_CSS}</style>`;
@@ -1202,7 +1247,7 @@ for (const cat of CATEGORIES) {
     }
 
     // Mobile, installed app only: keep the card strip clear of a long description.
-    pageHtml = appendMobileBottomStack(pageHtml);
+    // Restore the premium loader for product-to-product, collection, and history navigation.\n    pageHtml = appendProductNavigationLoader(pageHtml);\n\n    pageHtml = appendMobileBottomStack(pageHtml);
 
     // 1. Write file to public/products/${productId}/index.html AND public/products/${productId}.html
     const itemDir = path.join(productsOutputDir, productId);
