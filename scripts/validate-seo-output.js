@@ -202,6 +202,9 @@ for (const item of allItems) {
   if (item._catSlug !== 'action') {
     assert(visibleWordCount >= 25, `Portfolio page ${item.id} has useful visible descriptive copy (at least 25 words; found ${visibleWordCount})`);
     assert(!/design defined by|design centres on|design details of|this lighting piece brings together/i.test(visibleDescriptionText), `Portfolio page ${item.id} does not use generic description placeholders`);
+    assert(html.includes('id="turath-product-language-toggle"'), `Portfolio page ${item.id} exposes the Arabic language toggle`);
+    assert(html.includes("window.__turathProductLanguage === 'ar'"), `Portfolio page ${item.id} switches visible title and description to Arabic`);
+    assert(/"descriptionAr"\s*:\s*"[^"]*[\u0600-\u06FF]/.test(html), `Portfolio page ${item.id} embeds an Arabic product description`);
   }
   const nodes = getSchemas(html, `products/${item.id}/index.html`).flatMap(s => s['@graph'] || [s]);
   if (item._catSlug === 'action') {
