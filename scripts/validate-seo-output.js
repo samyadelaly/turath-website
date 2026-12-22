@@ -188,6 +188,13 @@ for (const item of allItems) {
   assert(pageOgType === (item._catSlug === 'action' ? 'video.other' : 'website'), `Page ${item.id} uses a non-commerce Open Graph type`);
   assert(/<meta\s+name="robots"\s+content="index, follow/i.test(html), `Page ${item.id} is indexable`);
   assert(pageDescription.length > 0 && pageDescription.length <= 155, `Product page ${item.id} has a concise meta description (155 characters or fewer)`);
+  const visibleDescription = html.match(/<p\\s+id="slider-desc"[^>]*>([\\s\\S]*?)<\\/p>/i)?.[1] || '';
+  const visibleDescriptionText = visibleDescription.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').trim();
+  const visibleWordCount = visibleDescriptionText.split(/\\s+/).filter(Boolean).length;
+  if (item._catSlug !== 'action') {
+    assert(visibleWordCount >= 25, `Portfolio page ${item.id} has useful visible descriptive copy (at least 25 words; found ${visibleWordCount})`);
+    assert(!/design defined by|design centres on|design details of|this lighting piece brings together/i.test(visibleDescriptionText), `Portfolio page ${item.id} does not use generic description placeholders`);
+  }
   const nodes = getSchemas(html, `products/${item.id}/index.html`).flatMap(s => s['@graph'] || [s]);
   if (item._catSlug === 'action') {
     const video = nodes.find(n => n && n['@type'] === 'VideoObject');
@@ -213,7 +220,10 @@ for (const item of allItems) {
       assert(Boolean(product.description), `Product page ${item.id} Thing has a description`);
       assert(Array.isArray(product.image) ? product.image.length > 0 : Boolean(product.image), `Product page ${item.id} Thing has an image`);
       assert(!('brand' in product), `Product page ${item.id} Thing has a verified descriptive identity`);
-      assert(Boolean(product.disambiguatingDescription || !item.material), `Product page ${item.id} Thing uses generic portfolio semantics`);
+      assert(Boolean(product.material || !item.material), `Product page ${item.id} Thing carries the catalog material when verified`);
+      assert(product.mainEntityOfPage?.['@id'] === `${baseUrl}/products/${item.id}/#webpage`, `Portfolio Thing ${item.id} points to its WebPage`);
+      assert(page?.inLanguage === 'en', `Portfolio WebPage ${item.id} declares its language`);
+      assert(Boolean(page?.isPartOf?.url), `Portfolio WebPage ${item.id} links to its collection page`);
       assert(!('offers' in product) && !('aggregateRating' in product) && !('review' in product), `Product page ${item.id} publishes no Product, Offer, price, rating or review`);
       assert(page?.publisher?.['@id'] === `${baseUrl}/#organization`, `Product page ${item.id} is associated with TURATH publisher`);
     }
