@@ -188,9 +188,9 @@ for (const item of allItems) {
   assert(pageOgType === (item._catSlug === 'action' ? 'video.other' : 'website'), `Page ${item.id} uses a non-commerce Open Graph type`);
   assert(/<meta\s+name="robots"\s+content="index, follow/i.test(html), `Page ${item.id} is indexable`);
   assert(pageDescription.length > 0 && pageDescription.length <= 155, `Product page ${item.id} has a concise meta description (155 characters or fewer)`);
-  const visibleDescription = html.match(/<p\\s+id="slider-desc"[^>]*>([\\s\\S]*?)<\\/p>/i)?.[1] || '';
+  const visibleDescription = html.match(/<p\s+id="slider-desc"[^>]*>([\s\S]*?)<\/p>/i)?.[1] || '';
   const visibleDescriptionText = visibleDescription.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').trim();
-  const visibleWordCount = visibleDescriptionText.split(/\\s+/).filter(Boolean).length;
+  const visibleWordCount = visibleDescriptionText.split(/\s+/).filter(Boolean).length;
   if (item._catSlug !== 'action') {
     assert(visibleWordCount >= 25, `Portfolio page ${item.id} has useful visible descriptive copy (at least 25 words; found ${visibleWordCount})`);
     assert(!/design defined by|design centres on|design details of|this lighting piece brings together/i.test(visibleDescriptionText), `Portfolio page ${item.id} does not use generic description placeholders`);
