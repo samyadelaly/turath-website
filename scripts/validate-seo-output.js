@@ -162,6 +162,14 @@ const explicitlyRemovedProductIds = [
   'mirrors-item-14', 'handles-item-9', 'decor-item-9', 'tableware-item-4'
 ];
 const activeProductIds = new Set(allItems.map(item => item.id));
+// Retired products must not remain linked from either homepage's crawlable directory.
+for (const homepagePath of ['index.html', 'ar.html']) {
+  const homepageHtml = readDist(homepagePath);
+  for (const removedId of explicitlyRemovedProductIds) {
+    assert(!homepageHtml.includes(`/products/${removedId}/`), `${homepagePath} does not link to retired product ${removedId}`);
+  }
+}
+
 for (const removedId of explicitlyRemovedProductIds) {
   assert(!activeProductIds.has(removedId), `Removed product ${removedId} is absent from the active catalog`);
   assert(!fs.existsSync(path.join(distDir, 'products', removedId, 'index.html')), `Removed product ${removedId} has no clean-URL product page`);
