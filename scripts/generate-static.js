@@ -1096,17 +1096,17 @@ for (const cat of CATEGORIES) {
         "titleEl.innerText = (window.__turathProductLanguage === 'ar') ? (currentItem.titleAr || currentItem.title) : (currentItem.titleEn || currentItem.title);\n        titleEl.setAttribute('lang', window.__turathProductLanguage === 'ar' ? 'ar' : 'en');\n        titleEl.setAttribute('dir', window.__turathProductLanguage === 'ar' ? 'rtl' : 'ltr');");
       pageHtml = pageHtml.replace(descAssignment,
         "descEl.innerText = (window.__turathProductLanguage === 'ar') ? (currentItem.descAr || currentItem.descriptionAr || currentItem.desc || currentItem.description) : (currentItem.descEn || currentItem.descriptionEn || currentItem.desc || currentItem.description);\n        descEl.setAttribute('lang', window.__turathProductLanguage === 'ar' ? 'ar' : 'en');\n        descEl.setAttribute('dir', window.__turathProductLanguage === 'ar' ? 'rtl' : 'ltr');");
-      const languageSwitch = \`<div id="turath-product-language-toggle" role="group" aria-label="Choose product language" class="pointer-events-auto mb-3 flex items-center justify-center gap-2 text-[10px] md:text-xs tracking-[0.18em]">
+      const languageSwitch = `<div id="turath-product-language-toggle" role="group" aria-label="Choose product language" class="pointer-events-auto mb-3 flex items-center justify-center gap-2 text-[10px] md:text-xs tracking-[0.18em]">
           <button type="button" data-turath-language="en" lang="en" aria-pressed="true" class="border-b border-[#C5A059] pb-0.5 text-[#D7C797] transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#C5A059]">EN</button>
           <span aria-hidden="true" class="text-white/40">|</span>
           <button type="button" data-turath-language="ar" lang="ar" aria-pressed="false" class="border-b border-transparent pb-0.5 text-white/65 transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#C5A059]">عربي</button>
-        </div>\`;
-      const titleWrapper = /(<div class="absolute top-\\[15%\\] md:top-\\[20%\\] left-0 w-full flex justify-center items-center z-40 px-4 pointer-events-none">\\s*)(<h1 id="slider-title"[\\s\\S]*?<\\/h1>)(\\s*<\\/div>)/i;
+        </div>`;
+      const titleWrapper = /(<div class="absolute top-\[15%\] md:top-\[20%\] left-0 w-full flex justify-center items-center z-40 px-4 pointer-events-none">\s*)(<h1 id="slider-title"[\s\S]*?<\/h1>)(\s*<\/div>)/i;
       if (!titleWrapper.test(pageHtml)) {
-        throw new Error(\`[generate-static] Missing centered product title wrapper for language switch on \${productId}\`);
+        throw new Error(`[generate-static] Missing centered product title wrapper for language switch on ${productId}`);
       }
-      pageHtml = pageHtml.replace(titleWrapper, \`$1\${languageSwitch}\\n        $2$3\`);
-      const toggleRuntime = \`<script id="turath-product-language-runtime">
+      pageHtml = pageHtml.replace(titleWrapper, `$1${languageSwitch}\n        $2$3`);
+      const toggleRuntime = `<script id="turath-product-language-runtime">
 (function () {
   window.__turathProductLanguage = 'en';
   var buttons = Array.from(document.querySelectorAll('[data-turath-language]'));
@@ -1130,8 +1130,8 @@ for (const cat of CATEGORIES) {
   });
   setLanguage('en');
 })();
-</script>\`;
-      pageHtml = pageHtml.replace('</body>', toggleRuntime + '\\n</body>');
+</script>`;
+      pageHtml = pageHtml.replace('</body>', toggleRuntime + '\n</body>');
     }
 
     // Mobile, installed app only: keep the card strip clear of a long description.
