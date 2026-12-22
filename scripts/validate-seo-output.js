@@ -247,6 +247,23 @@ assert(sitemapUrls.every(url => url.startsWith(baseUrl + '/')), 'Sitemap contain
 
 assert(!fs.existsSync(path.join(distDir, 'feed.xml')), 'No misleading Merchant feed is generated for quotation-based products');
 
+// Guard every generated HTML/data/text output against unsupported purity or solid-metal claims.
+function collectOutputFiles(directory, files = []) {
+  if (!fs.existsSync(directory)) return files;
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const target = path.join(directory, entry.name);
+    if (entry.isDirectory()) collectOutputFiles(target, files);
+    else if (/\.(?:html|json|txt|xml)$/i.test(entry.name)) files.push(target);
+  }
+  return files;
+}
+const generatedCopyFiles = collectOutputFiles(distDir);
+const unsupportedMaterialClaim = /\b(?:pure|solid)\s+(?:red\s+)?(?:brass|copper)\b|\bhigh[-\s]?purity\s+brass\b|\b99\.9%\s*(?:pure\s*)?(?:red\s*)?copper\b|\bCuZn40\b|نحاس خالص|أعلى درجات النقاء|القاهرة التاريخية|القاهرة المعز/i;
+for (const filePath of generatedCopyFiles) {
+  const content = fs.readFileSync(filePath, 'utf8');
+  assert(!unsupportedMaterialClaim.test(content), `Generated output ${path.relative(distDir, filePath)} contains no unsupported material or location claims`);
+}
+
 // 5. Portfolio index: descriptive page semantics, not a retail offer catalog
 assert(/<title>TURATH Portfolio/i.test(portfolioIndexHtml), 'Portfolio index has a portfolio-focused title');
 assert(portfolioIndexHtml.includes(`<link rel="canonical" href="${baseUrl}/products/">`), 'Portfolio index has a clean canonical URL');
