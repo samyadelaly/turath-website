@@ -202,7 +202,10 @@ for (const item of allItems) {
   if (item._catSlug !== 'action') {
     assert(visibleWordCount >= 25, `Portfolio page ${item.id} has useful visible descriptive copy (at least 25 words; found ${visibleWordCount})`);
     assert(!/design defined by|design centres on|design details of|this lighting piece brings together/i.test(visibleDescriptionText), `Portfolio page ${item.id} does not use generic description placeholders`);
-    assert(html.includes('id="turath-product-language-toggle"'), `Portfolio page ${item.id} exposes the Arabic language toggle`);
+    assert(html.includes('id="turath-product-language-toggle"'), `Portfolio page ${item.id} exposes the bilingual language switch`);
+    assert(/data-turath-language="en"[\s\S]*data-turath-language="ar"/.test(html), `Portfolio page ${item.id} exposes both explicit language choices`);
+    assert(/id="turath-product-language-toggle"[\s\S]*?<h1 id="slider-title"/.test(html), `Portfolio page ${item.id} places the language switch above the product title`);
+    assert(!/id="turath-product-language-toggle"[^>]*class="[^"]*(?:bg-|border-\[#C5A059\]\/60)/.test(html), `Portfolio page ${item.id} uses a text-only language switch without a background`);
     assert(html.includes("window.__turathProductLanguage === 'ar'"), `Portfolio page ${item.id} switches visible title and description to Arabic`);
     assert(/"descriptionAr"\s*:\s*"[^"]*[\u0600-\u06FF]/.test(html), `Portfolio page ${item.id} embeds an Arabic product description`);
   }
