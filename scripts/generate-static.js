@@ -264,7 +264,7 @@ function syncCategoryVisibleCopy(html, catalogItems, categorySlug) {
   html = html.slice(0, slideDecl.start) + JSON.stringify(syncedSlides) + html.slice(slideDecl.end);
 
   // Keep the auxiliary catalog in step with the visible slides as well.
-  const catalogDecl = findJsArrayLiteral(html, /var\\s+__turathCatalog\\s*=/);
+  const catalogDecl = findJsArrayLiteral(html, /var\s+__turathCatalog\s*=/);
   if (catalogDecl) {
     const catalog = parseJsArrayLiteral(catalogDecl.text);
     if (Array.isArray(catalog)) {
