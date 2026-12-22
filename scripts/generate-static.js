@@ -440,6 +440,8 @@ function sanitizeUnsupportedMaterialClaims(value) {
     .replace(/نحاس أحمر نقي/g, 'نحاس أحمر')
     .replace(/النحاس الأصفر المصمت|نحاس أصفر مصمت/g, 'النحاس الأصفر')
     .replace(/النحاس الأحمر المصمت|نحاس أحمر مصمت/g, 'النحاس الأحمر')
+    .replace(/\s*مصمت(?:\s*100\s*%?)?/g, '')
+    .replace(/\s*100\s*%/g, '')
     .replace(/عضوي(?:ة)?/g, 'انسيابي')
     .replace(/قرصة زجاجية/g, 'سطح زجاجي')
     .replace(/القاهرة التاريخية/g, 'الجمالية، القاهرة')
@@ -1094,26 +1096,42 @@ for (const cat of CATEGORIES) {
         "titleEl.innerText = (window.__turathProductLanguage === 'ar') ? (currentItem.titleAr || currentItem.title) : (currentItem.titleEn || currentItem.title);\n        titleEl.setAttribute('lang', window.__turathProductLanguage === 'ar' ? 'ar' : 'en');\n        titleEl.setAttribute('dir', window.__turathProductLanguage === 'ar' ? 'rtl' : 'ltr');");
       pageHtml = pageHtml.replace(descAssignment,
         "descEl.innerText = (window.__turathProductLanguage === 'ar') ? (currentItem.descAr || currentItem.descriptionAr || currentItem.desc || currentItem.description) : (currentItem.descEn || currentItem.descriptionEn || currentItem.desc || currentItem.description);\n        descEl.setAttribute('lang', window.__turathProductLanguage === 'ar' ? 'ar' : 'en');\n        descEl.setAttribute('dir', window.__turathProductLanguage === 'ar' ? 'rtl' : 'ltr');");
-      const toggle = `<button id="turath-product-language-toggle" type="button" aria-pressed="false" class="absolute top-3 right-4 z-[60] rounded-sm border border-[#C5A059]/60 bg-black/50 px-3 py-1.5 text-[10px] tracking-widest text-[#D7C797] transition-colors hover:bg-black/80">العربية</button>`;
-      if (!/<p\s+id="slider-desc"[^>]*>[\s\S]*?<\/p>/i.test(pageHtml)) {
-        throw new Error(`[generate-static] Missing visible description slot for Arabic toggle on ${productId}`);
+      const languageSwitch = \`<div id="turath-product-language-toggle" role="group" aria-label="Choose product language" class="pointer-events-auto mb-3 flex items-center justify-center gap-2 text-[10px] md:text-xs tracking-[0.18em]">
+          <button type="button" data-turath-language="en" lang="en" aria-pressed="true" class="border-b border-[#C5A059] pb-0.5 text-[#D7C797] transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#C5A059]">EN</button>
+          <span aria-hidden="true" class="text-white/40">|</span>
+          <button type="button" data-turath-language="ar" lang="ar" aria-pressed="false" class="border-b border-transparent pb-0.5 text-white/65 transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#C5A059]">عربي</button>
+        </div>\`;
+      const titleWrapper = /(<div class="absolute top-\\[15%\\] md:top-\\[20%\\] left-0 w-full flex justify-center items-center z-40 px-4 pointer-events-none">\\s*)(<h1 id="slider-title"[\\s\\S]*?<\\/h1>)(\\s*<\\/div>)/i;
+      if (!titleWrapper.test(pageHtml)) {
+        throw new Error(\`[generate-static] Missing centered product title wrapper for language switch on \${productId}\`);
       }
-      pageHtml = pageHtml.replace(/(<p\s+id="slider-desc"[^>]*>[\s\S]*?<\/p>)/i, '$1\n' + toggle);
-      const toggleRuntime = `<script id="turath-product-language-runtime">
+      pageHtml = pageHtml.replace(titleWrapper, \`$1\${languageSwitch}\\n        $2$3\`);
+      const toggleRuntime = \`<script id="turath-product-language-runtime">
 (function () {
   window.__turathProductLanguage = 'en';
-  var button = document.getElementById('turath-product-language-toggle');
-  if (!button) return;
-  button.addEventListener('click', function () {
-    var isArabic = window.__turathProductLanguage !== 'ar';
-    window.__turathProductLanguage = isArabic ? 'ar' : 'en';
-    button.textContent = isArabic ? 'English' : 'العربية';
-    button.setAttribute('aria-pressed', isArabic ? 'true' : 'false');
+  var buttons = Array.from(document.querySelectorAll('[data-turath-language]'));
+  if (!buttons.length) return;
+  function setLanguage(language) {
+    window.__turathProductLanguage = language;
+    buttons.forEach(function (button) {
+      var active = button.getAttribute('data-turath-language') === language;
+      button.setAttribute('aria-pressed', active ? 'true' : 'false');
+      button.classList.toggle('text-[#D7C797]', active);
+      button.classList.toggle('text-white/65', !active);
+      button.classList.toggle('border-[#C5A059]', active);
+      button.classList.toggle('border-transparent', !active);
+    });
     if (typeof syncSlide === 'function' && typeof currentIndex !== 'undefined') syncSlide(currentIndex);
+  }
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      setLanguage(button.getAttribute('data-turath-language'));
+    });
   });
+  setLanguage('en');
 })();
-</script>`;
-      pageHtml = pageHtml.replace('</body>', toggleRuntime + '\n</body>');
+</script>\`;
+      pageHtml = pageHtml.replace('</body>', toggleRuntime + '\\n</body>');
     }
 
     // Mobile, installed app only: keep the card strip clear of a long description.
