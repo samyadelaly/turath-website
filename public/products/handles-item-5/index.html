@@ -23,7 +23,7 @@
         mobileMenu.style.removeProperty('opacity');
         mobileMenu.style.visibility = 'hidden';
         mobileMenu.style.pointerEvents = 'none';
-        mobileMenu.style.transform = 'translateY(100%)';
+        mobileMenu.style.transform = 'translateY()';
         document.body.classList.remove('overflow-hidden', 'menu-open');
         var trigger = document.getElementById('menu-trigger');
         if (trigger) trigger.setAttribute('aria-expanded', 'false');
@@ -68,7 +68,7 @@
     <!-- Geographic & Local Search Meta Tags -->
 
   <title>MINIMALIST T-BAR ESCUTCHEON PULL | TURATH</title>
-  <meta name="description" content="Brass door pull — a hand-made brass door pull, made to order in any size you need, and delivered in 10 to 25 days.">
+  <meta name="description" content="A precision-turned brass T-bar handle mounted to a softly radiused square backplate escutcheon in  golden brass. Handcrafted at TURATH&#39;s Cairo">
 
     <!-- Favicon & Icons -->
   <link rel="icon" type="image/x-icon" href="./favicon.ico">
@@ -83,11 +83,11 @@
   </script>
 
   <!-- Open Graph / Facebook / WhatsApp -->
-  <meta property="og:type" content="product">
+  <meta property="og:type" content="website">
   <meta property="og:site_name" content="TURATH Egypt — تراث لتصنيع النحاس">
   <meta property="og:url" content="https://turath-egypt.vercel.app/products/handles-item-5/">
   <meta property="og:title" content="MINIMALIST T-BAR ESCUTCHEON PULL | TURATH">
-  <meta property="og:description" content="Brass door pull — a hand-made brass door pull, made to order in any size you need, and delivered in 10 to 25 days.">
+  <meta property="og:description" content="A precision-turned brass T-bar handle mounted to a softly radiused square backplate escutcheon in  golden brass. Handcrafted at TURATH&#39;s Cairo">
   <meta property="og:image" content="https://turath-egypt.vercel.app/assets/images/handles/minimalist-tbar-escutcheon-pull.jpg">
   <meta property="og:image:secure_url" content="https://turath-egypt.vercel.app/assets/images/handles/minimalist-tbar-escutcheon-pull.jpg">
   <meta property="og:image:width" content="1200">
@@ -103,7 +103,7 @@
   <meta name="twitter:creator" content="@turath_egypt">
   <meta name="twitter:url" content="https://turath-egypt.vercel.app/products/handles-item-5/">
   <meta name="twitter:title" content="MINIMALIST T-BAR ESCUTCHEON PULL | TURATH">
-  <meta name="twitter:description" content="Brass door pull — a hand-made brass door pull, made to order in any size you need, and delivered in 10 to 25 days.">
+  <meta name="twitter:description" content="A precision-turned brass T-bar handle mounted to a softly radiused square backplate escutcheon in  golden brass. Handcrafted at TURATH&#39;s Cairo">
   <meta name="twitter:image" content="https://turath-egypt.vercel.app/assets/images/handles/minimalist-tbar-escutcheon-pull.jpg">
   <meta name="twitter:image:alt" content="MINIMALIST T-BAR ESCUTCHEON PULL - مقبض باب نحاسي على شكل حرف T مع قاعدة زخرفية | Handcrafted metalwork by TURATH">
 
@@ -113,7 +113,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Space+Mono:wght@700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS CDN -->
-
+
   <!-- Critical Anti-FOUC & Strict Sizing Styles -->
   <style>
     #preloader, #luxury-preloader, .preloader {
@@ -161,7 +161,7 @@
       position: absolute !important;
       top: 0 !important;
       left: 0 !important;
-      width: 100% !important;
+      width: !important;
       z-index: 50 !important;
       box-sizing: border-box !important;
     }
@@ -183,7 +183,7 @@
       position: absolute !important;
       top: 15% !important;
       left: 0 !important;
-      width: 100% !important;
+      width: !important;
       display: flex !important;
       justify-content: center !important;
       align-items: center !important;
@@ -194,7 +194,7 @@
       position: absolute !important;
       top: 50% !important;
       left: 0 !important;
-      width: 100% !important;
+      width: !important;
       transform: translateY(-50%) !important;
       display: flex !important;
       justify-content: space-between !important;
@@ -206,8 +206,8 @@
       position: absolute !important;
       top: 0 !important;
       left: 0 !important;
-      width: 100% !important;
-      height: 100% !important;
+      width: !important;
+      height: !important;
       -o-object-fit: cover !important;
          object-fit: cover !important;
     }
@@ -227,6 +227,12 @@
     function updateTurathDynamicMeta(item) {
       if (!item || window.location.pathname.includes('/products/')) return;
       if (!item) return;
+      if (window.history && window.history.replaceState && item.id) {
+        var selectedUrl = new URL(window.location.href);
+        selectedUrl.searchParams.set('product', item.id);
+        window.history.replaceState({ productId: item.id }, '', selectedUrl.toString());
+      }
+      return;
       var title = (item.title || '') + (item.titleAr ? ' | ' + item.titleAr : '') + ' | TURATH — Bespoke brass & Copper';
       var desc = ((item.desc || item.description || '') + (item.descAr || item.descriptionAr ? ' — ' + (item.descAr || item.descriptionAr) : '')).trim();
       var canonical = item.id ? ('https://turath-egypt.vercel.app/products/' + item.id + '/') : window.location.href.split('?')[0];
@@ -262,7 +268,7 @@
     }
   </script>
 
-  <!-- Product & Manufacturer JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
+  <!-- WebPage & Thing JSON-LD Schema for portfolio work -->
   <script type="application/ld+json">
   {
   "@context": "https://schema.org",
@@ -295,19 +301,24 @@
       "@id": "https://turath-egypt.vercel.app/products/handles-item-5/#webpage",
       "url": "https://turath-egypt.vercel.app/products/handles-item-5/",
       "name": "MINIMALIST T-BAR ESCUTCHEON PULL | TURATH",
-      "description": "Brass door pull — a hand-made brass door pull, made to order in any size you need, and delivered in 10 to 25 days. — مقبض باب نحاس — مقبض باب نحاسي يُصبّ ويُصقل بالكامل يدويًا، وتُنفّذ بأي مقاس تطلبه، والتسليم من ١٠ لـ٢٥ يوم.",
+      "description": "A precision-turned brass T-bar handle mounted to a softly radiused square backplate escutcheon in  golden brass. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days. — مقبض باب عصري بشكل حرف T مخروط بدقة من النحاس الأصفر ومثبت على قاعدة مربعة ناعمة الحواف. تُنفذ يدويًا في ورشة تراث بالقاهرة، ويمكن تصنيعها بالمقاسات المطلوبة بما يلائم المشروع، ومدة التسليم التقديرية من 10 إلى 25 يومًا.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://turath-egypt.vercel.app/handles"
+      },
       "mainEntity": {
-        "@id": "https://turath-egypt.vercel.app/products/handles-item-5/#product"
+        "@id": "https://turath-egypt.vercel.app/products/handles-item-5/#thing"
       },
       "publisher": {
         "@id": "https://turath-egypt.vercel.app/#organization"
       }
     },
     {
-      "@type": "Product",
-      "@id": "https://turath-egypt.vercel.app/products/handles-item-5/#product",
+      "@type": "Thing",
+      "@id": "https://turath-egypt.vercel.app/products/handles-item-5/#thing",
       "name": "MINIMALIST T-BAR ESCUTCHEON PULL",
-      "description": "Brass door pull — a hand-made brass door pull, made to order in any size you need, and delivered in 10 to 25 days. — مقبض باب نحاس — مقبض باب نحاسي يُصبّ ويُصقل بالكامل يدويًا، وتُنفّذ بأي مقاس تطلبه، والتسليم من ١٠ لـ٢٥ يوم.",
+      "description": "A precision-turned brass T-bar handle mounted to a softly radiused square backplate escutcheon in  golden brass. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days. — مقبض باب عصري بشكل حرف T مخروط بدقة من النحاس الأصفر ومثبت على قاعدة مربعة ناعمة الحواف. تُنفذ يدويًا في ورشة تراث بالقاهرة، ويمكن تصنيعها بالمقاسات المطلوبة بما يلائم المشروع، ومدة التسليم التقديرية من 10 إلى 25 يومًا.",
       "image": [
         "https://turath-egypt.vercel.app/assets/images/handles/minimalist-tbar-escutcheon-pull.jpg",
         "https://turath-egypt.vercel.app/assets/images/handles/minimalist-tbar-escutcheon-pull-desktop.jpg",
@@ -316,18 +327,12 @@
         "https://turath-egypt.vercel.app/assets/images/sheet-gallery/12ofaycQKQJj1OMn-BHknVh-undAlliVv.jpg"
       ],
       "url": "https://turath-egypt.vercel.app/products/handles-item-5/",
-      "sku": "TUR-HND-007",
-      "productID": "handles-item-5",
-      "brand": {
-        "@type": "Brand",
-        "name": "TURATH"
+      "mainEntityOfPage": {
+        "@id": "https://turath-egypt.vercel.app/products/handles-item-5/#webpage"
       },
-      "manufacturer": {
-        "@id": "https://turath-egypt.vercel.app/#organization"
-      },
-      "category": "Bespoke Brass Handles",
+      "material": "Yellow Brass (النحاس الأصفر)",
       "alternateName": "مقبض باب نحاسي على شكل حرف T مع قاعدة زخرفية",
-      "material": "Yellow Brass (النحاس الأصفر)"
+      "disambiguatingDescription": "Material recorded in the TURATH catalog: Yellow Brass (النحاس الأصفر)."
     }
   ]
 }
@@ -390,7 +395,7 @@
     }
     main > div {
       position: relative !important;
-      width: 100% !important;
+      width: !important;
       max-width: none !important;
       height: 100dvh !important;
       aspect-ratio: auto !important;
@@ -403,8 +408,8 @@
     main > div > picture {
       position: absolute !important;
       inset: 0 !important;
-      width: 100% !important;
-      height: 100% !important;
+      width: !important;
+      height: !important;
       padding: 0 !important;
       display: flex !important;
       align-items: center !important;
@@ -421,10 +426,10 @@
       right: auto !important;
       bottom: auto !important;
       left: auto !important;
-      width: 100% !important;
-      height: 100% !important;
-      max-width: 100% !important;
-      max-height: 100% !important;
+      width: !important;
+      height: !important;
+      max-width: !important;
+      max-height: !important;
       -o-object-fit: contain !important;
          object-fit: contain !important;
       -o-object-position: center center !important;
@@ -508,8 +513,8 @@
     }
     .turath-gallery-thumb img {
       position: static !important;
-      width: 100% !important;
-      height: 100% !important;
+      width: !important;
+      height: !important;
       -o-object-fit: contain !important;
          object-fit: contain !important;
       -o-object-position: center center !important;
@@ -672,14 +677,23 @@
       }
     }
   </style>
-  <link rel="stylesheet" crossorigin href="./assets/style--9gId9U0.css">
+  <link rel="stylesheet" crossorigin href="./assets/style-CaO_MOwp.css">
+<script id="turath-product-language-context">
+(function () {
+  var language = new URLSearchParams(window.location.search).get('lang') === 'ar' ? 'ar' : 'en';
+  window.__turathProductLanguage = language;
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.classList.toggle('is-rtl', language === 'ar');
+})();
+</script>
 </head>
 <body class="bg-[#050505] text-white antialiased overflow-hidden selection:bg-[#D7C797] selection:text-black loading-lock">
   <!-- Meta Pixel noscript fallback -->
   <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=148068092481360&ev=PageView&noscript=1"
   /></noscript>
       <!-- Premium Knockout Preloader -->
-  <!-- تثبيت شاشة اللودر المعتمة 100% مع تفريغ الكلمة بقناع SVG -->
+  <!-- تثبيت شاشة اللودر المعتمة مع تفريغ الكلمة بقناع SVG -->
   <div id="loader" class="loader-wrapper preloader">
     <svg class="loader-svg" width="100%" height="100%">
       <defs>
@@ -722,10 +736,10 @@
     <div class="relative w-full h-[100dvh] md:h-[90vh] md:aspect-[9/16] md:mx-auto bg-black lg:h-[100dvh] lg:w-full lg:max-w-none lg:aspect-auto lg:rounded-none lg:shadow-none lg:my-0 lg:overflow-hidden">
       
       <!-- Top Navbar -->
-      <div class="w-full grid grid-cols-3 items-center px-4 py-4 md:px-10 md:py-6 z-50 absolute top-0 left-0 bg-gradient-to-b from-black/80 via-black/40 to-transparent" style="position: absolute; top: 0; left: 0; width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; z-index: 50;">
+      <div class="w-full grid grid-cols-3 items-center px-4 py-4 md:px-10 md:py-6 z-50 absolute top-0 left-0 bg-gradient-to-b from-black/80 via-black/40 to-transparent" style="position: absolute; top: 0; left: 0; width:; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; z-index: 50;">
         <div class="justify-self-start flex items-center gap-4">
-          <a href="index.html#gallery" class="arrow-turath text-[#D7C797] text-3xl font-light hover:opacity-70 transition-opacity cursor-pointer leading-none" aria-label="Back to Collections" title="Back to Collections">&larr;</a>
-          <a href="handrails.html" class="arrow-turath-next text-[#D7C797] text-3xl font-light hover:opacity-70 transition-opacity cursor-pointer leading-none" aria-label="Next Collection: Handrails & Balustrades" title="Next Collection: Handrails & Balustrades">&rarr;</a>
+          <a href="/#gallery" class="arrow-turath text-[#D7C797] text-3xl font-light hover:opacity-70 transition-opacity cursor-pointer leading-none" aria-label="Back to Collections" title="Back to Collections">&larr;</a>
+          <a href="/handrails" class="arrow-turath-next text-[#D7C797] text-3xl font-light hover:opacity-70 transition-opacity cursor-pointer leading-none" aria-label="Next Collection: Handrails & Balustrades" title="Next Collection: Handrails & Balustrades">&rarr;</a>
         </div>
         <span class="justify-self-center page-title-turath text-center whitespace-nowrap text-xs md:text-sm font-light tracking-[0.2em] sm:tracking-[0.3em] uppercase text-white/90">BRASS DOOR HANDLES</span>
         <div class="justify-self-end flex items-center gap-3" style="justify-self: end; display: flex; align-items: center; gap: 0.75rem;">
@@ -758,7 +772,7 @@
       
       <!-- Bottom Overlay: AI Description & Dashes -->
       <div class="absolute bottom-0 left-0 w-full p-6 pb-10 bg-gradient-to-t from-black/95 via-black/60 to-transparent z-50 flex flex-col items-center gap-6">
-        <p id="slider-desc" class="text-white/90 text-sm md:text-base lg:text-lg font-light tracking-wide text-center max-w-md lg:max-w-2xl drop-shadow-md leading-relaxed min-h-[3rem]">Brass door pull — a hand-made brass door pull, made to order in any size you need, and delivered in 10 to 25 days.</p>
+        <p id="slider-desc" class="text-white/90 text-sm md:text-base lg:text-lg font-light tracking-wide text-center max-w-md lg:max-w-2xl drop-shadow-md leading-relaxed min-h-[3rem]">A precision-turned brass T-bar handle mounted to a softly radiused square backplate escutcheon in  golden brass. Handcrafted at TURATH&#39;s Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.</p>
         <div id="dashes-container" class="flex justify-center items-center gap-2 sm:gap-2.5 w-full max-w-xs sm:max-w-sm px-4 overflow-hidden"></div>
       </div>
     </div>
@@ -815,7 +829,7 @@
     })();
   </script>
   <script>
-    const sliderData = [{"src":"/assets/images/handles/minimalist-tbar-escutcheon-pull.jpg","desktopSrc":"/assets/images/handles/minimalist-tbar-escutcheon-pull-desktop.jpg","title":"MINIMALIST T-BAR ESCUTCHEON PULL","desc":"A precision-turned brass T-bar handle mounted to a softly radiused square backplate escutcheon in  golden brass.","id":"handles-item-5","sheetProductId":"TUR-HND-007","width":571,"height":1024,"desktopWidth":1376,"desktopHeight":768,"gallery":[{"src":"/assets/images/handles/minimalist-tbar-escutcheon-pull.jpg","thumb":"/assets/images/handles/minimalist-tbar-escutcheon-pull.jpg","width":571,"height":1024,"desktopSrc":"/assets/images/handles/minimalist-tbar-escutcheon-pull-desktop.jpg","desktopWidth":1376,"desktopHeight":768},{"src":"/assets/images/sheet-gallery/1LjMb6_HciiBaM_Z6S1CjAaQjmNm37Eor.jpg","thumb":"/assets/images/sheet-gallery/1LjMb6_HciiBaM_Z6S1CjAaQjmNm37Eor.jpg","width":1530,"height":2720,"desktopSrc":"/assets/images/sheet-gallery/1ltH-DFNUsAm1_zsZglIT-3qLSYl1MWw0.jpg","desktopWidth":2720,"desktopHeight":1530},{"src":"/assets/images/sheet-gallery/15cMsNdPYkIDuYHCyJc07aR0DAeIIFuVg.jpg","thumb":"/assets/images/sheet-gallery/15cMsNdPYkIDuYHCyJc07aR0DAeIIFuVg.jpg","width":2160,"height":3840,"desktopSrc":"/assets/images/sheet-gallery/11s3oHyUa7EzRjNUV1vWjc9ZdUSd3Y-mo.jpg","desktopWidth":1376,"desktopHeight":768},{"src":"/assets/images/sheet-gallery/1JVcjGye48LVKOu0IHMJHLRAH0W0jotYB.jpg","thumb":"/assets/images/sheet-gallery/1JVcjGye48LVKOu0IHMJHLRAH0W0jotYB.jpg","width":2160,"height":3840,"desktopSrc":"/assets/images/sheet-gallery/12ofaycQKQJj1OMn-BHknVh-undAlliVv.jpg","desktopWidth":1376,"desktopHeight":768},{"src":"/assets/images/sheet-gallery/1Pb_DdbWMffVY2qKLH8gdADnG5TPFpGPi.jpg","thumb":"/assets/images/sheet-gallery/1Pb_DdbWMffVY2qKLH8gdADnG5TPFpGPi.jpg","width":2160,"height":3840,"desktopSrc":"/assets/images/sheet-gallery/16mgZ87-HN-wbmSGRR2YckCkEbXgjAGv1.jpg","desktopWidth":1376,"desktopHeight":768}]}];
+    const sliderData = [{"src":"/assets/images/handles/minimalist-tbar-escutcheon-pull.jpg","desktopSrc":"/assets/images/handles/minimalist-tbar-escutcheon-pull-desktop.jpg","title":"MINIMALIST T-BAR ESCUTCHEON PULL","desc":"A precision-turned brass T-bar handle mounted to a softly radiused square backplate escutcheon in  golden brass. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.","id":"handles-item-5","sheetProductId":"TUR-HND-007","width":571,"height":1024,"desktopWidth":1376,"desktopHeight":768,"gallery":[{"src":"/assets/images/handles/minimalist-tbar-escutcheon-pull.jpg","thumb":"/assets/images/handles/minimalist-tbar-escutcheon-pull.jpg","width":571,"height":1024,"desktopSrc":"/assets/images/handles/minimalist-tbar-escutcheon-pull-desktop.jpg","desktopWidth":1376,"desktopHeight":768},{"src":"/assets/images/sheet-gallery/1LjMb6_HciiBaM_Z6S1CjAaQjmNm37Eor.jpg","thumb":"/assets/images/sheet-gallery/1LjMb6_HciiBaM_Z6S1CjAaQjmNm37Eor.jpg","width":1530,"height":2720,"desktopSrc":"/assets/images/sheet-gallery/1ltH-DFNUsAm1_zsZglIT-3qLSYl1MWw0.jpg","desktopWidth":2720,"desktopHeight":1530},{"src":"/assets/images/sheet-gallery/15cMsNdPYkIDuYHCyJc07aR0DAeIIFuVg.jpg","thumb":"/assets/images/sheet-gallery/15cMsNdPYkIDuYHCyJc07aR0DAeIIFuVg.jpg","width":2160,"height":3840,"desktopSrc":"/assets/images/sheet-gallery/11s3oHyUa7EzRjNUV1vWjc9ZdUSd3Y-mo.jpg","desktopWidth":1376,"desktopHeight":768},{"src":"/assets/images/sheet-gallery/1JVcjGye48LVKOu0IHMJHLRAH0W0jotYB.jpg","thumb":"/assets/images/sheet-gallery/1JVcjGye48LVKOu0IHMJHLRAH0W0jotYB.jpg","width":2160,"height":3840,"desktopSrc":"/assets/images/sheet-gallery/12ofaycQKQJj1OMn-BHknVh-undAlliVv.jpg","desktopWidth":1376,"desktopHeight":768},{"src":"/assets/images/sheet-gallery/1Pb_DdbWMffVY2qKLH8gdADnG5TPFpGPi.jpg","thumb":"/assets/images/sheet-gallery/1Pb_DdbWMffVY2qKLH8gdADnG5TPFpGPi.jpg","width":2160,"height":3840,"desktopSrc":"/assets/images/sheet-gallery/16mgZ87-HN-wbmSGRR2YckCkEbXgjAGv1.jpg","desktopWidth":1376,"desktopHeight":768}],"titleEn":"MINIMALIST T-BAR ESCUTCHEON PULL","titleAr":"مقبض باب نحاسي على شكل حرف T مع قاعدة زخرفية","description":"A precision-turned brass T-bar handle mounted to a softly radiused square backplate escutcheon in  golden brass. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.","descEn":"A precision-turned brass T-bar handle mounted to a softly radiused square backplate escutcheon in  golden brass. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.","descriptionEn":"A precision-turned brass T-bar handle mounted to a softly radiused square backplate escutcheon in  golden brass. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.","descAr":"مقبض باب عصري بشكل حرف T مخروط بدقة من النحاس الأصفر ومثبت على قاعدة مربعة ناعمة الحواف. تُنفذ يدويًا في ورشة تراث بالقاهرة، ويمكن تصنيعها بالمقاسات المطلوبة بما يلائم المشروع، ومدة التسليم التقديرية من 10 إلى 25 يومًا.","descriptionAr":"مقبض باب عصري بشكل حرف T مخروط بدقة من النحاس الأصفر ومثبت على قاعدة مربعة ناعمة الحواف. تُنفذ يدويًا في ورشة تراث بالقاهرة، ويمكن تصنيعها بالمقاسات المطلوبة بما يلائم المشروع، ومدة التسليم التقديرية من 10 إلى 25 يومًا."}];
 
     // Read initial product from URL if present: ?product=...-item-2 or ?item=2
         const urlParams = new URLSearchParams(window.location.search);
@@ -848,8 +862,26 @@
     let activeOrigGalleryIndex = 0;
     let galleryFadeTimer = null;
     let galleryFadeToken = 0;
+    let galleryAutoTimer = null;
+    let galleryAutoPaused = false;
+
+    function scheduleGalleryAutoPlay() {
+      clearTimeout(galleryAutoTimer);
+      if (galleryAutoPaused) return;
+      var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
+      var item = data[currentIndex];
+      var gallery = getProductGalleryItems(item);
+      if (gallery.length < 2) return;
+      galleryAutoTimer = setTimeout(function () {
+        if (galleryAutoPaused) return;
+        var nextIndex = (activeGalleryIndex + 1) % gallery.length;
+        selectGalleryImage(nextIndex, true);
+      }, 5000);
+    }
 
     if (galleryThumbsEl) {
+      galleryThumbsEl.addEventListener('pointerenter', function () { galleryAutoPaused = true; clearTimeout(galleryAutoTimer); });
+      galleryThumbsEl.addEventListener('pointerleave', function () { galleryAutoPaused = false; scheduleGalleryAutoPlay(); });
       ['touchstart', 'touchend', 'mousedown'].forEach((evtName) => {
         galleryThumbsEl.addEventListener(evtName, (e) => { e.stopPropagation(); }, { passive: true });
       });
@@ -987,7 +1019,7 @@
       });
     }
 
-    function selectGalleryImage(thumbIdx) {
+    function selectGalleryImage(thumbIdx, fromAutoPlay) {
       var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
       var currentItem = data[currentIndex];
       var gallery = getProductGalleryItems(currentItem);
@@ -996,6 +1028,7 @@
       activeGalleryIndex = thumbIdx;
       activeOrigGalleryIndex = (gallery[activeGalleryIndex] && typeof gallery[activeGalleryIndex].__origIdx === 'number') ? gallery[activeGalleryIndex].__origIdx : thumbIdx;
       updateActiveGalleryThumbUI();
+      scheduleGalleryAutoPlay();
 
       if (!imgEl) return;
       clearTimeout(galleryFadeTimer);
@@ -1074,6 +1107,7 @@
       });
       galleryThumbsEl.classList.add('is-visible');
       galleryThumbsEl.setAttribute('aria-hidden', 'false');
+      scheduleGalleryAutoPlay();
     }
 
     function syncSlide(idx) {
@@ -1081,6 +1115,7 @@
       if (!data || !data[idx]) return;
       var currentItem = data[idx];
       clearTimeout(galleryFadeTimer);
+      clearTimeout(galleryAutoTimer);
       galleryFadeToken++;
       activeGalleryIndex = 0;
       var slides = getEffectiveSlides(currentItem, isDesktopViewport());
@@ -1089,10 +1124,15 @@
       applyMainImageMedia(currentItem, activeMedia, 0);
       renderProductGallery(currentItem);
       if (titleEl) {
-        titleEl.innerText = (currentItem.titleEn || currentItem.title);
+        titleEl.innerText = (window.__turathProductLanguage === 'ar') ? (currentItem.titleAr || currentItem.title) : (currentItem.titleEn || currentItem.title);
+        titleEl.setAttribute('lang', window.__turathProductLanguage === 'ar' ? 'ar' : 'en');
+        titleEl.setAttribute('dir', window.__turathProductLanguage === 'ar' ? 'rtl' : 'ltr');
+        if (window.location.pathname.includes('/products/')) document.title = titleEl.innerText + ' | TURATH';
       }
       if (descEl) {
-        descEl.innerText = (currentItem.descEn || currentItem.descriptionEn || currentItem.desc || currentItem.description);
+        descEl.innerText = (window.__turathProductLanguage === 'ar') ? (currentItem.descAr || currentItem.descriptionAr || currentItem.desc || currentItem.description) : (currentItem.descEn || currentItem.descriptionEn || currentItem.desc || currentItem.description);
+        descEl.setAttribute('lang', window.__turathProductLanguage === 'ar' ? 'ar' : 'en');
+        descEl.setAttribute('dir', window.__turathProductLanguage === 'ar' ? 'rtl' : 'ltr');
       }
     }
     // END TURATH Product Multi-Image Gallery Runtime
@@ -1244,7 +1284,7 @@
           : `${categorySlug}-item-${(typeof currentIndex !== 'undefined' ? currentIndex : 0) + 1}`;
         
         const title = (currentItem && currentItem.title) || (typeof titleEl !== 'undefined' && titleEl ? titleEl.innerText : document.title);
-        const desc = (currentItem && currentItem.desc) || ('A handcrafted authentic pure brass masterpiece by Turath Egypt.');
+        const desc = (currentItem && currentItem.desc) || ('A handcrafted authentic Yellow Brass masterpiece by Turath Egypt.');
         
         const shareUrl = `https://turath-egypt.vercel.app/products/${activeProductId}/`;
         const shareTitle = title + ' | Turath Egypt';
@@ -1531,7 +1571,7 @@
   </script>
   <script>
     // Enrich slider items with metadata from catalog for instant reactive SEO
-    var __turathCatalog = [{"id":"handles-item-5","title":"MINIMALIST T-BAR ESCUTCHEON PULL","titleAr":"MINIMALIST T-BAR ESCUTCHEON PULL","description":"A precision-turned brass T-bar handle mounted to a softly radiused square backplate escutcheon in  golden brass.","descriptionAr":"مقبض باب نحاس — مقبض باب نحاسي يُصبّ ويُصقل بالكامل يدويًا، وتُنفّذ بأي مقاس تطلبه، والتسليم من ١٠ لـ٢٥ يوم.","keywords":"مقابض أبواب، مقابض نحاس، سبك نحاس، إكسسوارات فاخرة، نحاس خالص، تراث، Turath, Door Pulls, Brass Handles, Bespoke Hardware, Sand Casting, Luxury Villas, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/handles/minimalist-tbar-escutcheon-pull.jpg","categorySlug":"handles","categoryTitle":"Bespoke Handles","categoryTitleAr":"مقابض أبواب نحاسية فاخرة","categoryFile":"handles.html"}];
+    var __turathCatalog = [{"id":"handles-item-5","title":"MINIMALIST T-BAR ESCUTCHEON PULL","titleAr":"مقبض باب نحاسي على شكل حرف T مع قاعدة زخرفية","description":"A precision-turned brass T-bar handle mounted to a softly radiused square backplate escutcheon in  golden brass. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.","descriptionAr":"مقبض باب عصري بشكل حرف T مخروط بدقة من النحاس الأصفر ومثبت على قاعدة مربعة ناعمة الحواف. تُنفذ يدويًا في ورشة تراث بالقاهرة، ويمكن تصنيعها بالمقاسات المطلوبة بما يلائم المشروع، ومدة التسليم التقديرية من 10 إلى 25 يومًا.","keywords":"مقابض أبواب، مقابض نحاس، سبك نحاس، إكسسوارات فاخرة، نحاس، تراث، Turath, Door Pulls, Brass Handles, Bespoke Hardware, Sand Casting, Luxury Villas, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/handles/minimalist-tbar-escutcheon-pull.jpg","categorySlug":"handles","categoryTitle":"Bespoke Handles","categoryTitleAr":"مقابض أبواب نحاسية فاخرة","categoryFile":"handles.html","titleEn":"MINIMALIST T-BAR ESCUTCHEON PULL","desc":"A precision-turned brass T-bar handle mounted to a softly radiused square backplate escutcheon in  golden brass. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.","descEn":"A precision-turned brass T-bar handle mounted to a softly radiused square backplate escutcheon in  golden brass. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.","descriptionEn":"A precision-turned brass T-bar handle mounted to a softly radiused square backplate escutcheon in  golden brass. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.","descAr":"مقبض باب عصري بشكل حرف T مخروط بدقة من النحاس الأصفر ومثبت على قاعدة مربعة ناعمة الحواف. تُنفذ يدويًا في ورشة تراث بالقاهرة، ويمكن تصنيعها بالمقاسات المطلوبة بما يلائم المشروع، ومدة التسليم التقديرية من 10 إلى 25 يومًا."}];
     var __dataArray = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));
     if (__dataArray && __dataArray.length) {
       __dataArray.forEach(function(item, idx) {
@@ -1554,7 +1594,7 @@
   <noscript>
     <div class="sr-only">
       <h2>MINIMALIST T-BAR ESCUTCHEON PULL — مقبض باب نحاسي على شكل حرف T مع قاعدة زخرفية</h2>
-      <p>Brass door pull — a hand-made brass door pull, made to order in any size you need, and delivered in 10 to 25 days. — مقبض باب نحاس — مقبض باب نحاسي يُصبّ ويُصقل بالكامل يدويًا، وتُنفّذ بأي مقاس تطلبه، والتسليم من ١٠ لـ٢٥ يوم.</p>
+      <p>A precision-turned brass T-bar handle mounted to a softly radiused square backplate escutcheon in  golden brass. Handcrafted at TURATH&#39;s Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days. — مقبض باب عصري بشكل حرف T مخروط بدقة من النحاس الأصفر ومثبت على قاعدة مربعة ناعمة الحواف. تُنفذ يدويًا في ورشة تراث بالقاهرة، ويمكن تصنيعها بالمقاسات المطلوبة بما يلائم المشروع، ومدة التسليم التقديرية من 10 إلى 25 يومًا.</p>
       <p>Material: Yellow Brass (النحاس الأصفر). Handcrafted at TURATH's workshop in Wekalet Kahla, Bab El-Nasr, El-Gamaliya, Cairo, Egypt. Custom bespoke fabrication.</p>
       <nav aria-label="Product Navigation">
         <a href="/products/handles-item-4/">Previous: PAIR CAST BRASS BRANCH PULLS</a>
@@ -1564,5 +1604,83 @@
     </div>
   </noscript>
 
+<script id="turath-product-language-navigation">
+(function () {
+  var language = window.__turathProductLanguage || 'en';
+  var backLink = document.querySelector('a.arrow-turath');
+  if (backLink) {
+    backLink.href = language === 'ar' ? '/handles-ar' : '/handles';
+    backLink.setAttribute('aria-label', language === 'ar' ? 'العودة إلى مجموعة مقابض أبواب نحاسية فاخرة' : 'Back to Bespoke Brass Handles Collection');
+  }
+  if (language === 'ar') {
+    ['prev-btn', 'next-btn'].forEach(function (id) {
+      var link = document.getElementById(id);
+      if (!link || !link.href) return;
+      var url = new URL(link.href, window.location.origin);
+      url.searchParams.set('lang', 'ar');
+      link.href = url.pathname + url.search + url.hash;
+    });
+  }
+  var title = document.getElementById('slider-title');
+  if (title) document.title = title.textContent.trim() + ' | TURATH';
+})();
+</script>
+<style id="turath-bottom-stack-css">/* turath-bottom-stack: installed app only. Cards rise by exactly the description's growth.
+       -22px is the offset the page already applies (@media max-width:767px); it is kept
+       verbatim so a short description renders exactly as it does today. */
+    @media (display-mode: standalone) and (max-width: 1024px) and (orientation: portrait) {
+      body:has(#product-gallery-thumbs) main > div #product-gallery-thumbs {
+        transform: translate(-50%, calc(-22px - var(--turath-desc-extra, 0px))) !important;
+      }
+    }</style>
+<script id="turath-bottom-stack">/* turath-bottom-stack: installed app only. Raises the card strip when the description grows past
+   the standard 4-line height, and lets it sit back at the standard height when shorter.
+   The dash row is never touched. No-op in a normal browser tab. */
+(function () {
+  var MQ = '(display-mode: standalone) and (max-width: 1024px) and (orientation: portrait)';
+  var BASE = 69; /* px — 4 lines at 12.5px font / 1.38 line-height */
+  var mq = window.matchMedia ? window.matchMedia(MQ) : null;
+
+  function rootEl() { return document.querySelector('main > div'); }
+  function descEl() { return document.getElementById('slider-desc'); }
+
+  function sync() {
+    var root = rootEl();
+    var desc = descEl();
+    if (!root || !desc) return;
+    if (!mq || !mq.matches) {
+      root.style.removeProperty('--turath-desc-extra');
+      return;
+    }
+    var h = Math.round(desc.getBoundingClientRect().height * 100) / 100;
+    var extra = h - BASE;
+    if (!(extra > 0)) extra = 0;
+    root.style.setProperty('--turath-desc-extra', extra + 'px');
+  }
+
+  function start() {
+    sync();
+    var desc = descEl();
+    if (window.ResizeObserver && desc) {
+      try { new ResizeObserver(sync).observe(desc); } catch (e) {}
+    }
+    window.addEventListener('resize', sync);
+    window.addEventListener('orientationchange', sync);
+    if (mq && mq.addEventListener) mq.addEventListener('change', sync);
+    /* the slider swaps the text without a resize */
+    document.addEventListener('click', function () {
+      setTimeout(sync, 60);
+      setTimeout(sync, 320);
+    }, true);
+    document.addEventListener('keydown', function () { setTimeout(sync, 60); }, true);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+  window.addEventListener('load', sync);
+})();</script>
 </body>
 </html>

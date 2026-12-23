@@ -23,7 +23,7 @@
         mobileMenu.style.removeProperty('opacity');
         mobileMenu.style.visibility = 'hidden';
         mobileMenu.style.pointerEvents = 'none';
-        mobileMenu.style.transform = 'translateY(100%)';
+        mobileMenu.style.transform = 'translateY()';
         document.body.classList.remove('overflow-hidden', 'menu-open');
         var trigger = document.getElementById('menu-trigger');
         if (trigger) trigger.setAttribute('aria-expanded', 'false');
@@ -68,7 +68,7 @@
     <!-- Geographic & Local Search Meta Tags -->
 
   <title>TIERED BRASS TUBULAR NESTING TABLES | TURATH</title>
-  <meta name="description" content="Brass table — a hand-made brass table, made to order in any size you need, and delivered in 10 to 25 days.">
+  <meta name="description" content="A refined pair of tiered accent tables featuring slender  brass columns and cross stretchers designed for clear glass tops. Handcrafted at TURATH&#39;s">
 
     <!-- Favicon & Icons -->
   <link rel="icon" type="image/x-icon" href="./favicon.ico">
@@ -83,11 +83,11 @@
   </script>
 
   <!-- Open Graph / Facebook / WhatsApp -->
-  <meta property="og:type" content="product">
+  <meta property="og:type" content="website">
   <meta property="og:site_name" content="TURATH Egypt — تراث لتصنيع النحاس">
   <meta property="og:url" content="https://turath-egypt.vercel.app/products/tables-item-2/">
   <meta property="og:title" content="TIERED BRASS TUBULAR NESTING TABLES | TURATH">
-  <meta property="og:description" content="Brass table — a hand-made brass table, made to order in any size you need, and delivered in 10 to 25 days.">
+  <meta property="og:description" content="A refined pair of tiered accent tables featuring slender  brass columns and cross stretchers designed for clear glass tops. Handcrafted at TURATH&#39;s">
   <meta property="og:image" content="https://turath-egypt.vercel.app/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg">
   <meta property="og:image:secure_url" content="https://turath-egypt.vercel.app/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg">
   <meta property="og:image:width" content="1200">
@@ -103,7 +103,7 @@
   <meta name="twitter:creator" content="@turath_egypt">
   <meta name="twitter:url" content="https://turath-egypt.vercel.app/products/tables-item-2/">
   <meta name="twitter:title" content="TIERED BRASS TUBULAR NESTING TABLES | TURATH">
-  <meta name="twitter:description" content="Brass table — a hand-made brass table, made to order in any size you need, and delivered in 10 to 25 days.">
+  <meta name="twitter:description" content="A refined pair of tiered accent tables featuring slender  brass columns and cross stretchers designed for clear glass tops. Handcrafted at TURATH&#39;s">
   <meta name="twitter:image" content="https://turath-egypt.vercel.app/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg">
   <meta name="twitter:image:alt" content="TIERED BRASS TUBULAR NESTING TABLES - طاولات جانبية نحاسية متداخلة بطبقات | Handcrafted metalwork by TURATH">
 
@@ -113,7 +113,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Space+Mono:wght@700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS CDN -->
-
+
   <!-- Critical Anti-FOUC & Strict Sizing Styles -->
   <style>
     #preloader, #luxury-preloader, .preloader {
@@ -161,7 +161,7 @@
       position: absolute !important;
       top: 0 !important;
       left: 0 !important;
-      width: 100% !important;
+      width: !important;
       z-index: 50 !important;
       box-sizing: border-box !important;
     }
@@ -183,7 +183,7 @@
       position: absolute !important;
       top: 15% !important;
       left: 0 !important;
-      width: 100% !important;
+      width: !important;
       display: flex !important;
       justify-content: center !important;
       align-items: center !important;
@@ -194,7 +194,7 @@
       position: absolute !important;
       top: 50% !important;
       left: 0 !important;
-      width: 100% !important;
+      width: !important;
       transform: translateY(-50%) !important;
       display: flex !important;
       justify-content: space-between !important;
@@ -206,8 +206,8 @@
       position: absolute !important;
       top: 0 !important;
       left: 0 !important;
-      width: 100% !important;
-      height: 100% !important;
+      width: !important;
+      height: !important;
       -o-object-fit: cover !important;
          object-fit: cover !important;
     }
@@ -227,6 +227,12 @@
     function updateTurathDynamicMeta(item) {
       if (!item || window.location.pathname.includes('/products/')) return;
       if (!item) return;
+      if (window.history && window.history.replaceState && item.id) {
+        var selectedUrl = new URL(window.location.href);
+        selectedUrl.searchParams.set('product', item.id);
+        window.history.replaceState({ productId: item.id }, '', selectedUrl.toString());
+      }
+      return;
       var title = (item.title || '') + (item.titleAr ? ' | ' + item.titleAr : '') + ' | TURATH — Bespoke brass & Copper';
       var desc = ((item.desc || item.description || '') + (item.descAr || item.descriptionAr ? ' — ' + (item.descAr || item.descriptionAr) : '')).trim();
       var canonical = item.id ? ('https://turath-egypt.vercel.app/products/' + item.id + '/') : window.location.href.split('?')[0];
@@ -262,7 +268,7 @@
     }
   </script>
 
-  <!-- Product & Manufacturer JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
+  <!-- WebPage & Thing JSON-LD Schema for portfolio work -->
   <script type="application/ld+json">
   {
   "@context": "https://schema.org",
@@ -295,19 +301,24 @@
       "@id": "https://turath-egypt.vercel.app/products/tables-item-2/#webpage",
       "url": "https://turath-egypt.vercel.app/products/tables-item-2/",
       "name": "TIERED BRASS TUBULAR NESTING TABLES | TURATH",
-      "description": "Brass table — a hand-made brass table, made to order in any size you need, and delivered in 10 to 25 days. — ترابيزة نحاس — ترابيزة نحاسية تُصنع بالكامل يدويًا، وتُنفّذ بأي مقاس تطلبه، والتسليم من ١٠ لـ٢٥ يوم.",
+      "description": "A refined pair of tiered accent tables featuring slender  brass columns and cross stretchers designed for clear glass tops. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days. — طقم مزدوج من الطاولات الجانبية بقوائم رشيقة من النحاس الأصفر المصنفر مصمم لاستقبال أسطح زجاجية شفافة. تُنفذ يدويًا في ورشة تراث بالقاهرة، ويمكن تصنيعها بالمقاسات المطلوبة بما يلائم المشروع، ومدة التسليم التقديرية من 10 إلى 25 يومًا.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://turath-egypt.vercel.app/tables"
+      },
       "mainEntity": {
-        "@id": "https://turath-egypt.vercel.app/products/tables-item-2/#product"
+        "@id": "https://turath-egypt.vercel.app/products/tables-item-2/#thing"
       },
       "publisher": {
         "@id": "https://turath-egypt.vercel.app/#organization"
       }
     },
     {
-      "@type": "Product",
-      "@id": "https://turath-egypt.vercel.app/products/tables-item-2/#product",
+      "@type": "Thing",
+      "@id": "https://turath-egypt.vercel.app/products/tables-item-2/#thing",
       "name": "TIERED BRASS TUBULAR NESTING TABLES",
-      "description": "Brass table — a hand-made brass table, made to order in any size you need, and delivered in 10 to 25 days. — ترابيزة نحاس — ترابيزة نحاسية تُصنع بالكامل يدويًا، وتُنفّذ بأي مقاس تطلبه، والتسليم من ١٠ لـ٢٥ يوم.",
+      "description": "A refined pair of tiered accent tables featuring slender  brass columns and cross stretchers designed for clear glass tops. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days. — طقم مزدوج من الطاولات الجانبية بقوائم رشيقة من النحاس الأصفر المصنفر مصمم لاستقبال أسطح زجاجية شفافة. تُنفذ يدويًا في ورشة تراث بالقاهرة، ويمكن تصنيعها بالمقاسات المطلوبة بما يلائم المشروع، ومدة التسليم التقديرية من 10 إلى 25 يومًا.",
       "image": [
         "https://turath-egypt.vercel.app/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg",
         "https://turath-egypt.vercel.app/assets/images/tables/tiered-brass-tubular-nesting-tables-desktop.jpg",
@@ -316,18 +327,12 @@
         "https://turath-egypt.vercel.app/assets/images/sheet-gallery/1nt1r--DwVUpBmYc3jMAWUFl3x3_7u8ty.jpg"
       ],
       "url": "https://turath-egypt.vercel.app/products/tables-item-2/",
-      "sku": "TUR-TBL-004",
-      "productID": "tables-item-2",
-      "brand": {
-        "@type": "Brand",
-        "name": "TURATH"
+      "mainEntityOfPage": {
+        "@id": "https://turath-egypt.vercel.app/products/tables-item-2/#webpage"
       },
-      "manufacturer": {
-        "@id": "https://turath-egypt.vercel.app/#organization"
-      },
-      "category": "Tables & Consoles",
+      "material": "Yellow Brass (النحاس الأصفر)",
       "alternateName": "طاولات جانبية نحاسية متداخلة بطبقات",
-      "material": "Yellow Brass (النحاس الأصفر)"
+      "disambiguatingDescription": "Material recorded in the TURATH catalog: Yellow Brass (النحاس الأصفر)."
     }
   ]
 }
@@ -390,7 +395,7 @@
     }
     main > div {
       position: relative !important;
-      width: 100% !important;
+      width: !important;
       max-width: none !important;
       height: 100dvh !important;
       aspect-ratio: auto !important;
@@ -403,8 +408,8 @@
     main > div > picture {
       position: absolute !important;
       inset: 0 !important;
-      width: 100% !important;
-      height: 100% !important;
+      width: !important;
+      height: !important;
       padding: 0 !important;
       display: flex !important;
       align-items: center !important;
@@ -421,10 +426,10 @@
       right: auto !important;
       bottom: auto !important;
       left: auto !important;
-      width: 100% !important;
-      height: 100% !important;
-      max-width: 100% !important;
-      max-height: 100% !important;
+      width: !important;
+      height: !important;
+      max-width: !important;
+      max-height: !important;
       -o-object-fit: contain !important;
          object-fit: contain !important;
       -o-object-position: center center !important;
@@ -508,8 +513,8 @@
     }
     .turath-gallery-thumb img {
       position: static !important;
-      width: 100% !important;
-      height: 100% !important;
+      width: !important;
+      height: !important;
       -o-object-fit: contain !important;
          object-fit: contain !important;
       -o-object-position: center center !important;
@@ -671,24 +676,24 @@
         border-radius: 5px;
       }
     }
-  
-    /* turath-bottom-stack: installed app only. Cards rise by exactly the description's growth.
-       -22px is the offset the page already applies (@media max-width:767px); it is kept
-       verbatim so a short description renders exactly as it does today. */
-    @media (display-mode: standalone) and (max-width: 1024px) and (orientation: portrait) {
-      body:has(#product-gallery-thumbs) main > div #product-gallery-thumbs {
-        transform: translate(-50%, calc(-22px - var(--turath-desc-extra, 0px))) !important;
-      }
-    }
-</style>
-  <link rel="stylesheet" crossorigin href="./assets/style--9gId9U0.css">
+  </style>
+  <link rel="stylesheet" crossorigin href="./assets/style-CaO_MOwp.css">
+<script id="turath-product-language-context">
+(function () {
+  var language = new URLSearchParams(window.location.search).get('lang') === 'ar' ? 'ar' : 'en';
+  window.__turathProductLanguage = language;
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.classList.toggle('is-rtl', language === 'ar');
+})();
+</script>
 </head>
 <body class="bg-[#050505] text-white antialiased overflow-hidden selection:bg-[#D7C797] selection:text-black loading-lock">
   <!-- Meta Pixel noscript fallback -->
   <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=148068092481360&ev=PageView&noscript=1"
   /></noscript>
       <!-- Premium Knockout Preloader -->
-  <!-- تثبيت شاشة اللودر المعتمة 100% مع تفريغ الكلمة بقناع SVG -->
+  <!-- تثبيت شاشة اللودر المعتمة مع تفريغ الكلمة بقناع SVG -->
   <div id="loader" class="loader-wrapper preloader">
     <svg class="loader-svg" width="100%" height="100%">
       <defs>
@@ -731,10 +736,10 @@
     <div class="relative w-full h-[100dvh] md:h-[90vh] md:aspect-[9/16] md:mx-auto bg-black lg:h-[100dvh] lg:w-full lg:max-w-none lg:aspect-auto lg:rounded-none lg:shadow-none lg:my-0 lg:overflow-hidden">
       
       <!-- Top Navbar -->
-      <div class="w-full grid grid-cols-3 items-center px-4 py-4 md:px-10 md:py-6 z-50 absolute top-0 left-0 bg-gradient-to-b from-black/80 via-black/40 to-transparent" style="position: absolute; top: 0; left: 0; width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; z-index: 50;">
+      <div class="w-full grid grid-cols-3 items-center px-4 py-4 md:px-10 md:py-6 z-50 absolute top-0 left-0 bg-gradient-to-b from-black/80 via-black/40 to-transparent" style="position: absolute; top: 0; left: 0; width:; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; z-index: 50;">
         <div class="justify-self-start flex items-center gap-4">
-          <a href="index.html#gallery" class="arrow-turath text-[#D7C797] text-3xl font-light hover:opacity-70 transition-opacity cursor-pointer leading-none" aria-label="Back to Collections" title="Back to Collections">&larr;</a>
-          <a href="handles.html" class="arrow-turath-next text-[#D7C797] text-3xl font-light hover:opacity-70 transition-opacity cursor-pointer leading-none" aria-label="Next Collection: Brass Handles" title="Next Collection: Brass Handles">&rarr;</a>
+          <a href="/#gallery" class="arrow-turath text-[#D7C797] text-3xl font-light hover:opacity-70 transition-opacity cursor-pointer leading-none" aria-label="Back to Collections" title="Back to Collections">&larr;</a>
+          <a href="/handles" class="arrow-turath-next text-[#D7C797] text-3xl font-light hover:opacity-70 transition-opacity cursor-pointer leading-none" aria-label="Next Collection: Brass Handles" title="Next Collection: Brass Handles">&rarr;</a>
         </div>
         <span class="justify-self-center page-title-turath text-center whitespace-nowrap text-xs md:text-sm font-light tracking-[0.2em] sm:tracking-[0.3em] uppercase text-white/90">TABLES & CONSOLES</span>
         <div class="justify-self-end flex items-center gap-3" style="justify-self: end; display: flex; align-items: center; gap: 0.75rem;">
@@ -767,7 +772,7 @@
       
       <!-- Bottom Overlay: AI Description & Dashes -->
       <div class="absolute bottom-0 left-0 w-full p-6 pb-10 bg-gradient-to-t from-black/95 via-black/60 to-transparent z-50 flex flex-col items-center gap-6">
-        <p id="slider-desc" class="text-white/90 text-sm md:text-base lg:text-lg font-light tracking-wide text-center max-w-md lg:max-w-2xl drop-shadow-md leading-relaxed min-h-[3rem]">Brass table — a hand-made brass table, made to order in any size you need, and delivered in 10 to 25 days.</p>
+        <p id="slider-desc" class="text-white/90 text-sm md:text-base lg:text-lg font-light tracking-wide text-center max-w-md lg:max-w-2xl drop-shadow-md leading-relaxed min-h-[3rem]">A refined pair of tiered accent tables featuring slender  brass columns and cross stretchers designed for clear glass tops. Handcrafted at TURATH&#39;s Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.</p>
         <div id="dashes-container" class="flex justify-center items-center gap-2 sm:gap-2.5 w-full max-w-xs sm:max-w-sm px-4 overflow-hidden"></div>
       </div>
     </div>
@@ -824,7 +829,7 @@
     })();
   </script>
   <script>
-    const sliderData = [{"src":"/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg","desktopSrc":"/assets/images/tables/tiered-brass-tubular-nesting-tables-desktop.jpg","title":"TIERED BRASS TUBULAR NESTING TABLES","desc":"A refined pair of tiered accent tables featuring slender  brass columns and cross stretchers designed for clear glass tops.","id":"tables-item-2","sheetProductId":"TUR-TBL-004","gallery":[{"src":"/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg","thumb":"/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg","width":571,"height":1024,"desktopSrc":"/assets/images/tables/tiered-brass-tubular-nesting-tables-desktop.jpg","desktopWidth":1376,"desktopHeight":768},{"src":"/assets/images/sheet-gallery/1A7uZkXLh7Meui4c-nCl9mKjCZH_VC4vO.jpg","thumb":"/assets/images/sheet-gallery/1A7uZkXLh7Meui4c-nCl9mKjCZH_VC4vO.jpg","width":1536,"height":2752,"desktopSrc":"/assets/images/sheet-gallery/1CoIZ3rwUb_nmAiQZthvUjpW0rhnQCR5J.jpg","desktopWidth":2720,"desktopHeight":1530},{"src":"/assets/images/sheet-gallery/1q-8SeR1NDmdanIowoBjYd7kDvOTG_n32.jpg","thumb":"/assets/images/sheet-gallery/1q-8SeR1NDmdanIowoBjYd7kDvOTG_n32.jpg","width":1536,"height":2752,"desktopSrc":"/assets/images/sheet-gallery/1hRy-Hy-McRdGJXubxWk3si5ma5LjGHu6.jpg","desktopWidth":2720,"desktopHeight":1530},{"src":"/assets/images/sheet-gallery/1zOidO8xVXElWjLRUwc70JkIOxGkK0Nwb.jpg","thumb":"/assets/images/sheet-gallery/1zOidO8xVXElWjLRUwc70JkIOxGkK0Nwb.jpg","width":1536,"height":2752,"desktopSrc":"/assets/images/sheet-gallery/1nt1r--DwVUpBmYc3jMAWUFl3x3_7u8ty.jpg","desktopWidth":2752,"desktopHeight":1536},{"desktopSrc":"/assets/images/sheet-gallery/1NUck2yxdsSpUn6krCx5-qINzp9qKc69Y.jpg","desktopWidth":2720,"desktopHeight":1530}]}];
+    const sliderData = [{"src":"/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg","desktopSrc":"/assets/images/tables/tiered-brass-tubular-nesting-tables-desktop.jpg","title":"TIERED BRASS TUBULAR NESTING TABLES","desc":"A refined pair of tiered accent tables featuring slender  brass columns and cross stretchers designed for clear glass tops. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.","id":"tables-item-2","sheetProductId":"TUR-TBL-004","gallery":[{"src":"/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg","thumb":"/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg","width":571,"height":1024,"desktopSrc":"/assets/images/tables/tiered-brass-tubular-nesting-tables-desktop.jpg","desktopWidth":1376,"desktopHeight":768},{"src":"/assets/images/sheet-gallery/1A7uZkXLh7Meui4c-nCl9mKjCZH_VC4vO.jpg","thumb":"/assets/images/sheet-gallery/1A7uZkXLh7Meui4c-nCl9mKjCZH_VC4vO.jpg","width":1536,"height":2752,"desktopSrc":"/assets/images/sheet-gallery/1CoIZ3rwUb_nmAiQZthvUjpW0rhnQCR5J.jpg","desktopWidth":2720,"desktopHeight":1530},{"src":"/assets/images/sheet-gallery/1q-8SeR1NDmdanIowoBjYd7kDvOTG_n32.jpg","thumb":"/assets/images/sheet-gallery/1q-8SeR1NDmdanIowoBjYd7kDvOTG_n32.jpg","width":1536,"height":2752,"desktopSrc":"/assets/images/sheet-gallery/1hRy-Hy-McRdGJXubxWk3si5ma5LjGHu6.jpg","desktopWidth":2720,"desktopHeight":1530},{"src":"/assets/images/sheet-gallery/1zOidO8xVXElWjLRUwc70JkIOxGkK0Nwb.jpg","thumb":"/assets/images/sheet-gallery/1zOidO8xVXElWjLRUwc70JkIOxGkK0Nwb.jpg","width":1536,"height":2752,"desktopSrc":"/assets/images/sheet-gallery/1nt1r--DwVUpBmYc3jMAWUFl3x3_7u8ty.jpg","desktopWidth":2752,"desktopHeight":1536},{"desktopSrc":"/assets/images/sheet-gallery/1NUck2yxdsSpUn6krCx5-qINzp9qKc69Y.jpg","desktopWidth":2720,"desktopHeight":1530}],"titleEn":"TIERED BRASS TUBULAR NESTING TABLES","titleAr":"طاولات جانبية نحاسية متداخلة بطبقات","description":"A refined pair of tiered accent tables featuring slender  brass columns and cross stretchers designed for clear glass tops. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.","descEn":"A refined pair of tiered accent tables featuring slender  brass columns and cross stretchers designed for clear glass tops. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.","descriptionEn":"A refined pair of tiered accent tables featuring slender  brass columns and cross stretchers designed for clear glass tops. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.","descAr":"طقم مزدوج من الطاولات الجانبية بقوائم رشيقة من النحاس الأصفر المصنفر مصمم لاستقبال أسطح زجاجية شفافة. تُنفذ يدويًا في ورشة تراث بالقاهرة، ويمكن تصنيعها بالمقاسات المطلوبة بما يلائم المشروع، ومدة التسليم التقديرية من 10 إلى 25 يومًا.","descriptionAr":"طقم مزدوج من الطاولات الجانبية بقوائم رشيقة من النحاس الأصفر المصنفر مصمم لاستقبال أسطح زجاجية شفافة. تُنفذ يدويًا في ورشة تراث بالقاهرة، ويمكن تصنيعها بالمقاسات المطلوبة بما يلائم المشروع، ومدة التسليم التقديرية من 10 إلى 25 يومًا."}];
 
     // Read initial product from URL if present: ?product=...-item-2 or ?item=2
         const urlParams = new URLSearchParams(window.location.search);
@@ -857,8 +862,26 @@
     let activeOrigGalleryIndex = 0;
     let galleryFadeTimer = null;
     let galleryFadeToken = 0;
+    let galleryAutoTimer = null;
+    let galleryAutoPaused = false;
+
+    function scheduleGalleryAutoPlay() {
+      clearTimeout(galleryAutoTimer);
+      if (galleryAutoPaused) return;
+      var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
+      var item = data[currentIndex];
+      var gallery = getProductGalleryItems(item);
+      if (gallery.length < 2) return;
+      galleryAutoTimer = setTimeout(function () {
+        if (galleryAutoPaused) return;
+        var nextIndex = (activeGalleryIndex + 1) % gallery.length;
+        selectGalleryImage(nextIndex, true);
+      }, 5000);
+    }
 
     if (galleryThumbsEl) {
+      galleryThumbsEl.addEventListener('pointerenter', function () { galleryAutoPaused = true; clearTimeout(galleryAutoTimer); });
+      galleryThumbsEl.addEventListener('pointerleave', function () { galleryAutoPaused = false; scheduleGalleryAutoPlay(); });
       ['touchstart', 'touchend', 'mousedown'].forEach((evtName) => {
         galleryThumbsEl.addEventListener(evtName, (e) => { e.stopPropagation(); }, { passive: true });
       });
@@ -996,7 +1019,7 @@
       });
     }
 
-    function selectGalleryImage(thumbIdx) {
+    function selectGalleryImage(thumbIdx, fromAutoPlay) {
       var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
       var currentItem = data[currentIndex];
       var gallery = getProductGalleryItems(currentItem);
@@ -1005,6 +1028,7 @@
       activeGalleryIndex = thumbIdx;
       activeOrigGalleryIndex = (gallery[activeGalleryIndex] && typeof gallery[activeGalleryIndex].__origIdx === 'number') ? gallery[activeGalleryIndex].__origIdx : thumbIdx;
       updateActiveGalleryThumbUI();
+      scheduleGalleryAutoPlay();
 
       if (!imgEl) return;
       clearTimeout(galleryFadeTimer);
@@ -1083,6 +1107,7 @@
       });
       galleryThumbsEl.classList.add('is-visible');
       galleryThumbsEl.setAttribute('aria-hidden', 'false');
+      scheduleGalleryAutoPlay();
     }
 
     function syncSlide(idx) {
@@ -1090,6 +1115,7 @@
       if (!data || !data[idx]) return;
       var currentItem = data[idx];
       clearTimeout(galleryFadeTimer);
+      clearTimeout(galleryAutoTimer);
       galleryFadeToken++;
       activeGalleryIndex = 0;
       var slides = getEffectiveSlides(currentItem, isDesktopViewport());
@@ -1098,10 +1124,15 @@
       applyMainImageMedia(currentItem, activeMedia, 0);
       renderProductGallery(currentItem);
       if (titleEl) {
-        titleEl.innerText = (currentItem.titleEn || currentItem.title);
+        titleEl.innerText = (window.__turathProductLanguage === 'ar') ? (currentItem.titleAr || currentItem.title) : (currentItem.titleEn || currentItem.title);
+        titleEl.setAttribute('lang', window.__turathProductLanguage === 'ar' ? 'ar' : 'en');
+        titleEl.setAttribute('dir', window.__turathProductLanguage === 'ar' ? 'rtl' : 'ltr');
+        if (window.location.pathname.includes('/products/')) document.title = titleEl.innerText + ' | TURATH';
       }
       if (descEl) {
-        descEl.innerText = (currentItem.descEn || currentItem.descriptionEn || currentItem.desc || currentItem.description);
+        descEl.innerText = (window.__turathProductLanguage === 'ar') ? (currentItem.descAr || currentItem.descriptionAr || currentItem.desc || currentItem.description) : (currentItem.descEn || currentItem.descriptionEn || currentItem.desc || currentItem.description);
+        descEl.setAttribute('lang', window.__turathProductLanguage === 'ar' ? 'ar' : 'en');
+        descEl.setAttribute('dir', window.__turathProductLanguage === 'ar' ? 'rtl' : 'ltr');
       }
     }
     // END TURATH Product Multi-Image Gallery Runtime
@@ -1252,7 +1283,7 @@
           : `${categorySlug}-item-${(typeof currentIndex !== 'undefined' ? currentIndex : 0) + 1}`;
         
         const title = (currentItem && currentItem.title) || (typeof titleEl !== 'undefined' && titleEl ? titleEl.innerText : document.title);
-        const desc = (currentItem && currentItem.desc) || ('A handcrafted authentic pure brass masterpiece by Turath Egypt.');
+        const desc = (currentItem && currentItem.desc) || ('A handcrafted authentic Yellow Brass masterpiece by Turath Egypt.');
         
         const shareUrl = `https://turath-egypt.vercel.app/products/${activeProductId}/`;
         const shareTitle = title + ' | Turath Egypt';
@@ -1539,7 +1570,7 @@
   </script>
   <script>
     // Enrich slider items with metadata from catalog for instant reactive SEO
-    var __turathCatalog = [{"id":"tables-item-2","title":"TIERED BRASS TUBULAR NESTING TABLES","titleAr":"TIERED BRASS TUBULAR NESTING TABLES","description":"A refined pair of tiered accent tables featuring slender  brass columns and cross stretchers designed for clear glass tops.","descriptionAr":"ترابيزة نحاس — ترابيزة نحاسية تُصنع بالكامل يدويًا، وتُنفّذ بأي مقاس تطلبه، والتسليم من ١٠ لـ٢٥ يوم.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"}];
+    var __turathCatalog = [{"id":"tables-item-2","title":"TIERED BRASS TUBULAR NESTING TABLES","titleAr":"طاولات جانبية نحاسية متداخلة بطبقات","description":"A refined pair of tiered accent tables featuring slender  brass columns and cross stretchers designed for clear glass tops. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.","descriptionAr":"طقم مزدوج من الطاولات الجانبية بقوائم رشيقة من النحاس الأصفر المصنفر مصمم لاستقبال أسطح زجاجية شفافة. تُنفذ يدويًا في ورشة تراث بالقاهرة، ويمكن تصنيعها بالمقاسات المطلوبة بما يلائم المشروع، ومدة التسليم التقديرية من 10 إلى 25 يومًا.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html","titleEn":"TIERED BRASS TUBULAR NESTING TABLES","desc":"A refined pair of tiered accent tables featuring slender  brass columns and cross stretchers designed for clear glass tops. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.","descEn":"A refined pair of tiered accent tables featuring slender  brass columns and cross stretchers designed for clear glass tops. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.","descriptionEn":"A refined pair of tiered accent tables featuring slender  brass columns and cross stretchers designed for clear glass tops. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.","descAr":"طقم مزدوج من الطاولات الجانبية بقوائم رشيقة من النحاس الأصفر المصنفر مصمم لاستقبال أسطح زجاجية شفافة. تُنفذ يدويًا في ورشة تراث بالقاهرة، ويمكن تصنيعها بالمقاسات المطلوبة بما يلائم المشروع، ومدة التسليم التقديرية من 10 إلى 25 يومًا."}];
     var __dataArray = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));
     if (__dataArray && __dataArray.length) {
       __dataArray.forEach(function(item, idx) {
@@ -1562,7 +1593,7 @@
   <noscript>
     <div class="sr-only">
       <h2>TIERED BRASS TUBULAR NESTING TABLES — طاولات جانبية نحاسية متداخلة بطبقات</h2>
-      <p>Brass table — a hand-made brass table, made to order in any size you need, and delivered in 10 to 25 days. — ترابيزة نحاس — ترابيزة نحاسية تُصنع بالكامل يدويًا، وتُنفّذ بأي مقاس تطلبه، والتسليم من ١٠ لـ٢٥ يوم.</p>
+      <p>A refined pair of tiered accent tables featuring slender  brass columns and cross stretchers designed for clear glass tops. Handcrafted at TURATH&#39;s Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days. — طقم مزدوج من الطاولات الجانبية بقوائم رشيقة من النحاس الأصفر المصنفر مصمم لاستقبال أسطح زجاجية شفافة. تُنفذ يدويًا في ورشة تراث بالقاهرة، ويمكن تصنيعها بالمقاسات المطلوبة بما يلائم المشروع، ومدة التسليم التقديرية من 10 إلى 25 يومًا.</p>
       <p>Material: Yellow Brass (النحاس الأصفر). Handcrafted at TURATH's workshop in Wekalet Kahla, Bab El-Nasr, El-Gamaliya, Cairo, Egypt. Custom bespoke fabrication.</p>
       <nav aria-label="Product Navigation">
         <a href="/products/tables-item-1/">Previous: STAGGERED BRASS PLATE CYLINDER TABLE</a>
@@ -1572,9 +1603,36 @@
     </div>
   </noscript>
 
-
-<script id="turath-bottom-stack">
-/* turath-bottom-stack: installed app only. Raises the card strip when the description grows past
+<script id="turath-product-language-navigation">
+(function () {
+  var language = window.__turathProductLanguage || 'en';
+  var backLink = document.querySelector('a.arrow-turath');
+  if (backLink) {
+    backLink.href = language === 'ar' ? '/tables-ar' : '/tables';
+    backLink.setAttribute('aria-label', language === 'ar' ? 'العودة إلى مجموعة طاولات وكونسول نحاسي فاخر' : 'Back to Tables &amp; Consoles Collection');
+  }
+  if (language === 'ar') {
+    ['prev-btn', 'next-btn'].forEach(function (id) {
+      var link = document.getElementById(id);
+      if (!link || !link.href) return;
+      var url = new URL(link.href, window.location.origin);
+      url.searchParams.set('lang', 'ar');
+      link.href = url.pathname + url.search + url.hash;
+    });
+  }
+  var title = document.getElementById('slider-title');
+  if (title) document.title = title.textContent.trim() + ' | TURATH';
+})();
+</script>
+<style id="turath-bottom-stack-css">/* turath-bottom-stack: installed app only. Cards rise by exactly the description's growth.
+       -22px is the offset the page already applies (@media max-width:767px); it is kept
+       verbatim so a short description renders exactly as it does today. */
+    @media (display-mode: standalone) and (max-width: 1024px) and (orientation: portrait) {
+      body:has(#product-gallery-thumbs) main > div #product-gallery-thumbs {
+        transform: translate(-50%, calc(-22px - var(--turath-desc-extra, 0px))) !important;
+      }
+    }</style>
+<script id="turath-bottom-stack">/* turath-bottom-stack: installed app only. Raises the card strip when the description grows past
    the standard 4-line height, and lets it sit back at the standard height when shorter.
    The dash row is never touched. No-op in a normal browser tab. */
 (function () {
@@ -1622,7 +1680,6 @@
     start();
   }
   window.addEventListener('load', sync);
-})();
-</script>
+})();</script>
 </body>
 </html>

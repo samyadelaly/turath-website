@@ -23,7 +23,7 @@
         mobileMenu.style.removeProperty('opacity');
         mobileMenu.style.visibility = 'hidden';
         mobileMenu.style.pointerEvents = 'none';
-        mobileMenu.style.transform = 'translateY(100%)';
+        mobileMenu.style.transform = 'translateY()';
         document.body.classList.remove('overflow-hidden', 'menu-open');
         var trigger = document.getElementById('menu-trigger');
         if (trigger) trigger.setAttribute('aria-expanded', 'false');
@@ -71,7 +71,7 @@
   <meta name="geo.position" content="30.0511;31.2622">
   <meta name="ICBM" content="30.0511, 31.2622">
   <title>CAST &amp; HAMMERED BRASS TREE-TRUNK FLUTED DRUM… | TURATH</title>
-  <meta name="description" content="Matched pair of sculptural drum tables handcrafted from pure brass with fluted bark texture and woodgrain tops.">
+  <meta name="description" content="Matched pair of sculptural drum tables handcrafted from Yellow Brass with fluted bark texture and woodgrain tops.">
   <meta name="keywords" content="طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي">
 
     <!-- Favicon & Icons -->
@@ -91,13 +91,13 @@
   <meta property="og:site_name" content="TURATH Egypt — تراث لتصنيع النحاس">
   <meta property="og:url" content="https://turath-egypt.vercel.app/products/TUR-TBL-006/">
   <meta property="og:title" content="CAST &amp; HAMMERED BRASS TREE-TRUNK FLUTED DRUM… | TURATH">
-  <meta property="og:description" content="Matched pair of sculptural drum tables handcrafted from pure brass with fluted bark texture and woodgrain tops.">
+  <meta property="og:description" content="Matched pair of sculptural drum tables handcrafted from Yellow Brass with fluted bark texture and woodgrain tops.">
   <meta property="og:image" content="https://turath-egypt.vercel.app/assets/images/sheet-gallery/1fC6ce8sd8f3HVFRL31vGrMGLXH4aGeMt.jpg">
   <meta property="og:image:secure_url" content="https://turath-egypt.vercel.app/assets/images/sheet-gallery/1fC6ce8sd8f3HVFRL31vGrMGLXH4aGeMt.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="CAST &amp; HAMMERED BRASS TREE-TRUNK FLUTED DRUM SIDE TABLES PAIR - طقم طاولتين جانبيتين نحاسيتين بتصميم جذوع الشجر المموجة | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر">
+  <meta property="og:image:alt" content="CAST &amp; HAMMERED BRASS TREE-TRUNK FLUTED DRUM SIDE TABLES PAIR - طقم طاولتين جانبيتين نحاسيتين بتصميم جذوع الشجر المموجة | Handcrafted Yellow Brass &amp; Copper | ورشة تراث مصر">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ar_EG">
 
@@ -107,9 +107,9 @@
   <meta name="twitter:creator" content="@turath_egypt">
   <meta name="twitter:url" content="https://turath-egypt.vercel.app/products/TUR-TBL-006/">
   <meta name="twitter:title" content="CAST &amp; HAMMERED BRASS TREE-TRUNK FLUTED DRUM… | TURATH">
-  <meta name="twitter:description" content="Matched pair of sculptural drum tables handcrafted from pure brass with fluted bark texture and woodgrain tops.">
+  <meta name="twitter:description" content="Matched pair of sculptural drum tables handcrafted from Yellow Brass with fluted bark texture and woodgrain tops.">
   <meta name="twitter:image" content="https://turath-egypt.vercel.app/assets/images/sheet-gallery/1fC6ce8sd8f3HVFRL31vGrMGLXH4aGeMt.jpg">
-  <meta name="twitter:image:alt" content="CAST &amp; HAMMERED BRASS TREE-TRUNK FLUTED DRUM SIDE TABLES PAIR - طقم طاولتين جانبيتين نحاسيتين بتصميم جذوع الشجر المموجة | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر">
+  <meta name="twitter:image:alt" content="CAST &amp; HAMMERED BRASS TREE-TRUNK FLUTED DRUM SIDE TABLES PAIR - طقم طاولتين جانبيتين نحاسيتين بتصميم جذوع الشجر المموجة | Handcrafted Yellow Brass &amp; Copper | ورشة تراث مصر">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -165,7 +165,7 @@
       position: absolute !important;
       top: 0 !important;
       left: 0 !important;
-      width: 100% !important;
+      width: !important;
       z-index: 50 !important;
       box-sizing: border-box !important;
     }
@@ -187,7 +187,7 @@
       position: absolute !important;
       top: 15% !important;
       left: 0 !important;
-      width: 100% !important;
+      width: !important;
       display: flex !important;
       justify-content: center !important;
       align-items: center !important;
@@ -198,7 +198,7 @@
       position: absolute !important;
       top: 50% !important;
       left: 0 !important;
-      width: 100% !important;
+      width: !important;
       transform: translateY(-50%) !important;
       display: flex !important;
       justify-content: space-between !important;
@@ -210,8 +210,8 @@
       position: absolute !important;
       top: 0 !important;
       left: 0 !important;
-      width: 100% !important;
-      height: 100% !important;
+      width: !important;
+      height: !important;
       -o-object-fit: cover !important;
          object-fit: cover !important;
     }
@@ -231,7 +231,7 @@
     function updateTurathDynamicMeta(item) {
       if (!item || window.location.pathname.includes('/products/')) return;
       if (!item) return;
-      var title = (item.title || '') + (item.titleAr ? ' | ' + item.titleAr : '') + ' | TURATH — Bespoke Solid Brass & Copper';
+      var title = (item.title || '') + (item.titleAr ? ' | ' + item.titleAr : '') + ' | TURATH — Bespoke Yellow Brass & Copper';
       var desc = ((item.desc || item.description || '') + (item.descAr || item.descriptionAr ? ' — ' + (item.descAr || item.descriptionAr) : '')).trim();
       var canonical = item.id ? ('https://turath-egypt.vercel.app/products/' + item.id + '/') : window.location.href.split('?')[0];
       var img = item.desktopSrc ? ('https://turath-egypt.vercel.app' + item.desktopSrc) : (item.src ? ('https://turath-egypt.vercel.app' + item.src) : (item.poster ? ('https://turath-egypt.vercel.app' + item.poster) : ''));
@@ -298,12 +298,12 @@
       "@type": "Product",
       "@id": "https://turath-egypt.vercel.app/products/TUR-TBL-006/",
       "name": "CAST & HAMMERED BRASS TREE-TRUNK FLUTED DRUM SIDE TABLES PAIR",
-      "description": "Matched pair of sculptural drum tables handcrafted from pure brass with fluted bark texture and woodgrain tops. — طاولتان جانبيتان أو مقاعد خدمة منحوتة بالكامل من النحاس الأصفر بملمس لحاء الشجر وحلقات النمو العلوية.",
+      "description": "Matched pair of sculptural drum tables handcrafted from Yellow Brass with fluted bark texture and woodgrain tops. — طاولتان جانبيتان أو مقاعد خدمة منحوتة بالكامل من النحاس الأصفر بملمس لحاء الشجر وحلقات النمو العلوية.",
       "image": "https://turath-egypt.vercel.app/assets/images/sheet-gallery/1fC6ce8sd8f3HVFRL31vGrMGLXH4aGeMt.jpg",
       "url": "https://turath-egypt.vercel.app/products/TUR-TBL-006/",
       "sku": "TUR-TBL-006",
       "category": "Tables & Consoles",
-      "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
+      "keywords": "Yellow Brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
       "brand": {
         "@type": "Brand",
         "name": "TURATH EGYPT"
@@ -412,7 +412,7 @@
     }
     main > div {
       position: relative !important;
-      width: 100% !important;
+      width: !important;
       max-width: none !important;
       height: 100dvh !important;
       aspect-ratio: auto !important;
@@ -425,8 +425,8 @@
     main > div > picture {
       position: absolute !important;
       inset: 0 !important;
-      width: 100% !important;
-      height: 100% !important;
+      width: !important;
+      height: !important;
       padding: 0 !important;
       display: flex !important;
       align-items: center !important;
@@ -443,10 +443,10 @@
       right: auto !important;
       bottom: auto !important;
       left: auto !important;
-      width: 100% !important;
-      height: 100% !important;
-      max-width: 100% !important;
-      max-height: 100% !important;
+      width: !important;
+      height: !important;
+      max-width: !important;
+      max-height: !important;
       -o-object-fit: contain !important;
          object-fit: contain !important;
       -o-object-position: center center !important;
@@ -530,8 +530,8 @@
     }
     .turath-gallery-thumb img {
       position: static !important;
-      width: 100% !important;
-      height: 100% !important;
+      width: !important;
+      height: !important;
       -o-object-fit: contain !important;
          object-fit: contain !important;
       -o-object-position: center center !important;
@@ -710,7 +710,7 @@
   <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=148068092481360&ev=PageView&noscript=1"
   /></noscript>
       <!-- Premium Knockout Preloader -->
-  <!-- تثبيت شاشة اللودر المعتمة 100% مع تفريغ الكلمة بقناع SVG -->
+  <!-- تثبيت شاشة اللودر المعتمة مع تفريغ الكلمة بقناع SVG -->
   <div id="loader" class="loader-wrapper preloader">
     <svg class="loader-svg" width="100%" height="100%">
       <defs>
@@ -753,7 +753,7 @@
     <div class="relative w-full h-[100dvh] md:h-[90vh] md:aspect-[9/16] md:mx-auto bg-black lg:h-[100dvh] lg:w-full lg:max-w-none lg:aspect-auto lg:rounded-none lg:shadow-none lg:my-0 lg:overflow-hidden">
       
       <!-- Top Navbar -->
-      <div class="w-full grid grid-cols-3 items-center px-4 py-4 md:px-10 md:py-6 z-50 absolute top-0 left-0 bg-gradient-to-b from-black/80 via-black/40 to-transparent" style="position: absolute; top: 0; left: 0; width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; z-index: 50;">
+      <div class="w-full grid grid-cols-3 items-center px-4 py-4 md:px-10 md:py-6 z-50 absolute top-0 left-0 bg-gradient-to-b from-black/80 via-black/40 to-transparent" style="position: absolute; top: 0; left: 0; width:; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; z-index: 50;">
         <div class="justify-self-start flex items-center gap-4">
           <a href="index.html#gallery" class="arrow-turath text-[#D7C797] text-3xl font-light hover:opacity-70 transition-opacity cursor-pointer leading-none" aria-label="Back to Collections" title="Back to Collections">&larr;</a>
           <a href="handles.html" class="arrow-turath-next text-[#D7C797] text-3xl font-light hover:opacity-70 transition-opacity cursor-pointer leading-none" aria-label="Next Collection: Brass Handles" title="Next Collection: Brass Handles">&rarr;</a>
@@ -783,13 +783,13 @@
       <!-- Main Product Image -->
       <picture id="slider-picture">
         <source id="slider-source-desktop" media="(min-width: 1024px)" srcset="/assets/images/sheet-gallery/1fC6ce8sd8f3HVFRL31vGrMGLXH4aGeMt-desktop.jpg">
-        <img id="slider-image" src="/assets/images/sheet-gallery/1fC6ce8sd8f3HVFRL31vGrMGLXH4aGeMt.jpg" alt="CAST &amp; HAMMERED BRASS TREE-TRUNK FLUTED DRUM SIDE TABLES PAIR - طقم طاولتين جانبيتين نحاسيتين بتصميم جذوع الشجر المموجة | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
+        <img id="slider-image" src="/assets/images/sheet-gallery/1fC6ce8sd8f3HVFRL31vGrMGLXH4aGeMt.jpg" alt="CAST &amp; HAMMERED BRASS TREE-TRUNK FLUTED DRUM SIDE TABLES PAIR - طقم طاولتين جانبيتين نحاسيتين بتصميم جذوع الشجر المموجة | Handcrafted Yellow Brass &amp; Copper | ورشة تراث مصر" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
       </picture>
       <div id="product-gallery-thumbs" role="group" aria-label="Product image gallery" aria-hidden="true"></div>
       
       <!-- Bottom Overlay: AI Description & Dashes -->
       <div class="absolute bottom-0 left-0 w-full p-6 pb-10 bg-gradient-to-t from-black/95 via-black/60 to-transparent z-50 flex flex-col items-center gap-6">
-        <p id="slider-desc" class="text-white/90 text-sm md:text-base lg:text-lg font-light tracking-wide text-center max-w-md lg:max-w-2xl drop-shadow-md leading-relaxed min-h-[3rem]">Matched pair of sculptural drum tables handcrafted from pure brass with fluted bark texture and woodgrain tops.</p>
+        <p id="slider-desc" class="text-white/90 text-sm md:text-base lg:text-lg font-light tracking-wide text-center max-w-md lg:max-w-2xl drop-shadow-md leading-relaxed min-h-[3rem]">Matched pair of sculptural drum tables handcrafted from Yellow Brass with fluted bark texture and woodgrain tops.</p>
         <div id="dashes-container" class="flex justify-center items-center gap-2 sm:gap-2.5 w-full max-w-xs sm:max-w-sm px-4 overflow-hidden"></div>
       </div>
     </div>
@@ -1243,10 +1243,10 @@
                 "src": "/assets/images/sheet-gallery/1fC6ce8sd8f3HVFRL31vGrMGLXH4aGeMt.jpg",
                 "desktopSrc": "/assets/images/sheet-gallery/1A6t9uNiJU1uNSRnj_9nckrwPWAY0jbtD.jpg",
                 "title": "CAST & HAMMERED BRASS TREE-TRUNK FLUTED DRUM SIDE TABLES PAIR",
-                "desc": "Matched pair of sculptural drum tables handcrafted from pure brass with fluted bark texture and woodgrain tops.",
+                "desc": "Matched pair of sculptural drum tables handcrafted from Yellow Brass with fluted bark texture and woodgrain tops.",
                 "titleEn": "CAST & HAMMERED BRASS TREE-TRUNK FLUTED DRUM SIDE TABLES PAIR",
                 "titleAr": "طقم طاولتين جانبيتين نحاسيتين بتصميم جذوع الشجر المموجة",
-                "descEn": "Matched pair of sculptural drum tables handcrafted from pure brass with fluted bark texture and woodgrain tops.",
+                "descEn": "Matched pair of sculptural drum tables handcrafted from Yellow Brass with fluted bark texture and woodgrain tops.",
                 "descAr": "طاولتان جانبيتان أو مقاعد خدمة منحوتة بالكامل من النحاس الأصفر بملمس لحاء الشجر وحلقات النمو العلوية.",
                 "sheetProductId": "TUR-TBL-006",
                 "width": 1536,
@@ -1702,7 +1702,7 @@
           : `${categorySlug}-item-${(typeof currentIndex !== 'undefined' ? currentIndex : 0) + 1}`;
         
         const title = (currentItem && currentItem.title) || (typeof titleEl !== 'undefined' && titleEl ? titleEl.innerText : document.title);
-        const desc = (currentItem && currentItem.desc) || ('A handcrafted authentic pure brass masterpiece by Turath Egypt.');
+        const desc = (currentItem && currentItem.desc) || ('A handcrafted authentic Yellow Brass masterpiece by Turath Egypt.');
         
         const shareUrl = `https://turath-egypt.vercel.app/products/${activeProductId}/`;
         const shareTitle = title + ' | Turath Egypt';
@@ -1989,7 +1989,7 @@
   </script>
   <script>
     // Enrich slider items with metadata from catalog for instant reactive SEO
-    var __turathCatalog = [{"id":"tables-item-1","title":"STAGGERED BRASS PLATE CYLINDER TABLE","titleAr":"طاولة أسطوانية بألواح نحاسية متدرجة","description":"A sculptural drum side table base crafted from vertical brass rods and staggered patinated rectangular brass plates, designed to support a glass top.","descriptionAr":"طاولة جانبية أسطوانية منحوتة بسطح زجاجي شفاف، تستند إلى قاعدة فاخرة من قضبان النحاس الرأسية وألواح نحاسية متدرجة معالجة كيميائيًا بالباتينا.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/staggered-brass-plate-cylinder-table.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"},{"id":"tables-item-2","title":"TIERED BRASS TUBULAR NESTING TABLES","titleAr":"TIERED BRASS TUBULAR NESTING TABLES","description":"A refined pair of tiered accent tables featuring slender brushed brass columns and cross stretchers designed for clear glass tops.","descriptionAr":"A refined pair of tiered accent drink tables with clear glass tops supported by slender brushed solid brass columns and bespoke tiered cross stretchers.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"},{"id":"tables-item-3","title":"NESTING BRASS COFFEE TABLES","titleAr":"NESTING BRASS COFFEE TABLES","description":"A sophisticated duo of nesting circular coffee table bases featuring slender triple-rod brass pillars and continuous circular ground rings.","descriptionAr":"A sophisticated duo of nesting circular coffee tables featuring inset glass tops, slender triple-rod brass pillars, and continuous circular ground rings.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/nesting-circular-brass-coffee-tables.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"},{"id":"tables-item-4","title":"GEOMETRIC BRASS X-BASE BENCH FRAME","titleAr":"GEOMETRIC BRASS X-BASE TUFTED BENCH","description":"A luxury brass X-frame bench base custom-fabricated in heavy-gauge brushed brass, ready to be paired with custom upholstery.","descriptionAr":"A luxurious console bench combining a deeply tufted charcoal velvet cushion with an bespoke geometric solid brass X-frame trestle base.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/geometric-brass-x-base-tufted-bench.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"},{"id":"tables-item-5","title":"ORGANIC BRANCH BRASS CONSOLE BASE","titleAr":"ORGANIC BRANCH BRASS CONSOLE","description":"A sculptural console base handcrafted in brass casting, capturing the organic silhouette of intertwining natural branches.","descriptionAr":"A sculptural console base handcrafted in solid brass casting, capturing the organic silhouette of intertwining natural branches.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/table-01.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"},{"id":"tables-item-6","title":"BRANCH LEG ARTISAN CONSOLE BASE","titleAr":"BRANCH LEG ARTISAN CONSOLE","description":"Hand-cast brass branch console legs featuring tactile bark-like texturing, crafted to support custom wood or glass tabletops.","descriptionAr":"Sleek dark timber console elevated by hand-cast solid brass branch legs featuring tactile textured detailing.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/table-02.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"},{"id":"tables-item-7","title":"FLUTED BRASS TRIPOD SIDE TABLE BASE","titleAr":"FLUTED BRASS MARBLE GUÉRIDON","description":"An elegant side table base crafted from slender fluted brass columns and a tripod footing, built to carry custom round tabletops.","descriptionAr":"An elegant side table featuring Italian veined marble supported by slender fluted brass columns and tripod footing.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/table-03.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"},{"id":"tables-item-8","title":"TEXTURED AGED BRASS DRUM TABLE","titleAr":"BRUTALIST BRASS DRUM TABLE","description":"A circular coffee table base constructed from a hand-welded cylindrical cage of aged, textured brass panels.","descriptionAr":"A circular coffee table with tempered glass resting on a hand-welded cylindrical cage of aged brass panels.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/table-04.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"},{"id":"tables-item-9","title":"FLUTED COLUMN BRASS CONSOLE BASE","titleAr":"FLUTED COLUMN BRASS CONSOLE","description":"A luxury console base anchored by fluted brass uprights mounted to a solid polished brass plinth, designed for custom tabletops.","descriptionAr":"Nero Marquina marble console anchored by bespoke fluted brass uprights mounted to a solid polished plinth.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/table-05.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"}];
+    var __turathCatalog = [{"id":"tables-item-1","title":"STAGGERED BRASS PLATE CYLINDER TABLE","titleAr":"طاولة أسطوانية بألواح نحاسية متدرجة","description":"A sculptural drum side table base crafted from vertical brass rods and staggered patinated rectangular brass plates, designed to support a glass top.","descriptionAr":"طاولة جانبية أسطوانية منحوتة بسطح زجاجي شفاف، تستند إلى قاعدة فاخرة من قضبان النحاس الرأسية وألواح نحاسية متدرجة معالجة كيميائيًا بالباتينا.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/staggered-brass-plate-cylinder-table.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"},{"id":"tables-item-2","title":"TIERED BRASS TUBULAR NESTING TABLES","titleAr":"TIERED BRASS TUBULAR NESTING TABLES","description":"A refined pair of tiered accent tables featuring slender brushed brass columns and cross stretchers designed for clear glass tops.","descriptionAr":"A refined pair of tiered accent drink tables with clear glass tops supported by slender brushed Yellow Brass columns and bespoke tiered cross stretchers.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/tiered-brass-tubular-nesting-tables.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"},{"id":"tables-item-3","title":"NESTING BRASS COFFEE TABLES","titleAr":"NESTING BRASS COFFEE TABLES","description":"A sophisticated duo of nesting circular coffee table bases featuring slender triple-rod brass pillars and continuous circular ground rings.","descriptionAr":"A sophisticated duo of nesting circular coffee tables featuring inset glass tops, slender triple-rod brass pillars, and continuous circular ground rings.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/nesting-circular-brass-coffee-tables.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"},{"id":"tables-item-4","title":"GEOMETRIC BRASS X-BASE BENCH FRAME","titleAr":"GEOMETRIC BRASS X-BASE TUFTED BENCH","description":"A luxury brass X-frame bench base custom-fabricated in heavy-gauge brushed brass, ready to be paired with custom upholstery.","descriptionAr":"A luxurious console bench combining a deeply tufted charcoal velvet cushion with an bespoke geometric Yellow Brass X-frame trestle base.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/geometric-brass-x-base-tufted-bench.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"},{"id":"tables-item-5","title":"ORGANIC BRANCH BRASS CONSOLE BASE","titleAr":"ORGANIC BRANCH BRASS CONSOLE","description":"A sculptural console base handcrafted in brass casting, capturing the organic silhouette of intertwining natural branches.","descriptionAr":"A sculptural console base handcrafted in Yellow Brass casting, capturing the organic silhouette of intertwining natural branches.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/table-01.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"},{"id":"tables-item-6","title":"BRANCH LEG ARTISAN CONSOLE BASE","titleAr":"BRANCH LEG ARTISAN CONSOLE","description":"Hand-cast brass branch console legs featuring tactile bark-like texturing, crafted to support custom wood or glass tabletops.","descriptionAr":"Sleek dark timber console elevated by hand-cast Yellow Brass branch legs featuring tactile textured detailing.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/table-02.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"},{"id":"tables-item-7","title":"FLUTED BRASS TRIPOD SIDE TABLE BASE","titleAr":"FLUTED BRASS MARBLE GUÉRIDON","description":"An elegant side table base crafted from slender fluted brass columns and a tripod footing, built to carry custom round tabletops.","descriptionAr":"An elegant side table featuring Italian veined marble supported by slender fluted brass columns and tripod footing.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/table-03.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"},{"id":"tables-item-8","title":"TEXTURED AGED BRASS DRUM TABLE","titleAr":"BRUTALIST BRASS DRUM TABLE","description":"A circular coffee table base constructed from a hand-welded cylindrical cage of aged, textured brass panels.","descriptionAr":"A circular coffee table with tempered glass resting on a hand-welded cylindrical cage of aged brass panels.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/table-04.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"},{"id":"tables-item-9","title":"FLUTED COLUMN BRASS CONSOLE BASE","titleAr":"FLUTED COLUMN BRASS CONSOLE","description":"A luxury console base anchored by fluted brass uprights mounted to a solid polished brass plinth, designed for custom tabletops.","descriptionAr":"Nero Marquina marble console anchored by bespoke fluted brass uprights mounted to a solid polished plinth.","keywords":"طاولات نحاس، كونسول، طاولات جانبية، أثاث نحاسي فاخر، سبك نحاس، تراث، Turath, Brass Table, Console, Cylinder Table, Luxury Furniture, Bespoke Metalwork, Cairo Atelier, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/tables/table-05.jpg","categorySlug":"tables","categoryTitle":"Tables & Consoles","categoryTitleAr":"طاولات وكونسول نحاسي فاخر","categoryFile":"tables.html"}];
     var __dataArray = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));
     if (__dataArray && __dataArray.length) {
       __dataArray.forEach(function(item, idx) {
@@ -2012,8 +2012,8 @@
   <noscript>
     <div class="sr-only">
       <h1>CAST &amp; HAMMERED BRASS TREE-TRUNK FLUTED DRUM SIDE TABLES PAIR — طقم طاولتين جانبيتين نحاسيتين بتصميم جذوع الشجر المموجة</h1>
-      <p>Matched pair of sculptural drum tables handcrafted from pure brass with fluted bark texture and woodgrain tops. — طاولتان جانبيتان أو مقاعد خدمة منحوتة بالكامل من النحاس الأصفر بملمس لحاء الشجر وحلقات النمو العلوية.</p>
-      <p>Atelier: Historic Cairo, Egypt. Custom bespoke fabrication.</p>
+      <p>Matched pair of sculptural drum tables handcrafted from Yellow Brass with fluted bark texture and woodgrain tops. — طاولتان جانبيتان أو مقاعد خدمة منحوتة بالكامل من النحاس الأصفر بملمس لحاء الشجر وحلقات النمو العلوية.</p>
+      <p>Atelier: El-Gamaliya, Cairo, Egypt. Custom bespoke fabrication.</p>
       <nav aria-label="Product Navigation">
         <a href="/products/tables-item-9/">Previous: FLUTED COLUMN BRASS CONSOLE</a>
         <a href="/products/tables-item-1/">Next: STAGGERED BRASS PLATE CYLINDER TABLE</a>
