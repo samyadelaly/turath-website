@@ -263,7 +263,7 @@ for (const item of allItems) {
     assert(html.includes('Noto+Sans+Arabic'), `Action page ${item.id} loads an Arabic font`);
     const filmsMatch = html.match(/const\s+filmsData\s*=\s*(\[[\s\S]*?\]);/);
     let films = [];
-    try { films = filmsMatch ? require('vm').runInNewContext('(' + filmsMatch[1] + ')') : []; } catch (_) {}
+    try { films = filmsMatch ? JSON.parse(filmsMatch[1]) : []; } catch (_) {}
     const film = films.find(entry => entry && entry.id === item.id);
     assert(Boolean(film), `Action page ${item.id} embeds its matching video record`);
     assert(film?.titleAr && /[\\u0600-\\u06FF]/.test(film.titleAr), `Action page ${item.id} embeds an Arabic title`);
