@@ -186,9 +186,13 @@ function repair(file) {
   s = s.replace(/<source\b(?=[^>]*data-src=["']\/video\/commute\.webm["'])[^>]*\/?>/gi, () => { stats.commuteRefsRemoved++; return ''; });
   fs.writeFileSync(file, s, 'utf8');
 }
-const roots = [ROOT, path.join(ROOT,'public'), path.join(ROOT,'dist')];
 const done = new Set();
-for (const dir of roots) walk(dir, file => { const p=path.resolve(file); if(!done.has(p)){done.add(p);repair(file);} });
+for (const file of [path.join(ROOT, 'index.html'), path.join(ROOT, 'action.html')]) {
+  if (fs.existsSync(file)) { done.add(path.resolve(file)); repair(file); }
+}
+for (const dir of [path.join(ROOT, 'public'), path.join(ROOT, 'dist')]) {
+  walk(dir, file => { const p = path.resolve(file); if (!done.has(p)) { done.add(p); repair(file); } });
+}
 
 for (const file of [
   path.join(ROOT,'llms.txt'), path.join(ROOT,'public','llms.txt'),
