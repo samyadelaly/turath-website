@@ -91,6 +91,18 @@ function actionProductLanguage(s) {
     "descEl.setAttribute('lang', window.__TURATH_PRODUCT_LANGUAGE);",
     "descEl.setAttribute('dir', window.__TURATH_PRODUCT_LANGUAGE === 'ar' ? 'rtl' : 'ltr');"
   ].join('\n        '));
+  s = s.replace(
+    "const shareUrl = 'https://turath-egypt.vercel.app/' + pageName + '?film=' + currentIndex;",
+    "const shareUrl = window.location.pathname.includes('/products/') ? (window.location.origin + window.location.pathname + (window.__TURATH_PRODUCT_LANGUAGE === 'ar' ? '?lang=ar' : '')) : ('https://turath-egypt.vercel.app/' + pageName + '?film=' + currentIndex);"
+  );
+  s = s.replace(
+    "const shareTitle = film.title + ' | Turath Egypt';",
+    "const shareTitle = (window.__TURATH_PRODUCT_LANGUAGE === 'ar' ? (film.titleAr || film.title) : film.title) + ' | Turath Egypt';"
+  );
+  s = s.replace(
+    "const shareText = film.title + '\\n' + film.desc + '\\n\\nWatch our documentary capturing handcrafted brass artistry at Turath workshops:\\n' + shareUrl;",
+    "const shareText = (window.__TURATH_PRODUCT_LANGUAGE === 'ar' ? (film.titleAr || film.title) : film.title) + '\\n' + (window.__TURATH_PRODUCT_LANGUAGE === 'ar' ? (film.descAr || film.desc) : film.desc) + '\\n\\nTURATH Egypt — Devoted to creativity.\\n' + shareUrl;"
+  );
   const headScript = [
     '<script id="turath-product-language-context">',
     '(function(){var l=new URLSearchParams(location.search).get("lang")==="ar"?"ar":"en";',
