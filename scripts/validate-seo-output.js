@@ -335,11 +335,10 @@ assert(portfolioCollection?.mainEntity?.['@type'] === 'ItemList', 'Portfolio ind
 assert(portfolioCollection?.mainEntity?.numberOfItems > 0, 'Portfolio index ItemList contains portfolio entries');
 
 // 6. llms.txt & llms-full.txt
-const expectedPhysicalCount = physicalProducts.length;
-const expectedActionCount = actionVideos.length;
-assert(llmsFullTxt.includes(`Total physical portfolio designs: ${expectedPhysicalCount}`), 'llms-full.txt physical catalog count matches the active catalog');
-assert(llmsFullTxt.includes(`Total workshop action videos: ${expectedActionCount}`), 'llms-full.txt workshop video count matches the active catalog');
-assert(llmsFullTxt.includes(`Total standalone SSG pages: ${allItems.length}`), 'llms-full.txt standalone page count matches the active catalog');
+assert(llmsFullTxt.includes('https://turath-egypt.vercel.app/sitemap.xml'), 'llms-full.txt references the live XML sitemap as the catalog index');
+assert(!/Total physical portfolio designs:\s*\d+/i.test(llmsFullTxt), 'llms-full.txt avoids stale fixed physical catalog totals');
+assert(!/Total workshop action videos:\s*\d+/i.test(llmsFullTxt), 'llms-full.txt avoids stale fixed workshop video totals');
+assert(!/Total standalone SSG pages:\s*\d+/i.test(llmsFullTxt), 'llms-full.txt avoids stale fixed standalone page totals');
 for (const [name, content] of [['llms.txt', llmsTxt], ['llms-full.txt', llmsFullTxt]]) {
   assert(content.includes('Wekalet Kahla, Bab El-Nasr'), `${name} includes Wekalet Kahla, Bab El-Nasr`);
   assert(content.includes('Devoted to creativity.'), `${name} includes slogan "Devoted to creativity."`);
