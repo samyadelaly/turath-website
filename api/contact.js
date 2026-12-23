@@ -101,7 +101,7 @@ export default async function handler(req, res) {
       }
     }
 
-    if (!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return sendJson(400, {
         success: false,
         error: 'A valid email address is required.'
