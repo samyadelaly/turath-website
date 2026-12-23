@@ -854,8 +854,10 @@ for (const cat of CATEGORIES) {
     const imageAlt = `${item.title} - ${item.titleAr} | Handcrafted metalwork by TURATH`;
 
     // WhatsApp pre-filled text
-    const waText = encodeURIComponent(`مرحباً ورشة تراث مصر، أود الاستفسار عن: ${item.title} (${item.titleAr})\nالرابط: ${fullProductUrl}`);
-    const waLink = `https://wa.me/201016771010?text=${waText}`;
+    const waTextAr = encodeURIComponent(`مرحباً ورشة تراث مصر، أود الاستفسار عن: ${item.titleAr || item.title}\nرابط العمل: ${fullProductUrl}`);
+    const waLinkAr = `https://wa.me/201016771010?text=${waTextAr}`;
+    const waTextEn = encodeURIComponent(`Hello TURATH Egypt, I would like to enquire about: ${item.title}\nWork link: ${fullProductUrl}`);
+    const waLinkEn = `https://wa.me/201016771010?text=${waTextEn}`;
 
     // Start from the category baseHtml so it retains the exact full-screen luxury UI
     let pageHtml = baseHtml;
@@ -1028,7 +1030,7 @@ for (const cat of CATEGORIES) {
     // WhatsApp button with product-specific inquiry
     pageHtml = pageHtml.replace(
       /id="product-wa-btn"\s+href="[^"]*"/,
-      `id="product-wa-btn" href="${waLink}"`
+      `id="product-wa-btn" href="${waLinkEn}"`
     );
 
     // Initial Title & Description
@@ -1214,6 +1216,8 @@ for (const cat of CATEGORIES) {
         '      link.href = url.pathname + url.search + url.hash;',
         '    });',
         '  }',
+        "  var waButton = document.getElementById('product-wa-btn');",
+        "  if (waButton) waButton.href = language === 'ar' ? " + JSON.stringify(waLinkAr) + " : " + JSON.stringify(waLinkEn) + ";",
         "  var title = document.getElementById('slider-title');",
         "  if (title) document.title = title.textContent.trim() + ' | TURATH';",
         '})();',
