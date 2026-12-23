@@ -23,7 +23,7 @@
         mobileMenu.style.removeProperty('opacity');
         mobileMenu.style.visibility = 'hidden';
         mobileMenu.style.pointerEvents = 'none';
-        mobileMenu.style.transform = 'translateY()';
+        mobileMenu.style.transform = 'translateY(100%)';
         document.body.classList.remove('overflow-hidden', 'menu-open');
         var trigger = document.getElementById('menu-trigger');
         if (trigger) trigger.setAttribute('aria-expanded', 'false');
@@ -97,7 +97,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="CONCENTRIC HAMMERED BRASS WALL PLATTER &amp; DISH - طبق وصينية نحاسية مطروقة يدوياً بدوائر نقطية متداخلة | Handcrafted Yellow Brass &amp; Copper | ورشة تراث مصر">
+  <meta property="og:image:alt" content="CONCENTRIC HAMMERED BRASS WALL PLATTER &amp; DISH - طبق وصينية نحاسية مطروقة يدوياً بدوائر نقطية متداخلة | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ar_EG">
 
@@ -109,7 +109,7 @@
   <meta name="twitter:title" content="CONCENTRIC HAMMERED BRASS WALL PLATTER &amp; DISH | TURATH">
   <meta name="twitter:description" content="Handcrafted circular brass platter decorated with concentric rings of meticulous artisan hammer dimples.">
   <meta name="twitter:image" content="https://turath-egypt.vercel.app/assets/images/sheet-gallery/1G-mtY9lSrPDB2mian0Q02ve1KfIDESVV.jpg">
-  <meta name="twitter:image:alt" content="CONCENTRIC HAMMERED BRASS WALL PLATTER &amp; DISH - طبق وصينية نحاسية مطروقة يدوياً بدوائر نقطية متداخلة | Handcrafted Yellow Brass &amp; Copper | ورشة تراث مصر">
+  <meta name="twitter:image:alt" content="CONCENTRIC HAMMERED BRASS WALL PLATTER &amp; DISH - طبق وصينية نحاسية مطروقة يدوياً بدوائر نقطية متداخلة | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -165,7 +165,7 @@
       position: absolute !important;
       top: 0 !important;
       left: 0 !important;
-      width: !important;
+      width: 100% !important;
       z-index: 50 !important;
       box-sizing: border-box !important;
     }
@@ -187,7 +187,7 @@
       position: absolute !important;
       top: 15% !important;
       left: 0 !important;
-      width: !important;
+      width: 100% !important;
       display: flex !important;
       justify-content: center !important;
       align-items: center !important;
@@ -198,7 +198,7 @@
       position: absolute !important;
       top: 50% !important;
       left: 0 !important;
-      width: !important;
+      width: 100% !important;
       transform: translateY(-50%) !important;
       display: flex !important;
       justify-content: space-between !important;
@@ -210,8 +210,8 @@
       position: absolute !important;
       top: 0 !important;
       left: 0 !important;
-      width: !important;
-      height: !important;
+      width: 100% !important;
+      height: 100% !important;
       -o-object-fit: cover !important;
          object-fit: cover !important;
     }
@@ -231,7 +231,7 @@
     function updateTurathDynamicMeta(item) {
       if (!item || window.location.pathname.includes('/products/')) return;
       if (!item) return;
-      var title = (item.title || '') + (item.titleAr ? ' | ' + item.titleAr : '') + ' | TURATH — Bespoke Yellow Brass & Copper';
+      var title = (item.title || '') + (item.titleAr ? ' | ' + item.titleAr : '') + ' | TURATH — Bespoke Solid Brass & Copper';
       var desc = ((item.desc || item.description || '') + (item.descAr || item.descriptionAr ? ' — ' + (item.descAr || item.descriptionAr) : '')).trim();
       var canonical = item.id ? ('https://turath-egypt.vercel.app/products/' + item.id + '/') : window.location.href.split('?')[0];
       var img = item.desktopSrc ? ('https://turath-egypt.vercel.app' + item.desktopSrc) : (item.src ? ('https://turath-egypt.vercel.app' + item.src) : (item.poster ? ('https://turath-egypt.vercel.app' + item.poster) : ''));
@@ -303,7 +303,7 @@
       "url": "https://turath-egypt.vercel.app/products/TUR-DEC-005/",
       "sku": "TUR-DEC-005",
       "category": "Decorative Objects",
-      "keywords": "Yellow Brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
+      "keywords": "solid brass, unlacquered brass, bespoke brass, antique brass, hammered copper, Egypt, GCC, Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Oman, Africa, نحاس أصفر خالص, نحاس أحمر نقي, سبك نحاس, تشطيبات فاخرة, ورشة نحاس بالجمالية, المهندس سامي عادل",
       "brand": {
         "@type": "Brand",
         "name": "TURATH EGYPT"
@@ -412,7 +412,7 @@
     }
     main > div {
       position: relative !important;
-      width: !important;
+      width: 100% !important;
       max-width: none !important;
       height: 100dvh !important;
       aspect-ratio: auto !important;
@@ -425,8 +425,8 @@
     main > div > picture {
       position: absolute !important;
       inset: 0 !important;
-      width: !important;
-      height: !important;
+      width: 100% !important;
+      height: 100% !important;
       padding: 0 !important;
       display: flex !important;
       align-items: center !important;
@@ -443,10 +443,10 @@
       right: auto !important;
       bottom: auto !important;
       left: auto !important;
-      width: !important;
-      height: !important;
-      max-width: !important;
-      max-height: !important;
+      width: 100% !important;
+      height: 100% !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
       -o-object-fit: contain !important;
          object-fit: contain !important;
       -o-object-position: center center !important;
@@ -530,8 +530,8 @@
     }
     .turath-gallery-thumb img {
       position: static !important;
-      width: !important;
-      height: !important;
+      width: 100% !important;
+      height: 100% !important;
       -o-object-fit: contain !important;
          object-fit: contain !important;
       -o-object-position: center center !important;
@@ -701,7 +701,7 @@
   <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=148068092481360&ev=PageView&noscript=1"
   /></noscript>
       <!-- Premium Knockout Preloader -->
-  <!-- تثبيت شاشة اللودر المعتمة مع تفريغ الكلمة بقناع SVG -->
+  <!-- تثبيت شاشة اللودر المعتمة 100% مع تفريغ الكلمة بقناع SVG -->
   <div id="loader" class="loader-wrapper preloader">
     <svg class="loader-svg" width="100%" height="100%">
       <defs>
@@ -744,7 +744,7 @@
     <div class="relative w-full h-[100dvh] md:h-[90vh] md:aspect-[9/16] md:mx-auto bg-black lg:h-[100dvh] lg:w-full lg:max-w-none lg:aspect-auto lg:rounded-none lg:shadow-none lg:my-0 lg:overflow-hidden">
       
       <!-- Top Navbar -->
-      <div class="w-full grid grid-cols-3 items-center px-4 py-4 md:px-10 md:py-6 z-50 absolute top-0 left-0 bg-gradient-to-b from-black/80 via-black/40 to-transparent" style="position: absolute; top: 0; left: 0; width:; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; z-index: 50;">
+      <div class="w-full grid grid-cols-3 items-center px-4 py-4 md:px-10 md:py-6 z-50 absolute top-0 left-0 bg-gradient-to-b from-black/80 via-black/40 to-transparent" style="position: absolute; top: 0; left: 0; width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; z-index: 50;">
         <div class="justify-self-start flex items-center gap-4">
           <a href="index.html#gallery" class="arrow-turath text-[#D7C797] text-3xl font-light hover:opacity-70 transition-opacity cursor-pointer leading-none" aria-label="Back to Collections" title="Back to Collections">&larr;</a>
           <a href="wall-art.html" class="arrow-turath-next text-[#D7C797] text-3xl font-light hover:opacity-70 transition-opacity cursor-pointer leading-none" aria-label="Next Collection: Brass & Copper Wall Art" title="Next Collection: Brass & Copper Wall Art">&rarr;</a>
@@ -774,7 +774,7 @@
       <!-- Main Product Image -->
       <picture id="slider-picture">
         <source id="slider-source-desktop" media="(min-width: 1024px)" srcset="/assets/images/sheet-gallery/1G-mtY9lSrPDB2mian0Q02ve1KfIDESVV-desktop.jpg">
-        <img id="slider-image" src="/assets/images/sheet-gallery/1G-mtY9lSrPDB2mian0Q02ve1KfIDESVV.jpg" alt="CONCENTRIC HAMMERED BRASS WALL PLATTER &amp; DISH - طبق وصينية نحاسية مطروقة يدوياً بدوائر نقطية متداخلة | Handcrafted Yellow Brass &amp; Copper | ورشة تراث مصر" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
+        <img id="slider-image" src="/assets/images/sheet-gallery/1G-mtY9lSrPDB2mian0Q02ve1KfIDESVV.jpg" alt="CONCENTRIC HAMMERED BRASS WALL PLATTER &amp; DISH - طبق وصينية نحاسية مطروقة يدوياً بدوائر نقطية متداخلة | Handcrafted Solid Brass &amp; Copper | ورشة تراث مصر" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
       </picture>
       <div id="product-gallery-thumbs" role="group" aria-label="Product image gallery" aria-hidden="true"></div>
       
@@ -852,7 +852,7 @@
                 "src": "/assets/images/decor/honeycomb-faceted-hammered-copper-shield.jpg",
                 "desktopSrc": "/assets/images/decor/honeycomb-faceted-hammered-copper-shield-desktop.jpg",
                 "title": "HONEYCOMB FACETED HAMMERED COPPER SHIELD",
-                "desc": "A sculptural concave wall medallion hand-hammered in warm Red Copper, radiating from a central floral rosette into hundreds of faceted honeycomb cells.",
+                "desc": "A sculptural concave wall medallion hand-hammered in warm pure copper, radiating from a central floral rosette into hundreds of faceted honeycomb cells.",
                 "id": "decor-item-2",
                 "sheetProductId": "TUR-DEC-009",
                 "width": 571,
@@ -1074,7 +1074,7 @@
           {
                 "src": "/assets/images/decor/decor-01.jpg",
                 "desktopSrc": "/assets/images/decor/decor-01-desktop.jpg",
-                "title": "HAMMERED Yellow Brass VESSEL",
+                "title": "HAMMERED SOLID BRASS VESSEL",
                 "desc": "A monumental handcrafted brass decorative basin shaped with thousands of precise hand-hammered facets.",
                 "id": "decor-item-6",
                 "sheetProductId": "TUR-DEC-013",
@@ -1295,10 +1295,10 @@
                 "src": "/assets/images/sheet-gallery/1E93uj4_BVzGYI5QE5iteCPFCbj8jdF4p.jpg",
                 "desktopSrc": "/assets/images/sheet-gallery/1Zzf-eFNNZQz8gV2ry1xicon6Yu4xFmnh.jpg",
                 "title": "ANTIQUE PATINATED BRASS ROMAN NUMERAL WALL CLOCK",
-                "desc": "Oversized wall clock crafted from patinated Yellow Brass featuring open frame and classic Roman numerals.",
+                "desc": "Oversized wall clock crafted from patinated pure brass featuring open frame and classic Roman numerals.",
                 "titleEn": "ANTIQUE PATINATED BRASS ROMAN NUMERAL WALL CLOCK",
                 "titleAr": "ساعة حائط نحاسية بتشطيب عتيق وأرقام رومانية بارزة",
-                "descEn": "Oversized wall clock crafted from patinated Yellow Brass featuring open frame and classic Roman numerals.",
+                "descEn": "Oversized wall clock crafted from patinated pure brass featuring open frame and classic Roman numerals.",
                 "descAr": "ساعة حائط كبيرة من النحاس المعالج بالباتينا العتيقة بإطار مفتوح وأرقام رومانية واضحة وعقارب ذهبية.",
                 "sheetProductId": "TUR-DEC-001",
                 "width": 1536,
@@ -1612,9 +1612,9 @@
                 "id": "TUR-DEC-014",
                 "src": "/assets/images/sheet-gallery/19L-KfsxVDAeJevp_aeD9EKpYLGEJD_0u.jpg",
                 "desktopSrc": "/assets/images/sheet-gallery/1Flqamf_7I2Jw5T8I6_nj41M8dJpAicGx.jpg",
-                "title": "HAND-HAMMERED Yellow Brass TAPERED DECORATIVE VASE",
+                "title": "HAND-HAMMERED PURE BRASS TAPERED DECORATIVE VASE",
                 "desc": "Artisan ovoid brass vessel vase featuring fine hand-hammered texture and antique golden sheen.",
-                "titleEn": "HAND-HAMMERED Yellow Brass TAPERED DECORATIVE VASE",
+                "titleEn": "HAND-HAMMERED PURE BRASS TAPERED DECORATIVE VASE",
                 "titleAr": "فازة نحاس أصفر طويلة مطروقة يدوياً بتصميم بيضاوي",
                 "descEn": "Artisan ovoid brass vessel vase featuring fine hand-hammered texture and antique golden sheen.",
                 "descAr": "مزهرية ثقيلة مصنوعة يدوياً من النحاس الأصفر بملمس مطروق ناعم وتشطيب دافئ ملائم لغرف الاستقبال.",
@@ -1662,10 +1662,10 @@
                 "src": "/assets/images/sheet-gallery/1bNYtjkdwRLAFIL33q-5jRCS90JdVTrDk.jpg",
                 "desktopSrc": "/assets/images/sheet-gallery/1p-4-jWMCL6wxVwxhmVHZlykYdBY2hfVN.jpg",
                 "title": "HAND-ENGRAVED RED COPPER ORNAMENTAL PITCHER / EWER",
-                "desc": "Collector decorative ewer in Red Copper, densely hand-etched with floral scrolls and domed lid.",
+                "desc": "Collector decorative ewer in pure red copper, densely hand-etched with floral scrolls and domed lid.",
                 "titleEn": "HAND-ENGRAVED RED COPPER ORNAMENTAL PITCHER / EWER",
                 "titleAr": "إبريق ودورق نحاس أحمر منقوش يدوياً بيد معدنية",
-                "descEn": "Collector decorative ewer in Red Copper, densely hand-etched with floral scrolls and domed lid.",
+                "descEn": "Collector decorative ewer in pure red copper, densely hand-etched with floral scrolls and domed lid.",
                 "descAr": "تحفة تراثية من النحاس الأحمر المنقوش بالكامل بزخارف نباتية بارزة مع غطاء مقبب ومقبض يدوي متين.",
                 "sheetProductId": "TUR-DEC-022",
                 "width": 1536,
@@ -1722,10 +1722,10 @@
                 "src": "/assets/images/sheet-gallery/148lu82oR2Af43Yh0VcNzwijCYHtzMcHz.jpg",
                 "desktopSrc": "/assets/images/sheet-gallery/1Yi--j9uMjAMiew7DmyIu9jTjJZGTPaH0.jpg",
                 "title": "DOMED-LID PIERCED FILIGREE BRASS TREASURE CHEST BOX",
-                "desc": "Decorative storage trunk crafted in heavy Yellow Brass featuring arched domed lid and openwork front medallion.",
+                "desc": "Decorative storage trunk crafted in heavy pure brass featuring arched domed lid and openwork front medallion.",
                 "titleEn": "DOMED-LID PIERCED FILIGREE BRASS TREASURE CHEST BOX",
                 "titleAr": "صندوق كنوز ومقتنيات نحاسي بغطاء مقبب مخرم",
-                "descEn": "Decorative storage trunk crafted in heavy Yellow Brass featuring arched domed lid and openwork front medallion.",
+                "descEn": "Decorative storage trunk crafted in heavy pure brass featuring arched domed lid and openwork front medallion.",
                 "descAr": "صندوق حفظ ديكوري بغطاء قوس مقبب من النحاس الأصفر المنقوش والمخرم يدوياً بميداليات زخرفية.",
                 "sheetProductId": "TUR-DEC-023",
                 "width": 1536,
@@ -2147,7 +2147,7 @@
           : `${categorySlug}-item-${(typeof currentIndex !== 'undefined' ? currentIndex : 0) + 1}`;
         
         const title = (currentItem && currentItem.title) || (typeof titleEl !== 'undefined' && titleEl ? titleEl.innerText : document.title);
-        const desc = (currentItem && currentItem.desc) || ('A handcrafted authentic Yellow Brass masterpiece by Turath Egypt.');
+        const desc = (currentItem && currentItem.desc) || ('A handcrafted authentic pure brass masterpiece by Turath Egypt.');
         
         const shareUrl = `https://turath-egypt.vercel.app/products/${activeProductId}/`;
         const shareTitle = title + ' | Turath Egypt';
@@ -2434,7 +2434,7 @@
   </script>
   <script>
     // Enrich slider items with metadata from catalog for instant reactive SEO
-    var __turathCatalog = [{"id":"decor-item-1","title":"HERITAGE EGYPTIAN BRASS WALL CHARGER","titleAr":"صينية جدارية نحاسية فاخرة بزخارف هندسية إسلامية","description":"A monumental wall-mounted circular charger hand-etched in brass, featuring intricate classical Egyptian floral motifs and radiating star medallions.","descriptionAr":"طبق جداري دائري ضخم منقوش يدويًا بالكامل على النحاس الأصفر الخالص، يتألق بزخارف هندسية إسلامية النباتية الإسلامية وميداليات النجوم المشعة.","keywords":"أطباق نحاس، صواني معلقة، تحف نحاسية، حفر على النحاس، فنون إسلامية، خان الخليلي، تراث، Turath, Wall Charger, Brass Plate, Geometric & Floral Relief, Islamic Antiques, Egyptian Artisans, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/decor/royal-arabesque-brass-wall-charger.jpg","categorySlug":"decor","categoryTitle":"Decorative Objects","categoryTitleAr":"تحف وصواني ديكور نحاسية","categoryFile":"decor.html"},{"id":"decor-item-2","title":"HONEYCOMB FACETED HAMMERED COPPER SHIELD","titleAr":"HONEYCOMB FACETED HAMMERED COPPER SHIELD","description":"A sculptural concave wall medallion hand-hammered in warm Red Copper, radiating from a central floral rosette into hundreds of faceted honeycomb cells.","descriptionAr":"A sculptural concave wall medallion hand-hammered in warm bronze-toned brass, radiating from a central floral rosette into hundreds of faceted honeycomb cells.","keywords":"أطباق نحاس، صواني معلقة، تحف نحاسية، حفر على النحاس، فنون إسلامية، خان الخليلي، تراث، Turath, Wall Charger, Brass Plate, Geometric & Floral Relief, Islamic Antiques, Egyptian Artisans, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/decor/honeycomb-faceted-hammered-copper-shield.jpg","categorySlug":"decor","categoryTitle":"Decorative Objects","categoryTitleAr":"تحف وصواني ديكور نحاسية","categoryFile":"decor.html"},{"id":"decor-item-3","title":"GOLDEN DIVERS SCULPTURAL WALL INSTALLATION","titleAr":"GOLDEN DIVERS SCULPTURAL WALL INSTALLATION","description":"A dynamic set of five cast brass diver figurines hand-sculpted in suspended motion for statement feature walls.","descriptionAr":"A dynamic set of five cast brass diver figurines hand-sculpted in suspended motion, mounted across a textured stone feature wall above river stone bedding.","keywords":"أطباق نحاس، صواني معلقة، تحف نحاسية، حفر على النحاس، فنون إسلامية، خان الخليلي، تراث، Turath, Wall Charger, Brass Plate, Geometric & Floral Relief, Islamic Antiques, Egyptian Artisans, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/decor/golden-divers-cast-brass-wall-sculptures.jpg","categorySlug":"decor","categoryTitle":"Decorative Objects","categoryTitleAr":"تحف وصواني ديكور نحاسية","categoryFile":"decor.html"},{"id":"decor-item-4","title":"PLEATED SUNBURST POLISHED BRASS DISK","titleAr":"PLEATED SUNBURST POLISHED BRASS DISK","description":"A dramatic circular wall sculpture crafted in mirror-polished golden brass, featuring deep accordion pleats that catch the light in a radiating sunburst.","descriptionAr":"A dramatic circular wall sculpture crafted in mirror-polished golden brass, featuring deep accordion pleats that catch the light in a hypnotic radiating sunburst.","keywords":"أطباق نحاس، صواني معلقة، تحف نحاسية، حفر على النحاس، فنون إسلامية، خان الخليلي، تراث، Turath, Wall Charger, Brass Plate, Geometric & Floral Relief, Islamic Antiques, Egyptian Artisans, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/decor/pleated-sunburst-polished-brass-disk.jpg","categorySlug":"decor","categoryTitle":"Decorative Objects","categoryTitleAr":"تحف وصواني ديكور نحاسية","categoryFile":"decor.html"},{"id":"decor-item-5","title":"OPENWORK FILIGREE BRASS BOTANICAL LEAVES","titleAr":"OPENWORK FILIGREE BRASS BOTANICAL LEAVES","description":"A set of four sculptural brass leaves featuring openwork vein filigree and polished contours, casting intricate shadow patterns across walls.","descriptionAr":"A set of four sculptural brass leaves featuring openwork vein filigree and polished contours, casting intricate shadow patterns across contemporary feature walls.","keywords":"أطباق نحاس، صواني معلقة، تحف نحاسية، حفر على النحاس، فنون إسلامية، خان الخليلي، تراث، Turath, Wall Charger, Brass Plate, Geometric & Floral Relief, Islamic Antiques, Egyptian Artisans, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/decor/openwork-filigree-brass-leaf-sculptures.jpg","categorySlug":"decor","categoryTitle":"Decorative Objects","categoryTitleAr":"تحف وصواني ديكور نحاسية","categoryFile":"decor.html"},{"id":"decor-item-6","title":"HAMMERED Yellow Brass VESSEL","titleAr":"HAMMERED BRASS VESSEL","description":"A monumental handcrafted brass decorative basin shaped with thousands of precise hand-hammered facets.","descriptionAr":"A monumental handcrafted Yellow Brass decorative basin shaped with thousands of precise hand-hammered facets.","keywords":"أطباق نحاس، صواني معلقة، تحف نحاسية، حفر على النحاس، فنون إسلامية، خان الخليلي، تراث، Turath, Wall Charger, Brass Plate, Geometric & Floral Relief, Islamic Antiques, Egyptian Artisans, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/decor/decor-01.jpg","categorySlug":"decor","categoryTitle":"Decorative Objects","categoryTitleAr":"تحف وصواني ديكور نحاسية","categoryFile":"decor.html"},{"id":"decor-item-7","title":"ORGANIC CAST ANTIQUED BRASS PLATTER","titleAr":"ORGANIC CAST BRONZE PLATTER","description":"A multi-compartment artisanal tray hand-cast in brass with an earthy, hand-rubbed antique patina.","descriptionAr":"A multi-compartment artisanal serving tray hand-cast in Yellow Brass with an earthy textured bronze patina.","keywords":"أطباق نحاس، صواني معلقة، تحف نحاسية، حفر على النحاس، فنون إسلامية، خان الخليلي، تراث، Turath, Wall Charger, Brass Plate, Geometric & Floral Relief, Islamic Antiques, Egyptian Artisans, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/decor/decor-02.jpg","categorySlug":"decor","categoryTitle":"Decorative Objects","categoryTitleAr":"تحف وصواني ديكور نحاسية","categoryFile":"decor.html"},{"id":"decor-item-8","title":"SCULPTURAL BRASS DUO BOWLS","titleAr":"SCULPTURAL BRASS DUO BOWLS","description":"A pair of freeform decorative brass bowls with soft undulating rim contours and hand-buffed warm luster.","descriptionAr":"A pair of freeform decorative brass bowls with soft undulating rim contours and hand-buffed warm luster.","keywords":"أطباق نحاس، صواني معلقة، تحف نحاسية، حفر على النحاس، فنون إسلامية، خان الخليلي، تراث، Turath, Wall Charger, Brass Plate, Geometric & Floral Relief, Islamic Antiques, Egyptian Artisans, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/decor/decor-03.jpg","categorySlug":"decor","categoryTitle":"Decorative Objects","categoryTitleAr":"تحف وصواني ديكور نحاسية","categoryFile":"decor.html"},{"id":"decor-item-9","title":"HERITAGE BRASS WALL NICHE & LEDGE","titleAr":"ARABESQUE BRASS WALL NICHE","description":"A handcrafted brass wall sculpture featuring flowing ribbon motifs and an integrated display ledge.","descriptionAr":"An bespoke Yellow Brass wall sculpture featuring flowing geometric and floral ribbon motifs and an integrated display ledge.","keywords":"أطباق نحاس، صواني معلقة، تحف نحاسية، حفر على النحاس، فنون إسلامية، خان الخليلي، تراث، Turath, Wall Charger, Brass Plate, Geometric & Floral Relief, Islamic Antiques, Egyptian Artisans, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/decor/decor-04.jpg","categorySlug":"decor","categoryTitle":"Decorative Objects","categoryTitleAr":"تحف وصواني ديكور نحاسية","categoryFile":"decor.html"},{"id":"decor-item-10","title":"FILIGREE BRASS MEDALLION SHELF","titleAr":"FILIGREE BRASS MEDALLION SHELF","description":"An ornate hand-finished brass wall medallion featuring intricate lattice fretwork and classical symmetrical flourishes.","descriptionAr":"An ornate hand-finished brass wall medallion featuring intricate lattice fretwork and classical symmetrical flourishes.","keywords":"أطباق نحاس، صواني معلقة، تحف نحاسية، حفر على النحاس، فنون إسلامية، خان الخليلي، تراث، Turath, Wall Charger, Brass Plate, Geometric & Floral Relief, Islamic Antiques, Egyptian Artisans, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/decor/decor-05.jpg","categorySlug":"decor","categoryTitle":"Decorative Objects","categoryTitleAr":"تحف وصواني ديكور نحاسية","categoryFile":"decor.html"}];
+    var __turathCatalog = [{"id":"decor-item-1","title":"HERITAGE EGYPTIAN BRASS WALL CHARGER","titleAr":"صينية جدارية نحاسية فاخرة بزخارف هندسية إسلامية","description":"A monumental wall-mounted circular charger hand-etched in brass, featuring intricate classical Egyptian floral motifs and radiating star medallions.","descriptionAr":"طبق جداري دائري ضخم منقوش يدويًا بالكامل على النحاس الأصفر الخالص، يتألق بزخارف هندسية إسلامية النباتية الإسلامية وميداليات النجوم المشعة.","keywords":"أطباق نحاس، صواني معلقة، تحف نحاسية، حفر على النحاس، فنون إسلامية، خان الخليلي، تراث، Turath, Wall Charger, Brass Plate, Geometric & Floral Relief, Islamic Antiques, Egyptian Artisans, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/decor/royal-arabesque-brass-wall-charger.jpg","categorySlug":"decor","categoryTitle":"Decorative Objects","categoryTitleAr":"تحف وصواني ديكور نحاسية","categoryFile":"decor.html"},{"id":"decor-item-2","title":"HONEYCOMB FACETED HAMMERED COPPER SHIELD","titleAr":"HONEYCOMB FACETED HAMMERED COPPER SHIELD","description":"A sculptural concave wall medallion hand-hammered in warm pure copper, radiating from a central floral rosette into hundreds of faceted honeycomb cells.","descriptionAr":"A sculptural concave wall medallion hand-hammered in warm bronze-toned brass, radiating from a central floral rosette into hundreds of faceted honeycomb cells.","keywords":"أطباق نحاس، صواني معلقة، تحف نحاسية، حفر على النحاس، فنون إسلامية، خان الخليلي، تراث، Turath, Wall Charger, Brass Plate, Geometric & Floral Relief, Islamic Antiques, Egyptian Artisans, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/decor/honeycomb-faceted-hammered-copper-shield.jpg","categorySlug":"decor","categoryTitle":"Decorative Objects","categoryTitleAr":"تحف وصواني ديكور نحاسية","categoryFile":"decor.html"},{"id":"decor-item-3","title":"GOLDEN DIVERS SCULPTURAL WALL INSTALLATION","titleAr":"GOLDEN DIVERS SCULPTURAL WALL INSTALLATION","description":"A dynamic set of five cast brass diver figurines hand-sculpted in suspended motion for statement feature walls.","descriptionAr":"A dynamic set of five cast brass diver figurines hand-sculpted in suspended motion, mounted across a textured stone feature wall above river stone bedding.","keywords":"أطباق نحاس، صواني معلقة، تحف نحاسية، حفر على النحاس، فنون إسلامية، خان الخليلي، تراث، Turath, Wall Charger, Brass Plate, Geometric & Floral Relief, Islamic Antiques, Egyptian Artisans, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/decor/golden-divers-cast-brass-wall-sculptures.jpg","categorySlug":"decor","categoryTitle":"Decorative Objects","categoryTitleAr":"تحف وصواني ديكور نحاسية","categoryFile":"decor.html"},{"id":"decor-item-4","title":"PLEATED SUNBURST POLISHED BRASS DISK","titleAr":"PLEATED SUNBURST POLISHED BRASS DISK","description":"A dramatic circular wall sculpture crafted in mirror-polished golden brass, featuring deep accordion pleats that catch the light in a radiating sunburst.","descriptionAr":"A dramatic circular wall sculpture crafted in mirror-polished golden brass, featuring deep accordion pleats that catch the light in a hypnotic radiating sunburst.","keywords":"أطباق نحاس، صواني معلقة، تحف نحاسية، حفر على النحاس، فنون إسلامية، خان الخليلي، تراث، Turath, Wall Charger, Brass Plate, Geometric & Floral Relief, Islamic Antiques, Egyptian Artisans, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/decor/pleated-sunburst-polished-brass-disk.jpg","categorySlug":"decor","categoryTitle":"Decorative Objects","categoryTitleAr":"تحف وصواني ديكور نحاسية","categoryFile":"decor.html"},{"id":"decor-item-5","title":"OPENWORK FILIGREE BRASS BOTANICAL LEAVES","titleAr":"OPENWORK FILIGREE BRASS BOTANICAL LEAVES","description":"A set of four sculptural brass leaves featuring openwork vein filigree and polished contours, casting intricate shadow patterns across walls.","descriptionAr":"A set of four sculptural brass leaves featuring openwork vein filigree and polished contours, casting intricate shadow patterns across contemporary feature walls.","keywords":"أطباق نحاس، صواني معلقة، تحف نحاسية، حفر على النحاس، فنون إسلامية، خان الخليلي، تراث، Turath, Wall Charger, Brass Plate, Geometric & Floral Relief, Islamic Antiques, Egyptian Artisans, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/decor/openwork-filigree-brass-leaf-sculptures.jpg","categorySlug":"decor","categoryTitle":"Decorative Objects","categoryTitleAr":"تحف وصواني ديكور نحاسية","categoryFile":"decor.html"},{"id":"decor-item-6","title":"HAMMERED SOLID BRASS VESSEL","titleAr":"HAMMERED BRASS VESSEL","description":"A monumental handcrafted brass decorative basin shaped with thousands of precise hand-hammered facets.","descriptionAr":"A monumental handcrafted solid brass decorative basin shaped with thousands of precise hand-hammered facets.","keywords":"أطباق نحاس، صواني معلقة، تحف نحاسية، حفر على النحاس، فنون إسلامية، خان الخليلي، تراث، Turath, Wall Charger, Brass Plate, Geometric & Floral Relief, Islamic Antiques, Egyptian Artisans, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/decor/decor-01.jpg","categorySlug":"decor","categoryTitle":"Decorative Objects","categoryTitleAr":"تحف وصواني ديكور نحاسية","categoryFile":"decor.html"},{"id":"decor-item-7","title":"ORGANIC CAST ANTIQUED BRASS PLATTER","titleAr":"ORGANIC CAST BRONZE PLATTER","description":"A multi-compartment artisanal tray hand-cast in brass with an earthy, hand-rubbed antique patina.","descriptionAr":"A multi-compartment artisanal serving tray hand-cast in solid brass with an earthy textured bronze patina.","keywords":"أطباق نحاس، صواني معلقة، تحف نحاسية، حفر على النحاس، فنون إسلامية، خان الخليلي، تراث، Turath, Wall Charger, Brass Plate, Geometric & Floral Relief, Islamic Antiques, Egyptian Artisans, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/decor/decor-02.jpg","categorySlug":"decor","categoryTitle":"Decorative Objects","categoryTitleAr":"تحف وصواني ديكور نحاسية","categoryFile":"decor.html"},{"id":"decor-item-8","title":"SCULPTURAL BRASS DUO BOWLS","titleAr":"SCULPTURAL BRASS DUO BOWLS","description":"A pair of freeform decorative brass bowls with soft undulating rim contours and hand-buffed warm luster.","descriptionAr":"A pair of freeform decorative brass bowls with soft undulating rim contours and hand-buffed warm luster.","keywords":"أطباق نحاس، صواني معلقة، تحف نحاسية، حفر على النحاس، فنون إسلامية، خان الخليلي، تراث، Turath, Wall Charger, Brass Plate, Geometric & Floral Relief, Islamic Antiques, Egyptian Artisans, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/decor/decor-03.jpg","categorySlug":"decor","categoryTitle":"Decorative Objects","categoryTitleAr":"تحف وصواني ديكور نحاسية","categoryFile":"decor.html"},{"id":"decor-item-9","title":"HERITAGE BRASS WALL NICHE & LEDGE","titleAr":"ARABESQUE BRASS WALL NICHE","description":"A handcrafted brass wall sculpture featuring flowing ribbon motifs and an integrated display ledge.","descriptionAr":"An bespoke solid brass wall sculpture featuring flowing geometric and floral ribbon motifs and an integrated display ledge.","keywords":"أطباق نحاس، صواني معلقة، تحف نحاسية، حفر على النحاس، فنون إسلامية، خان الخليلي، تراث، Turath, Wall Charger, Brass Plate, Geometric & Floral Relief, Islamic Antiques, Egyptian Artisans, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/decor/decor-04.jpg","categorySlug":"decor","categoryTitle":"Decorative Objects","categoryTitleAr":"تحف وصواني ديكور نحاسية","categoryFile":"decor.html"},{"id":"decor-item-10","title":"FILIGREE BRASS MEDALLION SHELF","titleAr":"FILIGREE BRASS MEDALLION SHELF","description":"An ornate hand-finished brass wall medallion featuring intricate lattice fretwork and classical symmetrical flourishes.","descriptionAr":"An ornate hand-finished brass wall medallion featuring intricate lattice fretwork and classical symmetrical flourishes.","keywords":"أطباق نحاس، صواني معلقة، تحف نحاسية، حفر على النحاس، فنون إسلامية، خان الخليلي، تراث، Turath, Wall Charger, Brass Plate, Geometric & Floral Relief, Islamic Antiques, Egyptian Artisans, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/decor/decor-05.jpg","categorySlug":"decor","categoryTitle":"Decorative Objects","categoryTitleAr":"تحف وصواني ديكور نحاسية","categoryFile":"decor.html"}];
     var __dataArray = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));
     if (__dataArray && __dataArray.length) {
       __dataArray.forEach(function(item, idx) {
@@ -2458,7 +2458,7 @@
     <div class="sr-only">
       <h1>CONCENTRIC HAMMERED BRASS WALL PLATTER &amp; DISH — طبق وصينية نحاسية مطروقة يدوياً بدوائر نقطية متداخلة</h1>
       <p>Handcrafted circular brass platter decorated with concentric rings of meticulous artisan hammer dimples. — طبق نحاسي غائر مكون من آلاف الطرقات اليدوية الدقيقة في دوائر متحدة المركز تعكس لمعان المعدن الدافئ.</p>
-      <p>Atelier: El-Gamaliya, Cairo, Egypt. Custom bespoke fabrication.</p>
+      <p>Atelier: Historic Cairo, Egypt. Custom bespoke fabrication.</p>
       <nav aria-label="Product Navigation">
         <a href="/products/TUR-DEC-003/">Previous: HAND-CHASED FLORAL REPOUSSÉ BRASS WALL CHARGER PLATTER</a>
         <a href="/products/TUR-DEC-006/">Next: AGED BRONZE DEEP-DIMPLED HAMMERED WALL DISH</a>
