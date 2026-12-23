@@ -25,29 +25,6 @@ if (!fs.existsSync(productsDataPath)) {
 
 const data = loadMergedCatalog(rootDir);
 
-// Keep the AI-readable catalog summary synchronized with the active merged catalog.
-const physicalCategories = Object.entries(data.categories).filter(([slug]) => slug !== 'action');
-const physicalCount = physicalCategories.reduce((sum, [, category]) => sum + (category.items || []).length, 0);
-const actionCount = (data.categories.action?.items || []).length;
-const catalogSummary = [
-  '## Current Catalog Summary',
-  'Catalog counts below are generated from the active merged site catalog.',
-  '',
-  ...physicalCategories.map(([slug, category]) => `- ${slug}: ${(category.items || []).length} items (${BASE_URL}/${slug})`),
-  `- action: ${actionCount} workshop videos (${BASE_URL}/action)`,
-  `- Total physical portfolio designs: ${physicalCount}`,
-  `- Total workshop action videos: ${actionCount}`,
-  `- Total standalone SSG pages: ${physicalCount + actionCount}`
-].join('\n');
-const llmsFullPublicPath = path.join(publicDir, 'llms-full.txt');
-if (fs.existsSync(llmsFullPublicPath)) {
-  const existingLlmsFull = fs.readFileSync(llmsFullPublicPath, 'utf8');
-  const updatedLlmsFull = /## Current Catalog Summary[\s\S]*$/m.test(existingLlmsFull)
-    ? existingLlmsFull.replace(/## Current Catalog Summary[\s\S]*$/m, catalogSummary)
-    : existingLlmsFull.trimEnd() + '\n\n' + catalogSummary + '\n';
-  fs.writeFileSync(llmsFullPublicPath, updatedLlmsFull, 'utf8');
-}
-
 const urls = [];
 
 // 1. Homepages (English & Arabic) & Catalog Hub
