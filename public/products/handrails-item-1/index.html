@@ -68,7 +68,7 @@
     <!-- Geographic & Local Search Meta Tags -->
 
   <title>BOTANICAL BRASS &amp; MARBLE BALUSTRADE | TURATH</title>
-  <meta name="description" content="Brass balustrade — a hand-made brass balustrade, made to order in any size you need, and delivered in 10 to 25 days.">
+  <meta name="description" content="A luxury staircase balustrade featuring intricate hand-pierced brass leaf screens and a continuous  brass handrail. Handcrafted at TURATH&#39;s Cairo">
 
     <!-- Favicon & Icons -->
   <link rel="icon" type="image/x-icon" href="./favicon.ico">
@@ -83,11 +83,11 @@
   </script>
 
   <!-- Open Graph / Facebook / WhatsApp -->
-  <meta property="og:type" content="product">
+  <meta property="og:type" content="website">
   <meta property="og:site_name" content="TURATH Egypt — تراث لتصنيع النحاس">
   <meta property="og:url" content="https://turath-egypt.vercel.app/products/handrails-item-1/">
   <meta property="og:title" content="BOTANICAL BRASS &amp; MARBLE BALUSTRADE | TURATH">
-  <meta property="og:description" content="Brass balustrade — a hand-made brass balustrade, made to order in any size you need, and delivered in 10 to 25 days.">
+  <meta property="og:description" content="A luxury staircase balustrade featuring intricate hand-pierced brass leaf screens and a continuous  brass handrail. Handcrafted at TURATH&#39;s Cairo">
   <meta property="og:image" content="https://turath-egypt.vercel.app/assets/images/handrails/handrail-01.jpg">
   <meta property="og:image:secure_url" content="https://turath-egypt.vercel.app/assets/images/handrails/handrail-01.jpg">
   <meta property="og:image:width" content="1200">
@@ -103,7 +103,7 @@
   <meta name="twitter:creator" content="@turath_egypt">
   <meta name="twitter:url" content="https://turath-egypt.vercel.app/products/handrails-item-1/">
   <meta name="twitter:title" content="BOTANICAL BRASS &amp; MARBLE BALUSTRADE | TURATH">
-  <meta name="twitter:description" content="Brass balustrade — a hand-made brass balustrade, made to order in any size you need, and delivered in 10 to 25 days.">
+  <meta name="twitter:description" content="A luxury staircase balustrade featuring intricate hand-pierced brass leaf screens and a continuous  brass handrail. Handcrafted at TURATH&#39;s Cairo">
   <meta name="twitter:image" content="https://turath-egypt.vercel.app/assets/images/handrails/handrail-01.jpg">
   <meta name="twitter:image:alt" content="BOTANICAL BRASS &amp; MARBLE BALUSTRADE - درابزين نباتي من النحاس المفرغ والرخام الإيطالي | Handcrafted metalwork by TURATH">
 
@@ -113,7 +113,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Space+Mono:wght@700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
-
+
   <!-- Critical Anti-FOUC & Strict Sizing Styles -->
   <style>
     #preloader, #luxury-preloader, .preloader {
@@ -227,6 +227,12 @@
     function updateTurathDynamicMeta(item) {
       if (!item || window.location.pathname.includes('/products/')) return;
       if (!item) return;
+      if (window.history && window.history.replaceState && item.id) {
+        var selectedUrl = new URL(window.location.href);
+        selectedUrl.searchParams.set('product', item.id);
+        window.history.replaceState({ productId: item.id }, '', selectedUrl.toString());
+      }
+      return;
       var title = (item.title || '') + (item.titleAr ? ' | ' + item.titleAr : '') + ' | TURATH — Bespoke brass & Copper';
       var desc = ((item.desc || item.description || '') + (item.descAr || item.descriptionAr ? ' — ' + (item.descAr || item.descriptionAr) : '')).trim();
       var canonical = item.id ? ('https://turath-egypt.vercel.app/products/' + item.id + '/') : window.location.href.split('?')[0];
@@ -262,7 +268,7 @@
     }
   </script>
 
-  <!-- Product & Manufacturer JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
+  <!-- WebPage & Thing JSON-LD Schema for portfolio work -->
   <script type="application/ld+json">
   {
   "@context": "https://schema.org",
@@ -295,37 +301,36 @@
       "@id": "https://turath-egypt.vercel.app/products/handrails-item-1/#webpage",
       "url": "https://turath-egypt.vercel.app/products/handrails-item-1/",
       "name": "BOTANICAL BRASS & MARBLE BALUSTRADE | TURATH",
-      "description": "Brass balustrade — a hand-made brass balustrade, made to order in any size you need, and delivered in 10 to 25 days. — درابزين نحاس — درابزين نحاسي يُصنع بالكامل يدويًا، وتُنفّذ بأي مقاس تطلبه، والتسليم من ١٠ لـ٢٥ يوم.",
+      "description": "A luxury staircase balustrade featuring intricate hand-pierced brass leaf screens and a continuous  brass handrail. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days. — درابزين سلالم فاخر يتميز بألواح من النحاس الأصفر المخرمة يدوياً بزخارف أوراق الشجر النباتية مع مقبض نحاسي متصل. تُنفذ يدويًا في ورشة تراث بالقاهرة، ويمكن تصنيعها بالمقاسات المطلوبة بما يلائم المشروع، ومدة التسليم التقديرية من 10 إلى 25 يومًا.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://turath-egypt.vercel.app/handrails"
+      },
       "mainEntity": {
-        "@id": "https://turath-egypt.vercel.app/products/handrails-item-1/#product"
+        "@id": "https://turath-egypt.vercel.app/products/handrails-item-1/#thing"
       },
       "publisher": {
         "@id": "https://turath-egypt.vercel.app/#organization"
       }
     },
     {
-      "@type": "Product",
-      "@id": "https://turath-egypt.vercel.app/products/handrails-item-1/#product",
+      "@type": "Thing",
+      "@id": "https://turath-egypt.vercel.app/products/handrails-item-1/#thing",
       "name": "BOTANICAL BRASS & MARBLE BALUSTRADE",
-      "description": "Brass balustrade — a hand-made brass balustrade, made to order in any size you need, and delivered in 10 to 25 days. — درابزين نحاس — درابزين نحاسي يُصنع بالكامل يدويًا، وتُنفّذ بأي مقاس تطلبه، والتسليم من ١٠ لـ٢٥ يوم.",
+      "description": "A luxury staircase balustrade featuring intricate hand-pierced brass leaf screens and a continuous  brass handrail. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days. — درابزين سلالم فاخر يتميز بألواح من النحاس الأصفر المخرمة يدوياً بزخارف أوراق الشجر النباتية مع مقبض نحاسي متصل. تُنفذ يدويًا في ورشة تراث بالقاهرة، ويمكن تصنيعها بالمقاسات المطلوبة بما يلائم المشروع، ومدة التسليم التقديرية من 10 إلى 25 يومًا.",
       "image": [
         "https://turath-egypt.vercel.app/assets/images/handrails/handrail-01.jpg",
         "https://turath-egypt.vercel.app/assets/images/handrails/handrail-01-desktop.jpg",
         "https://turath-egypt.vercel.app/assets/images/sheet-gallery/1goRTnkqpB3teiOjGQQoaTi2sUYK6GD16.jpg"
       ],
       "url": "https://turath-egypt.vercel.app/products/handrails-item-1/",
-      "sku": "TUR-RLL-001",
-      "productID": "handrails-item-1",
-      "brand": {
-        "@type": "Brand",
-        "name": "TURATH"
+      "mainEntityOfPage": {
+        "@id": "https://turath-egypt.vercel.app/products/handrails-item-1/#webpage"
       },
-      "manufacturer": {
-        "@id": "https://turath-egypt.vercel.app/#organization"
-      },
-      "category": "Custom Handrails",
+      "material": "Yellow Brass (النحاس الأصفر)",
       "alternateName": "درابزين نباتي من النحاس المفرغ والرخام الإيطالي",
-      "material": "Yellow Brass (النحاس الأصفر)"
+      "disambiguatingDescription": "Material recorded in the TURATH catalog: Yellow Brass (النحاس الأصفر)."
     }
   ]
 }
@@ -670,7 +675,16 @@
       }
     }
   </style>
-  <link rel="stylesheet" crossorigin href="./assets/style--9gId9U0.css">
+  <link rel="stylesheet" crossorigin href="./assets/style-CaO_MOwp.css">
+<script id="turath-product-language-context">
+(function () {
+  var language = new URLSearchParams(window.location.search).get('lang') === 'ar' ? 'ar' : 'en';
+  window.__turathProductLanguage = language;
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.classList.toggle('is-rtl', language === 'ar');
+})();
+</script>
 </head>
 <body class="bg-[#050505] text-white antialiased overflow-hidden selection:bg-[#D7C797] selection:text-black loading-lock">
   <!-- Meta Pixel noscript fallback -->
@@ -722,8 +736,8 @@
       <!-- Top Navbar -->
       <div class="w-full grid grid-cols-3 items-center px-4 py-4 md:px-10 md:py-6 z-50 absolute top-0 left-0 bg-gradient-to-b from-black/80 via-black/40 to-transparent" style="position: absolute; top: 0; left: 0; width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; z-index: 50;">
         <div class="justify-self-start flex items-center gap-4">
-          <a href="index.html#gallery" class="arrow-turath text-[#D7C797] text-3xl font-light hover:opacity-70 transition-opacity cursor-pointer leading-none" aria-label="Back to Collections" title="Back to Collections">&larr;</a>
-          <a href="decor.html" class="arrow-turath-next text-[#D7C797] text-3xl font-light hover:opacity-70 transition-opacity cursor-pointer leading-none" aria-label="Next Collection: Decorative Objects" title="Next Collection: Decorative Objects">&rarr;</a>
+          <a href="/#gallery" class="arrow-turath text-[#D7C797] text-3xl font-light hover:opacity-70 transition-opacity cursor-pointer leading-none" aria-label="Back to Collections" title="Back to Collections">&larr;</a>
+          <a href="/decor" class="arrow-turath-next text-[#D7C797] text-3xl font-light hover:opacity-70 transition-opacity cursor-pointer leading-none" aria-label="Next Collection: Decorative Objects" title="Next Collection: Decorative Objects">&rarr;</a>
         </div>
         <span class="justify-self-center page-title-turath text-center whitespace-nowrap text-xs md:text-sm font-light tracking-[0.2em] sm:tracking-[0.3em] uppercase text-white/90">BRASS HANDRAILS</span>
         <div class="justify-self-end flex items-center gap-3" style="justify-self: end; display: flex; align-items: center; gap: 0.75rem;">
@@ -756,7 +770,7 @@
 
       <!-- Bottom Overlay: AI Description & Dashes -->
       <div class="absolute bottom-0 left-0 w-full p-6 pb-10 bg-gradient-to-t from-black/95 via-black/60 to-transparent z-50 flex flex-col items-center gap-6">
-        <p id="slider-desc" class="text-white/90 text-sm md:text-base lg:text-lg font-light tracking-wide text-center max-w-md lg:max-w-2xl drop-shadow-md leading-relaxed min-h-[3rem]">Brass balustrade — a hand-made brass balustrade, made to order in any size you need, and delivered in 10 to 25 days.</p>
+        <p id="slider-desc" class="text-white/90 text-sm md:text-base lg:text-lg font-light tracking-wide text-center max-w-md lg:max-w-2xl drop-shadow-md leading-relaxed min-h-[3rem]">A luxury staircase balustrade featuring intricate hand-pierced brass leaf screens and a continuous  brass handrail. Handcrafted at TURATH&#39;s Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.</p>
         <div id="dashes-container" class="flex justify-center items-center gap-3">
           <span class="dash-dot w-8 h-[2px] bg-[#D7C797] rounded-full transition-all duration-300 cursor-pointer"></span>
           <span class="dash-dot w-8 h-[2px] bg-[#D7C797]/30 rounded-full transition-all duration-300 cursor-pointer"></span>
@@ -816,7 +830,7 @@
     })();
   </script>
   <script>
-    const sliderData = [{"src":"/assets/images/handrails/handrail-01.jpg","desktopSrc":"/assets/images/handrails/handrail-01-desktop.jpg","title":"BOTANICAL PIERCED BRASS BALUSTRADE","desc":"A luxury staircase balustrade featuring intricate hand-pierced brass leaf screens and a continuous  brass handrail.","id":"handrails-item-1","sheetProductId":"TUR-RLL-001","width":571,"height":1024,"desktopWidth":1376,"desktopHeight":768,"gallery":[{"src":"/assets/images/handrails/handrail-01.jpg","thumb":"/assets/images/handrails/handrail-01.jpg","width":571,"height":1024,"desktopSrc":"/assets/images/handrails/handrail-01-desktop.jpg","desktopWidth":1376,"desktopHeight":768},{"desktopSrc":"/assets/images/sheet-gallery/1goRTnkqpB3teiOjGQQoaTi2sUYK6GD16.jpg","desktopWidth":1376,"desktopHeight":768}]}];
+    const sliderData = [{"src":"/assets/images/handrails/handrail-01.jpg","desktopSrc":"/assets/images/handrails/handrail-01-desktop.jpg","title":"BOTANICAL BRASS & MARBLE BALUSTRADE","desc":"A luxury staircase balustrade featuring intricate hand-pierced brass leaf screens and a continuous  brass handrail. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.","id":"handrails-item-1","sheetProductId":"TUR-RLL-001","width":571,"height":1024,"desktopWidth":1376,"desktopHeight":768,"gallery":[{"src":"/assets/images/handrails/handrail-01.jpg","thumb":"/assets/images/handrails/handrail-01.jpg","width":571,"height":1024,"desktopSrc":"/assets/images/handrails/handrail-01-desktop.jpg","desktopWidth":1376,"desktopHeight":768},{"desktopSrc":"/assets/images/sheet-gallery/1goRTnkqpB3teiOjGQQoaTi2sUYK6GD16.jpg","desktopWidth":1376,"desktopHeight":768}],"titleEn":"BOTANICAL BRASS & MARBLE BALUSTRADE","titleAr":"درابزين نباتي من النحاس المفرغ والرخام الإيطالي","description":"A luxury staircase balustrade featuring intricate hand-pierced brass leaf screens and a continuous  brass handrail. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.","descEn":"A luxury staircase balustrade featuring intricate hand-pierced brass leaf screens and a continuous  brass handrail. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.","descriptionEn":"A luxury staircase balustrade featuring intricate hand-pierced brass leaf screens and a continuous  brass handrail. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.","descAr":"درابزين سلالم فاخر يتميز بألواح من النحاس الأصفر المخرمة يدوياً بزخارف أوراق الشجر النباتية مع مقبض نحاسي متصل. تُنفذ يدويًا في ورشة تراث بالقاهرة، ويمكن تصنيعها بالمقاسات المطلوبة بما يلائم المشروع، ومدة التسليم التقديرية من 10 إلى 25 يومًا.","descriptionAr":"درابزين سلالم فاخر يتميز بألواح من النحاس الأصفر المخرمة يدوياً بزخارف أوراق الشجر النباتية مع مقبض نحاسي متصل. تُنفذ يدويًا في ورشة تراث بالقاهرة، ويمكن تصنيعها بالمقاسات المطلوبة بما يلائم المشروع، ومدة التسليم التقديرية من 10 إلى 25 يومًا."}];
 
     // Read initial product from URL if present: ?product=...-item-2 or ?item=2
         const urlParams = new URLSearchParams(window.location.search);
@@ -851,8 +865,26 @@
     let activeOrigGalleryIndex = 0;
     let galleryFadeTimer = null;
     let galleryFadeToken = 0;
+    let galleryAutoTimer = null;
+    let galleryAutoPaused = false;
+
+    function scheduleGalleryAutoPlay() {
+      clearTimeout(galleryAutoTimer);
+      if (galleryAutoPaused) return;
+      var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
+      var item = data[currentIndex];
+      var gallery = getProductGalleryItems(item);
+      if (gallery.length < 2) return;
+      galleryAutoTimer = setTimeout(function () {
+        if (galleryAutoPaused) return;
+        var nextIndex = (activeGalleryIndex + 1) % gallery.length;
+        selectGalleryImage(nextIndex, true);
+      }, 5000);
+    }
 
     if (galleryThumbsEl) {
+      galleryThumbsEl.addEventListener('pointerenter', function () { galleryAutoPaused = true; clearTimeout(galleryAutoTimer); });
+      galleryThumbsEl.addEventListener('pointerleave', function () { galleryAutoPaused = false; scheduleGalleryAutoPlay(); });
       ['touchstart', 'touchend', 'mousedown'].forEach((evtName) => {
         galleryThumbsEl.addEventListener(evtName, (e) => { e.stopPropagation(); }, { passive: true });
       });
@@ -990,7 +1022,7 @@
       });
     }
 
-    function selectGalleryImage(thumbIdx) {
+    function selectGalleryImage(thumbIdx, fromAutoPlay) {
       var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
       var currentItem = data[currentIndex];
       var gallery = getProductGalleryItems(currentItem);
@@ -999,6 +1031,7 @@
       activeGalleryIndex = thumbIdx;
       activeOrigGalleryIndex = (gallery[activeGalleryIndex] && typeof gallery[activeGalleryIndex].__origIdx === 'number') ? gallery[activeGalleryIndex].__origIdx : thumbIdx;
       updateActiveGalleryThumbUI();
+      scheduleGalleryAutoPlay();
 
       if (!imgEl) return;
       clearTimeout(galleryFadeTimer);
@@ -1077,6 +1110,7 @@
       });
       galleryThumbsEl.classList.add('is-visible');
       galleryThumbsEl.setAttribute('aria-hidden', 'false');
+      scheduleGalleryAutoPlay();
     }
 
     function syncSlide(idx) {
@@ -1084,6 +1118,7 @@
       if (!data || !data[idx]) return;
       var currentItem = data[idx];
       clearTimeout(galleryFadeTimer);
+      clearTimeout(galleryAutoTimer);
       galleryFadeToken++;
       activeGalleryIndex = 0;
       var slides = getEffectiveSlides(currentItem, isDesktopViewport());
@@ -1092,10 +1127,15 @@
       applyMainImageMedia(currentItem, activeMedia, 0);
       renderProductGallery(currentItem);
       if (titleEl) {
-        titleEl.innerText = (currentItem.titleEn || currentItem.title);
+        titleEl.innerText = (window.__turathProductLanguage === 'ar') ? (currentItem.titleAr || currentItem.title) : (currentItem.titleEn || currentItem.title);
+        titleEl.setAttribute('lang', window.__turathProductLanguage === 'ar' ? 'ar' : 'en');
+        titleEl.setAttribute('dir', window.__turathProductLanguage === 'ar' ? 'rtl' : 'ltr');
+        if (window.location.pathname.includes('/products/')) document.title = titleEl.innerText + ' | TURATH';
       }
       if (descEl) {
-        descEl.innerText = (currentItem.descEn || currentItem.descriptionEn || currentItem.desc || currentItem.description);
+        descEl.innerText = (window.__turathProductLanguage === 'ar') ? (currentItem.descAr || currentItem.descriptionAr || currentItem.desc || currentItem.description) : (currentItem.descEn || currentItem.descriptionEn || currentItem.desc || currentItem.description);
+        descEl.setAttribute('lang', window.__turathProductLanguage === 'ar' ? 'ar' : 'en');
+        descEl.setAttribute('dir', window.__turathProductLanguage === 'ar' ? 'rtl' : 'ltr');
       }
     }
     // END TURATH Product Multi-Image Gallery Runtime
@@ -1231,7 +1271,7 @@
           : `${categorySlug}-item-${(typeof currentIndex !== 'undefined' ? currentIndex : 0) + 1}`;
         
         const title = (currentItem && currentItem.title) || (typeof titleEl !== 'undefined' && titleEl ? titleEl.innerText : document.title);
-        const desc = (currentItem && currentItem.desc) || ('A handcrafted authentic pure brass masterpiece by Turath Egypt.');
+        const desc = (currentItem && currentItem.desc) || ('A handcrafted authentic Yellow Brass masterpiece by Turath Egypt.');
         
         const shareUrl = `https://turath-egypt.vercel.app/products/${activeProductId}/`;
         const shareTitle = title + ' | Turath Egypt';
@@ -1518,7 +1558,7 @@
   </script>
   <script>
     // Enrich slider items with metadata from catalog for instant reactive SEO
-    var __turathCatalog = [{"id":"handrails-item-1","title":"BOTANICAL PIERCED BRASS BALUSTRADE","titleAr":"درابزين نباتي من النحاس المفرغ والرخام الإيطالي","description":"A luxury staircase balustrade featuring intricate hand-pierced brass leaf screens and a continuous  brass handrail.","descriptionAr":"درابزين نحاس — درابزين نحاسي يُصنع بالكامل يدويًا، وتُنفّذ بأي مقاس تطلبه، والتسليم من ١٠ لـ٢٥ يوم.","keywords":"درابزين نحاس، هاندريل، سلالم قصور، رخام ونحاس، قواطع زخرفية، تراث، Turath, Handrail, Balustrade, Pierced Brass, Marble Architecture, Luxury Interiors, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/handrails/handrail-01.jpg","categorySlug":"handrails","categoryTitle":"Custom Handrails","categoryTitleAr":"درابزين سلالم نحاسي مخصص","categoryFile":"handrails.html"}];
+    var __turathCatalog = [{"id":"handrails-item-1","title":"BOTANICAL BRASS & MARBLE BALUSTRADE","titleAr":"درابزين نباتي من النحاس المفرغ والرخام الإيطالي","description":"A luxury staircase balustrade featuring intricate hand-pierced brass leaf screens and a continuous  brass handrail. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.","descriptionAr":"درابزين سلالم فاخر يتميز بألواح من النحاس الأصفر المخرمة يدوياً بزخارف أوراق الشجر النباتية مع مقبض نحاسي متصل. تُنفذ يدويًا في ورشة تراث بالقاهرة، ويمكن تصنيعها بالمقاسات المطلوبة بما يلائم المشروع، ومدة التسليم التقديرية من 10 إلى 25 يومًا.","keywords":"درابزين نحاس، هاندريل، سلالم قصور، رخام ونحاس، قواطع زخرفية، تراث، Turath, Handrail, Balustrade, Pierced Brass, Marble Architecture, Luxury Interiors, ورشة نحاس بالجمالية, تشكيل نحاس عمولة, ديكورات نحاسية, تصنيع نجف عمولة, Custom brass fabrication, Handcrafted copper decor, Bespoke metalwork, تصنيع نحاس يدوي","image":"/assets/images/handrails/handrail-01.jpg","categorySlug":"handrails","categoryTitle":"Custom Handrails","categoryTitleAr":"درابزين سلالم نحاسي مخصص","categoryFile":"handrails.html","titleEn":"BOTANICAL BRASS & MARBLE BALUSTRADE","desc":"A luxury staircase balustrade featuring intricate hand-pierced brass leaf screens and a continuous  brass handrail. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.","descEn":"A luxury staircase balustrade featuring intricate hand-pierced brass leaf screens and a continuous  brass handrail. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.","descriptionEn":"A luxury staircase balustrade featuring intricate hand-pierced brass leaf screens and a continuous  brass handrail. Handcrafted at TURATH's Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days.","descAr":"درابزين سلالم فاخر يتميز بألواح من النحاس الأصفر المخرمة يدوياً بزخارف أوراق الشجر النباتية مع مقبض نحاسي متصل. تُنفذ يدويًا في ورشة تراث بالقاهرة، ويمكن تصنيعها بالمقاسات المطلوبة بما يلائم المشروع، ومدة التسليم التقديرية من 10 إلى 25 يومًا."}];
     var __dataArray = (typeof sliderData !== 'undefined') ? sliderData : ((typeof filmsData !== 'undefined') ? filmsData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []));
     if (__dataArray && __dataArray.length) {
       __dataArray.forEach(function(item, idx) {
@@ -1548,7 +1588,7 @@
   <noscript>
     <div class="sr-only">
       <h2>BOTANICAL BRASS &amp; MARBLE BALUSTRADE — درابزين نباتي من النحاس المفرغ والرخام الإيطالي</h2>
-      <p>Brass balustrade — a hand-made brass balustrade, made to order in any size you need, and delivered in 10 to 25 days. — درابزين نحاس — درابزين نحاسي يُصنع بالكامل يدويًا، وتُنفّذ بأي مقاس تطلبه، والتسليم من ١٠ لـ٢٥ يوم.</p>
+      <p>A luxury staircase balustrade featuring intricate hand-pierced brass leaf screens and a continuous  brass handrail. Handcrafted at TURATH&#39;s Cairo workshop. Available in dimensions tailored to the project, with an estimated delivery time of 10–25 days. — درابزين سلالم فاخر يتميز بألواح من النحاس الأصفر المخرمة يدوياً بزخارف أوراق الشجر النباتية مع مقبض نحاسي متصل. تُنفذ يدويًا في ورشة تراث بالقاهرة، ويمكن تصنيعها بالمقاسات المطلوبة بما يلائم المشروع، ومدة التسليم التقديرية من 10 إلى 25 يومًا.</p>
       <p>Material: Yellow Brass (النحاس الأصفر). Handcrafted at TURATH's workshop in Wekalet Kahla, Bab El-Nasr, El-Gamaliya, Cairo, Egypt. Custom bespoke fabrication.</p>
       <nav aria-label="Product Navigation">
         <a href="/products/handrails-item-2/">Previous: FACETED BRASS SPINDLE BALUSTRADE</a>
@@ -1558,5 +1598,83 @@
     </div>
   </noscript>
 
+<script id="turath-product-language-navigation">
+(function () {
+  var language = window.__turathProductLanguage || 'en';
+  var backLink = document.querySelector('a.arrow-turath');
+  if (backLink) {
+    backLink.href = language === 'ar' ? '/handrails-ar' : '/handrails';
+    backLink.setAttribute('aria-label', language === 'ar' ? 'العودة إلى مجموعة درابزين سلالم نحاسي مخصص' : 'Back to Custom Handrails Collection');
+  }
+  if (language === 'ar') {
+    ['prev-btn', 'next-btn'].forEach(function (id) {
+      var link = document.getElementById(id);
+      if (!link || !link.href) return;
+      var url = new URL(link.href, window.location.origin);
+      url.searchParams.set('lang', 'ar');
+      link.href = url.pathname + url.search + url.hash;
+    });
+  }
+  var title = document.getElementById('slider-title');
+  if (title) document.title = title.textContent.trim() + ' | TURATH';
+})();
+</script>
+<style id="turath-bottom-stack-css">/* turath-bottom-stack: installed app only. Cards rise by exactly the description's growth.
+       -22px is the offset the page already applies (@media max-width:767px); it is kept
+       verbatim so a short description renders exactly as it does today. */
+    @media (display-mode: standalone) and (max-width: 1024px) and (orientation: portrait) {
+      body:has(#product-gallery-thumbs) main > div #product-gallery-thumbs {
+        transform: translate(-50%, calc(-22px - var(--turath-desc-extra, 0px))) !important;
+      }
+    }</style>
+<script id="turath-bottom-stack">/* turath-bottom-stack: installed app only. Raises the card strip when the description grows past
+   the standard 4-line height, and lets it sit back at the standard height when shorter.
+   The dash row is never touched. No-op in a normal browser tab. */
+(function () {
+  var MQ = '(display-mode: standalone) and (max-width: 1024px) and (orientation: portrait)';
+  var BASE = 69; /* px — 4 lines at 12.5px font / 1.38 line-height */
+  var mq = window.matchMedia ? window.matchMedia(MQ) : null;
+
+  function rootEl() { return document.querySelector('main > div'); }
+  function descEl() { return document.getElementById('slider-desc'); }
+
+  function sync() {
+    var root = rootEl();
+    var desc = descEl();
+    if (!root || !desc) return;
+    if (!mq || !mq.matches) {
+      root.style.removeProperty('--turath-desc-extra');
+      return;
+    }
+    var h = Math.round(desc.getBoundingClientRect().height * 100) / 100;
+    var extra = h - BASE;
+    if (!(extra > 0)) extra = 0;
+    root.style.setProperty('--turath-desc-extra', extra + 'px');
+  }
+
+  function start() {
+    sync();
+    var desc = descEl();
+    if (window.ResizeObserver && desc) {
+      try { new ResizeObserver(sync).observe(desc); } catch (e) {}
+    }
+    window.addEventListener('resize', sync);
+    window.addEventListener('orientationchange', sync);
+    if (mq && mq.addEventListener) mq.addEventListener('change', sync);
+    /* the slider swaps the text without a resize */
+    document.addEventListener('click', function () {
+      setTimeout(sync, 60);
+      setTimeout(sync, 320);
+    }, true);
+    document.addEventListener('keydown', function () { setTimeout(sync, 60); }, true);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+  window.addEventListener('load', sync);
+})();</script>
 </body>
 </html>

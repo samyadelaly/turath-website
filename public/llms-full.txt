@@ -80,7 +80,7 @@ These are examples documented in TURATH's own workshop and project media; they a
 - Instagram: https://www.instagram.com/turath_egypt/
 
 ## Current Catalog Summary
-Catalog counts below reflect the active merged site catalog at the time this file was generated.
+Catalog counts below are generated from the active merged site catalog.
 
 - lighting: 32 items (https://turath-egypt.vercel.app/lighting)
 - mirrors: 21 items (https://turath-egypt.vercel.app/mirrors)

@@ -68,7 +68,7 @@
     <!-- Geographic & Local Search Meta Tags -->
 
   <title>HAND-ENGRAVED RED COPPER ORNAMENTAL PITCHER / EWER | TURATH</title>
-  <meta name="description" content="Collector decorative ewer in pure red copper, densely hand-etched with floral scrolls and domed lid.">
+  <meta name="description" content="A red copper ornamental ewer with hand-engraved floral scrollwork and a domed lid. Handcrafted at the TURATH workshop in Cairo and available in custom">
 
     <!-- Favicon & Icons -->
   <link rel="icon" type="image/x-icon" href="./favicon.ico">
@@ -83,17 +83,17 @@
   </script>
 
   <!-- Open Graph / Facebook / WhatsApp -->
-  <meta property="og:type" content="product">
+  <meta property="og:type" content="website">
   <meta property="og:site_name" content="TURATH Egypt — تراث لتصنيع النحاس">
   <meta property="og:url" content="https://turath-egypt.vercel.app/products/decor-item-18/">
   <meta property="og:title" content="HAND-ENGRAVED RED COPPER ORNAMENTAL PITCHER / EWER | TURATH">
-  <meta property="og:description" content="Collector decorative ewer in pure red copper, densely hand-etched with floral scrolls and domed lid.">
+  <meta property="og:description" content="A red copper ornamental ewer with hand-engraved floral scrollwork and a domed lid. Handcrafted at the TURATH workshop in Cairo and available in custom">
   <meta property="og:image" content="https://turath-egypt.vercel.app/assets/images/sheet-gallery/1bNYtjkdwRLAFIL33q-5jRCS90JdVTrDk.jpg">
   <meta property="og:image:secure_url" content="https://turath-egypt.vercel.app/assets/images/sheet-gallery/1bNYtjkdwRLAFIL33q-5jRCS90JdVTrDk.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="HAND-ENGRAVED RED COPPER ORNAMENTAL PITCHER / EWER - إبريق ودورق نحاس أحمر منقوش يدوياً بيد معدنية | Handcrafted metalwork by TURATH">
+  <meta property="og:image:alt" content="HAND-ENGRAVED RED COPPER ORNAMENTAL PITCHER / EWER - إبريق زخرفي من النحاس الأحمر بنقوش يدوية | Handcrafted metalwork by TURATH">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ar_EG">
 
@@ -103,9 +103,9 @@
   <meta name="twitter:creator" content="@turath_egypt">
   <meta name="twitter:url" content="https://turath-egypt.vercel.app/products/decor-item-18/">
   <meta name="twitter:title" content="HAND-ENGRAVED RED COPPER ORNAMENTAL PITCHER / EWER | TURATH">
-  <meta name="twitter:description" content="Collector decorative ewer in pure red copper, densely hand-etched with floral scrolls and domed lid.">
+  <meta name="twitter:description" content="A red copper ornamental ewer with hand-engraved floral scrollwork and a domed lid. Handcrafted at the TURATH workshop in Cairo and available in custom">
   <meta name="twitter:image" content="https://turath-egypt.vercel.app/assets/images/sheet-gallery/1bNYtjkdwRLAFIL33q-5jRCS90JdVTrDk.jpg">
-  <meta name="twitter:image:alt" content="HAND-ENGRAVED RED COPPER ORNAMENTAL PITCHER / EWER - إبريق ودورق نحاس أحمر منقوش يدوياً بيد معدنية | Handcrafted metalwork by TURATH">
+  <meta name="twitter:image:alt" content="HAND-ENGRAVED RED COPPER ORNAMENTAL PITCHER / EWER - إبريق زخرفي من النحاس الأحمر بنقوش يدوية | Handcrafted metalwork by TURATH">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -113,7 +113,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Space+Mono:wght@700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   
   <!-- Tailwind CSS CDN -->
-
+
   <!-- Critical Anti-FOUC & Strict Sizing Styles -->
   <style>
     #preloader, #luxury-preloader, .preloader {
@@ -227,6 +227,12 @@
     function updateTurathDynamicMeta(item) {
       if (!item || window.location.pathname.includes('/products/')) return;
       if (!item) return;
+      if (window.history && window.history.replaceState && item.id) {
+        var selectedUrl = new URL(window.location.href);
+        selectedUrl.searchParams.set('product', item.id);
+        window.history.replaceState({ productId: item.id }, '', selectedUrl.toString());
+      }
+      return;
       var title = (item.title || '') + (item.titleAr ? ' | ' + item.titleAr : '') + ' | TURATH — Bespoke brass & Copper';
       var desc = ((item.desc || item.description || '') + (item.descAr || item.descriptionAr ? ' — ' + (item.descAr || item.descriptionAr) : '')).trim();
       var canonical = item.id ? ('https://turath-egypt.vercel.app/products/' + item.id + '/') : window.location.href.split('?')[0];
@@ -262,7 +268,7 @@
     }
   </script>
 
-  <!-- Product & Manufacturer JSON-LD Schema (Cleaned Multi-Market Taxonomy) -->
+  <!-- WebPage & Thing JSON-LD Schema for portfolio work -->
   <script type="application/ld+json">
   {
   "@context": "https://schema.org",
@@ -295,19 +301,24 @@
       "@id": "https://turath-egypt.vercel.app/products/decor-item-18/#webpage",
       "url": "https://turath-egypt.vercel.app/products/decor-item-18/",
       "name": "HAND-ENGRAVED RED COPPER ORNAMENTAL PITCHER / EWER | TURATH",
-      "description": "Collector decorative ewer in pure red copper, densely hand-etched with floral scrolls and domed lid. — تحفة تراثية من النحاس الأحمر المنقوش بالكامل بزخارف نباتية بارزة مع غطاء مقبب ومقبض يدوي متين.",
+      "description": "A red copper ornamental ewer with hand-engraved floral scrollwork and a domed lid. Handcrafted at the TURATH workshop in Cairo and available in custom dimensions, with delivery in 10 to 25 days. — إبريق زخرفي من النحاس الأحمر، مزين بنقوش نباتية محفورة يدويًا ويعلوه غطاء مقبب. يُنفذ في ورشة تراث بالقاهرة، ومتاح للتصنيع بالمقاسات المطلوبة، ومدة التسليم من 10 إلى 25 يومًا.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "url": "https://turath-egypt.vercel.app/decor"
+      },
       "mainEntity": {
-        "@id": "https://turath-egypt.vercel.app/products/decor-item-18/#product"
+        "@id": "https://turath-egypt.vercel.app/products/decor-item-18/#thing"
       },
       "publisher": {
         "@id": "https://turath-egypt.vercel.app/#organization"
       }
     },
     {
-      "@type": "Product",
-      "@id": "https://turath-egypt.vercel.app/products/decor-item-18/#product",
+      "@type": "Thing",
+      "@id": "https://turath-egypt.vercel.app/products/decor-item-18/#thing",
       "name": "HAND-ENGRAVED RED COPPER ORNAMENTAL PITCHER / EWER",
-      "description": "Collector decorative ewer in pure red copper, densely hand-etched with floral scrolls and domed lid. — تحفة تراثية من النحاس الأحمر المنقوش بالكامل بزخارف نباتية بارزة مع غطاء مقبب ومقبض يدوي متين.",
+      "description": "A red copper ornamental ewer with hand-engraved floral scrollwork and a domed lid. Handcrafted at the TURATH workshop in Cairo and available in custom dimensions, with delivery in 10 to 25 days. — إبريق زخرفي من النحاس الأحمر، مزين بنقوش نباتية محفورة يدويًا ويعلوه غطاء مقبب. يُنفذ في ورشة تراث بالقاهرة، ومتاح للتصنيع بالمقاسات المطلوبة، ومدة التسليم من 10 إلى 25 يومًا.",
       "image": [
         "https://turath-egypt.vercel.app/assets/images/sheet-gallery/1bNYtjkdwRLAFIL33q-5jRCS90JdVTrDk.jpg",
         "https://turath-egypt.vercel.app/assets/images/sheet-gallery/1p-4-jWMCL6wxVwxhmVHZlykYdBY2hfVN.jpg",
@@ -316,17 +327,10 @@
         "https://turath-egypt.vercel.app/assets/images/sheet-gallery/1j6VjbRlWkMMUeNeLXa0EDYgd3s7Hm1QH.jpg"
       ],
       "url": "https://turath-egypt.vercel.app/products/decor-item-18/",
-      "sku": "TUR-DEC-022",
-      "productID": "decor-item-18",
-      "brand": {
-        "@type": "Brand",
-        "name": "TURATH"
+      "mainEntityOfPage": {
+        "@id": "https://turath-egypt.vercel.app/products/decor-item-18/#webpage"
       },
-      "manufacturer": {
-        "@id": "https://turath-egypt.vercel.app/#organization"
-      },
-      "category": "Decorative Objects",
-      "alternateName": "إبريق ودورق نحاس أحمر منقوش يدوياً بيد معدنية"
+      "alternateName": "إبريق زخرفي من النحاس الأحمر بنقوش يدوية"
     }
   ]
 }
@@ -670,17 +674,17 @@
         border-radius: 5px;
       }
     }
-  
-    /* turath-bottom-stack: installed app only. Cards rise by exactly the description's growth.
-       -22px is the offset the page already applies (@media max-width:767px); it is kept
-       verbatim so a short description renders exactly as it does today. */
-    @media (display-mode: standalone) and (max-width: 1024px) and (orientation: portrait) {
-      body:has(#product-gallery-thumbs) main > div #product-gallery-thumbs {
-        transform: translate(-50%, calc(-22px - var(--turath-desc-extra, 0px))) !important;
-      }
-    }
-</style>
-  <link rel="stylesheet" crossorigin href="./assets/style--9gId9U0.css">
+  </style>
+  <link rel="stylesheet" crossorigin href="./assets/style-CaO_MOwp.css">
+<script id="turath-product-language-context">
+(function () {
+  var language = new URLSearchParams(window.location.search).get('lang') === 'ar' ? 'ar' : 'en';
+  window.__turathProductLanguage = language;
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.classList.toggle('is-rtl', language === 'ar');
+})();
+</script>
 </head>
 <body class="bg-[#050505] text-white antialiased overflow-hidden selection:bg-[#D7C797] selection:text-black loading-lock">
   <!-- Meta Pixel noscript fallback -->
@@ -732,12 +736,12 @@
       <!-- Top Navbar -->
       <div class="w-full grid grid-cols-3 items-center px-4 py-4 md:px-10 md:py-6 z-50 absolute top-0 left-0 bg-gradient-to-b from-black/80 via-black/40 to-transparent" style="position: absolute; top: 0; left: 0; width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; z-index: 50;">
         <div class="justify-self-start flex items-center gap-4">
-          <a href="index.html#gallery" class="arrow-turath text-[#D7C797] text-3xl font-light hover:opacity-70 transition-opacity cursor-pointer leading-none" aria-label="Back to Collections" title="Back to Collections">&larr;</a>
-          <a href="wall-art.html" class="arrow-turath-next text-[#D7C797] text-3xl font-light hover:opacity-70 transition-opacity cursor-pointer leading-none" aria-label="Next Collection: Brass & Copper Wall Art" title="Next Collection: Brass & Copper Wall Art">&rarr;</a>
+          <a href="/#gallery" class="arrow-turath text-[#D7C797] text-3xl font-light hover:opacity-70 transition-opacity cursor-pointer leading-none" aria-label="Back to Collections" title="Back to Collections">&larr;</a>
+          <a href="/wall-art" class="arrow-turath-next text-[#D7C797] text-3xl font-light hover:opacity-70 transition-opacity cursor-pointer leading-none" aria-label="Next Collection: Brass & Copper Wall Art" title="Next Collection: Brass & Copper Wall Art">&rarr;</a>
         </div>
         <span class="justify-self-center page-title-turath text-center whitespace-nowrap text-xs md:text-sm font-light tracking-[0.2em] sm:tracking-[0.3em] uppercase text-white/90">DECORATIVE OBJECTS</span>
         <div class="justify-self-end flex items-center gap-3" style="justify-self: end; display: flex; align-items: center; gap: 0.75rem;">
-        <a id="product-wa-btn" href="https://wa.me/201016771010?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%88%D8%B1%D8%B4%D8%A9%20%D8%AA%D8%B1%D8%A7%D8%AB%20%D9%85%D8%B5%D8%B1%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%3A%20HAND-ENGRAVED%20RED%20COPPER%20ORNAMENTAL%20PITCHER%20%2F%20EWER%20(%D8%A5%D8%A8%D8%B1%D9%8A%D9%82%20%D9%88%D8%AF%D9%88%D8%B1%D9%82%20%D9%86%D8%AD%D8%A7%D8%B3%20%D8%A3%D8%AD%D9%85%D8%B1%20%D9%85%D9%86%D9%82%D9%88%D8%B4%20%D9%8A%D8%AF%D9%88%D9%8A%D8%A7%D9%8B%20%D8%A8%D9%8A%D8%AF%20%D9%85%D8%B9%D8%AF%D9%86%D9%8A%D8%A9)%0A%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B7%3A%20https%3A%2F%2Fturath-egypt.vercel.app%2Fproducts%2Fdecor-item-18%2F" target="_blank" rel="noopener noreferrer" style="width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;" class="w-6 h-6 icon-turath text-[#D7C797]/85 hover:text-[#D7C797] transition-colors cursor-pointer pointer-events-auto flex items-center justify-center shrink-0" aria-label="Inquire on WhatsApp" title="Inquire on WhatsApp">
+        <a id="product-wa-btn" href="https://wa.me/201016771010?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%88%D8%B1%D8%B4%D8%A9%20%D8%AA%D8%B1%D8%A7%D8%AB%20%D9%85%D8%B5%D8%B1%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%3A%20HAND-ENGRAVED%20RED%20COPPER%20ORNAMENTAL%20PITCHER%20%2F%20EWER%20(%D8%A5%D8%A8%D8%B1%D9%8A%D9%82%20%D8%B2%D8%AE%D8%B1%D9%81%D9%8A%20%D9%85%D9%86%20%D8%A7%D9%84%D9%86%D8%AD%D8%A7%D8%B3%20%D8%A7%D9%84%D8%A3%D8%AD%D9%85%D8%B1%20%D8%A8%D9%86%D9%82%D9%88%D8%B4%20%D9%8A%D8%AF%D9%88%D9%8A%D8%A9)%0A%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B7%3A%20https%3A%2F%2Fturath-egypt.vercel.app%2Fproducts%2Fdecor-item-18%2F" target="_blank" rel="noopener noreferrer" style="width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;" class="w-6 h-6 icon-turath text-[#D7C797]/85 hover:text-[#D7C797] transition-colors cursor-pointer pointer-events-auto flex items-center justify-center shrink-0" aria-label="Inquire on WhatsApp" title="Inquire on WhatsApp">
           <svg width="20" height="20" style="width: 20px; height: 20px; max-width: 20px; max-height: 20px; display: block;" class="w-5 h-5 mx-auto" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
         </a>
         <button id="share-btn" type="button" style="width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;" class="w-6 h-6 icon-turath text-[#D7C797]/85 hover:text-[#D7C797] transition-colors cursor-pointer pointer-events-auto flex items-center justify-center shrink-0" aria-label="Share" title="Share">
@@ -753,20 +757,20 @@
 
       <!-- Center Navigation Arrows -->
       <div class="absolute top-1/2 left-0 w-full -translate-y-1/2 flex justify-between items-center px-4 md:px-6 z-40 pointer-events-none">
-        <a id="prev-btn" href="/products/decor-item-17/" class="nav-arrow-turath text-white/90 hover:text-[#D7C797] text-3xl md:text-4xl font-light transition-colors pointer-events-auto cursor-pointer" aria-label="Previous item: HAND-HAMMERED PURE BRASS TAPERED DECORATIVE VASE">&larr;</a>
+        <a id="prev-btn" href="/products/decor-item-17/" class="nav-arrow-turath text-white/90 hover:text-[#D7C797] text-3xl md:text-4xl font-light transition-colors pointer-events-auto cursor-pointer" aria-label="Previous item: HAND-HAMMERED BRASS TAPERED DECORATIVE VASE">&larr;</a>
         <a id="next-btn" href="/products/decor-item-19/" class="nav-arrow-turath text-white/90 hover:text-[#D7C797] text-3xl md:text-4xl font-light transition-colors pointer-events-auto cursor-pointer" aria-label="Next item: DOMED-LID PIERCED FILIGREE BRASS TREASURE CHEST BOX">&rarr;</a>
       </div>
 
       <!-- Main Product Image -->
       <picture id="slider-picture">
         <source id="slider-source-desktop" media="(min-width: 1024px)" srcset="/assets/images/sheet-gallery/1p-4-jWMCL6wxVwxhmVHZlykYdBY2hfVN.jpg">
-        <img id="slider-image" src="/assets/images/sheet-gallery/1bNYtjkdwRLAFIL33q-5jRCS90JdVTrDk.jpg" alt="HAND-ENGRAVED RED COPPER ORNAMENTAL PITCHER / EWER - إبريق ودورق نحاس أحمر منقوش يدوياً بيد معدنية | Handcrafted metalwork by TURATH" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
+        <img id="slider-image" src="/assets/images/sheet-gallery/1bNYtjkdwRLAFIL33q-5jRCS90JdVTrDk.jpg" alt="HAND-ENGRAVED RED COPPER ORNAMENTAL PITCHER / EWER - إبريق زخرفي من النحاس الأحمر بنقوش يدوية | Handcrafted metalwork by TURATH" class="w-full h-full object-cover transition-opacity duration-300" loading="eager" fetchpriority="high">
       </picture>
       <div id="product-gallery-thumbs" role="group" aria-label="Product image gallery" aria-hidden="true"></div>
       
       <!-- Bottom Overlay: AI Description & Dashes -->
       <div class="absolute bottom-0 left-0 w-full p-6 pb-10 bg-gradient-to-t from-black/95 via-black/60 to-transparent z-50 flex flex-col items-center gap-6">
-        <p id="slider-desc" class="text-white/90 text-sm md:text-base lg:text-lg font-light tracking-wide text-center max-w-md lg:max-w-2xl drop-shadow-md leading-relaxed min-h-[3rem]">Collector decorative ewer in pure red copper, densely hand-etched with floral scrolls and domed lid.</p>
+        <p id="slider-desc" class="text-white/90 text-sm md:text-base lg:text-lg font-light tracking-wide text-center max-w-md lg:max-w-2xl drop-shadow-md leading-relaxed min-h-[3rem]">A red copper ornamental ewer with hand-engraved floral scrollwork and a domed lid. Handcrafted at the TURATH workshop in Cairo and available in custom dimensions, with delivery in 10 to 25 days.</p>
         <div id="dashes-container" class="flex justify-center items-center gap-2 sm:gap-2.5 w-full max-w-xs sm:max-w-sm px-4 overflow-hidden"></div>
       </div>
     </div>
@@ -823,7 +827,7 @@
     })();
   </script>
   <script>
-    const sliderData = [{"id":"decor-item-18","src":"/assets/images/sheet-gallery/1bNYtjkdwRLAFIL33q-5jRCS90JdVTrDk.jpg","desktopSrc":"/assets/images/sheet-gallery/1p-4-jWMCL6wxVwxhmVHZlykYdBY2hfVN.jpg","title":"HAND-ENGRAVED RED COPPER ORNAMENTAL PITCHER / EWER","desc":"Collector decorative ewer in pure red copper, densely hand-etched with floral scrolls and domed lid.","titleEn":"HAND-ENGRAVED RED COPPER ORNAMENTAL PITCHER / EWER","titleAr":"إبريق ودورق نحاس أحمر منقوش يدوياً بيد معدنية","descEn":"Collector decorative ewer in pure red copper, densely hand-etched with floral scrolls and domed lid.","descAr":"تحفة تراثية من النحاس الأحمر المنقوش بالكامل بزخارف نباتية بارزة مع غطاء مقبب ومقبض يدوي متين.","sheetProductId":"TUR-DEC-022","width":1536,"height":2752,"desktopWidth":1376,"desktopHeight":768,"gallery":[{"src":"/assets/images/sheet-gallery/1bNYtjkdwRLAFIL33q-5jRCS90JdVTrDk.jpg","thumb":"/assets/images/sheet-gallery/1bNYtjkdwRLAFIL33q-5jRCS90JdVTrDk.jpg","width":1536,"height":2752,"desktopSrc":"/assets/images/sheet-gallery/1p-4-jWMCL6wxVwxhmVHZlykYdBY2hfVN.jpg","desktopWidth":1376,"desktopHeight":768},{"src":"/assets/images/sheet-gallery/1Crg26rK2q7Snns-DBR83AeqY7xDNr1xy.jpg","thumb":"/assets/images/sheet-gallery/1Crg26rK2q7Snns-DBR83AeqY7xDNr1xy.jpg","width":1536,"height":2752,"desktopSrc":"/assets/images/sheet-gallery/1-w3f1Bud3Lh7WhSssd87Yt0MAgGiFFuw.jpg","desktopWidth":2752,"desktopHeight":1536},{"src":"/assets/images/sheet-gallery/1DHgBxtPs5qabjqa-dLfJ-ks9rGuznYR5.jpg","thumb":"/assets/images/sheet-gallery/1DHgBxtPs5qabjqa-dLfJ-ks9rGuznYR5.jpg","width":1536,"height":2752,"desktopSrc":"/assets/images/sheet-gallery/1xniF51abYmYBKuTsz6NmD0I1sk6gLv_N.jpg","desktopWidth":2752,"desktopHeight":1536},{"src":"/assets/images/sheet-gallery/1xAOaKMJ--Rkf_Dn9P0J5n3Uabf_jUncB.jpg","thumb":"/assets/images/sheet-gallery/1xAOaKMJ--Rkf_Dn9P0J5n3Uabf_jUncB.jpg","width":1536,"height":2752,"desktopSrc":"/assets/images/sheet-gallery/1j6VjbRlWkMMUeNeLXa0EDYgd3s7Hm1QH.jpg","desktopWidth":2752,"desktopHeight":1536},{"src":"/assets/images/sheet-gallery/1OxPp1_1488Mt91cP8eeKiCoKwI6loZLr.jpg","thumb":"/assets/images/sheet-gallery/1OxPp1_1488Mt91cP8eeKiCoKwI6loZLr.jpg","width":1536,"height":2752}]}];
+    const sliderData = [{"id":"decor-item-18","src":"/assets/images/sheet-gallery/1bNYtjkdwRLAFIL33q-5jRCS90JdVTrDk.jpg","desktopSrc":"/assets/images/sheet-gallery/1p-4-jWMCL6wxVwxhmVHZlykYdBY2hfVN.jpg","title":"HAND-ENGRAVED RED COPPER ORNAMENTAL PITCHER / EWER","desc":"A red copper ornamental ewer with hand-engraved floral scrollwork and a domed lid. Handcrafted at the TURATH workshop in Cairo and available in custom dimensions, with delivery in 10 to 25 days.","titleEn":"HAND-ENGRAVED RED COPPER ORNAMENTAL PITCHER / EWER","titleAr":"إبريق زخرفي من النحاس الأحمر بنقوش يدوية","descEn":"A red copper ornamental ewer with hand-engraved floral scrollwork and a domed lid. Handcrafted at the TURATH workshop in Cairo and available in custom dimensions, with delivery in 10 to 25 days.","descAr":"إبريق زخرفي من النحاس الأحمر، مزين بنقوش نباتية محفورة يدويًا ويعلوه غطاء مقبب. يُنفذ في ورشة تراث بالقاهرة، ومتاح للتصنيع بالمقاسات المطلوبة، ومدة التسليم من 10 إلى 25 يومًا.","sheetProductId":"TUR-DEC-022","width":1536,"height":2752,"desktopWidth":1376,"desktopHeight":768,"gallery":[{"src":"/assets/images/sheet-gallery/1bNYtjkdwRLAFIL33q-5jRCS90JdVTrDk.jpg","thumb":"/assets/images/sheet-gallery/1bNYtjkdwRLAFIL33q-5jRCS90JdVTrDk.jpg","width":1536,"height":2752,"desktopSrc":"/assets/images/sheet-gallery/1p-4-jWMCL6wxVwxhmVHZlykYdBY2hfVN.jpg","desktopWidth":1376,"desktopHeight":768},{"src":"/assets/images/sheet-gallery/1Crg26rK2q7Snns-DBR83AeqY7xDNr1xy.jpg","thumb":"/assets/images/sheet-gallery/1Crg26rK2q7Snns-DBR83AeqY7xDNr1xy.jpg","width":1536,"height":2752,"desktopSrc":"/assets/images/sheet-gallery/1-w3f1Bud3Lh7WhSssd87Yt0MAgGiFFuw.jpg","desktopWidth":2752,"desktopHeight":1536},{"src":"/assets/images/sheet-gallery/1DHgBxtPs5qabjqa-dLfJ-ks9rGuznYR5.jpg","thumb":"/assets/images/sheet-gallery/1DHgBxtPs5qabjqa-dLfJ-ks9rGuznYR5.jpg","width":1536,"height":2752,"desktopSrc":"/assets/images/sheet-gallery/1xniF51abYmYBKuTsz6NmD0I1sk6gLv_N.jpg","desktopWidth":2752,"desktopHeight":1536},{"src":"/assets/images/sheet-gallery/1xAOaKMJ--Rkf_Dn9P0J5n3Uabf_jUncB.jpg","thumb":"/assets/images/sheet-gallery/1xAOaKMJ--Rkf_Dn9P0J5n3Uabf_jUncB.jpg","width":1536,"height":2752,"desktopSrc":"/assets/images/sheet-gallery/1j6VjbRlWkMMUeNeLXa0EDYgd3s7Hm1QH.jpg","desktopWidth":2752,"desktopHeight":1536},{"src":"/assets/images/sheet-gallery/1OxPp1_1488Mt91cP8eeKiCoKwI6loZLr.jpg","thumb":"/assets/images/sheet-gallery/1OxPp1_1488Mt91cP8eeKiCoKwI6loZLr.jpg","width":1536,"height":2752}],"description":"A red copper ornamental ewer with hand-engraved floral scrollwork and a domed lid. Handcrafted at the TURATH workshop in Cairo and available in custom dimensions, with delivery in 10 to 25 days.","descriptionEn":"A red copper ornamental ewer with hand-engraved floral scrollwork and a domed lid. Handcrafted at the TURATH workshop in Cairo and available in custom dimensions, with delivery in 10 to 25 days.","descriptionAr":"إبريق زخرفي من النحاس الأحمر، مزين بنقوش نباتية محفورة يدويًا ويعلوه غطاء مقبب. يُنفذ في ورشة تراث بالقاهرة، ومتاح للتصنيع بالمقاسات المطلوبة، ومدة التسليم من 10 إلى 25 يومًا."}];
 
     // Read initial product from URL if present: ?product=...-item-2 or ?item=2
         const urlParams = new URLSearchParams(window.location.search);
@@ -856,8 +860,26 @@
     let activeOrigGalleryIndex = 0;
     let galleryFadeTimer = null;
     let galleryFadeToken = 0;
+    let galleryAutoTimer = null;
+    let galleryAutoPaused = false;
+
+    function scheduleGalleryAutoPlay() {
+      clearTimeout(galleryAutoTimer);
+      if (galleryAutoPaused) return;
+      var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
+      var item = data[currentIndex];
+      var gallery = getProductGalleryItems(item);
+      if (gallery.length < 2) return;
+      galleryAutoTimer = setTimeout(function () {
+        if (galleryAutoPaused) return;
+        var nextIndex = (activeGalleryIndex + 1) % gallery.length;
+        selectGalleryImage(nextIndex, true);
+      }, 5000);
+    }
 
     if (galleryThumbsEl) {
+      galleryThumbsEl.addEventListener('pointerenter', function () { galleryAutoPaused = true; clearTimeout(galleryAutoTimer); });
+      galleryThumbsEl.addEventListener('pointerleave', function () { galleryAutoPaused = false; scheduleGalleryAutoPlay(); });
       ['touchstart', 'touchend', 'mousedown'].forEach((evtName) => {
         galleryThumbsEl.addEventListener(evtName, (e) => { e.stopPropagation(); }, { passive: true });
       });
@@ -995,7 +1017,7 @@
       });
     }
 
-    function selectGalleryImage(thumbIdx) {
+    function selectGalleryImage(thumbIdx, fromAutoPlay) {
       var data = (typeof sliderData !== 'undefined') ? sliderData : ((typeof masterpiecesData !== 'undefined') ? masterpiecesData : []);
       var currentItem = data[currentIndex];
       var gallery = getProductGalleryItems(currentItem);
@@ -1004,6 +1026,7 @@
       activeGalleryIndex = thumbIdx;
       activeOrigGalleryIndex = (gallery[activeGalleryIndex] && typeof gallery[activeGalleryIndex].__origIdx === 'number') ? gallery[activeGalleryIndex].__origIdx : thumbIdx;
       updateActiveGalleryThumbUI();
+      scheduleGalleryAutoPlay();
 
       if (!imgEl) return;
       clearTimeout(galleryFadeTimer);
@@ -1082,6 +1105,7 @@
       });
       galleryThumbsEl.classList.add('is-visible');
       galleryThumbsEl.setAttribute('aria-hidden', 'false');
+      scheduleGalleryAutoPlay();
     }
 
     function syncSlide(idx) {
@@ -1089,6 +1113,7 @@
       if (!data || !data[idx]) return;
       var currentItem = data[idx];
       clearTimeout(galleryFadeTimer);
+      clearTimeout(galleryAutoTimer);
       galleryFadeToken++;
       activeGalleryIndex = 0;
       var slides = getEffectiveSlides(currentItem, isDesktopViewport());
@@ -1097,10 +1122,15 @@
       applyMainImageMedia(currentItem, activeMedia, 0);
       renderProductGallery(currentItem);
       if (titleEl) {
-        titleEl.innerText = (currentItem.titleEn || currentItem.title);
+        titleEl.innerText = (window.__turathProductLanguage === 'ar') ? (currentItem.titleAr || currentItem.title) : (currentItem.titleEn || currentItem.title);
+        titleEl.setAttribute('lang', window.__turathProductLanguage === 'ar' ? 'ar' : 'en');
+        titleEl.setAttribute('dir', window.__turathProductLanguage === 'ar' ? 'rtl' : 'ltr');
+        if (window.location.pathname.includes('/products/')) document.title = titleEl.innerText + ' | TURATH';
       }
       if (descEl) {
-        descEl.innerText = (currentItem.descEn || currentItem.descriptionEn || currentItem.desc || currentItem.description);
+        descEl.innerText = (window.__turathProductLanguage === 'ar') ? (currentItem.descAr || currentItem.descriptionAr || currentItem.desc || currentItem.description) : (currentItem.descEn || currentItem.descriptionEn || currentItem.desc || currentItem.description);
+        descEl.setAttribute('lang', window.__turathProductLanguage === 'ar' ? 'ar' : 'en');
+        descEl.setAttribute('dir', window.__turathProductLanguage === 'ar' ? 'rtl' : 'ltr');
       }
     }
     // END TURATH Product Multi-Image Gallery Runtime
@@ -1252,7 +1282,7 @@
           : `${categorySlug}-item-${(typeof currentIndex !== 'undefined' ? currentIndex : 0) + 1}`;
         
         const title = (currentItem && currentItem.title) || (typeof titleEl !== 'undefined' && titleEl ? titleEl.innerText : document.title);
-        const desc = (currentItem && currentItem.desc) || ('A handcrafted authentic pure brass masterpiece by Turath Egypt.');
+        const desc = (currentItem && currentItem.desc) || ('A handcrafted authentic Yellow Brass masterpiece by Turath Egypt.');
         
         const shareUrl = `https://turath-egypt.vercel.app/products/${activeProductId}/`;
         const shareTitle = title + ' | Turath Egypt';
@@ -1561,20 +1591,47 @@
 
   <noscript>
     <div class="sr-only">
-      <h2>HAND-ENGRAVED RED COPPER ORNAMENTAL PITCHER / EWER — إبريق ودورق نحاس أحمر منقوش يدوياً بيد معدنية</h2>
-      <p>Collector decorative ewer in pure red copper, densely hand-etched with floral scrolls and domed lid. — تحفة تراثية من النحاس الأحمر المنقوش بالكامل بزخارف نباتية بارزة مع غطاء مقبب ومقبض يدوي متين.</p>
+      <h2>HAND-ENGRAVED RED COPPER ORNAMENTAL PITCHER / EWER — إبريق زخرفي من النحاس الأحمر بنقوش يدوية</h2>
+      <p>A red copper ornamental ewer with hand-engraved floral scrollwork and a domed lid. Handcrafted at the TURATH workshop in Cairo and available in custom dimensions, with delivery in 10 to 25 days. — إبريق زخرفي من النحاس الأحمر، مزين بنقوش نباتية محفورة يدويًا ويعلوه غطاء مقبب. يُنفذ في ورشة تراث بالقاهرة، ومتاح للتصنيع بالمقاسات المطلوبة، ومدة التسليم من 10 إلى 25 يومًا.</p>
       <p>Material: Handcrafted brass and copper. Handcrafted at TURATH's workshop in Wekalet Kahla, Bab El-Nasr, El-Gamaliya, Cairo, Egypt. Custom bespoke fabrication.</p>
       <nav aria-label="Product Navigation">
-        <a href="/products/decor-item-17/">Previous: HAND-HAMMERED PURE BRASS TAPERED DECORATIVE VASE</a>
+        <a href="/products/decor-item-17/">Previous: HAND-HAMMERED BRASS TAPERED DECORATIVE VASE</a>
         <a href="/products/decor-item-19/">Next: DOMED-LID PIERCED FILIGREE BRASS TREASURE CHEST BOX</a>
         <a href="/decor.html">Back to Decorative Objects</a>
       </nav>
     </div>
   </noscript>
 
-
-<script id="turath-bottom-stack">
-/* turath-bottom-stack: installed app only. Raises the card strip when the description grows past
+<script id="turath-product-language-navigation">
+(function () {
+  var language = window.__turathProductLanguage || 'en';
+  var backLink = document.querySelector('a.arrow-turath');
+  if (backLink) {
+    backLink.href = language === 'ar' ? '/decor-ar' : '/decor';
+    backLink.setAttribute('aria-label', language === 'ar' ? 'العودة إلى مجموعة تحف وصواني ديكور نحاسية' : 'Back to Decorative Objects Collection');
+  }
+  if (language === 'ar') {
+    ['prev-btn', 'next-btn'].forEach(function (id) {
+      var link = document.getElementById(id);
+      if (!link || !link.href) return;
+      var url = new URL(link.href, window.location.origin);
+      url.searchParams.set('lang', 'ar');
+      link.href = url.pathname + url.search + url.hash;
+    });
+  }
+  var title = document.getElementById('slider-title');
+  if (title) document.title = title.textContent.trim() + ' | TURATH';
+})();
+</script>
+<style id="turath-bottom-stack-css">/* turath-bottom-stack: installed app only. Cards rise by exactly the description's growth.
+       -22px is the offset the page already applies (@media max-width:767px); it is kept
+       verbatim so a short description renders exactly as it does today. */
+    @media (display-mode: standalone) and (max-width: 1024px) and (orientation: portrait) {
+      body:has(#product-gallery-thumbs) main > div #product-gallery-thumbs {
+        transform: translate(-50%, calc(-22px - var(--turath-desc-extra, 0px))) !important;
+      }
+    }</style>
+<script id="turath-bottom-stack">/* turath-bottom-stack: installed app only. Raises the card strip when the description grows past
    the standard 4-line height, and lets it sit back at the standard height when shorter.
    The dash row is never touched. No-op in a normal browser tab. */
 (function () {
@@ -1622,7 +1679,6 @@
     start();
   }
   window.addEventListener('load', sync);
-})();
-</script>
+})();</script>
 </body>
 </html>
