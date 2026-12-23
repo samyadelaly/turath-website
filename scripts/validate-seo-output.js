@@ -298,7 +298,7 @@ assert(productPageSchemaCount === physicalProducts.length, `Product schemas (${p
 
 // 4. Sitemap & Feed
 const sitemapUrls = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-const expectedSitemapCount = 2 + 1 + categoryFiles.length + allItems.length;
+const expectedSitemapCount = 2 + 1 + categoryFiles.length + canonicalProducts.length;
 assert(sitemapUrls.length === expectedSitemapCount, `Sitemap URL count (${sitemapUrls.length}) matches expected (${expectedSitemapCount})`);
 assert(new Set(sitemapUrls).size === sitemapUrls.length, 'Sitemap URLs are all unique');
 assert(!sitemapUrls.some(url => /\.html(?:$|[?#])/i.test(url)), 'Sitemap contains only clean URLs (no .html)');
