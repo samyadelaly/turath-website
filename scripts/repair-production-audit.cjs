@@ -62,7 +62,7 @@ function record(item, old) {
   });
 }
 function syncAction(s) {
-  if (!s.includes('action-item-1')) return s;
+  if (!/action-item-\d+/.test(s)) return s;
   const films = readArray(s, 'filmsData');
   if (films) s = writeArray(s, 'filmsData', films.map(f => {
     const p = actionMap.get(f.id);
