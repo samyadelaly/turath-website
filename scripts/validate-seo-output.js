@@ -72,6 +72,11 @@ for (const [label, html] of [['English homepage', englishHtml], ['Arabic homepag
     (Array.isArray(schema['@type']) ? schema['@type'].includes('LocalBusiness') : schema['@type'] === 'LocalBusiness')
   );
   assert(businesses.length === 1, `${label} has exactly one canonical LocalBusiness identity`);
+  const organizationIdentities = schemas.filter(schema =>
+    schema['@id'] === `${baseUrl}/#organization` &&
+    (Array.isArray(schema['@type']) ? schema['@type'].some(type => ['Organization', 'LocalBusiness', 'Manufacturer'].includes(type)) : ['Organization', 'LocalBusiness', 'Manufacturer'].includes(schema['@type']))
+  );
+  assert(organizationIdentities.length === 1, `${label} has one unified organization identity with no duplicate node`);
   const business = businesses[0];
   if (business) {
     assert(business.foundingDate === '2012', `${label} preserves TURATH founding year 2012`);
@@ -252,6 +257,17 @@ for (const item of allItems) {
     assert(Boolean(video?.contentUrl), `Video page ${item.id} has a non-empty content URL`);
     assert(Boolean(video?.thumbnailUrl?.length), `Video page ${item.id} has a thumbnail URL`);
     if (video) videoSchemaCount++;
+    assert(html.includes('id="turath-product-language-context"'), `Action page ${item.id} supports ?lang=ar`);
+    assert(html.includes("window.__TURATH_PRODUCT_LANGUAGE === 'ar'"), `Action page ${item.id} switches its title and description to Arabic`);
+    assert(html.includes('id="turath-action-language-navigation"'), `Action page ${item.id} preserves Arabic in navigation and sharing`);
+    assert(html.includes('Noto+Sans+Arabic'), `Action page ${item.id} loads an Arabic font`);
+    const filmsMatch = html.match(/const\s+filmsData\s*=\s*(\[[\s\S]*?\]);/);
+    let films = [];
+    try { films = filmsMatch ? JSON.parse(filmsMatch[1]) : []; } catch (_) {}
+    const film = films.find(entry => entry && entry.id === item.id);
+    assert(Boolean(film), `Action page ${item.id} embeds its matching video record`);
+    assert(film?.titleAr && /[\u0600-\u06FF]/.test(film.titleAr), `Action page ${item.id} embeds an Arabic title`);
+    assert(film?.descAr && /[\u0600-\u06FF]/.test(film.descAr), `Action page ${item.id} embeds an Arabic description`);
   } else {
     const expectedUrl = item.isShowcaseOf || (item.canonicalUrl ? `${baseUrl}${item.canonicalUrl}` : `${baseUrl}/products/${item.id}/`);
     const page = nodes.find(n => n && n['@type'] === 'WebPage');
@@ -298,7 +314,7 @@ assert(productPageSchemaCount === physicalProducts.length, `Product schemas (${p
 
 // 4. Sitemap & Feed
 const sitemapUrls = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-const expectedSitemapCount = 2 + 1 + categoryFiles.length + allItems.length;
+const expectedSitemapCount = 2 + 1 + categoryFiles.length + canonicalProducts.length;
 assert(sitemapUrls.length === expectedSitemapCount, `Sitemap URL count (${sitemapUrls.length}) matches expected (${expectedSitemapCount})`);
 assert(new Set(sitemapUrls).size === sitemapUrls.length, 'Sitemap URLs are all unique');
 assert(!sitemapUrls.some(url => /\.html(?:$|[?#])/i.test(url)), 'Sitemap contains only clean URLs (no .html)');
@@ -306,6 +322,12 @@ assert(!/<lastmod>|<changefreq>|<priority>/i.test(sitemapXml), 'Sitemap does not
 assert(sitemapUrls.every(url => url.startsWith(baseUrl + '/')), 'Sitemap contains only absolute canonical URLs on the production host');
 
 assert(!fs.existsSync(path.join(distDir, 'feed.xml')), 'No misleading Merchant feed is generated for quotation-based products');
+assert(!englishHtml.includes('/video/commute.webm'), 'Homepage does not reference the missing commute.webm asset');
+assert(llmsTxt.includes('Manufacturing time: 10 to 25 days'), 'llms.txt states the approved 10–25 day manufacturing time');
+assert(llmsTxt.includes('Shipping: Available worldwide'), 'llms.txt states worldwide shipping availability');
+assert(llmsFullTxt.includes('Manufacturing time is 10 to 25 days'), 'llms-full.txt states the approved manufacturing time');
+assert(llmsFullTxt.includes('Shipping is available worldwide'), 'llms-full.txt states worldwide shipping availability');
+assert(!llmsFullTxt.includes('International shipping arrangements are discussed'), 'llms-full.txt has no contradictory limited-shipping wording');
 
 // Guard every generated HTML/data/text output against unsupported purity or solid-metal claims.
 function collectOutputFiles(directory, files = []) {
@@ -348,6 +370,10 @@ const portfolioCollection = portfolioSchemas.find(s => s && s['@type'] === 'Coll
 assert(Boolean(portfolioCollection), 'Portfolio index has CollectionPage schema');
 assert(portfolioCollection?.mainEntity?.['@type'] === 'ItemList', 'Portfolio index describes work with ItemList rather than OfferCatalog');
 assert(portfolioCollection?.mainEntity?.numberOfItems > 0, 'Portfolio index ItemList contains portfolio entries');
+for (const item of actionVideos) {
+  const card = portfolioIndexHtml.match(new RegExp('<a\\b[^>]*href="[^"]*\\/products\\/' + item.id + '\\/[^"]*"[^>]*>[\\s\\S]*?<img\\b[^>]*src="([^"]+)"', 'i'));
+  assert(card?.[1] === item.videoPoster, `Portfolio card for ${item.id} uses its product page poster`);
+}
 
 // 6. llms.txt & llms-full.txt
 const expectedPhysicalCount = physicalProducts.length;
