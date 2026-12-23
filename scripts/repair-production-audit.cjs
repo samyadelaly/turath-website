@@ -124,6 +124,20 @@ function actionProductLanguage(s) {
   if (!s.includes('id="turath-action-language-navigation"')) s = s.replace('</body>', navScript + '\n</body>');
   return s;
 }
+function ensureArabicFont(s) {
+  if (s.includes('Noto+Sans+Arabic')) return s;
+  const assets = [
+    '<link rel="preconnect" href="https://fonts.googleapis.com">',
+    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
+    '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">',
+    '<style id="turath-arabic-product-font">html[dir="rtl"] #slider-title, html[dir="rtl"] #slider-desc { font-family: "Noto Sans Arabic", sans-serif !important; }</style>'
+  ].join('\n');
+  return s.replace('</head>', assets + '\n</head>');
+}
+function preserveArabicProductLinks(s) {
+  if (!/<html[^>]*lang=["']ar["']/i.test(s)) return s;
+  return s.replace(/href=(["'])(\/products\/[a-z0-9-]+\/?)(\1)/gi, (m, q, url) => 'href=' + q + url + '?lang=ar' + q);
+}
 function fillCatalog(s, item) {
   const arr = readArray(s, '__turathCatalog');
   if (arr) {
@@ -191,8 +205,9 @@ function repair(file) {
   const productMatch = file.match(/[\\/]products[\\/]([^\\/]+)(?:[\\/]index\.html|\.html)$/i);
   if (productMatch) {
     const item = allItems.find(x => x.id === productMatch[1]);
-    if (item) s = fillCatalog(s, item);
+    if (item) { s = fillCatalog(s, item); s = ensureArabicFont(s); }
   }
+  s = preserveArabicProductLinks(s);
   if (/products(?:\.html|[\\/]index\.html)$/i.test(file)) s = fixCards(s);
   s = unifyOrg(s);
   s = s.replace(/<source\b(?=[^>]*data-src=["']\/video\/commute\.webm["'])[^>]*\/?>/gi, () => { stats.commuteRefsRemoved++; return ''; });
