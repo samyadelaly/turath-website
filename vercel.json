@@ -10,6 +10,216 @@
       "source": "/collections/",
       "destination": "/#gallery",
       "permanent": false
+    },
+    {
+      "source": "/products/TUR-LGT-007",
+      "destination": "/products/lighting-item-34/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-LGT-007/",
+      "destination": "/products/lighting-item-34/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-MIR-003",
+      "destination": "/products/mirrors-item-18/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-MIR-003/",
+      "destination": "/products/mirrors-item-18/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-MIR-005",
+      "destination": "/products/mirrors-item-19/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-MIR-005/",
+      "destination": "/products/mirrors-item-19/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-MIR-006",
+      "destination": "/products/mirrors-item-20/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-MIR-006/",
+      "destination": "/products/mirrors-item-20/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-MIR-008",
+      "destination": "/products/mirrors-item-21/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-MIR-008/",
+      "destination": "/products/mirrors-item-21/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-MIR-011",
+      "destination": "/products/mirrors-item-22/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-MIR-011/",
+      "destination": "/products/mirrors-item-22/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-MIR-018",
+      "destination": "/products/mirrors-item-23/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-MIR-018/",
+      "destination": "/products/mirrors-item-23/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-TBL-006",
+      "destination": "/products/tables-item-10/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-TBL-006/",
+      "destination": "/products/tables-item-10/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-HND-002",
+      "destination": "/products/handles-item-11/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-HND-002/",
+      "destination": "/products/handles-item-11/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-HND-009",
+      "destination": "/products/handles-item-12/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-HND-009/",
+      "destination": "/products/handles-item-12/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-HND-010",
+      "destination": "/products/handles-item-13/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-HND-010/",
+      "destination": "/products/handles-item-13/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-WAL-010",
+      "destination": "/products/wall-art-item-9/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-WAL-010/",
+      "destination": "/products/wall-art-item-9/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-DEC-001",
+      "destination": "/products/decor-item-11/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-DEC-001/",
+      "destination": "/products/decor-item-11/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-DEC-002",
+      "destination": "/products/decor-item-12/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-DEC-002/",
+      "destination": "/products/decor-item-12/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-DEC-003",
+      "destination": "/products/decor-item-13/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-DEC-003/",
+      "destination": "/products/decor-item-13/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-DEC-005",
+      "destination": "/products/decor-item-14/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-DEC-005/",
+      "destination": "/products/decor-item-14/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-DEC-006",
+      "destination": "/products/decor-item-15/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-DEC-006/",
+      "destination": "/products/decor-item-15/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-DEC-007",
+      "destination": "/products/decor-item-16/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-DEC-007/",
+      "destination": "/products/decor-item-16/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-DEC-014",
+      "destination": "/products/decor-item-17/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-DEC-014/",
+      "destination": "/products/decor-item-17/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-DEC-022",
+      "destination": "/products/decor-item-18/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-DEC-022/",
+      "destination": "/products/decor-item-18/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-DEC-023",
+      "destination": "/products/decor-item-19/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/TUR-DEC-023/",
+      "destination": "/products/decor-item-19/",
+      "statusCode": 301
     }
   ],
   "rewrites": [
