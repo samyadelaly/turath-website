@@ -266,8 +266,8 @@ for (const item of allItems) {
     try { films = filmsMatch ? JSON.parse(filmsMatch[1]) : []; } catch (_) {}
     const film = films.find(entry => entry && entry.id === item.id);
     assert(Boolean(film), `Action page ${item.id} embeds its matching video record`);
-    assert(film?.titleAr && /[\\u0600-\\u06FF]/.test(film.titleAr), `Action page ${item.id} embeds an Arabic title`);
-    assert(film?.descAr && /[\\u0600-\\u06FF]/.test(film.descAr), `Action page ${item.id} embeds an Arabic description`);
+    assert(film?.titleAr && /[\u0600-\u06FF]/.test(film.titleAr), `Action page ${item.id} embeds an Arabic title`);
+    assert(film?.descAr && /[\u0600-\u06FF]/.test(film.descAr), `Action page ${item.id} embeds an Arabic description`);
   } else {
     const expectedUrl = item.isShowcaseOf || (item.canonicalUrl ? `${baseUrl}${item.canonicalUrl}` : `${baseUrl}/products/${item.id}/`);
     const page = nodes.find(n => n && n['@type'] === 'WebPage');
