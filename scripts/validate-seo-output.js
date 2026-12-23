@@ -261,9 +261,9 @@ for (const item of allItems) {
     assert(html.includes("window.__TURATH_PRODUCT_LANGUAGE === 'ar'"), `Action page ${item.id} switches its title and description to Arabic`);
     assert(html.includes('id="turath-action-language-navigation"'), `Action page ${item.id} preserves Arabic in navigation and sharing`);
     assert(html.includes('Noto+Sans+Arabic'), `Action page ${item.id} loads an Arabic font`);
-    const filmsMatch = html.match(/const\\s+filmsData\\s*=\\s*(\\[[\\s\\S]*?\\]);/);
+    const filmsMatch = html.match(/const\s+filmsData\s*=\s*(\[[\s\S]*?\]);/);
     let films = [];
-    try { films = filmsMatch ? JSON.parse(filmsMatch[1]) : []; } catch (_) {}
+    try { films = filmsMatch ? require('vm').runInNewContext('(' + filmsMatch[1] + ')') : []; } catch (_) {}
     const film = films.find(entry => entry && entry.id === item.id);
     assert(Boolean(film), `Action page ${item.id} embeds its matching video record`);
     assert(film?.titleAr && /[\\u0600-\\u06FF]/.test(film.titleAr), `Action page ${item.id} embeds an Arabic title`);
@@ -371,7 +371,7 @@ assert(Boolean(portfolioCollection), 'Portfolio index has CollectionPage schema'
 assert(portfolioCollection?.mainEntity?.['@type'] === 'ItemList', 'Portfolio index describes work with ItemList rather than OfferCatalog');
 assert(portfolioCollection?.mainEntity?.numberOfItems > 0, 'Portfolio index ItemList contains portfolio entries');
 for (const item of actionVideos) {
-  const card = portfolioIndexHtml.match(new RegExp('<a\\\\b[^>]*href="[^"]*\\\\/products\\\\/' + item.id + '\\\\/[^"]*"[^>]*>[\\\\s\\\\S]*?<img\\\\b[^>]*src="([^"]+)"', 'i'));
+  const card = portfolioIndexHtml.match(new RegExp('<a\\b[^>]*href="[^"]*\\/products\\/' + item.id + '\\/[^"]*"[^>]*>[\\s\\S]*?<img\\b[^>]*src="([^"]+)"', 'i'));
   assert(card?.[1] === item.videoPoster, `Portfolio card for ${item.id} uses its product page poster`);
 }
 
