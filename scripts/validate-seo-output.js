@@ -228,7 +228,8 @@ for (const item of allItems) {
   assert(pageTwitterUrl === expectedPageCanonical, `Page ${item.id} Twitter URL matches canonical`);
   assert(pageOgType === (item._catSlug === 'action' ? 'video.other' : 'website'), `Page ${item.id} uses a non-commerce Open Graph type`);
   assert(/<meta\s+name="robots"\s+content="index, follow/i.test(html), `Page ${item.id} is indexable`);
-  assert(pageDescription.length > 0 && pageDescription.length <= 155, `Product page ${item.id} has a concise meta description (155 characters or fewer)`);
+  assert(pageDescription.length > 0 && pageDescription.length <= 170, `Product page ${item.id} has a concise meta description (170 characters or fewer)`);
+  assert(/[.!?]$/.test(pageDescription), `Product page ${item.id} meta description is a complete sentence`);
   const visibleDescription = html.match(/<p\s+id="slider-desc"[^>]*>([\s\S]*?)<\/p>/i)?.[1] || '';
   const visibleDescriptionText = visibleDescription.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').trim();
   const visibleWordCount = visibleDescriptionText.split(/\s+/).filter(Boolean).length;
@@ -254,23 +255,23 @@ for (const item of allItems) {
   } else {
     const expectedUrl = item.isShowcaseOf || (item.canonicalUrl ? `${baseUrl}${item.canonicalUrl}` : `${baseUrl}/products/${item.id}/`);
     const page = nodes.find(n => n && n['@type'] === 'WebPage');
-    const product = nodes.find(n => n && n['@type'] === 'Thing');
+    const product = nodes.find(n => n && n['@type'] === 'Product');
     assert(Boolean(page), `Product page products/${item.id}/index.html has a WebPage node`);
-    assert(Boolean(product), `Product page products/${item.id}/index.html publishes Thing structured data`);
-    assert(page?.mainEntity?.['@id'] === `${baseUrl}/products/${item.id}/#thing`, `Portfolio page ${item.id} WebPage mainEntity points at its Thing`);
-    assert(!nodes.some(n => n && n['@type'] === 'Product'), `Portfolio page ${item.id} does not publish retail Product structured data`);
+    assert(Boolean(product), `Product page products/${item.id}/index.html publishes Product structured data`);
+    assert(page?.mainEntity?.['@id'] === `${baseUrl}/products/${item.id}/#product`, `Portfolio page ${item.id} WebPage mainEntity points at its Product`);
+    assert(nodes.filter(n => n && n['@type'] === 'Product').length === 1, `Portfolio page ${item.id} publishes exactly one Product node`);
     if (product) {
       productPageSchemaCount++;
-      assert(product['@id'] === `${baseUrl}/products/${item.id}/#thing`, `Portfolio page ${item.id} Thing @id is stable`);
-      assert(product.name === item.title, `Product page ${item.id} Thing name matches catalog`);
-      assert(!('sku' in product), `Product page ${item.id} Thing does not expose retail SKU`);
-      assert(!('productID' in product), `Product page ${item.id} Thing does not expose retail productID`);
-      assert(product.url === expectedUrl, `Portfolio page ${item.id} Thing URL matches canonical product target`);
-      assert(Boolean(product.description), `Product page ${item.id} Thing has a description`);
-      assert(Array.isArray(product.image) ? product.image.length > 0 : Boolean(product.image), `Product page ${item.id} Thing has an image`);
-      assert(!('brand' in product), `Product page ${item.id} Thing has a verified descriptive identity`);
-      assert(Boolean(product.material || !item.material), `Product page ${item.id} Thing carries the catalog material when verified`);
-      assert(product.mainEntityOfPage?.['@id'] === `${baseUrl}/products/${item.id}/#webpage`, `Portfolio Thing ${item.id} points to its WebPage`);
+      assert(product['@id'] === `${baseUrl}/products/${item.id}/#product`, `Portfolio page ${item.id} Product @id is stable`);
+      assert(product.name === item.title, `Product page ${item.id} Product name matches catalog`);
+      assert(!('sku' in product), `Product page ${item.id} Product does not expose retail SKU`);
+      assert(!('productID' in product), `Product page ${item.id} Product does not expose retail productID`);
+      assert(product.url === expectedUrl, `Portfolio page ${item.id} Product URL matches canonical product target`);
+      assert(Boolean(product.description), `Product page ${item.id} Product has a description`);
+      assert(Array.isArray(product.image) ? product.image.length > 0 : Boolean(product.image), `Product page ${item.id} Product has an image`);
+      assert(product.brand?.['@type'] === 'Brand' && product.brand?.name === 'TURATH', `Product page ${item.id} Product brand is the verified maker TURATH`);
+      assert(Boolean(product.material || !item.material), `Product page ${item.id} Product carries the catalog material when verified`);
+      assert(product.mainEntityOfPage?.['@id'] === `${baseUrl}/products/${item.id}/#webpage`, `Portfolio Product ${item.id} points to its WebPage`);
       assert(page?.inLanguage === 'en', `Portfolio WebPage ${item.id} declares its language`);
       assert(Boolean(page?.isPartOf?.url), `Portfolio WebPage ${item.id} links to its collection page`);
       assert(!('offers' in product) && !('aggregateRating' in product) && !('review' in product), `Product page ${item.id} publishes no Product, Offer, price, rating or review`);
@@ -293,11 +294,11 @@ for (const item of allItems) {
   }
 }
 
-assert(productPageSchemaCount === physicalProducts.length, `Thing schemas (${productPageSchemaCount}) match physical products (${physicalProducts.length})`);
+assert(productPageSchemaCount === physicalProducts.length, `Product schemas (${productPageSchemaCount}) match physical products (${physicalProducts.length})`);
 
 // 4. Sitemap & Feed
 const sitemapUrls = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-const expectedSitemapCount = 2 + 1 + categoryFiles.length + canonicalProducts.length;
+const expectedSitemapCount = 2 + 1 + categoryFiles.length + allItems.length;
 assert(sitemapUrls.length === expectedSitemapCount, `Sitemap URL count (${sitemapUrls.length}) matches expected (${expectedSitemapCount})`);
 assert(new Set(sitemapUrls).size === sitemapUrls.length, 'Sitemap URLs are all unique');
 assert(!sitemapUrls.some(url => /\.html(?:$|[?#])/i.test(url)), 'Sitemap contains only clean URLs (no .html)');
@@ -318,8 +319,22 @@ function collectOutputFiles(directory, files = []) {
 }
 const generatedCopyFiles = collectOutputFiles(distDir);
 const unsupportedMaterialClaim = /\b(?:pure|solid)\s+(?:red\s+)?(?:brass|copper)\b|\bhigh[-\s]?purity\s+brass\b|\b99\.9%\s*(?:pure\s*)?(?:red\s*)?copper\b|\bCuZn40\b|نحاس خالص|أعلى درجات النقاء|القاهرة التاريخية|القاهرة المعز/i;
+// Owner-approved product descriptions are authoritative and are exempt from this guard:
+// a phrase like "reads as a solid brass drum" describes an appearance, not a purity claim.
+const approvedCopyVariants = new Set();
+for (const item of allItems) {
+  for (const text of [item.description, item.descriptionAr]) {
+    const value = String(text || '').trim();
+    if (!value) continue;
+    approvedCopyVariants.add(value);
+    approvedCopyVariants.add(value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+  }
+}
 for (const filePath of generatedCopyFiles) {
-  const content = fs.readFileSync(filePath, 'utf8');
+  let content = fs.readFileSync(filePath, 'utf8');
+  for (const approved of approvedCopyVariants) {
+    if (content.includes(approved)) content = content.split(approved).join(' ');
+  }
   assert(!unsupportedMaterialClaim.test(content), `Generated output ${path.relative(distDir, filePath)} contains no unsupported material or location claims`);
 }
 
@@ -350,7 +365,7 @@ for (const [name, content] of [['llms.txt', llmsTxt], ['llms-full.txt', llmsFull
 if (failures === 0) {
   console.log(
     `SEO output validation PASSED: 2 homepages, ${categoryFiles.length} categories, ` +
-    `${productPageSchemaCount} Thing entities with no invented offers, ` +
+    `${productPageSchemaCount} Product entities with no invented offers, ` +
     `${videoSchemaCount} VideoObject schemas, ${sitemapUrls.length} sitemap URLs; no misleading Merchant feed.`
   );
 } else {

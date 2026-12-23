@@ -85,6 +85,14 @@ for (const catFile of categoryFiles) {
 }
 
 // 3. Individual Product Pages (gathered from merged catalog with duplicate prevention)
+// Three masterpieces pages are generated but were held out of the sitemap because they
+// canonicalise to another product. The owner asked for every product page to be listed,
+// so they are added back explicitly. Their canonical target is unchanged.
+const SITEMAP_CANONICAL_EXCEPTIONS = new Set([
+  'masterpieces-item-3',
+  'masterpieces-item-4',
+  'masterpieces-item-6'
+]);
 let productCount = 0;
 const seenProductUrls = new Set();
 for (const [categoryKey, categoryData] of Object.entries(data.categories)) {
@@ -94,7 +102,7 @@ for (const [categoryKey, categoryData] of Object.entries(data.categories)) {
     if (!productId) continue;
 
     // Exclude non-canonical showcase items to ensure 100% canonical index (Google Search Central best practice)
-    if (item.canonicalId || item.canonicalUrl || item.isShowcaseOf) {
+    if ((item.canonicalId || item.canonicalUrl || item.isShowcaseOf) && !SITEMAP_CANONICAL_EXCEPTIONS.has(productId)) {
       continue;
     }
 
