@@ -43,12 +43,11 @@ function startTunnel() {
     const match = text.match(/https:\/\/[a-zA-Z0-9-]+\.trycloudflare\.com/);
     if (match) {
       const tunnelUrl = match[0];
-      const calcUrl = `${tunnelUrl}/calculator.html`;
       console.log('\n======================================================');
-      console.log('>>> [LIVE MOBILE URL FOR CALCULATOR]:');
-      console.log(calcUrl);
+      console.log('>>> [LIVE MOBILE TUNNEL URL]:');
+      console.log(tunnelUrl);
       console.log('======================================================\n');
-      fs.writeFileSync(path.join(rootDir, 'live_mobile_url.txt'), calcUrl, 'utf8');
+      fs.writeFileSync(path.join(rootDir, 'live_mobile_url.txt'), tunnelUrl, 'utf8');
     }
   };
 
