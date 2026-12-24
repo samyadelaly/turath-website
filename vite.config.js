@@ -115,11 +115,19 @@ function pwaGalleryBottomStackPlugin() {
         opacity: 1 !important;
       }
 
-      body:has(#dashes-container) main > div #dashes-container > *,
-      body:has(#dashes-container) main > div #dashes-container .dash-dot {
-        display: block !important;
+      body:has(#dashes-container) main > div #dashes-container > * {
         visibility: visible !important;
         opacity: 1 !important;
+      }
+
+      /* Generated dash spans are empty: keep their flex growth so each
+         indicator retains its intended width instead of collapsing. */
+      body:has(#dashes-container) main > div #dashes-container > .dash-dot {
+        display: block !important;
+        flex: 1 1 0% !important;
+        min-width: 2px !important;
+        max-width: 10px !important;
+        height: 2px !important;
       }
     }
   `;
