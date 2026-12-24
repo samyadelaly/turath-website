@@ -199,7 +199,7 @@ const explicitlyRemovedProductIds = [
 ];
 const activeProductIds = new Set(allItems.map(item => item.id));
 const activeSheetProductIds = new Set(allItems.map(item => item.sheetProductId).filter(Boolean));
-const unsupportedPublicCopyPattern = /\\b(?:pure|solid)\\s+(?:brass|red\\s+copper|copper)\\b|\\bhigh[-\\s]?purity\\b|نحاس\\s+أصفر\\s+عالي\\s+النقاء|نحاس\\s+أحمر\\s+عالي\\s+النقاء|نحاس خالص|نحاس أحمر نقي|Historic Cairo|القاهرة التاريخية|القاهرة المعز/i;
+const unsupportedPublicCopyPattern = /\b(?:pure|solid)\s+(?:brass|red\s+copper|copper)\b|\bhigh[-\s]?purity\b|نحاس\s+أصفر\s+عالي\s+النقاء|نحاس\s+أحمر\s+عالي\s+النقاء|نحاس خالص|نحاس أحمر نقي|Historic Cairo|القاهرة التاريخية|القاهرة المعز/i;
 // Retired products must not remain linked from either homepage's crawlable directory.
 for (const homepagePath of ['index.html', 'ar.html']) {
   const homepageHtml = readDist(homepagePath);
