@@ -199,6 +199,7 @@ const explicitlyRemovedProductIds = [
 ];
 const activeProductIds = new Set(allItems.map(item => item.id));
 const activeSheetProductIds = new Set(allItems.map(item => item.sheetProductId).filter(Boolean));
+const unsupportedPublicCopyPattern = /\b(?:pure|solid)\s+(?:brass|red\s+copper|copper)\b|\bhigh[-\s]?purity\b|نحاس\s+أصفر\s+عالي\s+النقاء|نحاس\s+أحمر\s+عالي\s+النقاء|نحاس خالص|نحاس أحمر نقي|Historic Cairo|القاهرة التاريخية|القاهرة المعز/i;
 // Retired products must not remain linked from either homepage's crawlable directory.
 for (const homepagePath of ['index.html', 'ar.html']) {
   const homepageHtml = readDist(homepagePath);
@@ -218,6 +219,7 @@ for (const slug of Object.keys(catalog.categories || {})) {
   if (slug === 'action') continue;
   for (const categoryPath of [`${slug}.html`, `${slug}-ar.html`]) {
     const categoryHtml = readDist(categoryPath);
+    assert(!unsupportedPublicCopyPattern.test(categoryHtml), `${categoryPath} contains no unverified purity or outdated-location claims`);
     const catalogMatch = categoryHtml.match(/var\s+__turathCatalog\s*=\s*(\[[\s\S]*?\]);/);
     if (!catalogMatch) continue;
     let catalogEntries = [];
@@ -302,6 +304,7 @@ for (const item of allItems) {
     const expectedUrl = item.isShowcaseOf || (item.canonicalUrl ? `${baseUrl}${item.canonicalUrl}` : `${baseUrl}/products/${item.id}/`);
     const page = nodes.find(n => n && n['@type'] === 'WebPage');
     const thing = nodes.find(n => n && n['@type'] === 'Thing');
+    assert(!unsupportedPublicCopyPattern.test(html), `Portfolio page ${item.id} contains no unverified purity or outdated-location claims`);
     assert(Boolean(page), `Portfolio page products/${item.id}/index.html has a WebPage node`);
     assert(Boolean(thing), `Portfolio page products/${item.id}/index.html publishes Thing structured data`);
     assert(!nodes.some(n => n && n['@type'] === 'Product'), `Portfolio page ${item.id} does not publish retail Product schema`);
