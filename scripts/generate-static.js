@@ -783,9 +783,9 @@ for (const cat of CATEGORIES) {
   const catItems = (productsData.categories[cat.slug] && productsData.categories[cat.slug].items) || [];
   baseHtml = pruneCatalogToActiveItems(baseHtml, catItems, cat.file);
 
-  // Keep approved product descriptions verbatim, then append only the owner's approved
-  // manufacturing-time and destination-based shipping statement. Shipping duration is
-  // never promised: delivery timing and cost depend on the destination.
+  // Preserve approved product wording while applying only the approved material/location
+  // terminology sanitizer, then append the owner's manufacturing-time and destination-based
+  // shipping statement. Shipping duration is never promised; it depends on destination.
   if (cat.slug !== 'action') {
     for (const product of catItems) {
       const approved = approvedDescriptions.get(product.id);
@@ -1578,7 +1578,7 @@ const restoredApprovedFiles = restoreApprovedDescriptions([
   path.join(distDir, 'data')
 ]);
 if (restoredApprovedFiles) {
-  console.log(`[generate-static] Restored approved descriptions verbatim in ${restoredApprovedFiles} output files.`);
+  console.log(`[generate-static] Applied approved descriptions with safe material/location terminology in ${restoredApprovedFiles} output files.`);
 }
 
 console.log(`\n======================================================`);
