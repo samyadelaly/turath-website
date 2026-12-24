@@ -562,6 +562,8 @@ function sanitizeUnsupportedMaterialClaims(value) {
     .replace(/\s*\(\s*99\.9%\s*\)/gi, '')
     .replace(/\b(?:pure|solid)\s+(?:pure\s+)?(?:red\s+)?copper\b/gi, 'Red Copper')
     .replace(/\b(?:pure|solid)\s+brass\b/gi, 'Yellow Brass')
+    .replace(/نحاس\s+أصفر\s+عالي\s+النقاء(?:\s*100\s*%?)?/g, 'نحاس أصفر')
+    .replace(/نحاس\s+أحمر\s+عالي\s+النقاء(?:\s*100\s*%?)?/g, 'نحاس أحمر')
     .replace(/نحاس خالص/g, 'نحاس')
     .replace(/نحاس أحمر نقي/g, 'نحاس أحمر')
     .replace(/النحاس الأصفر المصمت|نحاس أصفر مصمت/g, 'النحاس الأصفر')
@@ -607,18 +609,16 @@ function isSubstantiveLegacyDescription(value) {
 
 sanitizeObjectStrings(productsData);
 
-// Approved product descriptions are approved copy and land verbatim: the
-// material-claim sanitizer must not reword them. Re-read the two data files from
-// disk so this map holds the text exactly as authored rather than the sanitized
-// in-memory copy, and key it by merged site ID (generated products carry a sheet
-// ID in data and receive their site ID from the catalogue loader).
+// Re-read the two source files by stable ID, but apply the approved terminology
+// sanitizer to their descriptions. This preserves the author's wording otherwise
+// while removing unverified purity and outdated-location claims before output.
 const approvedDescriptions = (() => {
   const rawByKey = new Map();
   const collect = (items) => {
     for (const item of items || []) {
       if (!item || !item.id) continue;
-      const en = String(item.description || item.desc || '').trim();
-      const ar = String(item.descriptionAr || item.descAr || '').trim();
+      const en = sanitizeUnsupportedMaterialClaims(item.description || item.desc || '').trim();
+      const ar = sanitizeUnsupportedMaterialClaims(item.descriptionAr || item.descAr || '').trim();
       if (en || ar) rawByKey.set(item.sheetProductId || item.id, { en, ar });
     }
   };
