@@ -78,20 +78,8 @@ These are examples documented in TURATH's own workshop and project media; they a
 - Facebook: https://www.facebook.com/Egyptian.Turath
 - Instagram: https://www.instagram.com/turath_egypt/
 
-## Current Catalog Summary
-Catalog counts below are generated from the active merged site catalog.
+## Current Catalog
 
-- lighting: 32 items (https://turath-egypt.vercel.app/lighting)
-- mirrors: 21 items (https://turath-egypt.vercel.app/mirrors)
-- tables: 10 items (https://turath-egypt.vercel.app/tables)
-- handles: 12 items (https://turath-egypt.vercel.app/handles)
-- handrails: 2 items (https://turath-egypt.vercel.app/handrails)
-- decor: 18 items (https://turath-egypt.vercel.app/decor)
-- wall-art: 9 items (https://turath-egypt.vercel.app/wall-art)
-- partitions: 7 items (https://turath-egypt.vercel.app/partitions)
-- tableware: 7 items (https://turath-egypt.vercel.app/tableware)
-- masterpieces: 9 items (https://turath-egypt.vercel.app/masterpieces)
-- action: 9 workshop videos (https://turath-egypt.vercel.app/action)
-- Total physical portfolio designs: 127
-- Total workshop action videos: 9
-- Total standalone SSG pages: 136
+The live portfolio is organized by the collection pages listed above. Product and workshop-video detail pages may change as the catalog is updated. Use the XML sitemap as the current index of published URLs.
+
+- XML sitemap: https://turath-egypt.vercel.app/sitemap.xml
