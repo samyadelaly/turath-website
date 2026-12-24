@@ -5,10 +5,10 @@
 - Founded: 2012
 - Founder: Samy Adel
 - Location: Wekalet Kahla, Bab El-Nasr, El-Gamaliya, Cairo, Egypt
-- Website: https://turath-egypt.com/
-- Arabic website: https://turath-egypt.com/ar
-- Extended brand and project information: https://turath-egypt.com/llms-full.txt
-- XML sitemap: https://turath-egypt.com/sitemap.xml
+- Website: https://www.turath-egypt.com/
+- Arabic website: https://www.turath-egypt.com/ar
+- Extended brand and project information: https://www.turath-egypt.com/llms-full.txt
+- XML sitemap: https://www.turath-egypt.com/sitemap.xml
 - Portfolio: https://turath.myportfolio.com
 - Facebook: https://www.facebook.com/Egyptian.Turath
 - Instagram: https://www.instagram.com/turath_egypt/
@@ -24,17 +24,17 @@
 - Pricing: No public online prices; bespoke enquiries are handled directly.
 
 ## Official Collections
-- Lighting: https://turath-egypt.com/lighting
-- Brass & Copper Mirrors: https://turath-egypt.com/mirrors
-- Tables & Consoles: https://turath-egypt.com/tables
-- Door Handles: https://turath-egypt.com/handles
-- Handrails: https://turath-egypt.com/handrails
-- Decorative Objects: https://turath-egypt.com/decor
-- Brass & Copper Wall Art: https://turath-egypt.com/wall-art
-- Partitions & Bookcases: https://turath-egypt.com/partitions
-- Tableware: https://turath-egypt.com/tableware
-- Signature Masterpieces: https://turath-egypt.com/masterpieces
-- Workshop in Action: https://turath-egypt.com/action
+- Lighting: https://www.turath-egypt.com/lighting
+- Brass & Copper Mirrors: https://www.turath-egypt.com/mirrors
+- Tables & Consoles: https://www.turath-egypt.com/tables
+- Door Handles: https://www.turath-egypt.com/handles
+- Handrails: https://www.turath-egypt.com/handrails
+- Decorative Objects: https://www.turath-egypt.com/decor
+- Brass & Copper Wall Art: https://www.turath-egypt.com/wall-art
+- Partitions & Bookcases: https://www.turath-egypt.com/partitions
+- Tableware: https://www.turath-egypt.com/tableware
+- Signature Masterpieces: https://www.turath-egypt.com/masterpieces
+- Workshop in Action: https://www.turath-egypt.com/action
 
 ---
 
@@ -241,17 +241,17 @@ TURATH – Custom Brass & Copper Manufacturing from Egypt
 We turn ideas and designs into carefully crafted brass and metal products for residential, architectural, and commercial projects.
 
 ## Collections Index
-- Lighting Fixtures: https://turath-egypt.com/lighting
-- Brass & Copper Mirrors: https://turath-egypt.com/mirrors
-- Tables & Consoles: https://turath-egypt.com/tables
-- Architectural Handles: https://turath-egypt.com/handles
-- Custom Handrails: https://turath-egypt.com/handrails
-- Decorative Objects: https://turath-egypt.com/decor
-- Brass & Copper Wall Art: https://turath-egypt.com/wall-art
-- Partitions & Bookcases: https://turath-egypt.com/partitions
-- Tableware: https://turath-egypt.com/tableware
-- Masterpieces: https://turath-egypt.com/masterpieces
-- Workshop Action: https://turath-egypt.com/action
+- Lighting Fixtures: https://www.turath-egypt.com/lighting
+- Brass & Copper Mirrors: https://www.turath-egypt.com/mirrors
+- Tables & Consoles: https://www.turath-egypt.com/tables
+- Architectural Handles: https://www.turath-egypt.com/handles
+- Custom Handrails: https://www.turath-egypt.com/handrails
+- Decorative Objects: https://www.turath-egypt.com/decor
+- Brass & Copper Wall Art: https://www.turath-egypt.com/wall-art
+- Partitions & Bookcases: https://www.turath-egypt.com/partitions
+- Tableware: https://www.turath-egypt.com/tableware
+- Masterpieces: https://www.turath-egypt.com/masterpieces
+- Workshop Action: https://www.turath-egypt.com/action
 
 
 ---
