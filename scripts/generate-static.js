@@ -1316,25 +1316,27 @@ for (const cat of CATEGORIES) {
     let arabicPageHtml = '';
     if (!isActionVideo) {
       const alternateLinks = [
-        \`<link rel="alternate" hreflang="en" href="\${canonicalTargetUrl}">\`,
-        \`<link rel="alternate" hreflang="ar" href="\${arabicCanonicalTargetUrl}">\`,
-        \`<link rel="alternate" hreflang="x-default" href="\${canonicalTargetUrl}">\`
+        `<link rel="alternate" hreflang="en" href="${canonicalTargetUrl}">`,
+        `<link rel="alternate" hreflang="ar" href="${arabicCanonicalTargetUrl}">`,
+        `<link rel="alternate" hreflang="x-default" href="${canonicalTargetUrl}">`
       ].join('\n  ');
-      pageHtml = pageHtml.replace('</head>', \`\${alternateLinks}\n</head>\`);
+      pageHtml = pageHtml.replace('</head>', `${alternateLinks}\n</head>`);
 
+      const productTitleClass = pageHtml.match(/<h1\s+id="slider-title"[^>]*class="([^"]*)"/i)?.[1] || '';
+      const productDescriptionClass = pageHtml.match(/<p\s+id="slider-desc"[^>]*class="([^"]*)"/i)?.[1] || '';
       arabicPageHtml = pageHtml
         .replace(/<html\b[^>]*>/i, '<html lang="ar" dir="rtl">')
-        .replace(/<link\s+rel="canonical"\s+href="[^"]*"/i, \`<link rel="canonical" href="\${arabicCanonicalTargetUrl}"\`)
-        .replace(/<title>[\s\S]*?<\/title>/i, \`<title>\${escapeHtml(arabicSeoTitle)}</title>\`)
-        .replace(/<meta\s+name="description"\s+content="[^"]*"/i, \`<meta name="description" content="\${escapeHtml(arabicSeoDescription)}"\`)
-        .replace(/<meta\s+property="og:url"\s+content="[^"]*"/i, \`<meta property="og:url" content="\${arabicCanonicalTargetUrl}"\`)
-        .replace(/<meta\s+property="og:title"\s+content="[^"]*"/i, \`<meta property="og:title" content="\${escapeHtml(arabicSeoTitle)}"\`)
-        .replace(/<meta\s+property="og:description"\s+content="[^"]*"/i, \`<meta property="og:description" content="\${escapeHtml(arabicSeoDescription)}"\`)
-        .replace(/<meta\s+name="twitter:url"\s+content="[^"]*"/i, \`<meta name="twitter:url" content="\${arabicCanonicalTargetUrl}"\`)
-        .replace(/<meta\s+name="twitter:title"\s+content="[^"]*"/i, \`<meta name="twitter:title" content="\${escapeHtml(arabicSeoTitle)}"\`)
-        .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"/i, \`<meta name="twitter:description" content="\${escapeHtml(arabicSeoDescription)}"\`)
-        .replace(/<h1\s+id="slider-title"[^>]*>[\s\S]*?<\/h1>/i, \`<h1 id="slider-title" lang="ar" dir="rtl">\${escapeHtml(item.titleAr || item.title)}</h1>\`)
-        .replace(/<p\s+id="slider-desc"[^>]*>[\s\S]*?<\/p>/i, \`<p id="slider-desc" lang="ar" dir="rtl">\${escapeHtml(item.descriptionAr || item.descAr || item.titleAr || item.title)}</p>\`);
+        .replace(/<link\s+rel="canonical"\s+href="[^"]*"/i, `<link rel="canonical" href="${arabicCanonicalTargetUrl}"`)
+        .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(arabicSeoTitle)}</title>`)
+        .replace(/<meta\s+name="description"\s+content="[^"]*"/i, `<meta name="description" content="${escapeHtml(arabicSeoDescription)}"`)
+        .replace(/<meta\s+property="og:url"\s+content="[^"]*"/i, `<meta property="og:url" content="${arabicCanonicalTargetUrl}"`)
+        .replace(/<meta\s+property="og:title"\s+content="[^"]*"/i, `<meta property="og:title" content="${escapeHtml(arabicSeoTitle)}"`)
+        .replace(/<meta\s+property="og:description"\s+content="[^"]*"/i, `<meta property="og:description" content="${escapeHtml(arabicSeoDescription)}"`)
+        .replace(/<meta\s+name="twitter:url"\s+content="[^"]*"/i, `<meta name="twitter:url" content="${arabicCanonicalTargetUrl}"`)
+        .replace(/<meta\s+name="twitter:title"\s+content="[^"]*"/i, `<meta name="twitter:title" content="${escapeHtml(arabicSeoTitle)}"`)
+        .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"/i, `<meta name="twitter:description" content="${escapeHtml(arabicSeoDescription)}"`)
+        .replace(/<h1\s+id="slider-title"[^>]*>[\s\S]*?<\/h1>/i, `<h1 id="slider-title" class="${escapeHtml(productTitleClass)}" lang="ar" dir="rtl">${escapeHtml(item.titleAr || item.title)}</h1>`)
+        .replace(/<p\s+id="slider-desc"[^>]*>[\s\S]*?<\/p>/i, `<p id="slider-desc" class="${escapeHtml(productDescriptionClass)}" lang="ar" dir="rtl">${escapeHtml(item.descriptionAr || item.descAr || item.titleAr || item.title)}</p>`);
 
       // Arabic navigation has its own clean URL path, never a ?lang=ar duplicate.
       arabicPageHtml = arabicPageHtml.replace(/href="\/products\/([^"/]+)\//g, 'href="/ar/products/$1/');
@@ -1347,19 +1349,19 @@ for (const cat of CATEGORIES) {
       if (!breadcrumb || !localizedWebPage) throw new Error('[generate-static] Incomplete Product graph for Arabic page ' + productId);
       if (breadcrumb.itemListElement?.[1]) {
         breadcrumb.itemListElement[1].name = cat.titleAr || cat.title;
-        breadcrumb.itemListElement[1].item = \`\${BASE_URL}/\${cat.slug}-ar\`;
+        breadcrumb.itemListElement[1].item = `${BASE_URL}/${cat.slug}-ar`;
       }
       if (breadcrumb.itemListElement?.[2]) {
         breadcrumb.itemListElement[2].name = item.titleAr || item.title;
         breadcrumb.itemListElement[2].item = arabicCanonicalTargetUrl;
       }
-      localizedWebPage['@id'] = \`\${arabicProductUrl}#webpage\`;
+      localizedWebPage['@id'] = `${arabicProductUrl}#webpage`;
       localizedWebPage.url = arabicCanonicalTargetUrl;
       localizedWebPage.name = arabicSeoTitle;
       localizedWebPage.description = item.descriptionAr || item.descAr || item.titleAr || item.title;
       localizedWebPage.inLanguage = 'ar';
-      localizedWebPage.isPartOf = { '@type': 'CollectionPage', url: \`\${BASE_URL}/\${cat.slug}-ar\` };
-      const localizedJsonLd = \`<!-- WebPage & Product JSON-LD Schema for portfolio work -->\n  <script type="application/ld+json">\n  \${JSON.stringify(localizedGraph, null, 2)}\n  </script>\`;
+      localizedWebPage.isPartOf = { '@type': 'CollectionPage', url: `${BASE_URL}/${cat.slug}-ar` };
+      const localizedJsonLd = `<!-- WebPage & Product JSON-LD Schema for portfolio work -->\n  <script type="application/ld+json">\n  ${JSON.stringify(localizedGraph, null, 2)}\n  </script>`;
       arabicPageHtml = arabicPageHtml.replace(schemaMatch[0], localizedJsonLd);
     }
 
@@ -1367,7 +1369,7 @@ for (const cat of CATEGORIES) {
     const itemDir = path.join(productsOutputDir, productId);
     fs.mkdirSync(itemDir, { recursive: true });
     fs.writeFileSync(path.join(itemDir, 'index.html'), pageHtml, 'utf8');
-    fs.writeFileSync(path.join(productsOutputDir, \`\${productId}.html\`), pageHtml, 'utf8');
+    fs.writeFileSync(path.join(productsOutputDir, `${productId}.html`), pageHtml, 'utf8');
 
     // Write a server-rendered Arabic page at /ar/products/<id>/.
     if (arabicPageHtml) {
@@ -1381,7 +1383,7 @@ for (const cat of CATEGORIES) {
       const distItemDir = path.join(distProductsOutputDir, productId);
       fs.mkdirSync(distItemDir, { recursive: true });
       fs.writeFileSync(path.join(distItemDir, 'index.html'), pageHtml, 'utf8');
-      fs.writeFileSync(path.join(distProductsOutputDir, \`\${productId}.html\`), pageHtml, 'utf8');
+      fs.writeFileSync(path.join(distProductsOutputDir, `${productId}.html`), pageHtml, 'utf8');
       if (arabicPageHtml) {
         const distArabicItemDir = path.join(distDir, 'ar', 'products', productId);
         fs.mkdirSync(distArabicItemDir, { recursive: true });
