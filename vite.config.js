@@ -93,7 +93,6 @@ function pwaGalleryBottomStackPlugin() {
         min-height: 0 !important;
         max-height: none !important;
         margin: 0 !important;
-        margin: 0 !important;
         overflow: visible !important;
         white-space: normal !important;
         overflow-wrap: anywhere !important;
