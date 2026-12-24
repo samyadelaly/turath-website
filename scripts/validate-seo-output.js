@@ -198,6 +198,7 @@ const explicitlyRemovedProductIds = [
   'mirrors-item-14', 'handles-item-9', 'decor-item-9', 'tableware-item-4'
 ];
 const activeProductIds = new Set(allItems.map(item => item.id));
+const activeSheetProductIds = new Set(allItems.map(item => item.sheetProductId).filter(Boolean));
 // Retired products must not remain linked from either homepage's crawlable directory.
 for (const homepagePath of ['index.html', 'ar.html']) {
   const homepageHtml = readDist(homepagePath);
@@ -212,7 +213,32 @@ for (const removedId of explicitlyRemovedProductIds) {
   assert(!fs.existsSync(path.join(distDir, 'products', `${removedId}.html`)), `Removed product ${removedId} has no legacy HTML product page`);
 }
 
-let productPageSchemaCount = 0;
+// Retired catalogue metadata must not survive in any category template.
+for (const slug of Object.keys(catalog.categories || {})) {
+  if (slug === 'action') continue;
+  for (const categoryPath of [`${slug}.html`, `${slug}-ar.html`]) {
+    const categoryHtml = readDist(categoryPath);
+    const catalogMatch = categoryHtml.match(/var\s+__turathCatalog\s*=\s*(\[[\s\S]*?\]);/);
+    if (!catalogMatch) continue;
+    let catalogEntries = [];
+    try { catalogEntries = JSON.parse(catalogMatch[1]); }
+    catch (error) {
+      assert(false, `${categoryPath} has parseable __turathCatalog JSON: ${error.message}`);
+      continue;
+    }
+    assert(Array.isArray(catalogEntries), `${categoryPath} __turathCatalog is an array`);
+    for (const entry of catalogEntries) {
+      const active = entry && (
+        activeProductIds.has(entry.id) ||
+        activeSheetProductIds.has(entry.id) ||
+        (entry.sheetProductId && activeSheetProductIds.has(entry.sheetProductId))
+      );
+      assert(Boolean(active), `${categoryPath} __turathCatalog contains only active catalog records (found ${entry?.id || 'unknown'})`);
+    }
+  }
+}
+
+let thingPageSchemaCount = 0;
 let videoSchemaCount = 0;
 
 for (const item of allItems) {
@@ -271,27 +297,24 @@ for (const item of allItems) {
   } else {
     const expectedUrl = item.isShowcaseOf || (item.canonicalUrl ? `${baseUrl}${item.canonicalUrl}` : `${baseUrl}/products/${item.id}/`);
     const page = nodes.find(n => n && n['@type'] === 'WebPage');
-    const product = nodes.find(n => n && n['@type'] === 'Product');
-    assert(Boolean(page), `Product page products/${item.id}/index.html has a WebPage node`);
-    assert(Boolean(product), `Product page products/${item.id}/index.html publishes Product structured data`);
-    assert(page?.mainEntity?.['@id'] === `${baseUrl}/products/${item.id}/#product`, `Portfolio page ${item.id} WebPage mainEntity points at its Product`);
-    assert(nodes.filter(n => n && n['@type'] === 'Product').length === 1, `Portfolio page ${item.id} publishes exactly one Product node`);
-    if (product) {
-      productPageSchemaCount++;
-      assert(product['@id'] === `${baseUrl}/products/${item.id}/#product`, `Portfolio page ${item.id} Product @id is stable`);
-      assert(product.name === item.title, `Product page ${item.id} Product name matches catalog`);
-      assert(!('sku' in product), `Product page ${item.id} Product does not expose retail SKU`);
-      assert(!('productID' in product), `Product page ${item.id} Product does not expose retail productID`);
-      assert(product.url === expectedUrl, `Portfolio page ${item.id} Product URL matches canonical product target`);
-      assert(Boolean(product.description), `Product page ${item.id} Product has a description`);
-      assert(Array.isArray(product.image) ? product.image.length > 0 : Boolean(product.image), `Product page ${item.id} Product has an image`);
-      assert(product.brand?.['@type'] === 'Brand' && product.brand?.name === 'TURATH', `Product page ${item.id} Product brand is the verified maker TURATH`);
-      assert(Boolean(product.material || !item.material), `Product page ${item.id} Product carries the catalog material when verified`);
-      assert(product.mainEntityOfPage?.['@id'] === `${baseUrl}/products/${item.id}/#webpage`, `Portfolio Product ${item.id} points to its WebPage`);
+    const thing = nodes.find(n => n && n['@type'] === 'Thing');
+    assert(Boolean(page), `Portfolio page products/${item.id}/index.html has a WebPage node`);
+    assert(Boolean(thing), `Portfolio page products/${item.id}/index.html publishes Thing structured data`);
+    assert(!nodes.some(n => n && n['@type'] === 'Product'), `Portfolio page ${item.id} does not publish retail Product schema`);
+    assert(page?.mainEntity?.['@id'] === `${baseUrl}/products/${item.id}/#thing`, `Portfolio page ${item.id} WebPage mainEntity points at its Thing`);
+    assert(nodes.filter(n => n && n['@type'] === 'Thing').length === 1, `Portfolio page ${item.id} publishes exactly one Thing node`);
+    if (thing) {
+      thingPageSchemaCount++;
+      assert(thing['@id'] === `${baseUrl}/products/${item.id}/#thing`, `Portfolio page ${item.id} Thing @id is stable`);
+      assert(thing.name === item.title, `Portfolio page ${item.id} Thing name matches catalog`);
+      assert(thing.url === expectedUrl, `Portfolio page ${item.id} Thing URL matches canonical portfolio target`);
+      assert(Boolean(thing.description), `Portfolio page ${item.id} Thing has a description`);
+      assert(Array.isArray(thing.image) ? thing.image.length > 0 : Boolean(thing.image), `Portfolio page ${item.id} Thing has an image`);
+      assert(thing.mainEntityOfPage?.['@id'] === `${baseUrl}/products/${item.id}/#webpage`, `Portfolio Thing ${item.id} points to its WebPage`);
       assert(page?.inLanguage === 'en', `Portfolio WebPage ${item.id} declares its language`);
       assert(Boolean(page?.isPartOf?.url), `Portfolio WebPage ${item.id} links to its collection page`);
-      assert(!('offers' in product) && !('aggregateRating' in product) && !('review' in product), `Product page ${item.id} publishes no Product, Offer, price, rating or review`);
-      assert(page?.publisher?.['@id'] === `${baseUrl}/#organization`, `Product page ${item.id} is associated with TURATH publisher`);
+      assert(!('offers' in thing) && !('aggregateRating' in thing) && !('review' in thing), `Portfolio Thing page ${item.id} publishes no offers, prices, ratings or reviews`);
+      assert(page?.publisher?.['@id'] === `${baseUrl}/#organization`, `Portfolio WebPage ${item.id} is associated with TURATH publisher`);
     }
 
     const h1Blocks = [...html.matchAll(/<h1(?:\s[^>]*)?>([\s\S]*?)<\/h1>/gi)];
@@ -390,7 +413,7 @@ for (const [name, content] of [['llms.txt', llmsTxt], ['llms-full.txt', llmsFull
 if (failures === 0) {
   console.log(
     `SEO output validation PASSED: 2 homepages, ${categoryFiles.length} categories, ` +
-    `${productPageSchemaCount} Product entities with no invented offers, ` +
+    `${thingPageSchemaCount} Thing entities with no retail offers or prices, ` +
     `${videoSchemaCount} VideoObject schemas, ${sitemapUrls.length} sitemap URLs; no misleading Merchant feed.`
   );
 } else {
