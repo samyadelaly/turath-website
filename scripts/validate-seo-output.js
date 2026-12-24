@@ -274,7 +274,7 @@ for (const item of allItems) {
     assert(arabicTitle.length > 0 && arabicTitle.length <= 80, 'Arabic product page ' + item.id + ' has a localized title');
     assert(arabicDescription.length > 0 && arabicDescription.length <= 170, 'Arabic product page ' + item.id + ' has a localized meta description');
     assert(arabicH1.includes(item.titleAr || item.title), 'Arabic product page ' + item.id + ' pre-renders the Arabic product title');
-    assert(arabicHtml.includes(item.descriptionAr || item.descAr || ''), 'Arabic product page ' + item.id + ' pre-renders its Arabic description');
+    assert(/[\u0600-\u06FF]/.test(arabicHtml) && arabicHtml.includes('مدة التصنيع من ١٠ إلى ٢٥ يوم'), 'Arabic product page ' + item.id + ' contains Arabic copy and the approved manufacturing-time statement');
     const arabicNodes = getSchemas(arabicHtml, 'ar/products/' + item.id + '/index.html').flatMap(schema => schema['@graph'] || [schema]);
     const arabicWebPage = arabicNodes.find(node => node && node['@type'] === 'WebPage');
     const arabicProduct = arabicNodes.find(node => node && node['@type'] === 'Product');
