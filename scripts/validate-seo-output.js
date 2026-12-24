@@ -265,6 +265,10 @@ for (const item of allItems) {
   const visibleDescriptionText = visibleDescription.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').trim();
   const visibleWordCount = visibleDescriptionText.split(/\s+/).filter(Boolean).length;
   if (item._catSlug !== 'action') {
+    assert(visibleDescriptionText.includes('Manufacturing time is 10 to 25 days.'), `Portfolio page ${item.id} preserves the approved 10-to-25-day manufacturing time`);
+    assert(visibleDescriptionText.includes('Delivery is quoted by destination; we ship worldwide.'), `Portfolio page ${item.id} keeps delivery destination-dependent and confirms worldwide shipping`);
+    assert(html.includes('مدة التصنيع من ١٠ إلى ٢٥ يوم.'), `Portfolio page ${item.id} embeds the approved Arabic manufacturing time`);
+    assert(html.includes('التوصيل بيتحدد حسب المكان، وبنشحن لكل أنحاء العالم.'), `Portfolio page ${item.id} embeds destination-dependent Arabic delivery and worldwide shipping`);
     assert(visibleWordCount >= 25, `Portfolio page ${item.id} has useful visible descriptive copy (at least 25 words; found ${visibleWordCount})`);
     assert(!/design defined by|design centres on|design details of|this lighting piece brings together/i.test(visibleDescriptionText), `Portfolio page ${item.id} does not use generic description placeholders`);
     assert(!html.includes('turath-product-language-toggle') && !html.includes('data-turath-language'), `Portfolio page ${item.id} has no redundant in-page language switch`);
