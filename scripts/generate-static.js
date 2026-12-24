@@ -1586,6 +1586,6 @@ console.log(`Successfully generated ${totalGenerated} full-screen product SSG pa
 console.log(`- Exact minimalist full-screen luxury UI preserved.`);
 console.log(`- Self-referencing canonical tags, unique titles, and descriptions.`);
 console.log(`- Semantic <a href> anchor arrows with descriptive aria-label.`);
-console.log(`- Portfolio WebPage + Product and VideoObject JSON-LD schemas injected.`);
+console.log(`- Portfolio WebPage + Thing and VideoObject JSON-LD schemas injected.`);
 console.log(`- Semantic fallback text inside <noscript>.`);
 console.log(`======================================================\n`);
