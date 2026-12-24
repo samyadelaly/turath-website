@@ -77,7 +77,8 @@ function pwaGalleryBottomStackPlugin() {
         height: auto !important;
         min-height: 0 !important;
         max-height: none !important;
-        padding: 8px 14px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+        /* Use the real viewport edge; safe-area is added only when Android exposes it. */
+        padding: 8px 14px calc(16px + env(safe-area-inset-bottom, 0px)) !important;
         gap: 8px !important;
         overflow: visible !important;
       }
@@ -134,14 +135,11 @@ function pwaGalleryBottomStackPlugin() {
         height: 2px !important;
       }
 
-      /* Restore the previously working PWA thumbnail clearance. Keep the
-         existing thumbnail dimensions and the established -22px transform. */
-      body:has(#product-gallery-thumbs) {
-        --turath-pwa-bottom: max(env(safe-area-inset-bottom, 0px), 60px);
-      }
-
+      /* Thumbnails follow the measured caption+dashes height, not a guessed
+         Android navigation-bar size. Their dimensions remain untouched. */
       body:has(#product-gallery-thumbs) main > div #product-gallery-thumbs {
-        bottom: calc(96px + var(--turath-pwa-bottom)) !important;
+        bottom: var(--turath-pwa-stack-clearance, 0px) !important;
+        transform: translateX(-50%) !important;
       }
     }
   `;
@@ -154,7 +152,44 @@ function pwaGalleryBottomStackPlugin() {
         if (!html.includes('id="slider-desc"') || !html.includes('id="dashes-container"')) {
           return html;
         }
-        return html.replace('</head>', `<style id="turath-pwa-gallery-bottom-stack-restored">${css}</style>\n</head>`);
+        return html.replace('</head>', `<style id="turath-pwa-gallery-bottom-stack-restored">${css}</style>\n<script id="turath-pwa-bottom-stack-measure">
+(function () {
+  if (!window.matchMedia ||
+      !window.matchMedia('(display-mode: standalone)').matches ||
+      !window.matchMedia('(max-width: 1024px) and (orientation: portrait)').matches) return;
+  function init() {
+    const overlay = document.querySelector('main > div > div.bottom-0');
+    const thumbs = document.getElementById('product-gallery-thumbs');
+    if (!overlay || !thumbs) return;
+    let frame = 0;
+    const measure = function () {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(function () {
+        const height = overlay.getBoundingClientRect().height;
+        if (height > 0) {
+          document.documentElement.style.setProperty('--turath-pwa-stack-clearance', Math.ceil(height + 12) + 'px');
+        }
+      });
+    };
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(measure);
+      window.__turathPwaBottomStackObserver = observer;
+      observer.observe(overlay);
+      const description = document.getElementById('slider-desc');
+      const dashes = document.getElementById('dashes-container');
+      if (description) observer.observe(description);
+      if (dashes) observer.observe(dashes);
+    }
+    window.addEventListener('resize', measure, { passive: true });
+    window.addEventListener('orientationchange', measure, { passive: true });
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', measure, { passive: true });
+    measure();
+    requestAnimationFrame(measure);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+})();
+</script>\n</head>`);
       }
     }
   };
