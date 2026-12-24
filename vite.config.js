@@ -173,6 +173,7 @@ function pwaGalleryBottomStackPlugin() {
     };
     if ('ResizeObserver' in window) {
       const observer = new ResizeObserver(measure);
+      window.__turathPwaBottomStackObserver = observer;
       observer.observe(overlay);
       const description = document.getElementById('slider-desc');
       const dashes = document.getElementById('dashes-container');
