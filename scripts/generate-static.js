@@ -909,7 +909,11 @@ for (const cat of CATEGORIES) {
 
     const isActionVideo = cat.slug === 'action';
     const fullProductUrl = `${BASE_URL}/products/${productId}/`;
+    const arabicProductUrl = `${BASE_URL}/ar/products/${productId}/`;
     const canonicalTargetUrl = item.isShowcaseOf || (item.canonicalUrl ? `${BASE_URL}${item.canonicalUrl}` : fullProductUrl);
+    const arabicCanonicalTargetUrl = canonicalTargetUrl.startsWith(`${BASE_URL}/products/`)
+      ? canonicalTargetUrl.replace(`${BASE_URL}/products/`, `${BASE_URL}/ar/products/`)
+      : arabicProductUrl;
     const fullImageUrl = `${BASE_URL}${isActionVideo ? (item.videoPoster || item.image) : item.image}`;
     const fullVideoUrl = isActionVideo && item.videoUrl ? `${BASE_URL}${encodeURI(item.videoUrl)}` : '';
     const imageMimeType = getMimeType(isActionVideo ? (item.videoPoster || item.image) : item.image);
@@ -931,6 +935,8 @@ for (const cat of CATEGORIES) {
     const rawSeoDescription = (item.desc || item.description || '').trim();
     // Whole sentences only: no meta description stops mid-sentence.
     const seoDescription = buildMetaDescription(rawSeoDescription);
+    const arabicSeoTitle = `${String(item.titleAr || item.title).trim()} | TURATH`;
+    const arabicSeoDescription = buildMetaDescription(String(item.descriptionAr || item.descAr || item.titleAr || item.title).trim());
     const imageAlt = `${item.title} - ${item.titleAr} | Handcrafted metalwork by TURATH`;
 
     // WhatsApp pre-filled text
@@ -1266,7 +1272,7 @@ for (const cat of CATEGORIES) {
       const languageContext = [
         '<script id="turath-product-language-context">',
         '(function () {',
-        "  var language = new URLSearchParams(window.location.search).get('lang') === 'ar' ? 'ar' : 'en';",
+        "  var language = (window.location.pathname.startsWith('/ar/products/') || new URLSearchParams(window.location.search).get('lang') === 'ar') ? 'ar' : 'en';",
         '  window.__turathProductLanguage = language;',
         '  document.documentElement.lang = language;',
         "  document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';",
@@ -1290,7 +1296,8 @@ for (const cat of CATEGORIES) {
         "      var link = document.getElementById(id);",
         '      if (!link || !link.href) return;',
         '      var url = new URL(link.href, window.location.origin);',
-        "      url.searchParams.set('lang', 'ar');",
+        "      if (!url.pathname.startsWith('/ar/')) url.pathname = '/ar' + url.pathname;",
+        "      url.searchParams.delete('lang');",
         '      link.href = url.pathname + url.search + url.hash;',
         '    });',
         '  }',
@@ -1305,18 +1312,81 @@ for (const cat of CATEGORIES) {
     // Mobile, installed app only: keep the card strip clear of a long description.
     pageHtml = appendMobileBottomStack(pageHtml);
 
-    // 1. Write file to public/products/${productId}/index.html AND public/products/${productId}.html
+    // Publish explicit language alternates and an independently rendered Arabic page.
+    let arabicPageHtml = '';
+    if (!isActionVideo) {
+      const alternateLinks = [
+        \`<link rel="alternate" hreflang="en" href="\${canonicalTargetUrl}">\`,
+        \`<link rel="alternate" hreflang="ar" href="\${arabicCanonicalTargetUrl}">\`,
+        \`<link rel="alternate" hreflang="x-default" href="\${canonicalTargetUrl}">\`
+      ].join('\n  ');
+      pageHtml = pageHtml.replace('</head>', \`\${alternateLinks}\n</head>\`);
+
+      arabicPageHtml = pageHtml
+        .replace(/<html\b[^>]*>/i, '<html lang="ar" dir="rtl">')
+        .replace(/<link\s+rel="canonical"\s+href="[^"]*"/i, \`<link rel="canonical" href="\${arabicCanonicalTargetUrl}"\`)
+        .replace(/<title>[\s\S]*?<\/title>/i, \`<title>\${escapeHtml(arabicSeoTitle)}</title>\`)
+        .replace(/<meta\s+name="description"\s+content="[^"]*"/i, \`<meta name="description" content="\${escapeHtml(arabicSeoDescription)}"\`)
+        .replace(/<meta\s+property="og:url"\s+content="[^"]*"/i, \`<meta property="og:url" content="\${arabicCanonicalTargetUrl}"\`)
+        .replace(/<meta\s+property="og:title"\s+content="[^"]*"/i, \`<meta property="og:title" content="\${escapeHtml(arabicSeoTitle)}"\`)
+        .replace(/<meta\s+property="og:description"\s+content="[^"]*"/i, \`<meta property="og:description" content="\${escapeHtml(arabicSeoDescription)}"\`)
+        .replace(/<meta\s+name="twitter:url"\s+content="[^"]*"/i, \`<meta name="twitter:url" content="\${arabicCanonicalTargetUrl}"\`)
+        .replace(/<meta\s+name="twitter:title"\s+content="[^"]*"/i, \`<meta name="twitter:title" content="\${escapeHtml(arabicSeoTitle)}"\`)
+        .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"/i, \`<meta name="twitter:description" content="\${escapeHtml(arabicSeoDescription)}"\`)
+        .replace(/<h1\s+id="slider-title"[^>]*>[\s\S]*?<\/h1>/i, \`<h1 id="slider-title" lang="ar" dir="rtl">\${escapeHtml(item.titleAr || item.title)}</h1>\`)
+        .replace(/<p\s+id="slider-desc"[^>]*>[\s\S]*?<\/p>/i, \`<p id="slider-desc" lang="ar" dir="rtl">\${escapeHtml(item.descriptionAr || item.descAr || item.titleAr || item.title)}</p>\`);
+
+      // Arabic navigation has its own clean URL path, never a ?lang=ar duplicate.
+      arabicPageHtml = arabicPageHtml.replace(/href="\/products\/([^"/]+)\//g, 'href="/ar/products/$1/');
+
+      const schemaMatch = arabicPageHtml.match(/<!-- WebPage & Product JSON-LD Schema for portfolio work -->\s*<script type="application\/ld\+json">([\s\S]*?)<\/script>/i);
+      if (!schemaMatch) throw new Error('[generate-static] Missing Product JSON-LD for Arabic page ' + productId);
+      const localizedGraph = JSON.parse(schemaMatch[1]);
+      const breadcrumb = localizedGraph['@graph']?.find(node => node['@type'] === 'BreadcrumbList');
+      const localizedWebPage = localizedGraph['@graph']?.find(node => node['@type'] === 'WebPage');
+      if (!breadcrumb || !localizedWebPage) throw new Error('[generate-static] Incomplete Product graph for Arabic page ' + productId);
+      if (breadcrumb.itemListElement?.[1]) {
+        breadcrumb.itemListElement[1].name = cat.titleAr || cat.title;
+        breadcrumb.itemListElement[1].item = \`\${BASE_URL}/\${cat.slug}-ar\`;
+      }
+      if (breadcrumb.itemListElement?.[2]) {
+        breadcrumb.itemListElement[2].name = item.titleAr || item.title;
+        breadcrumb.itemListElement[2].item = arabicCanonicalTargetUrl;
+      }
+      localizedWebPage['@id'] = \`\${arabicProductUrl}#webpage\`;
+      localizedWebPage.url = arabicCanonicalTargetUrl;
+      localizedWebPage.name = arabicSeoTitle;
+      localizedWebPage.description = item.descriptionAr || item.descAr || item.titleAr || item.title;
+      localizedWebPage.inLanguage = 'ar';
+      localizedWebPage.isPartOf = { '@type': 'CollectionPage', url: \`\${BASE_URL}/\${cat.slug}-ar\` };
+      const localizedJsonLd = \`<!-- WebPage & Product JSON-LD Schema for portfolio work -->\n  <script type="application/ld+json">\n  \${JSON.stringify(localizedGraph, null, 2)}\n  </script>\`;
+      arabicPageHtml = arabicPageHtml.replace(schemaMatch[0], localizedJsonLd);
+    }
+
+    // Write the English product page and its legacy file.
     const itemDir = path.join(productsOutputDir, productId);
     fs.mkdirSync(itemDir, { recursive: true });
     fs.writeFileSync(path.join(itemDir, 'index.html'), pageHtml, 'utf8');
-    fs.writeFileSync(path.join(productsOutputDir, `${productId}.html`), pageHtml, 'utf8');
+    fs.writeFileSync(path.join(productsOutputDir, \`\${productId}.html\`), pageHtml, 'utf8');
 
-    // 2. Also write directly to dist/products if dist exists
+    // Write a server-rendered Arabic page at /ar/products/<id>/.
+    if (arabicPageHtml) {
+      const arabicItemDir = path.join(publicDir, 'ar', 'products', productId);
+      fs.mkdirSync(arabicItemDir, { recursive: true });
+      fs.writeFileSync(path.join(arabicItemDir, 'index.html'), arabicPageHtml, 'utf8');
+    }
+
+    // Mirror both languages into dist for validation and deployment.
     if (fs.existsSync(distDir)) {
       const distItemDir = path.join(distProductsOutputDir, productId);
       fs.mkdirSync(distItemDir, { recursive: true });
       fs.writeFileSync(path.join(distItemDir, 'index.html'), pageHtml, 'utf8');
-      fs.writeFileSync(path.join(distProductsOutputDir, `${productId}.html`), pageHtml, 'utf8');
+      fs.writeFileSync(path.join(distProductsOutputDir, \`\${productId}.html\`), pageHtml, 'utf8');
+      if (arabicPageHtml) {
+        const distArabicItemDir = path.join(distDir, 'ar', 'products', productId);
+        fs.mkdirSync(distArabicItemDir, { recursive: true });
+        fs.writeFileSync(path.join(distArabicItemDir, 'index.html'), arabicPageHtml, 'utf8');
+      }
     }
 
     totalGenerated++;
