@@ -1,6 +1,6 @@
 const fs = require('fs');
 
-const files = fs.readdirSync('.').filter(f => f.endsWith('.html') && !f.startsWith('action') && !f.startsWith('index') && !f.startsWith('ar') && !f.startsWith('calculator'));
+const files = fs.readdirSync('.').filter(f => f.endsWith('.html') && !f.startsWith('action') && !f.startsWith('index') && !f.startsWith('ar'));
 
 files.forEach(f => {
   const content = fs.readFileSync(f, 'utf8');

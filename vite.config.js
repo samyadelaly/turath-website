@@ -114,7 +114,6 @@ export default defineConfig({
         tableware: resolve(__dirname, 'tableware.html'),
         action: resolve(__dirname, 'action.html'),
         masterpieces: resolve(__dirname, 'masterpieces.html'),
-        calculator: resolve(__dirname, 'calculator.html'),
         lightingAr: resolve(__dirname, 'lighting-ar.html'),
         mirrorsAr: resolve(__dirname, 'mirrors-ar.html'),
         tablesAr: resolve(__dirname, 'tables-ar.html'),

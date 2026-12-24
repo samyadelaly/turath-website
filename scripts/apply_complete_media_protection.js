@@ -245,48 +245,7 @@ subpages.forEach(fileName => {
   }
 });
 
-// 4. Update calculator.html
-let calcHtml = fs.readFileSync('calculator.html', 'utf8');
-if (!calcHtml.includes('preventMediaContext')) {
-  const calcStyleInsert = `
-        /* Media & Profile SVG Download/Save Protection */
-        img, svg, canvas {
-            -webkit-user-drag: none !important;
-            user-drag: none !important;
-            -webkit-touch-callout: none !important;
-            -webkit-user-select: none !important;
-            user-select: none !important;
-        }
-    </style>`;
-  calcHtml = calcHtml.replace('</style>', calcStyleInsert);
-
-  const calcScriptInsert = `
-        // Media Protection (Disable right click on visuals, drag & save shortcuts)
-        const preventMediaContext = (e) => {
-            if (e.target && (e.target.closest('img, svg, canvas') || e.target.tagName === 'IMG' || e.target.tagName === 'SVG' || e.target.tagName === 'CANVAS')) {
-                e.preventDefault();
-                return false;
-            }
-        };
-        window.addEventListener('contextmenu', preventMediaContext, { capture: true });
-        document.addEventListener('contextmenu', preventMediaContext, { capture: true });
-        window.addEventListener('dragstart', preventMediaContext, { capture: true });
-        document.addEventListener('dragstart', preventMediaContext, { capture: true });
-        window.addEventListener('keydown', (e) => {
-            if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) {
-                e.preventDefault();
-                return false;
-            }
-        }, { capture: true });
-
-        // Launch
-        initApp();`;
-  calcHtml = calcHtml.replace('// Launch\n        initApp();', calcScriptInsert);
-  fs.writeFileSync('calculator.html', calcHtml, 'utf8');
-  console.log('Updated calculator.html with media protection.');
-}
-
-// 5. Update ar.html & index.html video tags with security attributes
+// 4. Update ar.html & index.html video tags with security attributes
 ['ar.html', 'index.html'].forEach(fileName => {
   let html = fs.readFileSync(fileName, 'utf8');
   // Add security attributes to all video tags if not present

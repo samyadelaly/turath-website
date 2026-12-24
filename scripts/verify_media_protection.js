@@ -134,33 +134,6 @@ async function verifyMediaProtection() {
   });
   console.log('Action Video Protection Results:', actionProtData);
 
-  console.log('--- TEST 4: calculator.html Protection ---');
-  await page.goto('http://127.0.0.1:5173/calculator.html', { waitUntil: 'domcontentloaded', timeout: 30000 });
-  await new Promise(r => setTimeout(r, 2000));
-
-  const calcProtData = await page.evaluate(() => {
-    const svg = document.querySelector('svg');
-    let contextPrevented = false;
-    let dragPrevented = false;
-
-    if (svg) {
-      const cEvent = new MouseEvent('contextmenu', { bubbles: true, cancelable: true });
-      contextPrevented = !svg.dispatchEvent(cEvent);
-
-      const dEvent = new DragEvent('dragstart', { bubbles: true, cancelable: true });
-      dragPrevented = !svg.dispatchEvent(dEvent);
-    }
-
-    const input = document.querySelector('input');
-    return {
-      svgFound: !!svg,
-      contextPrevented,
-      dragPrevented,
-      inputWorking: !!input && !input.disabled
-    };
-  });
-  console.log('Calculator Protection Results:', calcProtData);
-
   await browser.close();
   console.log('ALL TESTS PASSED SUCCESSFULLY!');
 }

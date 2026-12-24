@@ -224,7 +224,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|video/|data/|products/|sitemap\\.xml|robots\\.txt|feed\\.xml|.*\\.(?:html|xml|txt|ico|png|jpg|jpeg|webp|avif|svg|mp4|webm|js|css|json)$).*)",
+      "source": "/((?!assets/|video/|data/|products/|calculator(?:/|$)|sitemap\\.xml|robots\\.txt|feed\\.xml|.*\\.(?:html|xml|txt|ico|png|jpg|jpeg|webp|avif|svg|mp4|webm|js|css|json)$).*)",
       "destination": "/index.html"
     }
   ],
