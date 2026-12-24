@@ -3669,25 +3669,23 @@ html[lang="ar"] #faq * {
   }
 }
 
-/* TURATH PWA ONLY: keep product description above the existing thumbnail strip
-   and pin the dash navigation to the bottom center. Do not alter image or thumbs. */
+/* TURATH PWA ONLY: keep description + dots + dashes as one flex unit anchored
+   to the bottom of the App Container. Uses real Flexbox flow (no fixed bottom or
+   translateY offsets) so a 1-line or 3-line description grows upward cleanly
+   across any portrait viewport height without altering thumbnails or browser tab. */
 @media (display-mode: standalone) and (max-width: 1024px) and (orientation: portrait) {
-  /* Guaranteed bottom clearance: an installed app on Android draws the system
-     navigation bar over the last rows of an edge-to-edge page, and the WebView's
-     layout viewport runs a little past the bottom of the screen on top of that.
-     env(safe-area-inset-bottom) still reports 0 there, so the inset is reserved
-     by hand: 48px for a three-button Android navigation bar plus the ~12px the
-     viewport overhangs the screen. max() keeps the system inset when it is
-     reported and applies the floor when it is not. Measured on the installed app
-     at 411x878 CSS: the navigation bar covers the last 58px of the page, so 60px
-     leaves the dash row 14px clear of it. */
   body:has(#product-gallery-thumbs) {
     --turath-pwa-bottom: max(env(safe-area-inset-bottom, 0px), 60px);
   }
 
   body:has(#product-gallery-thumbs) main > div > div.bottom-0 {
-    padding-bottom: calc(34px + var(--turath-pwa-bottom)) !important;
-    gap: 6px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 8px !important;
   }
 
   body:has(#product-gallery-thumbs) main > div #slider-desc {
@@ -3703,18 +3701,18 @@ html[lang="ar"] #faq * {
   }
 
   body:has(#product-gallery-thumbs) main > div #dashes-container {
-    position: absolute !important;
-    left: 50% !important;
+    position: relative !important;
+    left: auto !important;
     right: auto !important;
-    bottom: calc(12px + var(--turath-pwa-bottom)) !important;
-    transform: translateX(-50%) !important;
+    bottom: auto !important;
+    transform: none !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
     width: min(100%, 420px) !important;
     height: 14px !important;
     min-height: 14px !important;
-    flex: 0 0 14px !important;
+    flex: 0 0 auto !important;
     margin: 0 !important;
     padding: 0 !important;
   }
