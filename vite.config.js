@@ -158,7 +158,7 @@ function pwaGalleryBottomStackPlugin() {
         if (!html.includes('id="slider-desc"') || !html.includes('id="dashes-container"')) {
           return html;
         }
-        return html.replace('</head>', `<style id="turath-pwa-gallery-bottom-stack-unified">${css}</style>\\n</head>`);
+        return html.replace('</head>', `<style id="turath-pwa-gallery-bottom-stack-unified">${css}</style>\n</head>`);
       }
     }
   };
