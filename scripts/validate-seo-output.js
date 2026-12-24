@@ -193,6 +193,7 @@ const allItems = Object.entries(catalog.categories || {}).flatMap(([catSlug, cat
 const physicalProducts = allItems.filter(item => item._catSlug !== 'action');
 const actionVideos = allItems.filter(item => item._catSlug === 'action');
 const canonicalProducts = allItems.filter(item => !item.canonicalId && !item.canonicalUrl && !item.isShowcaseOf);
+const canonicalPhysicalProducts = physicalProducts.filter(item => !item.canonicalId && !item.canonicalUrl && !item.isShowcaseOf);
 
 const explicitlyRemovedProductIds = [
   'lighting-item-16', 'lighting-item-31', 'mirrors-item-1',
@@ -257,6 +258,31 @@ for (const item of allItems) {
   const pageTwitterUrl = html.match(/<meta\s+name="twitter:url"\s+content="([^"]+)"/i)?.[1] || '';
   const pageOgType = html.match(/<meta\s+property="og:type"\s+content="([^"]+)"/i)?.[1] || '';
   const expectedPageCanonical = item.isShowcaseOf || (item.canonicalUrl ? `${baseUrl}${item.canonicalUrl}` : `${baseUrl}/products/${item.id}/`);
+  if (item._catSlug !== 'action') {
+    const arabicHtml = readDist(path.join('ar', 'products', item.id, 'index.html'));
+    const expectedArabicCanonical = expectedPageCanonical.replace(baseUrl + '/products/', baseUrl + '/ar/products/');
+    const arabicCanonical = arabicHtml.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1] || '';
+    const arabicOgUrl = arabicHtml.match(/<meta\s+property="og:url"\s+content="([^"]+)"/i)?.[1] || '';
+    const arabicTwitterUrl = arabicHtml.match(/<meta\s+name="twitter:url"\s+content="([^"]+)"/i)?.[1] || '';
+    assert(/<html[^>]*lang="ar"[^>]*dir="rtl"/i.test(arabicHtml), 'Arabic product page ' + item.id + ' is server-rendered with lang=ar and dir=rtl');
+    assert(arabicCanonical === expectedArabicCanonical, 'Arabic product page ' + item.id + ' has its independent clean canonical URL');
+    assert(arabicOgUrl === expectedArabicCanonical && arabicTwitterUrl === expectedArabicCanonical, 'Arabic product page ' + item.id + ' social URLs match its canonical');
+    assert(arabicHtml.includes('hreflang="en" href="' + expectedPageCanonical + '"') && arabicHtml.includes('hreflang="ar" href="' + expectedArabicCanonical + '"') && arabicHtml.includes('hreflang="x-default" href="' + expectedPageCanonical + '"'), 'Arabic product page ' + item.id + ' has reciprocal language alternates');
+    const arabicTitle = arabicHtml.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
+    const arabicDescription = arabicHtml.match(/<meta\s+name="description"\s+content="([^"]+)"/i)?.[1] || '';
+    const arabicH1 = arabicHtml.match(/<h1\s+id="slider-title"[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || '';
+    assert(arabicTitle.length > 0 && arabicTitle.length <= 80, 'Arabic product page ' + item.id + ' has a localized title');
+    assert(arabicDescription.length > 0 && arabicDescription.length <= 170, 'Arabic product page ' + item.id + ' has a localized meta description');
+    assert(arabicH1.includes(item.titleAr || item.title), 'Arabic product page ' + item.id + ' pre-renders the Arabic product title');
+    assert(arabicHtml.includes(item.descriptionAr || item.descAr || ''), 'Arabic product page ' + item.id + ' pre-renders its Arabic description');
+    const arabicNodes = getSchemas(arabicHtml, 'ar/products/' + item.id + '/index.html').flatMap(schema => schema['@graph'] || [schema]);
+    const arabicWebPage = arabicNodes.find(node => node && node['@type'] === 'WebPage');
+    const arabicProduct = arabicNodes.find(node => node && node['@type'] === 'Product');
+    assert(arabicWebPage?.inLanguage === 'ar' && arabicWebPage?.url === expectedArabicCanonical, 'Arabic product page ' + item.id + ' has localized WebPage schema');
+    assert(arabicWebPage?.mainEntity?.['@id'] === baseUrl + '/products/' + item.id + '/#product', 'Arabic WebPage ' + item.id + ' points to the shared Product entity');
+    assert(Boolean(arabicProduct) && arabicProduct?.['@id'] === baseUrl + '/products/' + item.id + '/#product', 'Arabic page ' + item.id + ' preserves the approved Product entity');
+    assert(!arabicProduct?.offers && !arabicProduct?.price && !arabicProduct?.availability && !arabicProduct?.aggregateRating && !arabicProduct?.review, 'Arabic Product ' + item.id + ' contains no invented commercial data');
+  }
   assert(pageCanonical === expectedPageCanonical, `Page ${item.id} canonical matches its primary portfolio URL`);
   assert(pageOgUrl === expectedPageCanonical, `Page ${item.id} Open Graph URL matches canonical`);
   assert(pageTwitterUrl === expectedPageCanonical, `Page ${item.id} Twitter URL matches canonical`);
@@ -276,10 +302,10 @@ for (const item of allItems) {
     assert(!/design defined by|design centres on|design details of|this lighting piece brings together/i.test(visibleDescriptionText), `Portfolio page ${item.id} does not use generic description placeholders`);
     assert(!html.includes('turath-product-language-toggle') && !html.includes('data-turath-language'), `Portfolio page ${item.id} has no redundant in-page language switch`);
     assert(html.includes('id="turath-product-language-context"'), `Portfolio page ${item.id} inherits language from the main navigation`);
-    assert(html.includes("new URLSearchParams(window.location.search).get('lang') === 'ar'"), `Portfolio page ${item.id} reads the Arabic language route state`);
+    assert(html.includes("window.location.pathname.startsWith('/ar/products/')") && html.includes("new URLSearchParams(window.location.search).get('lang') === 'ar'"), `Portfolio page ${item.id} supports both clean Arabic routes and legacy ?lang=ar state`);
     assert(html.includes("window.__turathProductLanguage === 'ar'"), `Portfolio page ${item.id} renders its title and description in the inherited language`);
     assert(html.includes("backLink.href = language === 'ar' ? '/" + item._catSlug + "-ar' : '/" + item._catSlug + "';"), `Portfolio page ${item.id} returns to the matching language collection`);
-    assert(html.includes("url.searchParams.set('lang', 'ar')"), `Portfolio page ${item.id} preserves Arabic when moving between products`);
+    assert(html.includes("if (!url.pathname.startsWith('/ar/')) url.pathname = '/ar' + url.pathname;") && html.includes("url.searchParams.delete('lang')"), `Portfolio page ${item.id} navigates Arabic products through clean /ar/products/ URLs`);
     assert(html.includes('id="turath-product-language-navigation"'), `Portfolio page ${item.id} includes language-aware product navigation`);
     assert(/"descriptionAr"\s*:\s*"[^"]*[\u0600-\u06FF]/.test(html), `Portfolio page ${item.id} embeds an Arabic product description`);
   }
@@ -347,12 +373,15 @@ assert(productPageSchemaCount === physicalProducts.length, `Product schemas (${p
 
 // 4. Sitemap & Feed
 const sitemapUrls = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-const expectedSitemapCount = 2 + 1 + categoryFiles.length + canonicalProducts.length;
+const expectedSitemapCount = 2 + 1 + categoryFiles.length + canonicalProducts.length + canonicalPhysicalProducts.length;
 assert(sitemapUrls.length === expectedSitemapCount, `Sitemap URL count (${sitemapUrls.length}) matches expected (${expectedSitemapCount})`);
 assert(new Set(sitemapUrls).size === sitemapUrls.length, 'Sitemap URLs are all unique');
 assert(!sitemapUrls.some(url => /\.html(?:$|[?#])/i.test(url)), 'Sitemap contains only clean URLs (no .html)');
 assert(!/<lastmod>|<changefreq>|<priority>/i.test(sitemapXml), 'Sitemap does not publish synthetic modification dates or ignored priority hints');
 assert(sitemapUrls.every(url => url.startsWith(baseUrl + '/')), 'Sitemap contains only absolute canonical URLs on the official www production host');
+for (const item of canonicalPhysicalProducts) {
+  assert(sitemapUrls.includes(baseUrl + '/ar/products/' + item.id + '/'), 'Sitemap includes Arabic product URL for ' + item.id);
+}
 assert(robotsTxt.includes(`Sitemap: ${baseUrl}/sitemap.xml`), 'robots.txt references the official www sitemap URL');
 assert(!robotsTxt.includes('https://turath-egypt.com') && !robotsTxt.includes('turath-egypt.vercel.app'), 'robots.txt contains no non-canonical host references');
 
