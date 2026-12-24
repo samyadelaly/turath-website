@@ -240,7 +240,7 @@ for (const slug of Object.keys(catalog.categories || {})) {
   }
 }
 
-let thingPageSchemaCount = 0;
+let productPageSchemaCount = 0;
 let videoSchemaCount = 0;
 
 for (const item of allItems) {
@@ -303,24 +303,26 @@ for (const item of allItems) {
   } else {
     const expectedUrl = item.isShowcaseOf || (item.canonicalUrl ? `${baseUrl}${item.canonicalUrl}` : `${baseUrl}/products/${item.id}/`);
     const page = nodes.find(n => n && n['@type'] === 'WebPage');
-    const thing = nodes.find(n => n && n['@type'] === 'Thing');
+    const product = nodes.find(n => n && n['@type'] === 'Product');
     assert(!unsupportedPublicCopyPattern.test(html), `Portfolio page ${item.id} contains no unverified purity or outdated-location claims`);
     assert(Boolean(page), `Portfolio page products/${item.id}/index.html has a WebPage node`);
-    assert(Boolean(thing), `Portfolio page products/${item.id}/index.html publishes Thing structured data`);
-    assert(!nodes.some(n => n && n['@type'] === 'Product'), `Portfolio page ${item.id} does not publish retail Product schema`);
-    assert(page?.mainEntity?.['@id'] === `${baseUrl}/products/${item.id}/#thing`, `Portfolio page ${item.id} WebPage mainEntity points at its Thing`);
-    assert(nodes.filter(n => n && n['@type'] === 'Thing').length === 1, `Portfolio page ${item.id} publishes exactly one Thing node`);
-    if (thing) {
-      thingPageSchemaCount++;
-      assert(thing['@id'] === `${baseUrl}/products/${item.id}/#thing`, `Portfolio page ${item.id} Thing @id is stable`);
-      assert(thing.name === item.title, `Portfolio page ${item.id} Thing name matches catalog`);
-      assert(thing.url === expectedUrl, `Portfolio page ${item.id} Thing URL matches canonical portfolio target`);
-      assert(Boolean(thing.description), `Portfolio page ${item.id} Thing has a description`);
-      assert(Array.isArray(thing.image) ? thing.image.length > 0 : Boolean(thing.image), `Portfolio page ${item.id} Thing has an image`);
-      assert(thing.mainEntityOfPage?.['@id'] === `${baseUrl}/products/${item.id}/#webpage`, `Portfolio Thing ${item.id} points to its WebPage`);
+    assert(Boolean(product), `Portfolio page products/${item.id}/index.html publishes Product structured data`);
+    assert(page?.mainEntity?.['@id'] === `${baseUrl}/products/${item.id}/#product`, `Portfolio page ${item.id} WebPage mainEntity points at its Product`);
+    assert(nodes.filter(n => n && n['@type'] === 'Product').length === 1, `Portfolio page ${item.id} publishes exactly one Product node`);
+    if (product) {
+      productPageSchemaCount++;
+      assert(product['@id'] === `${baseUrl}/products/${item.id}/#product`, `Portfolio page ${item.id} Product @id is stable`);
+      assert(product.name === item.title, `Portfolio page ${item.id} Product name matches catalog`);
+      assert(product.url === expectedUrl, `Portfolio page ${item.id} Product URL matches canonical portfolio target`);
+      assert(Boolean(product.description), `Portfolio page ${item.id} Product has a description`);
+      assert(Array.isArray(product.image) ? product.image.length > 0 : Boolean(product.image), `Portfolio page ${item.id} Product has an image`);
+      assert(product.brand?.name === 'TURATH', `Portfolio page ${item.id} Product has the verified TURATH brand`);
+      assert(Boolean(product.category), `Portfolio page ${item.id} Product has its catalog category`);
+      if (item.material) assert(product.material === item.material, `Portfolio page ${item.id} Product preserves its verified catalog material`);
+      assert(product.mainEntityOfPage?.['@id'] === `${baseUrl}/products/${item.id}/#webpage`, `Portfolio Product ${item.id} points to its WebPage`);
       assert(page?.inLanguage === 'en', `Portfolio WebPage ${item.id} declares its language`);
       assert(Boolean(page?.isPartOf?.url), `Portfolio WebPage ${item.id} links to its collection page`);
-      assert(!('offers' in thing) && !('aggregateRating' in thing) && !('review' in thing), `Portfolio Thing page ${item.id} publishes no offers, prices, ratings or reviews`);
+      assert(!('offers' in product) && !('aggregateRating' in product) && !('review' in product), `Portfolio Product page ${item.id} publishes no offers, prices, ratings or reviews`);
       assert(page?.publisher?.['@id'] === `${baseUrl}/#organization`, `Portfolio WebPage ${item.id} is associated with TURATH publisher`);
     }
 
@@ -340,7 +342,7 @@ for (const item of allItems) {
   }
 }
 
-assert(thingPageSchemaCount === physicalProducts.length, `Thing schemas (${thingPageSchemaCount}) match physical portfolio works (${physicalProducts.length})`);
+assert(productPageSchemaCount === physicalProducts.length, `Product schemas (${productPageSchemaCount}) match physical portfolio works (${physicalProducts.length})`);
 
 // 4. Sitemap & Feed
 const sitemapUrls = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
