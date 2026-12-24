@@ -386,6 +386,7 @@ for (const item of allItems) {
 }
 for (const filePath of generatedCopyFiles) {
   let content = fs.readFileSync(filePath, 'utf8');
+  assert(!content.includes('turath-egypt.vercel.app'), `Generated output ${path.relative(distDir, filePath)} uses the official apex domain`);
   for (const approved of approvedCopyVariants) {
     if (content.includes(approved)) content = content.split(approved).join(' ');
   }
