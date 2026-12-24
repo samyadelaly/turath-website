@@ -44,10 +44,105 @@ function vercelApiDevPlugin() {
   };
 }
 
+/**
+ * The gallery pages carry page-local inline CSS after /src/style.css. Keep the
+ * standalone-only bottom-stack correction injected after that page CSS so it
+ * cannot be silently overridden by the older mobile sizing rules.
+ */
+function pwaGalleryBottomStackPlugin() {
+  const css = `
+    @media (display-mode: standalone) and (max-width: 1024px) and (orientation: portrait) {
+      body:has(#dashes-container) main > div {
+        position: relative !important;
+        height: 100dvh !important;
+        min-height: 100svh !important;
+        max-height: 100dvh !important;
+        overflow: hidden !important;
+      }
+
+      body:has(#dashes-container) main > div > div.bottom-0 {
+        position: absolute !important;
+        inset-inline: 0 !important;
+        inset-block-end: 0 !important;
+        top: auto !important;
+        z-index: 60 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-end !important;
+        align-items: center !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        padding: 8px 14px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+        gap: 8px !important;
+        overflow: visible !important;
+      }
+
+      body:has(#dashes-container) main > div #slider-desc {
+        display: block !important;
+        position: relative !important;
+        flex: 0 0 auto !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+        text-overflow: clip !important;
+        line-height: 1.38 !important;
+      }
+
+      body:has(#dashes-container) main > div #dashes-container {
+        position: relative !important;
+        inset: auto !important;
+        transform: none !important;
+        display: flex !important;
+        flex: 0 0 14px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: min(100%, 320px) !important;
+        height: 14px !important;
+        min-height: 14px !important;
+        max-height: 14px !important;
+        margin: 0 !important;
+        padding: 0 16px !important;
+        overflow: visible !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+      }
+
+      body:has(#dashes-container) main > div #dashes-container > *,
+      body:has(#dashes-container) main > div #dashes-container .dash-dot {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+      }
+    }
+  `;
+
+  return {
+    name: 'pwa-gallery-bottom-stack-final-css',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html) {
+        if (!html.includes('id="turath-product-gallery-css"') || !html.includes('id="dashes-container"')) {
+          return html;
+        }
+        return html.replace('</head>', `<style id="turath-pwa-gallery-bottom-stack-final">${css}</style>\n</head>`);
+      }
+    }
+  };
+}
+
 export default defineConfig({
   base: './',
   plugins: [
     vercelApiDevPlugin(),
+    pwaGalleryBottomStackPlugin(),
     // Preview builds validate pages and SEO without the CPU-heavy public-image optimization pass.
     ...(process.env.VERCEL_ENV === 'preview' ? [] : [
       ViteImageOptimizer({
