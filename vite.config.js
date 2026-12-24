@@ -52,8 +52,9 @@ function vercelApiDevPlugin() {
 function pwaGalleryBottomStackPlugin() {
   const css = `
     @media (display-mode: standalone) and (max-width: 1024px) and (orientation: portrait) {
-      /* Shared PWA-only layout for every product collection page. */
-      main > div:has(#slider-desc, #dashes-container) {
+      /* Restore the proven Lighting selector specificity and apply it to every
+         collection page that has the shared description + dash elements. */
+      body:has(#dashes-container) main > div {
         position: relative !important;
         height: 100dvh !important;
         min-height: 100svh !important;
@@ -61,7 +62,7 @@ function pwaGalleryBottomStackPlugin() {
         overflow: hidden !important;
       }
 
-      main > div:has(#slider-desc, #dashes-container) > .bottom-0 {
+      body:has(#dashes-container) main > div > div.bottom-0 {
         position: absolute !important;
         inset-inline: 0 !important;
         inset-block-end: 0 !important;
@@ -76,19 +77,16 @@ function pwaGalleryBottomStackPlugin() {
         height: auto !important;
         min-height: 0 !important;
         max-height: none !important;
-        margin: 0 !important;
         padding: 8px 14px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
         gap: 8px !important;
         overflow: visible !important;
       }
 
-      main > div:has(#slider-desc, #dashes-container) #slider-desc {
+      body:has(#dashes-container) main > div #slider-desc {
         display: block !important;
         position: relative !important;
-        flex: 0 1 auto !important;
-        box-sizing: border-box !important;
+        flex: 0 0 auto !important;
         width: 100% !important;
-        max-width: min(100%, 680px) !important;
         height: auto !important;
         min-height: 0 !important;
         max-height: none !important;
@@ -100,7 +98,7 @@ function pwaGalleryBottomStackPlugin() {
         line-height: 1.38 !important;
       }
 
-      main > div:has(#slider-desc, #dashes-container) #dashes-container {
+      body:has(#dashes-container) main > div #dashes-container {
         position: relative !important;
         inset: auto !important;
         transform: none !important;
@@ -108,25 +106,23 @@ function pwaGalleryBottomStackPlugin() {
         flex: 0 0 14px !important;
         align-items: center !important;
         justify-content: center !important;
-        box-sizing: border-box !important;
         width: min(100%, 320px) !important;
         height: 14px !important;
         min-height: 14px !important;
         max-height: 14px !important;
         margin: 0 !important;
         padding: 0 16px !important;
-        gap: 8px !important;
         overflow: visible !important;
         visibility: visible !important;
         opacity: 1 !important;
       }
 
-      main > div:has(#slider-desc, #dashes-container) #dashes-container > * {
+      body:has(#dashes-container) main > div #dashes-container > * {
         visibility: visible !important;
         opacity: 1 !important;
       }
 
-      main > div:has(#slider-desc, #dashes-container) #dashes-container > .dash-dot {
+      body:has(#dashes-container) main > div #dashes-container > .dash-dot {
         display: block !important;
         flex: 1 1 0% !important;
         min-width: 2px !important;
@@ -134,31 +130,24 @@ function pwaGalleryBottomStackPlugin() {
         height: 2px !important;
       }
 
-      /* Same thumbnail dimensions; move the strip only 10px lower. */
-      main > div:has(#slider-desc, #dashes-container) #product-gallery-thumbs {
-        position: absolute !important;
-        top: auto !important;
-        bottom: calc(86px + max(env(safe-area-inset-bottom, 0px), 60px)) !important;
-        left: 50% !important;
-        right: auto !important;
-        transform: translateX(-50%) !important;
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        width: max-content !important;
-        max-width: calc(100vw - 24px) !important;
+      /* Keep the existing mobile thumbnail size and position, then move it
+         down by only 10px from the previous -22px translate offset. */
+      body:has(#product-gallery-thumbs) main > div #product-gallery-thumbs {
+        bottom: 110px !important;
+        transform: translate(-50%, -12px) !important;
       }
     }
   `;
 
   return {
-    name: 'pwa-gallery-bottom-stack-unified',
+    name: 'pwa-gallery-bottom-stack-restored-specificity',
     transformIndexHtml: {
       order: 'post',
       handler(html) {
         if (!html.includes('id="slider-desc"') || !html.includes('id="dashes-container"')) {
           return html;
         }
-        return html.replace('</head>', `<style id="turath-pwa-gallery-bottom-stack-unified">${css}</style>\n</head>`);
+        return html.replace('</head>', `<style id="turath-pwa-gallery-bottom-stack-restored">${css}</style>\\n</head>`);
       }
     }
   };
