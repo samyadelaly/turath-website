@@ -1143,7 +1143,7 @@ for (const cat of CATEGORIES) {
       <nav aria-label="Product Navigation">
         <a href="/products/${prevItem.id}/">Previous: ${escapeHtml(prevItem.title)}</a>
         <a href="/products/${nextItem.id}/">Next: ${escapeHtml(nextItem.title)}</a>
-        <a href="/${cat.file}">Back to ${escapeHtml(cat.title)}</a>
+        <a href="/${cat.slug}">Back to ${escapeHtml(cat.title)}</a>
       </nav>
     </div>
   </noscript>
@@ -1455,7 +1455,7 @@ const masterCatalogHtml = `<!DOCTYPE html>
       <h2 class="text-sm font-semibold tracking-[0.25em] uppercase text-white/50 mb-6 text-center">Bespoke Collections</h2>
       <div class="flex flex-wrap justify-center gap-3">
         ${CATEGORIES.map(c => `
-          <a href="/${c.file}" class="px-5 py-2.5 rounded-full border border-white/15 bg-white/[0.02] hover:border-[#D7C797] hover:text-[#D7C797] text-xs md:text-sm font-medium tracking-wider transition-all">
+          <a href="/${c.slug}" class="px-5 py-2.5 rounded-full border border-white/15 bg-white/[0.02] hover:border-[#D7C797] hover:text-[#D7C797] text-xs md:text-sm font-medium tracking-wider transition-all">
             ${escapeHtml(c.title)}
           </a>
         `).join('')}
