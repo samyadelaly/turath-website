@@ -333,7 +333,7 @@ for (const item of allItems) {
   }
 }
 
-assert(productPageSchemaCount === physicalProducts.length, `Product schemas (${productPageSchemaCount}) match physical products (${physicalProducts.length})`);
+assert(thingPageSchemaCount === physicalProducts.length, `Thing schemas (${thingPageSchemaCount}) match physical portfolio works (${physicalProducts.length})`);
 
 // 4. Sitemap & Feed
 const sitemapUrls = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
