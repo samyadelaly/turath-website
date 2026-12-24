@@ -46,6 +46,7 @@ function getSchemas(html, fileLabel) {
 const englishHtml = readDist('index.html');
 const arabicHtml = readDist('ar.html');
 const sitemapXml = readDist('sitemap.xml');
+const robotsTxt = readDist('robots.txt');
 const llmsTxt = readDist('llms.txt');
 const llmsFullTxt = readDist('llms-full.txt');
 const portfolioIndexHtml = readDist('products/index.html');
@@ -351,7 +352,9 @@ assert(sitemapUrls.length === expectedSitemapCount, `Sitemap URL count (${sitema
 assert(new Set(sitemapUrls).size === sitemapUrls.length, 'Sitemap URLs are all unique');
 assert(!sitemapUrls.some(url => /\.html(?:$|[?#])/i.test(url)), 'Sitemap contains only clean URLs (no .html)');
 assert(!/<lastmod>|<changefreq>|<priority>/i.test(sitemapXml), 'Sitemap does not publish synthetic modification dates or ignored priority hints');
-assert(sitemapUrls.every(url => url.startsWith(baseUrl + '/')), 'Sitemap contains only absolute canonical URLs on the production host');
+assert(sitemapUrls.every(url => url.startsWith(baseUrl + '/')), 'Sitemap contains only absolute canonical URLs on the official www production host');
+assert(robotsTxt.includes(`Sitemap: ${baseUrl}/sitemap.xml`), 'robots.txt references the official www sitemap URL');
+assert(!robotsTxt.includes('https://turath-egypt.com') && !robotsTxt.includes('turath-egypt.vercel.app'), 'robots.txt contains no non-canonical host references');
 
 assert(!fs.existsSync(path.join(distDir, 'feed.xml')), 'No misleading Merchant feed is generated for quotation-based products');
 assert(!englishHtml.includes('/video/commute.webm'), 'Homepage does not reference the missing commute.webm asset');
@@ -386,7 +389,8 @@ for (const item of allItems) {
 }
 for (const filePath of generatedCopyFiles) {
   let content = fs.readFileSync(filePath, 'utf8');
-  assert(!content.includes('turath-egypt.vercel.app'), `Generated output ${path.relative(distDir, filePath)} uses the official apex domain`);
+  assert(!content.includes('turath-egypt.vercel.app'), `Generated output ${path.relative(distDir, filePath)} does not reference the retired Vercel host`);
+  assert(!content.includes('https://turath-egypt.com'), `Generated output ${path.relative(distDir, filePath)} uses the official www domain, not the apex variant`);
   for (const approved of approvedCopyVariants) {
     if (content.includes(approved)) content = content.split(approved).join(' ');
   }
