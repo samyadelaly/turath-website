@@ -998,7 +998,7 @@ for (const cat of CATEGORIES) {
     pageHtml = pageHtml.replace(/<meta\s+name="twitter:image"\s+content="[^"]*"/i, `<meta name="twitter:image" content="${fullImageUrl}"`);
     pageHtml = pageHtml.replace(/<meta\s+name="twitter:image:alt"\s+content="[^"]*"/i, `<meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}"`);
 
-    // 6. Inject truthful WebPage/Thing or VideoObject JSON-LD (no fabricated prices or reviews)
+    // 6. Inject truthful WebPage/Product or VideoObject JSON-LD (no fabricated prices or reviews)
     const breadcrumbSchema = {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -1022,17 +1022,23 @@ for (const cat of CATEGORIES) {
     schemaGallery.slice(0, 4).forEach((media) => addSchemaImage(media?.desktopSrc || media?.src));
     if (!schemaImages.length) addSchemaImage(fullImageUrl);
 
-    const portfolioThingSchema = {
-      "@type": "Thing",
-      "@id": `${fullProductUrl}#thing`,
+    const productEntitySchema = {
+      "@type": "Product",
+      "@id": `${fullProductUrl}#product`,
       "name": item.title,
       "description": (item.description || item.desc || '').trim(),
+      "brand": { "@type": "Brand", "name": "TURATH" },
+      "category": cat.title,
       "image": schemaImages,
       "url": canonicalTargetUrl,
       "mainEntityOfPage": { "@id": `${fullProductUrl}#webpage` }
     };
+    if (item.material) {
+      productEntitySchema.material = item.material;
+      productEntitySchema.disambiguatingDescription = `Material recorded in the TURATH catalog: ${item.material}.`;
+    }
     if (item.titleAr) {
-      portfolioThingSchema.alternateName = item.titleAr;
+      productEntitySchema.alternateName = item.titleAr;
     }
 
     const productPageSchema = {
@@ -1046,7 +1052,7 @@ for (const cat of CATEGORIES) {
         "@type": "CollectionPage",
         "url": `${BASE_URL}/${cat.file.replace(/\.html$/, '')}`
       },
-      "mainEntity": { "@id": `${fullProductUrl}#thing` },
+      "mainEntity": { "@id": `${fullProductUrl}#product` },
       "publisher": { "@id": `${BASE_URL}/#organization` }
     };
 
@@ -1067,16 +1073,16 @@ for (const cat of CATEGORIES) {
 
     const jsonLdGraph = isActionVideo
       ? { "@context": "https://schema.org", "@graph": [breadcrumbSchema, videoSchema] }
-      : { "@context": "https://schema.org", "@graph": [breadcrumbSchema, productPageSchema, portfolioThingSchema] };
+      : { "@context": "https://schema.org", "@graph": [breadcrumbSchema, productPageSchema, productEntitySchema] };
 
     const productJsonLd = `
-  <!-- WebPage & Thing JSON-LD Schema for portfolio work -->
+  <!-- WebPage & Product JSON-LD Schema for portfolio work -->
   <script type="application/ld+json">
   ${JSON.stringify(jsonLdGraph, null, 2)}
   </script>
 `;
 
-    // Replace category CollectionPage schema with portfolio WebPage/Thing schema
+    // Replace category CollectionPage schema with portfolio WebPage/Product schema
     if (/<!-- CollectionPage[\s\S]*?<\/script>/i.test(pageHtml)) {
       pageHtml = pageHtml.replace(/<!-- CollectionPage[\s\S]*?<\/script>/i, productJsonLd.trim());
     } else {
