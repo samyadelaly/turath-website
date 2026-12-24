@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const ROOT = process.cwd();
-const BASE = 'https://turath-egypt.vercel.app';
+const BASE = 'https://turath-egypt.com';
 const ORG_ID = BASE + '/#organization';
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/products.json'), 'utf8'));
 const cats = data.categories || {};
@@ -92,8 +92,8 @@ function actionProductLanguage(s) {
     "descEl.setAttribute('dir', window.__TURATH_PRODUCT_LANGUAGE === 'ar' ? 'rtl' : 'ltr');"
   ].join('\n        '));
   s = s.replace(
-    "const shareUrl = 'https://turath-egypt.vercel.app/' + pageName + '?film=' + currentIndex;",
-    "const shareUrl = window.location.pathname.includes('/products/') ? (window.location.origin + window.location.pathname + (window.__TURATH_PRODUCT_LANGUAGE === 'ar' ? '?lang=ar' : '')) : ('https://turath-egypt.vercel.app/' + pageName + '?film=' + currentIndex);"
+    "const shareUrl = 'https://turath-egypt.com/' + pageName + '?film=' + currentIndex;",
+    "const shareUrl = window.location.pathname.includes('/products/') ? (window.location.origin + window.location.pathname + (window.__TURATH_PRODUCT_LANGUAGE === 'ar' ? '?lang=ar' : '')) : ('https://turath-egypt.com/' + pageName + '?film=' + currentIndex);"
   );
   s = s.replace(
     "const shareTitle = film.title + ' | Turath Egypt';",
