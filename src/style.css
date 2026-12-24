@@ -3853,3 +3853,77 @@ html body:has(#product-gallery-thumbs) main > div #slider-desc {
 
 /* turath-bottom-stack */
 @media (display-mode:standalone) and (max-width:1024px) and (orientation:portrait){body:has(#product-gallery-thumbs) main>div #product-gallery-thumbs{transform:translate(-50%,calc(-22px - var(--turath-desc-extra, 0px)))!important}}
+
+
+/* TURATH PWA HOTFIX: keep the complete caption and dash navigation inside
+   the standalone gallery container. This is deliberately the final PWA rule
+   so older phone-only sizing rules cannot collapse or clip these controls. */
+@media (display-mode: standalone) and (max-width: 1024px) and (orientation: portrait) {
+  body:has(#product-gallery-thumbs) main > div {
+    position: relative !important;
+    height: 100dvh !important;
+    min-height: 100svh !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+  }
+
+  body:has(#product-gallery-thumbs) main > div > div.bottom-0 {
+    position: absolute !important;
+    inset-inline: 0 !important;
+    inset-block-end: 0 !important;
+    top: auto !important;
+    z-index: 60 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 8px 14px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 8px !important;
+    overflow: visible !important;
+  }
+
+  body:has(#product-gallery-thumbs) main > div #slider-desc {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    flex: 0 1 auto !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    text-overflow: clip !important;
+    line-height: 1.38 !important;
+  }
+
+  body:has(#product-gallery-thumbs) main > div #dashes-container {
+    position: relative !important;
+    inset: auto !important;
+    transform: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 14px !important;
+    width: min(100%, 320px) !important;
+    height: 14px !important;
+    min-height: 14px !important;
+    max-height: 14px !important;
+    margin: 0 !important;
+    padding: 0 16px !important;
+    overflow: visible !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  body:has(#product-gallery-thumbs) main > div #dashes-container > * {
+    flex: 0 0 auto !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+}
