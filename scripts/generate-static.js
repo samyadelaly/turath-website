@@ -233,6 +233,28 @@ function parseJsArrayLiteral(text) {
   try { return vm.runInNewContext('(' + text + ')'); } catch (error) { return null; }
 }
 
+function pruneCatalogToActiveItems(html, activeItems, label) {
+  const literal = findJsArrayLiteral(html, /var\s+__turathCatalog\s*=/);
+  if (!literal) return html;
+  const entries = parseJsArrayLiteral(literal.text);
+  if (!Array.isArray(entries)) {
+    throw new Error('[generate-static] Could not parse __turathCatalog in ' + label);
+  }
+  const activeIds = new Set((activeItems || []).map(item => item && item.id).filter(Boolean));
+  const activeSheetIds = new Set((activeItems || []).map(item => item && item.sheetProductId).filter(Boolean));
+  const filtered = entries.filter(entry => entry && (
+    activeIds.has(entry.id) ||
+    activeSheetIds.has(entry.id) ||
+    (entry.sheetProductId && activeSheetIds.has(entry.sheetProductId))
+  ));
+  if (filtered.length !== entries.length) {
+    console.log('[generate-static] Removed ' + (entries.length - filtered.length) + ' retired __turathCatalog entr' +
+      (entries.length - filtered.length === 1 ? 'y' : 'ies') + ' from ' + label);
+    return html.slice(0, literal.start) + JSON.stringify(filtered) + html.slice(literal.end);
+  }
+  return html;
+}
+
 function mergeApprovedCopyIntoSlides(slides, catalogItems, categorySlug, requireAll = true) {
   const byId = new Map((catalogItems || []).filter(item => item && item.id).map(item => [item.id, item]));
   const bySheetId = new Map((catalogItems || []).filter(item => item && item.sheetProductId).map(item => [item.sheetProductId, item]));
@@ -759,10 +781,11 @@ for (const cat of CATEGORIES) {
 
   let baseHtml = sanitizeUnsupportedMaterialClaims(preserveCategorySeoMetadata(fs.readFileSync(categoryFilePath, 'utf8')));
   const catItems = (productsData.categories[cat.slug] && productsData.categories[cat.slug].items) || [];
+  baseHtml = pruneCatalogToActiveItems(baseHtml, catItems, cat.file);
 
-  // Product descriptions are the approved copy from the product data, used exactly as
-  // authored. Nothing is appended: no generic "Handcrafted at TURATH..." sentence and
-  // no delivery-time claim, because the data holds neither.
+  // Keep approved product descriptions verbatim, then append only the owner's approved
+  // manufacturing-time and destination-based shipping statement. Shipping duration is
+  // never promised: delivery timing and cost depend on the destination.
   if (cat.slug !== 'action') {
     for (const product of catItems) {
       const approved = approvedDescriptions.get(product.id);
@@ -797,6 +820,7 @@ for (const cat of CATEGORIES) {
   const arabicCategoryPath = path.join(distDir, cat.slug + '-ar.html');
   if (fs.existsSync(arabicCategoryPath)) {
     let arabicHtml = sanitizeUnsupportedMaterialClaims(preserveCategorySeoMetadata(fs.readFileSync(arabicCategoryPath, 'utf8')));
+    arabicHtml = pruneCatalogToActiveItems(arabicHtml, catItems, cat.slug + '-ar.html');
     if (cat.slug !== 'action') {
       arabicHtml = arabicHtml
         .replace(/prevBtn\.href = '\/products\/' \+ __prevItem\.id \+ '\/';/g, "prevBtn.href = '/products/' + __prevItem.id + '/?lang=ar';")
@@ -998,25 +1022,17 @@ for (const cat of CATEGORIES) {
     schemaGallery.slice(0, 4).forEach((media) => addSchemaImage(media?.desktopSrc || media?.src));
     if (!schemaImages.length) addSchemaImage(fullImageUrl);
 
-    const productEntitySchema = {
-      "@type": "Product",
-      "@id": `${fullProductUrl}#product`,
+    const portfolioThingSchema = {
+      "@type": "Thing",
+      "@id": `${fullProductUrl}#thing`,
       "name": item.title,
       "description": (item.description || item.desc || '').trim(),
-      "brand": { "@type": "Brand", "name": "TURATH" },
-      "category": cat.title,
       "image": schemaImages,
       "url": canonicalTargetUrl,
       "mainEntityOfPage": { "@id": `${fullProductUrl}#webpage` }
     };
-    if (item.material) {
-      productEntitySchema.material = item.material;
-    }
     if (item.titleAr) {
-      productEntitySchema.alternateName = item.titleAr;
-    }
-    if (item.material) {
-      productEntitySchema.disambiguatingDescription = `Material recorded in the TURATH catalog: ${item.material}.`;
+      portfolioThingSchema.alternateName = item.titleAr;
     }
 
     const productPageSchema = {
@@ -1030,7 +1046,7 @@ for (const cat of CATEGORIES) {
         "@type": "CollectionPage",
         "url": `${BASE_URL}/${cat.file.replace(/\.html$/, '')}`
       },
-      "mainEntity": { "@id": `${fullProductUrl}#product` },
+      "mainEntity": { "@id": `${fullProductUrl}#thing` },
       "publisher": { "@id": `${BASE_URL}/#organization` }
     };
 
@@ -1051,10 +1067,10 @@ for (const cat of CATEGORIES) {
 
     const jsonLdGraph = isActionVideo
       ? { "@context": "https://schema.org", "@graph": [breadcrumbSchema, videoSchema] }
-      : { "@context": "https://schema.org", "@graph": [breadcrumbSchema, productPageSchema, productEntitySchema] };
+      : { "@context": "https://schema.org", "@graph": [breadcrumbSchema, productPageSchema, portfolioThingSchema] };
 
     const productJsonLd = `
-  <!-- WebPage & Product JSON-LD Schema for portfolio work -->
+  <!-- WebPage & Thing JSON-LD Schema for portfolio work -->
   <script type="application/ld+json">
   ${JSON.stringify(jsonLdGraph, null, 2)}
   </script>
@@ -1570,6 +1586,6 @@ console.log(`Successfully generated ${totalGenerated} full-screen product SSG pa
 console.log(`- Exact minimalist full-screen luxury UI preserved.`);
 console.log(`- Self-referencing canonical tags, unique titles, and descriptions.`);
 console.log(`- Semantic <a href> anchor arrows with descriptive aria-label.`);
-console.log(`- Portfolio WebPage + Product and VideoObject JSON-LD schemas injected.`);
+console.log(`- Portfolio WebPage + Thing and VideoObject JSON-LD schemas injected.`);
 console.log(`- Semantic fallback text inside <noscript>.`);
 console.log(`======================================================\n`);
