@@ -52,8 +52,8 @@ function vercelApiDevPlugin() {
 function pwaGalleryBottomStackPlugin() {
   const css = `
     @media (display-mode: standalone) and (max-width: 1024px) and (orientation: portrait) {
-      /* One PWA-only layout owner for the gallery viewport and bottom stack. */
-      body:has(#dashes-container) main > div {
+      /* Shared PWA-only layout for every product collection page. */
+      main > div:has(#slider-desc, #dashes-container) {
         position: relative !important;
         height: 100dvh !important;
         min-height: 100svh !important;
@@ -61,7 +61,7 @@ function pwaGalleryBottomStackPlugin() {
         overflow: hidden !important;
       }
 
-      body:has(#dashes-container) main > div > div.bottom-0 {
+      main > div:has(#slider-desc, #dashes-container) > .bottom-0 {
         position: absolute !important;
         inset-inline: 0 !important;
         inset-block-end: 0 !important;
@@ -76,12 +76,13 @@ function pwaGalleryBottomStackPlugin() {
         height: auto !important;
         min-height: 0 !important;
         max-height: none !important;
+        margin: 0 !important;
         padding: 8px 14px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
         gap: 8px !important;
         overflow: visible !important;
       }
 
-      body:has(#dashes-container) main > div #slider-desc {
+      main > div:has(#slider-desc, #dashes-container) #slider-desc {
         display: block !important;
         position: relative !important;
         flex: 0 1 auto !important;
@@ -99,7 +100,7 @@ function pwaGalleryBottomStackPlugin() {
         line-height: 1.38 !important;
       }
 
-      body:has(#dashes-container) main > div #dashes-container {
+      main > div:has(#slider-desc, #dashes-container) #dashes-container {
         position: relative !important;
         inset: auto !important;
         transform: none !important;
@@ -114,18 +115,18 @@ function pwaGalleryBottomStackPlugin() {
         max-height: 14px !important;
         margin: 0 !important;
         padding: 0 16px !important;
+        gap: 8px !important;
         overflow: visible !important;
         visibility: visible !important;
         opacity: 1 !important;
       }
 
-      body:has(#dashes-container) main > div #dashes-container > * {
+      main > div:has(#slider-desc, #dashes-container) #dashes-container > * {
         visibility: visible !important;
         opacity: 1 !important;
       }
 
-      /* Empty generated spans need flex growth or their indicators collapse. */
-      body:has(#dashes-container) main > div #dashes-container > .dash-dot {
+      main > div:has(#slider-desc, #dashes-container) #dashes-container > .dash-dot {
         display: block !important;
         flex: 1 1 0% !important;
         min-width: 2px !important;
@@ -133,26 +134,31 @@ function pwaGalleryBottomStackPlugin() {
         height: 2px !important;
       }
 
-      /* Keep the established thumbnail offset; do not alter thumbnail sizing. */
-      body:has(#product-gallery-thumbs) {
-        --turath-pwa-bottom: max(env(safe-area-inset-bottom, 0px), 60px);
-      }
-
-      body:has(#product-gallery-thumbs) main > div #product-gallery-thumbs {
-        bottom: calc(96px + var(--turath-pwa-bottom)) !important;
+      /* Same thumbnail dimensions; move the strip only 10px lower. */
+      main > div:has(#slider-desc, #dashes-container) #product-gallery-thumbs {
+        position: absolute !important;
+        top: auto !important;
+        bottom: calc(86px + max(env(safe-area-inset-bottom, 0px), 60px)) !important;
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%) !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        width: max-content !important;
+        max-width: calc(100vw - 24px) !important;
       }
     }
   `;
 
   return {
-    name: 'pwa-gallery-bottom-stack-final-css',
+    name: 'pwa-gallery-bottom-stack-unified',
     transformIndexHtml: {
       order: 'post',
       handler(html) {
-        if (!html.includes('id="turath-product-gallery-css"') || !html.includes('id="dashes-container"')) {
+        if (!html.includes('id="slider-desc"') || !html.includes('id="dashes-container"')) {
           return html;
         }
-        return html.replace('</head>', `<style id="turath-pwa-gallery-bottom-stack-final">${css}</style>\n</head>`);
+        return html.replace('</head>', `<style id="turath-pwa-gallery-bottom-stack-unified">${css}</style>\n</head>`);
       }
     }
   };
