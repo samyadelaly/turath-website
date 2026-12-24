@@ -7,7 +7,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 const distDir = path.resolve(rootDir, 'dist');
-const baseUrl = 'https://turath-egypt.vercel.app';
+const baseUrl = 'https://turath-egypt.com';
 
 let failures = 0;
 
@@ -408,7 +408,7 @@ for (const item of actionVideos) {
 }
 
 // 6. llms.txt & llms-full.txt
-assert(llmsFullTxt.includes('https://turath-egypt.vercel.app/sitemap.xml'), 'llms-full.txt references the live XML sitemap as the catalog index');
+assert(llmsFullTxt.includes('https://turath-egypt.com/sitemap.xml'), 'llms-full.txt references the live XML sitemap as the catalog index');
 assert(!/Total physical portfolio designs:\s*\d+/i.test(llmsFullTxt), 'llms-full.txt avoids stale fixed physical catalog totals');
 assert(!/Total workshop action videos:\s*\d+/i.test(llmsFullTxt), 'llms-full.txt avoids stale fixed workshop video totals');
 assert(!/Total standalone SSG pages:\s*\d+/i.test(llmsFullTxt), 'llms-full.txt avoids stale fixed standalone page totals');
