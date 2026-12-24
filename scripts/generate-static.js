@@ -783,9 +783,9 @@ for (const cat of CATEGORIES) {
   const catItems = (productsData.categories[cat.slug] && productsData.categories[cat.slug].items) || [];
   baseHtml = pruneCatalogToActiveItems(baseHtml, catItems, cat.file);
 
-  // Product descriptions are the approved copy from the product data, used exactly as
-  // authored. Nothing is appended: no generic "Handcrafted at TURATH..." sentence and
-  // no delivery-time claim, because the data holds neither.
+  // Keep approved product descriptions verbatim, then append only the owner's approved
+  // manufacturing-time and destination-based shipping statement. Shipping duration is
+  // never promised: delivery timing and cost depend on the destination.
   if (cat.slug !== 'action') {
     for (const product of catItems) {
       const approved = approvedDescriptions.get(product.id);
