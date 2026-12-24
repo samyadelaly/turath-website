@@ -85,8 +85,10 @@ function pwaGalleryBottomStackPlugin() {
       body:has(#dashes-container) main > div #slider-desc {
         display: block !important;
         position: relative !important;
-        flex: 0 0 auto !important;
+        flex: 0 1 auto !important;
+        box-sizing: border-box !important;
         width: 100% !important;
+        max-width: min(100%, 680px) !important;
         height: auto !important;
         min-height: 0 !important;
         max-height: none !important;
@@ -106,12 +108,14 @@ function pwaGalleryBottomStackPlugin() {
         flex: 0 0 14px !important;
         align-items: center !important;
         justify-content: center !important;
+        box-sizing: border-box !important;
         width: min(100%, 320px) !important;
         height: 14px !important;
         min-height: 14px !important;
         max-height: 14px !important;
         margin: 0 !important;
         padding: 0 16px !important;
+        gap: 8px !important;
         overflow: visible !important;
         visibility: visible !important;
         opacity: 1 !important;
@@ -130,11 +134,14 @@ function pwaGalleryBottomStackPlugin() {
         height: 2px !important;
       }
 
-      /* Keep the existing mobile thumbnail size and position, then move it
-         down by only 10px from the previous -22px translate offset. */
+      /* Restore the previously working PWA thumbnail clearance. Keep the
+         existing thumbnail dimensions and the established -22px transform. */
+      body:has(#product-gallery-thumbs) {
+        --turath-pwa-bottom: max(env(safe-area-inset-bottom, 0px), 60px);
+      }
+
       body:has(#product-gallery-thumbs) main > div #product-gallery-thumbs {
-        bottom: 110px !important;
-        transform: translate(-50%, -12px) !important;
+        bottom: calc(96px + var(--turath-pwa-bottom)) !important;
       }
     }
   `;
