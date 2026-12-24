@@ -52,6 +52,7 @@ function vercelApiDevPlugin() {
 function pwaGalleryBottomStackPlugin() {
   const css = `
     @media (display-mode: standalone) and (max-width: 1024px) and (orientation: portrait) {
+      /* One PWA-only layout owner for the gallery viewport and bottom stack. */
       body:has(#dashes-container) main > div {
         position: relative !important;
         height: 100dvh !important;
@@ -83,8 +84,10 @@ function pwaGalleryBottomStackPlugin() {
       body:has(#dashes-container) main > div #slider-desc {
         display: block !important;
         position: relative !important;
-        flex: 0 0 auto !important;
+        flex: 0 1 auto !important;
+        box-sizing: border-box !important;
         width: 100% !important;
+        max-width: min(100%, 680px) !important;
         height: auto !important;
         min-height: 0 !important;
         max-height: none !important;
@@ -104,6 +107,7 @@ function pwaGalleryBottomStackPlugin() {
         flex: 0 0 14px !important;
         align-items: center !important;
         justify-content: center !important;
+        box-sizing: border-box !important;
         width: min(100%, 320px) !important;
         height: 14px !important;
         min-height: 14px !important;
@@ -120,14 +124,22 @@ function pwaGalleryBottomStackPlugin() {
         opacity: 1 !important;
       }
 
-      /* Generated dash spans are empty: keep their flex growth so each
-         indicator retains its intended width instead of collapsing. */
+      /* Empty generated spans need flex growth or their indicators collapse. */
       body:has(#dashes-container) main > div #dashes-container > .dash-dot {
         display: block !important;
         flex: 1 1 0% !important;
         min-width: 2px !important;
         max-width: 10px !important;
         height: 2px !important;
+      }
+
+      /* Keep the established thumbnail offset; do not alter thumbnail sizing. */
+      body:has(#product-gallery-thumbs) {
+        --turath-pwa-bottom: max(env(safe-area-inset-bottom, 0px), 60px);
+      }
+
+      body:has(#product-gallery-thumbs) main > div #product-gallery-thumbs {
+        bottom: calc(96px + var(--turath-pwa-bottom)) !important;
       }
     }
   `;
