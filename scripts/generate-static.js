@@ -1528,7 +1528,8 @@ function sanitizeOutputTree(directory) {
     }
     if (!/\.(?:html|json|txt|xml)$/i.test(entry.name)) continue;
     const original = fs.readFileSync(target, 'utf8');
-    const sanitized = sanitizeUnsupportedMaterialClaims(original);
+    const domainNormalized = original.replaceAll('https://turath-egypt.vercel.app', BASE_URL);
+    const sanitized = sanitizeUnsupportedMaterialClaims(domainNormalized);
     if (sanitized !== original) fs.writeFileSync(target, sanitized, 'utf8');
   }
 }
