@@ -206,7 +206,7 @@
     },
     "lighting-item-6": {
       "sheetProductId": "TUR-LGT-004",
-      "count": 5,
+      "count": 4,
       "gallery": [
         {
           "src": "/assets/images/lighting/sculptural-brass-monstera-sconce.jpg",
@@ -223,15 +223,6 @@
           "width": 2160,
           "height": 3840,
           "desktopSrc": "/assets/images/sheet-gallery/1-FtkltJA4XHRQoX_ynQrBnqXulbYnVcM.jpg",
-          "desktopWidth": 1376,
-          "desktopHeight": 768
-        },
-        {
-          "src": "/assets/images/sheet-gallery/1LkNVNZ53yPp-XBa0UW9OyeXr4SPl2Zrl.jpg",
-          "thumb": "/assets/images/sheet-gallery/1LkNVNZ53yPp-XBa0UW9OyeXr4SPl2Zrl.jpg",
-          "width": 2160,
-          "height": 3840,
-          "desktopSrc": "/assets/images/sheet-gallery/11QeO1836y_1imNU0XSpTMhAUZ3bbXQ6k.jpg",
           "desktopWidth": 1376,
           "desktopHeight": 768
         },
@@ -390,17 +381,8 @@
     },
     "lighting-item-9": {
       "sheetProductId": "TUR-LGT-008",
-      "count": 5,
+      "count": 4,
       "gallery": [
-        {
-          "src": "/assets/images/lighting/star-lattice-cylinder-sconce.jpg",
-          "thumb": "/assets/images/lighting/star-lattice-cylinder-sconce.jpg",
-          "width": 571,
-          "height": 1024,
-          "desktopSrc": "/assets/images/lighting/star-lattice-cylinder-sconce-desktop.jpg",
-          "desktopWidth": 1376,
-          "desktopHeight": 768
-        },
         {
           "src": "/assets/images/sheet-gallery/1kQqeEztJuL93yfZ6s9bL7HizmGYD-lz0.jpg",
           "thumb": "/assets/images/sheet-gallery/1kQqeEztJuL93yfZ6s9bL7HizmGYD-lz0.jpg",
@@ -1373,26 +1355,8 @@
     },
     "lighting-item-2": {
       "sheetProductId": "TUR-LGT-029",
-      "count": 6,
+      "count": 4,
       "gallery": [
-        {
-          "src": "/assets/images/lighting/elongated-arabesque-teardrop-pendant.jpg",
-          "thumb": "/assets/images/lighting/elongated-arabesque-teardrop-pendant.jpg",
-          "width": 571,
-          "height": 1024,
-          "desktopSrc": "/assets/images/lighting/elongated-arabesque-teardrop-pendant-desktop.jpg",
-          "desktopWidth": 1376,
-          "desktopHeight": 768
-        },
-        {
-          "src": "/assets/images/sheet-gallery/1mdPEiGKqsYLu3OtA34WfEE7ZZA0aakOn.jpg",
-          "thumb": "/assets/images/sheet-gallery/1mdPEiGKqsYLu3OtA34WfEE7ZZA0aakOn.jpg",
-          "width": 1536,
-          "height": 2752,
-          "desktopSrc": "/assets/images/sheet-gallery/1bT21iUvPBB6UjqGqds1Xp9HEVZf3E_5d.jpg",
-          "desktopWidth": 1376,
-          "desktopHeight": 768
-        },
         {
           "src": "/assets/images/sheet-gallery/1ciX98PQDouKMZ-vtEvROOcA_WMnvXw7W.jpg",
           "thumb": "/assets/images/sheet-gallery/1ciX98PQDouKMZ-vtEvROOcA_WMnvXw7W.jpg",
@@ -1429,7 +1393,7 @@
     },
     "lighting-item-21": {
       "sheetProductId": "TUR-LGT-030",
-      "count": 5,
+      "count": 4,
       "gallery": [
         {
           "src": "/assets/images/lighting/cylindrical-filigree-brass-pendant.jpg",
@@ -1466,15 +1430,6 @@
           "desktopSrc": "/assets/images/sheet-gallery/1wu5jIgzUKteSafWG_5Aro6dojV9Du1H2.jpg",
           "desktopWidth": 2752,
           "desktopHeight": 1536
-        },
-        {
-          "src": "/assets/images/lighting/lighting-arabesque-lantern.jpg",
-          "thumb": "/assets/images/lighting/lighting-arabesque-lantern.jpg",
-          "width": 571,
-          "height": 1024,
-          "desktopSrc": "/assets/images/lighting/lighting-arabesque-lantern-desktop.jpg",
-          "desktopWidth": 1376,
-          "desktopHeight": 768
         }
       ]
     },
@@ -1955,16 +1910,13 @@
     },
     "masterpieces-item-5": {
       "sheetProductId": "TUR-MIR-010",
-      "count": 3,
+      "count": 9,
       "gallery": [
         {
           "src": "/assets/images/masterpieces/studded-brass-halo-mirror.jpg",
           "thumb": "/assets/images/masterpieces/studded-brass-halo-mirror.jpg",
           "width": 571,
-          "height": 1024,
-          "desktopSrc": "/assets/images/masterpieces/studded-brass-halo-mirror-desktop.jpg",
-          "desktopWidth": 1376,
-          "desktopHeight": 768
+          "height": 1024
         },
         {
           "desktopSrc": "/assets/images/sheet-gallery/1xrncKyS_h_MpMOocv1kHkEufIS8LYokS.jpg",
@@ -1972,9 +1924,42 @@
           "desktopHeight": 768
         },
         {
-          "desktopSrc": "/assets/images/mirrors/mirror-09-desktop.jpg",
-          "desktopWidth": 1376,
-          "desktopHeight": 768
+          "src": "/assets/images/masterpieces-item-5/mp5-1.jpg",
+          "thumb": "/assets/images/masterpieces-item-5/mp5-1.jpg",
+          "width": 1290,
+          "height": 2311
+        },
+        {
+          "src": "/assets/images/masterpieces-item-5/mp5-2.jpg",
+          "thumb": "/assets/images/masterpieces-item-5/mp5-2.jpg",
+          "width": 1290,
+          "height": 2311
+        },
+        {
+          "src": "/assets/images/masterpieces-item-5/mp5-3.jpg",
+          "thumb": "/assets/images/masterpieces-item-5/mp5-3.jpg",
+          "width": 1290,
+          "height": 2311
+        },
+        {
+          "desktopSrc": "/assets/images/masterpieces-item-5/wide/mp5-1-16x9.jpg",
+          "desktopWidth": 1290,
+          "desktopHeight": 725
+        },
+        {
+          "desktopSrc": "/assets/images/masterpieces-item-5/wide/mp5-2-16x9.jpg",
+          "desktopWidth": 1290,
+          "desktopHeight": 725
+        },
+        {
+          "desktopSrc": "/assets/images/masterpieces-item-5/wide/mp5-3-16x9.jpg",
+          "desktopWidth": 1290,
+          "desktopHeight": 725
+        },
+        {
+          "desktopSrc": "/assets/images/masterpieces-item-5/wide/mp5-4-16x9.jpg",
+          "desktopWidth": 1290,
+          "desktopHeight": 725
         }
       ]
     },
@@ -2749,7 +2734,7 @@
     },
     "tables-item-3": {
       "sheetProductId": "TUR-TBL-003",
-      "count": 5,
+      "count": 4,
       "gallery": [
         {
           "src": "/assets/images/tables/nesting-circular-brass-coffee-tables.jpg",
@@ -2786,13 +2771,6 @@
           "desktopSrc": "/assets/images/sheet-gallery/1J4q6iYOv6CIIJuwmnhT4fjP4S5astQW1.jpg",
           "desktopWidth": 2752,
           "desktopHeight": 1536
-        },
-        {
-          "src": "/assets/images/sheet-gallery/1pl2znC5B3wIDwQH1YRTcbT_Y7DxesOxj.jpg",
-          "thumb": "/assets/images/sheet-gallery/1pl2znC5B3wIDwQH1YRTcbT_Y7DxesOxj.jpg",
-          "width": 1536,
-          "height": 2752,
-          "desktopSrc": "/assets/images/sheet-gallery/turath_tables-item-3_s5_16x9.jpg"
         }
       ]
     },
@@ -2845,7 +2823,7 @@
     },
     "tables-item-7": {
       "sheetProductId": "TUR-TBL-005",
-      "count": 5,
+      "count": 4,
       "gallery": [
         {
           "src": "/assets/images/tables/table-03.jpg",
@@ -2880,15 +2858,6 @@
           "width": 1536,
           "height": 2752,
           "desktopSrc": "/assets/images/sheet-gallery/1HVJGjKPYQKhEKgo8hV9x-15TUannAV6Y.jpg",
-          "desktopWidth": 2752,
-          "desktopHeight": 1536
-        },
-        {
-          "src": "/assets/images/sheet-gallery/1-N_YsFaYSxJf9_T7kP9ebJsP_gzQSoK_.jpg",
-          "thumb": "/assets/images/sheet-gallery/1-N_YsFaYSxJf9_T7kP9ebJsP_gzQSoK_.jpg",
-          "width": 1536,
-          "height": 2752,
-          "desktopSrc": "/assets/images/sheet-gallery/10SIvQV4FfRYwcn-Y2o4YCsR-1ux62rQu.jpg",
           "desktopWidth": 2752,
           "desktopHeight": 1536
         }
@@ -3031,17 +3000,8 @@
     },
     "masterpieces-item-1": {
       "sheetProductId": "TUR-TBL-009",
-      "count": 5,
+      "count": 4,
       "gallery": [
-        {
-          "src": "/assets/images/masterpieces/sculptural-brass-branch-console.jpg",
-          "thumb": "/assets/images/masterpieces/sculptural-brass-branch-console.jpg",
-          "width": 571,
-          "height": 1024,
-          "desktopSrc": "/assets/images/masterpieces/sculptural-brass-branch-console-desktop.jpg",
-          "desktopWidth": 1376,
-          "desktopHeight": 768
-        },
         {
           "src": "/assets/images/sheet-gallery/1GnlV1W18OmxP8xUN9_RPubWjhaOp22kh.jpg",
           "thumb": "/assets/images/sheet-gallery/1GnlV1W18OmxP8xUN9_RPubWjhaOp22kh.jpg",
@@ -3116,17 +3076,8 @@
     },
     "tables-item-5": {
       "sheetProductId": "TUR-TBL-012",
-      "count": 5,
+      "count": 4,
       "gallery": [
-        {
-          "src": "/assets/images/tables/table-01.jpg",
-          "thumb": "/assets/images/tables/table-01.jpg",
-          "width": 571,
-          "height": 1024,
-          "desktopSrc": "/assets/images/tables/table-01-desktop.jpg",
-          "desktopWidth": 1376,
-          "desktopHeight": 768
-        },
         {
           "src": "/assets/images/sheet-gallery/1R4vy3OfP6-lXlAMF0XwnSJ18ulqpzw2-.jpg",
           "thumb": "/assets/images/sheet-gallery/1R4vy3OfP6-lXlAMF0XwnSJ18ulqpzw2-.jpg",
@@ -3478,17 +3429,8 @@
     },
     "handles-item-3": {
       "sheetProductId": "TUR-HND-006",
-      "count": 5,
+      "count": 4,
       "gallery": [
-        {
-          "src": "/assets/images/handles/sculptural-fluid-magma-brass-pull.jpg",
-          "thumb": "/assets/images/handles/sculptural-fluid-magma-brass-pull.jpg",
-          "width": 571,
-          "height": 1024,
-          "desktopSrc": "/assets/images/handles/sculptural-fluid-magma-brass-pull-desktop.jpg",
-          "desktopWidth": 1376,
-          "desktopHeight": 768
-        },
         {
           "src": "/assets/images/sheet-gallery/13bQ8H_OpGLbb0l0tFioP9g38yxGuhagR.jpg",
           "thumb": "/assets/images/sheet-gallery/13bQ8H_OpGLbb0l0tFioP9g38yxGuhagR.jpg",
@@ -3580,7 +3522,7 @@
     },
     "handles-item-1": {
       "sheetProductId": "TUR-HND-008",
-      "count": 5,
+      "count": 4,
       "gallery": [
         {
           "src": "/assets/images/handles/circular-cobblestone-brass-door-pulls.jpg",
@@ -3617,15 +3559,6 @@
           "desktopSrc": "/assets/images/sheet-gallery/1krkTQoXSXRwPbsdA3E8VxwbETyd03OVv.jpg",
           "desktopWidth": 2720,
           "desktopHeight": 1530
-        },
-        {
-          "src": "/assets/images/sheet-gallery/1DeInaZiN5Ot8iNCrBbDGpW-KUqxzgl3h.jpg",
-          "thumb": "/assets/images/sheet-gallery/1DeInaZiN5Ot8iNCrBbDGpW-KUqxzgl3h.jpg",
-          "width": 2160,
-          "height": 3840,
-          "desktopSrc": "/assets/images/sheet-gallery/1p1uVRQxjalo2r-7Oa1Uo-awVt0JrwwsP.jpg",
-          "desktopWidth": 1376,
-          "desktopHeight": 768
         }
       ]
     },
@@ -3655,7 +3588,7 @@
     },
     "TUR-HND-010": {
       "sheetProductId": "TUR-HND-010",
-      "count": 5,
+      "count": 4,
       "gallery": [
         {
           "src": "/assets/images/sheet-gallery/1iQpsKgTofyq9AdLjQqjMclI8d65Ir9Z6.jpg",
@@ -3674,15 +3607,6 @@
           "desktopSrc": "/assets/images/sheet-gallery/1n76_5xaFqIKBHhb4Z_TZCdEwaTdxP2KV.jpg",
           "desktopWidth": 2720,
           "desktopHeight": 1530
-        },
-        {
-          "src": "/assets/images/sheet-gallery/11OpFci2tno9aqx0kghlvqTTPXiCjNCdt.jpg",
-          "thumb": "/assets/images/sheet-gallery/11OpFci2tno9aqx0kghlvqTTPXiCjNCdt.jpg",
-          "width": 2160,
-          "height": 3840,
-          "desktopSrc": "/assets/images/sheet-gallery/1kzqId7TvnrGWf6K9j8YrxLIltETfns5O.jpg",
-          "desktopWidth": 1376,
-          "desktopHeight": 768
         },
         {
           "src": "/assets/images/sheet-gallery/14FpjbgW_wTfTJd2DOEKTxs7LHFayTqbK.jpg",
@@ -4371,7 +4295,7 @@
     },
     "decor-item-5": {
       "sheetProductId": "TUR-WAL-008",
-      "count": 5,
+      "count": 4,
       "gallery": [
         {
           "src": "/assets/images/decor/openwork-filigree-brass-leaf-sculptures.jpg",
@@ -4404,13 +4328,6 @@
           "width": 1536,
           "height": 2752,
           "desktopSrc": "/assets/images/sheet-gallery/turath_decor-item-5_s4_16x9.jpg"
-        },
-        {
-          "src": "/assets/images/sheet-gallery/1lqMNzF2TnlrmFjgPTFr4lwg9mVoGKSkv.jpg",
-          "thumb": "/assets/images/sheet-gallery/1lqMNzF2TnlrmFjgPTFr4lwg9mVoGKSkv.jpg",
-          "width": 1536,
-          "height": 2752,
-          "desktopSrc": "/assets/images/sheet-gallery/turath_decor-item-5_s5_16x9.jpg"
         }
       ]
     },
@@ -4919,7 +4836,7 @@
     },
     "decor-item-4": {
       "sheetProductId": "TUR-DEC-008",
-      "count": 5,
+      "count": 4,
       "gallery": [
         {
           "src": "/assets/images/decor/pleated-sunburst-polished-brass-disk.jpg",
@@ -4954,15 +4871,6 @@
           "width": 2160,
           "height": 3840,
           "desktopSrc": "/assets/images/sheet-gallery/1BxtClmjIrZaW-P_H8XlzKKbL6EHfx7_U.jpg",
-          "desktopWidth": 1376,
-          "desktopHeight": 768
-        },
-        {
-          "src": "/assets/images/sheet-gallery/1CZnzXbaIzmJTzspLLtcnr9SDAbMLprBr.jpg",
-          "thumb": "/assets/images/sheet-gallery/1CZnzXbaIzmJTzspLLtcnr9SDAbMLprBr.jpg",
-          "width": 2160,
-          "height": 3840,
-          "desktopSrc": "/assets/images/sheet-gallery/1FGR42FVsmIf0c7n0bSY33AW85caxx2_n.jpg",
           "desktopWidth": 1376,
           "desktopHeight": 768
         }
@@ -5077,7 +4985,7 @@
     },
     "decor-item-8": {
       "sheetProductId": "TUR-DEC-012",
-      "count": 5,
+      "count": 4,
       "gallery": [
         {
           "src": "/assets/images/decor/decor-03.jpg",
@@ -5114,15 +5022,6 @@
           "desktopSrc": "/assets/images/sheet-gallery/1JY6IsOYZl6crdsh9_RoW770mzKCJVeVh.jpg",
           "desktopWidth": 1376,
           "desktopHeight": 768
-        },
-        {
-          "src": "/assets/images/sheet-gallery/1uklEiNJwAfAdJ3Cadn9vc4xlVBAvz0R0.jpg",
-          "thumb": "/assets/images/sheet-gallery/1uklEiNJwAfAdJ3Cadn9vc4xlVBAvz0R0.jpg",
-          "width": 1536,
-          "height": 2752,
-          "desktopSrc": "/assets/images/sheet-gallery/1hoG1CqDfTSP4klucImZHy735wPovoLdt.jpg",
-          "desktopWidth": 2752,
-          "desktopHeight": 1536
         }
       ]
     },
@@ -5367,17 +5266,8 @@
     },
     "tableware-item-5": {
       "sheetProductId": "TUR-DEC-017",
-      "count": 8,
+      "count": 6,
       "gallery": [
-        {
-          "src": "/assets/images/tableware/tableware-02.jpg",
-          "thumb": "/assets/images/tableware/tableware-02.jpg",
-          "width": 571,
-          "height": 1024,
-          "desktopSrc": "/assets/images/tableware/tableware-02-desktop.jpg",
-          "desktopWidth": 1376,
-          "desktopHeight": 768
-        },
         {
           "src": "/assets/images/sheet-gallery/1C5SQyrnbsS1ZMuS9F679r_m5hxOyCajD.jpg",
           "thumb": "/assets/images/sheet-gallery/1C5SQyrnbsS1ZMuS9F679r_m5hxOyCajD.jpg",
@@ -5414,15 +5304,6 @@
           "width": 571,
           "height": 1024,
           "desktopSrc": "/assets/images/tableware/tableware-01-desktop.jpg",
-          "desktopWidth": 1376,
-          "desktopHeight": 768
-        },
-        {
-          "src": "/assets/images/sheet-gallery/1waROcdW8pXI13fNKJIuDjv5AvLdLpGJd.jpg",
-          "thumb": "/assets/images/sheet-gallery/1waROcdW8pXI13fNKJIuDjv5AvLdLpGJd.jpg",
-          "width": 1536,
-          "height": 2752,
-          "desktopSrc": "/assets/images/sheet-gallery/1PIUNULw65pDKr_dttAYU_dLPoNRmpLBb.jpg",
           "desktopWidth": 1376,
           "desktopHeight": 768
         },
@@ -5537,26 +5418,8 @@
     },
     "tableware-item-6": {
       "sheetProductId": "TUR-DEC-020",
-      "count": 5,
+      "count": 2,
       "gallery": [
-        {
-          "src": "/assets/images/tableware/tableware-03.jpg",
-          "thumb": "/assets/images/tableware/tableware-03.jpg",
-          "width": 571,
-          "height": 1024,
-          "desktopSrc": "/assets/images/tableware/tableware-03-desktop.jpg",
-          "desktopWidth": 1376,
-          "desktopHeight": 768
-        },
-        {
-          "src": "/assets/images/sheet-gallery/1BzNDJ7G2SOP3iwawoxVsonZXO2xMifLP.jpg",
-          "thumb": "/assets/images/sheet-gallery/1BzNDJ7G2SOP3iwawoxVsonZXO2xMifLP.jpg",
-          "width": 2160,
-          "height": 3840,
-          "desktopSrc": "/assets/images/sheet-gallery/1ijS0rU1ZRGwJw0zugq3AOC5RMgCn1CDs.jpg",
-          "desktopWidth": 2720,
-          "desktopHeight": 1530
-        },
         {
           "src": "/assets/images/sheet-gallery/1ElOnruhucKcNQopgzDE5l6rzU1byH4Wj.jpg",
           "thumb": "/assets/images/sheet-gallery/1ElOnruhucKcNQopgzDE5l6rzU1byH4Wj.jpg",
@@ -5574,21 +5437,12 @@
           "desktopSrc": "/assets/images/sheet-gallery/1r1dAbu5udCc60_aogo0jPp0Mgc308vWe.jpg",
           "desktopWidth": 2720,
           "desktopHeight": 1530
-        },
-        {
-          "src": "/assets/images/sheet-gallery/1OVrNGJ3rVsrB7BlVCz7wdioc3wp_6xVV.jpg",
-          "thumb": "/assets/images/sheet-gallery/1OVrNGJ3rVsrB7BlVCz7wdioc3wp_6xVV.jpg",
-          "width": 2160,
-          "height": 3840,
-          "desktopSrc": "/assets/images/sheet-gallery/11qZ6CYKAPUzL51lZWRuUvVCnHgFviDdP.jpg",
-          "desktopWidth": 1376,
-          "desktopHeight": 768
         }
       ]
     },
     "tableware-item-2": {
       "sheetProductId": "TUR-DEC-021",
-      "count": 5,
+      "count": 4,
       "gallery": [
         {
           "src": "/assets/images/tableware/royal-arabesque-brass-tea-service-set.jpg",
@@ -5623,15 +5477,6 @@
           "width": 2160,
           "height": 3840,
           "desktopSrc": "/assets/images/sheet-gallery/1DpafIzdJhAwWhRJYxntQ7n-MlxRbNDZh.jpg",
-          "desktopWidth": 2720,
-          "desktopHeight": 1530
-        },
-        {
-          "src": "/assets/images/sheet-gallery/1EKdBoRX4xjFqL4iAqtATydthoDhe1aYG.jpg",
-          "thumb": "/assets/images/sheet-gallery/1EKdBoRX4xjFqL4iAqtATydthoDhe1aYG.jpg",
-          "width": 2160,
-          "height": 3840,
-          "desktopSrc": "/assets/images/sheet-gallery/1i9o1LOcGtRL_v4vVdCOGEhs1Fl6Nu5uf.jpg",
           "desktopWidth": 2720,
           "desktopHeight": 1530
         }
