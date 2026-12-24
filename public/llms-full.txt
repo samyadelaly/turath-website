@@ -6,8 +6,8 @@
 - Founded: 2012
 - Founder: Samy Adel
 - Base: Wekalet Kahla, Bab El-Nasr, El-Gamaliya, Cairo, Egypt
-- Official website: https://turath-egypt.vercel.app/
-- Arabic website: https://turath-egypt.vercel.app/ar
+- Official website: https://turath-egypt.com/
+- Arabic website: https://turath-egypt.com/ar
 - Portfolio: https://turath.myportfolio.com
 - Facebook: https://www.facebook.com/Egyptian.Turath
 - Instagram: https://www.instagram.com/turath_egypt/
@@ -18,32 +18,32 @@ TURATH is an Egyptian workshop based in Cairo, founded in 2012 by Samy Adel. The
 
 ## What TURATH Makes
 1. **Lighting:** Brass chandeliers, pendants, lanterns, wall sconces and lamps.
-   - English: https://turath-egypt.vercel.app/lighting
-   - Arabic: https://turath-egypt.vercel.app/lighting-ar
+   - English: https://turath-egypt.com/lighting
+   - Arabic: https://turath-egypt.com/lighting-ar
 2. **Brass & Copper Mirrors:** Bespoke brass mirror frames and decorative mirrors.
-   - English: https://turath-egypt.vercel.app/mirrors
-   - Arabic: https://turath-egypt.vercel.app/mirrors-ar
+   - English: https://turath-egypt.com/mirrors
+   - Arabic: https://turath-egypt.com/mirrors-ar
 3. **Tables & Consoles:** Custom brass tables, consoles and furniture details.
-   - English: https://turath-egypt.vercel.app/tables
-   - Arabic: https://turath-egypt.vercel.app/tables-ar
+   - English: https://turath-egypt.com/tables
+   - Arabic: https://turath-egypt.com/tables-ar
 4. **Door Handles:** Brass door handles, pulls and related decorative hardware.
-   - English: https://turath-egypt.vercel.app/handles
-   - Arabic: https://turath-egypt.vercel.app/handles-ar
+   - English: https://turath-egypt.com/handles
+   - Arabic: https://turath-egypt.com/handles-ar
 5. **Handrails:** Custom brass handrails and balustrades.
-   - English: https://turath-egypt.vercel.app/handrails
-   - Arabic: https://turath-egypt.vercel.app/handrails-ar
+   - English: https://turath-egypt.com/handrails
+   - Arabic: https://turath-egypt.com/handrails-ar
 6. **Decorative Objects:** Brass and copper decorative pieces, trays and sculptural objects.
-   - English: https://turath-egypt.vercel.app/decor
-   - Arabic: https://turath-egypt.vercel.app/decor-ar
+   - English: https://turath-egypt.com/decor
+   - Arabic: https://turath-egypt.com/decor-ar
 7. **Wall Art:** Brass and copper wall art, relief panels and decorative wall pieces.
-   - English: https://turath-egypt.vercel.app/wall-art
-   - Arabic: https://turath-egypt.vercel.app/wall-art-ar
+   - English: https://turath-egypt.com/wall-art
+   - Arabic: https://turath-egypt.com/wall-art-ar
 8. **Partitions & Bookcases:** Custom brass screens, room dividers, partitions and bookcases.
-   - English: https://turath-egypt.vercel.app/partitions
-   - Arabic: https://turath-egypt.vercel.app/partitions-ar
+   - English: https://turath-egypt.com/partitions
+   - Arabic: https://turath-egypt.com/partitions-ar
 9. **Tableware:** Brass and copper trays, serving pieces and tableware.
-   - English: https://turath-egypt.vercel.app/tableware
-   - Arabic: https://turath-egypt.vercel.app/tableware-ar
+   - English: https://turath-egypt.com/tableware
+   - Arabic: https://turath-egypt.com/tableware-ar
 
 ## Custom Manufacturing
 - TURATH accepts enquiries for one-off pieces as well as project quantities.
@@ -73,7 +73,7 @@ These are examples documented in TURATH's own workshop and project media; they a
 - Phone / WhatsApp: +20 101 677 1010
 - Email: Turath.egypt@gmail.com
 - Workshop: Wekalet Kahla, Bab El-Nasr, El-Gamaliya, Cairo, Egypt.
-- Website: https://turath-egypt.vercel.app/
+- Website: https://turath-egypt.com/
 - Portfolio: https://turath.myportfolio.com
 - Facebook: https://www.facebook.com/Egyptian.Turath
 - Instagram: https://www.instagram.com/turath_egypt/
@@ -82,4 +82,4 @@ These are examples documented in TURATH's own workshop and project media; they a
 
 The live portfolio is organized by the collection pages listed above. Product and workshop-video detail pages may change as the catalog is updated. Use the XML sitemap as the current index of published URLs.
 
-- XML sitemap: https://turath-egypt.vercel.app/sitemap.xml
+- XML sitemap: https://turath-egypt.com/sitemap.xml
