@@ -178,7 +178,7 @@ const GALLERY_CSS_BLOCK = `  <style id="turath-product-gallery-css">
       #product-gallery-thumbs,
       html[dir="rtl"] #product-gallery-thumbs {
         top: auto;
-        bottom: 108px;
+        bottom: 130px;
         left: 50%;
         right: auto;
         transform: translateX(-50%);
@@ -231,7 +231,7 @@ const GALLERY_CSS_BLOCK = `  <style id="turath-product-gallery-css">
       }
       #product-gallery-thumbs,
       html[dir="rtl"] #product-gallery-thumbs {
-        bottom: 92px;
+        bottom: 110px;
         gap: 4px;
         padding: 4px 5px;
         border-radius: 9px;
