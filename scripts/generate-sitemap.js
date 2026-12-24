@@ -7,7 +7,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 
-const BASE_URL = 'https://turath-egypt.com';
+const BASE_URL = 'https://www.turath-egypt.com';
 const productsDataPath = path.join(rootDir, 'data', 'products.json');
 const publicDir = path.join(rootDir, 'public');
 const distDir = path.join(rootDir, 'dist');
@@ -163,7 +163,7 @@ User-agent: YouBot
 Allow: /
 
 # Sitemap Location
-Sitemap: https://turath-egypt.com/sitemap.xml
+Sitemap: https://www.turath-egypt.com/sitemap.xml
 `;
 
 fs.mkdirSync(publicDir, { recursive: true });
