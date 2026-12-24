@@ -83,6 +83,11 @@ for (const [categoryKey, categoryData] of Object.entries(data.categories)) {
     urls.push({
       loc,
     });
+    if (categoryKey !== 'action') {
+      urls.push({
+        loc: `${BASE_URL}/ar/products/${productId}/`,
+      });
+    }
     productCount++;
   }
 }
