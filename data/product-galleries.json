@@ -1910,7 +1910,7 @@
     },
     "masterpieces-item-5": {
       "sheetProductId": "TUR-MIR-010",
-      "count": 10,
+      "count": 8,
       "gallery": [
         {
           "src": "/assets/images/masterpieces/studded-brass-halo-mirror.jpg",
@@ -1942,12 +1942,6 @@
           "height": 2311
         },
         {
-          "src": "/assets/images/masterpieces-item-5/mp5-4.jpg",
-          "thumb": "/assets/images/masterpieces-item-5/mp5-4.jpg",
-          "width": 1290,
-          "height": 2311
-        },
-        {
           "desktopSrc": "/assets/images/masterpieces-item-5/wide/mp5-1-16x9.jpg",
           "desktopWidth": 1290,
           "desktopHeight": 725
@@ -1959,11 +1953,6 @@
         },
         {
           "desktopSrc": "/assets/images/masterpieces-item-5/wide/mp5-3-16x9.jpg",
-          "desktopWidth": 1290,
-          "desktopHeight": 725
-        },
-        {
-          "desktopSrc": "/assets/images/masterpieces-item-5/wide/mp5-4-16x9.jpg",
           "desktopWidth": 1290,
           "desktopHeight": 725
         }
