@@ -422,7 +422,7 @@ for (const [name, content] of [['llms.txt', llmsTxt], ['llms-full.txt', llmsFull
 if (failures === 0) {
   console.log(
     `SEO output validation PASSED: 2 homepages, ${categoryFiles.length} categories, ` +
-    `${thingPageSchemaCount} Thing entities with no retail offers or prices, ` +
+    `${productPageSchemaCount} Product entities with no retail offers or prices, ` +
     `${videoSchemaCount} VideoObject schemas, ${sitemapUrls.length} sitemap URLs; no misleading Merchant feed.`
   );
 } else {
