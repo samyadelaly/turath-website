@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 const ROOT = process.cwd();
-const BASE = 'https://turath-egypt.vercel.app';
+const BASE = 'https://www.turath-egypt.com';
 const ORG_ID = BASE + '/#organization';
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/products.json'), 'utf8'));
 const cats = data.categories || {};
@@ -92,8 +92,8 @@ function actionProductLanguage(s) {
     "descEl.setAttribute('dir', window.__TURATH_PRODUCT_LANGUAGE === 'ar' ? 'rtl' : 'ltr');"
   ].join('\n        '));
   s = s.replace(
-    "const shareUrl = 'https://turath-egypt.vercel.app/' + pageName + '?film=' + currentIndex;",
-    "const shareUrl = window.location.pathname.includes('/products/') ? (window.location.origin + window.location.pathname + (window.__TURATH_PRODUCT_LANGUAGE === 'ar' ? '?lang=ar' : '')) : ('https://turath-egypt.vercel.app/' + pageName + '?film=' + currentIndex);"
+    "const shareUrl = 'https://www.turath-egypt.com/' + pageName + '?film=' + currentIndex;",
+    "const shareUrl = window.location.pathname.includes('/products/') ? (window.location.origin + window.location.pathname + (window.__TURATH_PRODUCT_LANGUAGE === 'ar' ? '?lang=ar' : '')) : ('https://www.turath-egypt.com/' + pageName + '?film=' + currentIndex);"
   );
   s = s.replace(
     "const shareTitle = film.title + ' | Turath Egypt';",
@@ -134,9 +134,13 @@ function ensureArabicFont(s) {
   ].join('\n');
   return s.replace('</head>', assets + '\n</head>');
 }
-function preserveArabicProductLinks(s) {
+function preserveArabicProductLinks(s, file) {
   if (!/<html[^>]*lang=["']ar["']/i.test(s)) return s;
-  return s.replace(/href=(["'])(\/products\/[a-z0-9-]+\/?)(\1)/gi, (m, q, url) => 'href=' + q + url + '?lang=ar' + q);
+  const isActionPage = /[\\/]action-ar\.html$/i.test(file);
+  return s.replace(/href=(["'])(\/products\/[a-z0-9-]+\/?)(\1)/gi, (m, q, url) => {
+    const localizedUrl = isActionPage ? url + '?lang=ar' : url.replace(/^\/products\//, '/ar/products/');
+    return 'href=' + q + localizedUrl + q;
+  });
 }
 function fillCatalog(s, item) {
   const arr = readArray(s, '__turathCatalog');
@@ -207,10 +211,12 @@ function repair(file) {
     const item = allItems.find(x => x.id === productMatch[1]);
     if (item) { s = fillCatalog(s, item); s = ensureArabicFont(s); }
   }
-  s = preserveArabicProductLinks(s);
+  s = preserveArabicProductLinks(s, file);
   if (/products(?:\.html|[\\/]index\.html)$/i.test(file)) s = fixCards(s);
   s = unifyOrg(s);
   s = s.replace(/<source\b(?=[^>]*data-src=["']\/video\/commute\.webm["'])[^>]*\/?>/gi, () => { stats.commuteRefsRemoved++; return ''; });
+  // Final domain guard runs after all audit repairs so legacy static pages cannot reintroduce Vercel URLs.
+  s = s.replace(/turath-egypt\.vercel\.app/gi, 'www.turath-egypt.com');
   fs.writeFileSync(file, s, 'utf8');
 }
 const done = new Set();

@@ -60,4 +60,4 @@ User-agent: YouBot
 Allow: /
 
 # Sitemap Location
-Sitemap: https://turath-egypt.vercel.app/sitemap.xml
+Sitemap: https://www.turath-egypt.com/sitemap.xml
