@@ -1314,7 +1314,7 @@ for (const cat of CATEGORIES) {
 
     // Publish explicit language alternates and an independently rendered Arabic page.
     let arabicPageHtml = '';
-    if (!isActionVideo) {
+    if (!isActionVideo && !item.canonicalId && !item.canonicalUrl && !item.isShowcaseOf) {
       const alternateLinks = [
         `<link rel="alternate" hreflang="en" href="${canonicalTargetUrl}">`,
         `<link rel="alternate" hreflang="ar" href="${arabicCanonicalTargetUrl}">`,
