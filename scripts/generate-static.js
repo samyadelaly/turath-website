@@ -343,6 +343,45 @@ function writeCategoryDataFiles(slug, inherited) {
   }
 }
 
+// Keep the visible slider copy, product-page metadata, and lazy-loaded category
+// payload on the same approved catalog source. Preserve every media/gallery field
+// and leave legacy-only slider entries untouched; they are outside the active catalog.
+function mergeCatalogCopyIntoSlides(slides, catalogItems, categorySlug) {
+  const catalogById = new Map((catalogItems || []).map((item) => [item && item.id, item]));
+  const matchedIds = new Set();
+  const merged = slides.map((slide) => {
+    const catalogItem = catalogById.get(slide && slide.id)
+      || ((catalogItems || []).find((item) => item && slide && item.sheetProductId && item.sheetProductId === slide.sheetProductId));
+    if (!catalogItem) return slide;
+    matchedIds.add(catalogItem.id);
+
+    const title = catalogItem.title || slide.titleEn || slide.title || '';
+    const titleAr = catalogItem.titleAr || slide.titleAr || '';
+    const description = catalogItem.description || catalogItem.desc || slide.descEn || slide.desc || '';
+    const descriptionAr = catalogItem.descriptionAr || catalogItem.descAr || slide.descAr || '';
+
+    return {
+      ...slide,
+      title,
+      titleEn: title,
+      titleAr,
+      desc: description,
+      description,
+      descEn: description,
+      descAr: descriptionAr,
+      descriptionAr
+    };
+  });
+
+  const unmatchedCatalogIds = (catalogItems || [])
+    .filter((item) => item && !matchedIds.has(item.id))
+    .map((item) => item.id);
+  if (unmatchedCatalogIds.length) {
+    throw new Error(`[generate-static] Approved catalog records missing from ${categorySlug} slider: ${unmatchedCatalogIds.join(', ')}`);
+  }
+  return merged;
+}
+
 function buildProductDataBootstrap({ productId, categorySlug, slideCount }) {
   return `
   <script>
@@ -854,6 +893,9 @@ for (const cat of CATEGORIES) {
         items,
         catalog: catalogFound ? parseJsArrayLiteral(catalogFound.text) : null
       };
+      // The inline category slider can lag behind data/products.json. Merge only
+      // approved text fields from the catalog while preserving the verified media.
+      inheritedData.items = mergeCatalogCopyIntoSlides(inheritedData.items, catItems, cat.slug);
       break;
     }
     if (inheritedData) {
