@@ -258,7 +258,9 @@ for (const item of allItems) {
   const pageTwitterUrl = html.match(/<meta\s+name="twitter:url"\s+content="([^"]+)"/i)?.[1] || '';
   const pageOgType = html.match(/<meta\s+property="og:type"\s+content="([^"]+)"/i)?.[1] || '';
   const expectedPageCanonical = item.isShowcaseOf || (item.canonicalUrl ? `${baseUrl}${item.canonicalUrl}` : `${baseUrl}/products/${item.id}/`);
-  if (item._catSlug !== 'action') {
+  // Independent Arabic pages are generated only for canonical physical products;
+  // showcase aliases keep their canonical target and must not be required to duplicate it.
+  if (item._catSlug !== 'action' && !item.canonicalId && !item.canonicalUrl && !item.isShowcaseOf) {
     const arabicHtml = readDist(path.join('ar', 'products', item.id, 'index.html'));
     const expectedArabicCanonical = expectedPageCanonical.replace(baseUrl + '/products/', baseUrl + '/ar/products/');
     const arabicCanonical = arabicHtml.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1] || '';
