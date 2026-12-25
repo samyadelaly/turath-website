@@ -109,7 +109,7 @@ export default async function handler(req, res) {
     }
 
     const publicContactEmail = 'Turath@turath-egypt.com';
-    const recipientEmail = process.env.CONTACT_TO_EMAIL || process.env.CONTACT_EMAIL || publicContactEmail;
+    const recipientEmail = process.env.CONTACT_TO_EMAIL || publicContactEmail;
     const smtpUser = process.env.SMTP_USER || process.env.CONTACT_EMAIL || 'Turath.egypt@gmail.com';
     const emailApiKey = (process.env.EMAIL_SERVICE_API_KEY || '').replace(/\s+/g, '');
 
