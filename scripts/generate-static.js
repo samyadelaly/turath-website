@@ -1521,8 +1521,16 @@ const masterCatalogHtml = `<!DOCTYPE html>
   </script>
 
   <style>
-    body { background-color: #0A0A0A; color: #E5E5E5; font-family: 'Inter', sans-serif; }
-    h1, h2, h3, .brand-font { font-family: 'Cinzel', serif; }
+    body { background-color: #0A0A0A; color: #E5E5E5; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    h1, h2, h3, .brand-font { font-family: 'Cinzel', Georgia, serif; }
+    .turath-portfolio-intro { min-height: 156px; }
+    .turath-portfolio-intro p { min-height: 72px; }
+    .turath-portfolio-cats { min-height: 220px; }
+    @media (min-width: 768px) {
+      .turath-portfolio-intro { min-height: 170px; }
+      .turath-portfolio-intro p { min-height: 52px; }
+      .turath-portfolio-cats { min-height: 150px; }
+    }
   </style>
 </head>
 <body class="min-h-screen bg-[#0A0A0A] text-white/90 selection:bg-[#D7C797] selection:text-black">
@@ -1536,7 +1544,7 @@ const masterCatalogHtml = `<!DOCTYPE html>
   </header>
 
   <main class="max-w-7xl mx-auto px-6 py-12 md:py-16">
-    <div class="text-center max-w-3xl mx-auto mb-16">
+    <div class="turath-portfolio-intro text-center max-w-3xl mx-auto mb-16">
       <p class="text-xs md:text-sm font-semibold tracking-[0.3em] uppercase text-[#D7C797] mb-3">CAIRO WORKSHOP</p>
       <h1 class="text-3xl md:text-5xl font-bold tracking-wider uppercase text-white mb-6">TURATH Portfolio</h1>
       <p class="text-white/70 text-sm md:text-base leading-relaxed">
@@ -1545,7 +1553,7 @@ const masterCatalogHtml = `<!DOCTYPE html>
     </div>
 
     <!-- Category Direct Links -->
-    <section class="mb-16">
+    <section class="turath-portfolio-cats mb-16">
       <h2 class="text-sm font-semibold tracking-[0.25em] uppercase text-white/50 mb-6 text-center">Bespoke Collections</h2>
       <div class="flex flex-wrap justify-center gap-3">
         ${CATEGORIES.map(c => `
