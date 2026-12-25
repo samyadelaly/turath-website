@@ -8,7 +8,6 @@
 - Base: Wekalet Kahla, Bab El-Nasr, El-Gamaliya, Cairo, Egypt
 - Official website: https://www.turath-egypt.com/
 - Arabic website: https://www.turath-egypt.com/ar
-- Portfolio: https://turath.myportfolio.com
 - Facebook: https://www.facebook.com/Egyptian.Turath
 - Instagram: https://www.instagram.com/turath_egypt/
 - Phone / WhatsApp: +20 101 677 1010
@@ -74,7 +73,6 @@ These are examples documented in TURATH's own workshop and project media; they a
 - Email: Turath@turath-egypt.com
 - Workshop: Wekalet Kahla, Bab El-Nasr, El-Gamaliya, Cairo, Egypt.
 - Website: https://www.turath-egypt.com/
-- Portfolio: https://turath.myportfolio.com
 - Facebook: https://www.facebook.com/Egyptian.Turath
 - Instagram: https://www.instagram.com/turath_egypt/
 
