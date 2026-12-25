@@ -108,7 +108,9 @@ export default async function handler(req, res) {
       });
     }
 
-    const contactEmail = process.env.CONTACT_EMAIL || 'Turath.egypt@gmail.com';
+    const publicContactEmail = 'Turath@turath-egypt.com';
+    const recipientEmail = process.env.CONTACT_TO_EMAIL || process.env.CONTACT_EMAIL || publicContactEmail;
+    const smtpUser = process.env.SMTP_USER || process.env.CONTACT_EMAIL || 'Turath.egypt@gmail.com';
     const emailApiKey = (process.env.EMAIL_SERVICE_API_KEY || '').replace(/\s+/g, '');
 
     if (!emailApiKey) {
@@ -122,7 +124,7 @@ export default async function handler(req, res) {
     const transporter = nodemailer.createTransport({
       service: 'gmail',
       auth: {
-        user: contactEmail,
+        user: smtpUser,
         pass: emailApiKey
       }
     });
@@ -135,8 +137,8 @@ export default async function handler(req, res) {
     const safeSubjectName = name.replace(/[\r\n]+/g, ' ').slice(0, 120);
 
     const mailOptions = {
-      from: `"Turath Egypt Inquiries" <${contactEmail}>`,
-      to: contactEmail,
+      from: `"Turath Egypt Inquiries" <${smtpUser}>`,
+      to: recipientEmail,
       replyTo: email,
       subject: `New Bespoke Inquiry from ${safeSubjectName}`,
       text: `New Custom Inquiry - Turath Egypt\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nMaterial: ${material || 'N/A'}\n\nProject Details:\n${message}\n\nSubmitted at: ${new Date().toISOString()}`,
@@ -187,7 +189,7 @@ export default async function handler(req, res) {
     console.error('[NODEMAILER ERROR]:', error);
     return sendJson(500, {
       success: false,
-      error: 'An error occurred while sending your message. Please try again or contact us directly at Turath.egypt@gmail.com.'
+      error: 'An error occurred while sending your message. Please try again or contact us directly at Turath@turath-egypt.com.'
     });
   }
 }

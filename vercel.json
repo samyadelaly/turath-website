@@ -2,14 +2,25 @@
   "cleanUrls": true,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/",
       "has": [
         {
           "type": "host",
-          "value": "turath-egypt\\.vercel\\.app"
+          "value": "^turath-egypt\\.vercel\\.app$"
         }
       ],
-      "destination": "https://www.turath-egypt.com/:path*",
+      "destination": "https://www.turath-egypt.com/",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "^turath-egypt\\.vercel\\.app$"
+        }
+      ],
+      "destination": "https://www.turath-egypt.com/$1",
       "permanent": true
     },
     {
