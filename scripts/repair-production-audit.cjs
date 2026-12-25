@@ -216,7 +216,7 @@ function repair(file) {
   s = unifyOrg(s);
   s = s.replace(/<source\b(?=[^>]*data-src=["']\/video\/commute\.webm["'])[^>]*\/?>/gi, () => { stats.commuteRefsRemoved++; return ''; });
   // Final domain guard runs after all audit repairs so legacy static pages cannot reintroduce Vercel URLs.
-  s = s.replace(/https?:\/\/(?:www\.)?turath-egypt\.vercel\.app/gi, BASE);
+  s = s.replace(/turath-egypt\.vercel\.app/gi, 'www.turath-egypt.com');
   fs.writeFileSync(file, s, 'utf8');
 }
 const done = new Set();
