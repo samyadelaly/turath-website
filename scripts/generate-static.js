@@ -1335,8 +1335,8 @@ for (const cat of CATEGORIES) {
         .replace(/<meta\s+name="twitter:url"\s+content="[^"]*"/i, `<meta name="twitter:url" content="${arabicCanonicalTargetUrl}"`)
         .replace(/<meta\s+name="twitter:title"\s+content="[^"]*"/i, `<meta name="twitter:title" content="${escapeHtml(arabicSeoTitle)}"`)
         .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"/i, `<meta name="twitter:description" content="${escapeHtml(arabicSeoDescription)}"`)
-        .replace(/<h1\s+id="slider-title"[^>]*>[\s\S]*?<\/h1>/i, `<h1 id="slider-title" class="${escapeHtml(productTitleClass)}" lang="ar" dir="rtl">${escapeHtml(item.titleAr || item.title)}</h1>`)
-        .replace(/<p\s+id="slider-desc"[^>]*>[\s\S]*?<\/p>/i, `<p id="slider-desc" class="${escapeHtml(productDescriptionClass)}" lang="ar" dir="rtl">${escapeHtml(item.descriptionAr || item.descAr || item.titleAr || item.title)}</p>`);
+        .replace(/<h1\s+id="slider-title"[^>]*>[\s\S]*?<\/h1>/i, `<h1 id="slider-title" class="${escapeHtml(productTitleClass)}" lang="ar" dir="rtl">${escapeHtml(String(item.titleAr || item.title).trim())}</h1>`)
+        .replace(/<p\s+id="slider-desc"[^>]*>[\s\S]*?<\/p>/i, `<p id="slider-desc" class="${escapeHtml(productDescriptionClass)}" lang="ar" dir="rtl">${escapeHtml(String(item.descriptionAr || item.descAr || item.titleAr || item.title).trim())}</p>`);
 
       // Arabic navigation has its own clean URL path, never a ?lang=ar duplicate.
       arabicPageHtml = arabicPageHtml.replace(/href="\/products\/([^"/]+)\//g, 'href="/ar/products/$1/');
