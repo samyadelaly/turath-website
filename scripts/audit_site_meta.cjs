@@ -23,7 +23,7 @@ const audit = files.map(file => {
 
   return {
     file,
-    gtag: content.includes('G-PDYBS5D7CZ'),
+    gtag: content.includes('G-XG57YNDEKM'),
     pixel: content.includes('148068092481360'),
     canonical: /<link[^>]+rel=[\"']canonical[\"']/i.test(content),
     hreflang: /<link[^>]+rel=[\"']alternate[\"'][^>]+hreflang/i.test(content),
