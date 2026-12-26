@@ -1585,6 +1585,7 @@ const masterCatalogHtml = `<!DOCTYPE html>
 
   <footer class="border-t border-white/10 py-8 px-6 text-center text-xs text-white/40 tracking-wider">
     &copy; ${new Date().getFullYear()} TURATH EGYPT — Handcrafted Brass &amp; Copper Metalwork. All rights reserved.
+    <a href="/privacy" class="inline-block mt-2 text-white/40 hover:text-[#D7C797] transition-colors">Privacy Policy</a>
   </footer>
 </body>
 </html>
