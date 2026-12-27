@@ -2009,18 +2009,35 @@ function initFaqSection() {
       ctx.restore();
     };
 
-    // Preload frames progressively
-    for (let i = 1; i <= totalFrames; i++) {
-      const img = new Image();
-      const num = String(i).padStart(3, '0');
-      img.src = `${framesFolder}/frame_${num}.webp`;
-      img.onload = () => {
-        framesLoaded++;
-        if (framesLoaded === 1) {
-          drawFrame(0);
+    // Defer frame preloading until FAQ section approaches the viewport
+    let faqFramesPreloaded = false;
+    const startFaqFramePreload = () => {
+      if (faqFramesPreloaded) return;
+      faqFramesPreloaded = true;
+      for (let i = 1; i <= totalFrames; i++) {
+        const img = new Image();
+        const num = String(i).padStart(3, '0');
+        img.src = `${framesFolder}/frame_${num}.webp`;
+        img.onload = () => {
+          framesLoaded++;
+          if (framesLoaded === 1) {
+            drawFrame(0);
+          }
+        };
+        frames.push(img);
+      }
+    };
+
+    if ('IntersectionObserver' in window && faqSection) {
+      const faqObserver = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          faqObserver.disconnect();
+          startFaqFramePreload();
         }
-      };
-      frames.push(img);
+      }, { rootMargin: '600px 0px' });
+      faqObserver.observe(faqSection);
+    } else {
+      startFaqFramePreload();
     }
 
     // Ping-Pong calculation: 0 to 0.5 moves forward (0 -> 59), 0.5 to 1.0 moves backward (59 -> 0)
