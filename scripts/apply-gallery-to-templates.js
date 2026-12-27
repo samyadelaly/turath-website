@@ -542,7 +542,7 @@ function buildGalleryRuntimeJs(isArabic) {
         thumbImg.src = thumbSrc;
         thumbImg.alt = ${titleFieldExpr.replace(/currentItem/g, 'item')} + ' thumbnail ' + (gIdx + 1);
         thumbImg.loading = 'eager';
-        thumbImg.decoding = 'sync';
+        thumbImg.decoding = 'async';
         thumbImg.draggable = false;
 
         btn.appendChild(thumbImg);
@@ -553,16 +553,24 @@ function buildGalleryRuntimeJs(isArabic) {
         });
         galleryThumbsEl.appendChild(btn);
       });
-      gallery.forEach((media, gIdx) => {
-        var fromGal = Boolean(media && media.__fromGallery);
-        var mediaDesk = fromGal ? media.desktopSrc : (media.desktopSrc || item.desktopSrc);
-        var preSrc = (isDesktop && mediaDesk) ? mediaDesk : media.src;
-        if (preSrc) {
-          var preImg = new Image();
-          preImg.decoding = 'async';
-          preImg.src = preSrc;
-        }
-      });
+      var preloadSecondarySlides = function() {
+        gallery.forEach((media, gIdx) => {
+          if (gIdx === activeGalleryIndex) return;
+          var fromGal = Boolean(media && media.__fromGallery);
+          var mediaDesk = fromGal ? media.desktopSrc : (media.desktopSrc || item.desktopSrc);
+          var preSrc = (isDesktop && mediaDesk) ? mediaDesk : media.src;
+          if (preSrc) {
+            var preImg = new Image();
+            preImg.decoding = 'async';
+            preImg.src = preSrc;
+          }
+        });
+      };
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(preloadSecondarySlides, { timeout: 1000 });
+      } else {
+        setTimeout(preloadSecondarySlides, 400);
+      }
       galleryThumbsEl.classList.add('is-visible');
       galleryThumbsEl.setAttribute('aria-hidden', 'false');
       scheduleGalleryAutoPlay();
