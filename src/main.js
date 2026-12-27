@@ -2015,16 +2015,22 @@ function initFaqSection() {
       if (faqFramesPreloaded) return;
       faqFramesPreloaded = true;
       for (let i = 1; i <= totalFrames; i++) {
+        const frameIdx = i - 1;
         const img = new Image();
         const num = String(i).padStart(3, '0');
-        img.src = `${framesFolder}/frame_${num}.webp`;
         img.onload = () => {
           framesLoaded++;
-          if (framesLoaded === 1) {
-            drawFrame(0);
+          const requestedIdx = Math.max(0, Math.min(totalFrames - 1, Math.round(currentFrameIdx)));
+          if (frameIdx === requestedIdx) {
+            drawFrame(requestedIdx);
           }
         };
+        img.src = `${framesFolder}/frame_${num}.webp`;
         frames.push(img);
+        const requestedIdx = Math.max(0, Math.min(totalFrames - 1, Math.round(currentFrameIdx)));
+        if (img.complete && img.naturalWidth > 0 && frameIdx === requestedIdx) {
+          drawFrame(requestedIdx);
+        }
       }
     };
 
