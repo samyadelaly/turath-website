@@ -279,11 +279,15 @@ for (const item of allItems) {
     assert(/[\u0600-\u06FF]/.test(arabicHtml) && arabicHtml.includes('مدة التصنيع من ١٠ إلى ٢٥ يوم'), 'Arabic product page ' + item.id + ' contains Arabic copy and the approved manufacturing-time statement');
     const arabicNodes = getSchemas(arabicHtml, 'ar/products/' + item.id + '/index.html').flatMap(schema => schema['@graph'] || [schema]);
     const arabicWebPage = arabicNodes.find(node => node && node['@type'] === 'WebPage');
-    const arabicProduct = arabicNodes.find(node => node && node['@type'] === 'Product');
+    const arabicItem = arabicNodes.find(node => node && node['@type'] === 'CreativeWork');
+    const arabicOrg = arabicNodes.find(node => node && node['@type'] === 'Organization' && node['@id'] === `${baseUrl}/#organization`);
+    assert(Boolean(arabicOrg?.name) && Boolean(arabicOrg?.url) && Boolean(arabicOrg?.logo), 'Arabic page ' + item.id + ' defines a complete inline Organization node');
+    assert(arabicNodes.filter(node => node && node['@type'] === 'Product').length === 0, 'Arabic page ' + item.id + ' emits no Product entity');
     assert(arabicWebPage?.inLanguage === 'ar' && arabicWebPage?.url === expectedArabicCanonical, 'Arabic product page ' + item.id + ' has localized WebPage schema');
-    assert(arabicWebPage?.mainEntity?.['@id'] === baseUrl + '/products/' + item.id + '/#product', 'Arabic WebPage ' + item.id + ' points to the shared Product entity');
-    assert(Boolean(arabicProduct) && arabicProduct?.['@id'] === baseUrl + '/products/' + item.id + '/#product', 'Arabic page ' + item.id + ' preserves the approved Product entity');
-    assert(!arabicProduct?.offers && !arabicProduct?.price && !arabicProduct?.availability && !arabicProduct?.aggregateRating && !arabicProduct?.review, 'Arabic Product ' + item.id + ' contains no invented commercial data');
+    assert(arabicWebPage?.mainEntity?.['@id'] === baseUrl + '/ar/products/' + item.id + '/#item', 'Arabic WebPage ' + item.id + ' points to its localized CreativeWork entity');
+    assert(Boolean(arabicItem) && arabicItem?.['@id'] === baseUrl + '/ar/products/' + item.id + '/#item', 'Arabic page ' + item.id + ' publishes its localized CreativeWork entity');
+    assert(arabicItem?.url === expectedArabicCanonical && arabicItem?.mainEntityOfPage?.['@id'] === baseUrl + '/ar/products/' + item.id + '/#webpage', 'Arabic CreativeWork ' + item.id + ' uses its actual Arabic URL and mainEntityOfPage');
+    assert(!arabicItem?.offers && !arabicItem?.price && !arabicItem?.availability && !arabicItem?.aggregateRating && !arabicItem?.review && !arabicItem?.brand && !arabicItem?.category, 'Arabic CreativeWork ' + item.id + ' contains no Product-only or invented commercial properties');
   }
   assert(pageCanonical === expectedPageCanonical, `Page ${item.id} canonical matches its primary portfolio URL`);
   assert(pageOgUrl === expectedPageCanonical, `Page ${item.id} Open Graph URL matches canonical`);
@@ -314,9 +318,13 @@ for (const item of allItems) {
   const nodes = getSchemas(html, `products/${item.id}/index.html`).flatMap(s => s['@graph'] || [s]);
   if (item._catSlug === 'action') {
     const video = nodes.find(n => n && n['@type'] === 'VideoObject');
+    const videoOrg = nodes.find(n => n && n['@type'] === 'Organization' && n['@id'] === `${baseUrl}/#organization`);
+    assert(Boolean(videoOrg?.name) && Boolean(videoOrg?.url) && Boolean(videoOrg?.logo), `Action page ${item.id} defines a complete inline Organization node`);
     assert(Boolean(video), `Action page products/${item.id}/index.html has VideoObject schema`);
     assert(Boolean(video?.contentUrl), `Video page ${item.id} has a non-empty content URL`);
     assert(Boolean(video?.thumbnailUrl?.length), `Video page ${item.id} has a thumbnail URL`);
+    assert(video?.creator?.['@id'] === `${baseUrl}/#organization` && video?.publisher?.['@id'] === `${baseUrl}/#organization`, `Video page ${item.id} links creator and publisher to inline Organization`);
+    assert(!('uploadDate' in (video || {})), `Video page ${item.id} omits unverified uploadDate`);
     if (video) videoSchemaCount++;
     assert(html.includes('id="turath-product-language-context"'), `Action page ${item.id} supports ?lang=ar`);
     assert(html.includes("window.__TURATH_PRODUCT_LANGUAGE === 'ar'"), `Action page ${item.id} switches its title and description to Arabic`);
@@ -332,26 +340,29 @@ for (const item of allItems) {
   } else {
     const expectedUrl = item.isShowcaseOf || (item.canonicalUrl ? `${baseUrl}${item.canonicalUrl}` : `${baseUrl}/products/${item.id}/`);
     const page = nodes.find(n => n && n['@type'] === 'WebPage');
-    const product = nodes.find(n => n && n['@type'] === 'Product');
+    const itemEntity = nodes.find(n => n && n['@type'] === 'CreativeWork');
+    const pageOrg = nodes.find(n => n && n['@type'] === 'Organization' && n['@id'] === `${baseUrl}/#organization`);
     assert(!unsupportedPublicCopyPattern.test(html), `Portfolio page ${item.id} contains no unverified purity or outdated-location claims`);
+    assert(Boolean(pageOrg?.name) && Boolean(pageOrg?.url) && Boolean(pageOrg?.logo), `Portfolio page ${item.id} defines a complete inline Organization node`);
     assert(Boolean(page), `Portfolio page products/${item.id}/index.html has a WebPage node`);
-    assert(Boolean(product), `Portfolio page products/${item.id}/index.html publishes Product structured data`);
-    assert(page?.mainEntity?.['@id'] === `${baseUrl}/products/${item.id}/#product`, `Portfolio page ${item.id} WebPage mainEntity points at its Product`);
-    assert(nodes.filter(n => n && n['@type'] === 'Product').length === 1, `Portfolio page ${item.id} publishes exactly one Product node`);
-    if (product) {
+    assert(Boolean(itemEntity), `Portfolio page products/${item.id}/index.html publishes CreativeWork structured data`);
+    assert(nodes.filter(n => n && n['@type'] === 'Product').length === 0, `Portfolio page ${item.id} emits no Product node`);
+    assert(page?.mainEntity?.['@id'] === `${baseUrl}/products/${item.id}/#item`, `Portfolio page ${item.id} WebPage mainEntity points at its CreativeWork`);
+    assert(nodes.filter(n => n && n['@type'] === 'CreativeWork').length === 1, `Portfolio page ${item.id} publishes exactly one CreativeWork node`);
+    if (itemEntity) {
       productPageSchemaCount++;
-      assert(product['@id'] === `${baseUrl}/products/${item.id}/#product`, `Portfolio page ${item.id} Product @id is stable`);
-      assert(product.name === item.title, `Portfolio page ${item.id} Product name matches catalog`);
-      assert(product.url === expectedUrl, `Portfolio page ${item.id} Product URL matches canonical portfolio target`);
-      assert(Boolean(product.description), `Portfolio page ${item.id} Product has a description`);
-      assert(Array.isArray(product.image) ? product.image.length > 0 : Boolean(product.image), `Portfolio page ${item.id} Product has an image`);
-      assert(product.brand?.name === 'TURATH', `Portfolio page ${item.id} Product has the verified TURATH brand`);
-      assert(Boolean(product.category), `Portfolio page ${item.id} Product has its catalog category`);
-      if (item.material) assert(product.material === item.material, `Portfolio page ${item.id} Product preserves its verified catalog material`);
-      assert(product.mainEntityOfPage?.['@id'] === `${baseUrl}/products/${item.id}/#webpage`, `Portfolio Product ${item.id} points to its WebPage`);
+      assert(itemEntity['@id'] === `${baseUrl}/products/${item.id}/#item`, `Portfolio page ${item.id} CreativeWork @id is stable`);
+      assert(itemEntity.name === item.title, `Portfolio page ${item.id} CreativeWork name matches catalog`);
+      assert(itemEntity.url === expectedUrl, `Portfolio page ${item.id} CreativeWork URL matches canonical portfolio target`);
+      assert(Boolean(itemEntity.description), `Portfolio page ${item.id} CreativeWork has a description`);
+      assert(Array.isArray(itemEntity.image) ? itemEntity.image.length > 0 : Boolean(itemEntity.image), `Portfolio page ${item.id} CreativeWork has an image`);
+      assert(itemEntity.creator?.['@id'] === `${baseUrl}/#organization` && itemEntity.publisher?.['@id'] === `${baseUrl}/#organization`, `Portfolio page ${item.id} CreativeWork attributes TURATH Organization`);
+      assert(Boolean(itemEntity.about?.name), `Portfolio page ${item.id} CreativeWork includes its catalog topic via about`);
+      if (item.material) assert(itemEntity.material === item.material, `Portfolio page ${item.id} CreativeWork preserves its verified catalog material`);
+      assert(itemEntity.mainEntityOfPage?.['@id'] === `${baseUrl}/products/${item.id}/#webpage`, `Portfolio CreativeWork ${item.id} points to its WebPage`);
       assert(page?.inLanguage === 'en', `Portfolio WebPage ${item.id} declares its language`);
       assert(Boolean(page?.isPartOf?.url), `Portfolio WebPage ${item.id} links to its collection page`);
-      assert(!('offers' in product) && !('aggregateRating' in product) && !('review' in product), `Portfolio Product page ${item.id} publishes no offers, prices, ratings or reviews`);
+      assert(!('offers' in itemEntity) && !('aggregateRating' in itemEntity) && !('review' in itemEntity) && !('brand' in itemEntity) && !('category' in itemEntity), `Portfolio CreativeWork page ${item.id} publishes no Product-only or invented commercial properties`);
       assert(page?.publisher?.['@id'] === `${baseUrl}/#organization`, `Portfolio WebPage ${item.id} is associated with TURATH publisher`);
     }
 
@@ -371,7 +382,7 @@ for (const item of allItems) {
   }
 }
 
-assert(productPageSchemaCount === physicalProducts.length, `Product schemas (${productPageSchemaCount}) match physical portfolio works (${physicalProducts.length})`);
+assert(productPageSchemaCount === physicalProducts.length, `CreativeWork schemas (${productPageSchemaCount}) match physical portfolio works (${physicalProducts.length})`);
 
 // 4. Sitemap & Feed
 const sitemapUrls = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
@@ -458,7 +469,7 @@ for (const [name, content] of [['llms.txt', llmsTxt], ['llms-full.txt', llmsFull
 if (failures === 0) {
   console.log(
     `SEO output validation PASSED: 2 homepages, ${categoryFiles.length} categories, ` +
-    `${productPageSchemaCount} Product entities with no retail offers or prices, ` +
+    `${productPageSchemaCount} CreativeWork entities with no retail offers or prices, ` +
     `${videoSchemaCount} VideoObject schemas, ${sitemapUrls.length} sitemap URLs; no misleading Merchant feed.`
   );
 } else {

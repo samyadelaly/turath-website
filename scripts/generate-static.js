@@ -1004,7 +1004,14 @@ for (const cat of CATEGORIES) {
     pageHtml = pageHtml.replace(/<meta\s+name="twitter:image"\s+content="[^"]*"/i, `<meta name="twitter:image" content="${fullImageUrl}"`);
     pageHtml = pageHtml.replace(/<meta\s+name="twitter:image:alt"\s+content="[^"]*"/i, `<meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}"`);
 
-    // 6. Inject truthful WebPage/Product or VideoObject JSON-LD (no fabricated prices or reviews)
+    // 6. Inject truthful WebPage/CreativeWork or VideoObject JSON-LD (no fabricated prices, reviews, or upload dates)
+    const organizationSchema = {
+      "@type": "Organization",
+      "@id": `${BASE_URL}/#organization`,
+      "name": "TURATH Egypt",
+      "url": `${BASE_URL}/`,
+      "logo": `${BASE_URL}/turath-brand-logo.jpg`
+    };
     const breadcrumbSchema = {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -1013,9 +1020,10 @@ for (const cat of CATEGORIES) {
         { "@type": "ListItem", "position": 3, "name": item.title, "item": canonicalTargetUrl }
       ]
     };
-    // TURATH pages document portfolio work, not retail offers. The node is a schema.org
-    // Product carrying only verified descriptive facts: no SKU, Offer, price, availability,
-    // rating or review is published, so the page makes no retail or commercial claim.
+    // TURATH pages document handcrafted gallery artworks, not retail offers.
+    // The node is a schema.org CreativeWork carrying only verified descriptive facts
+    // and valid CreativeWork properties (no SKU, Offer, price, availability, rating,
+    // review, brand, or Product category).
     const schemaImages = [];
     const addSchemaImage = (src) => {
       if (!src) return;
@@ -1029,12 +1037,13 @@ for (const cat of CATEGORIES) {
     if (!schemaImages.length) addSchemaImage(fullImageUrl);
 
     const productEntitySchema = {
-      "@type": "Product",
-      "@id": `${fullProductUrl}#product`,
+      "@type": "CreativeWork",
+      "@id": `${fullProductUrl}#item`,
       "name": item.title,
       "description": (item.description || item.desc || '').trim(),
-      "brand": { "@type": "Brand", "name": "TURATH" },
-      "category": cat.title,
+      "about": { "@type": "Thing", "name": cat.title },
+      "creator": { "@id": `${BASE_URL}/#organization` },
+      "publisher": { "@id": `${BASE_URL}/#organization` },
       "image": schemaImages,
       "url": canonicalTargetUrl,
       "mainEntityOfPage": { "@id": `${fullProductUrl}#webpage` }
@@ -1058,7 +1067,7 @@ for (const cat of CATEGORIES) {
         "@type": "CollectionPage",
         "url": `${BASE_URL}/${cat.file.replace(/\.html$/, '')}`
       },
-      "mainEntity": { "@id": `${fullProductUrl}#product` },
+      "mainEntity": { "@id": `${fullProductUrl}#item` },
       "publisher": { "@id": `${BASE_URL}/#organization` }
     };
 
@@ -1078,8 +1087,8 @@ for (const cat of CATEGORIES) {
     }
 
     const jsonLdGraph = isActionVideo
-      ? { "@context": "https://schema.org", "@graph": [breadcrumbSchema, videoSchema] }
-      : { "@context": "https://schema.org", "@graph": [breadcrumbSchema, productPageSchema, productEntitySchema] };
+      ? { "@context": "https://schema.org", "@graph": [organizationSchema, breadcrumbSchema, videoSchema] }
+      : { "@context": "https://schema.org", "@graph": [organizationSchema, breadcrumbSchema, productPageSchema, productEntitySchema] };
 
     const productJsonLd = `
   <!-- WebPage & Product JSON-LD Schema for portfolio work -->
@@ -1346,7 +1355,8 @@ for (const cat of CATEGORIES) {
       const localizedGraph = JSON.parse(schemaMatch[1]);
       const breadcrumb = localizedGraph['@graph']?.find(node => node['@type'] === 'BreadcrumbList');
       const localizedWebPage = localizedGraph['@graph']?.find(node => node['@type'] === 'WebPage');
-      if (!breadcrumb || !localizedWebPage) throw new Error('[generate-static] Incomplete Product graph for Arabic page ' + productId);
+      const localizedItem = localizedGraph['@graph']?.find(node => node['@type'] === 'CreativeWork');
+      if (!breadcrumb || !localizedWebPage || !localizedItem) throw new Error('[generate-static] Incomplete CreativeWork graph for Arabic page ' + productId);
       if (breadcrumb.itemListElement?.[1]) {
         breadcrumb.itemListElement[1].name = cat.titleAr || cat.title;
         breadcrumb.itemListElement[1].item = `${BASE_URL}/${cat.slug}-ar`;
@@ -1361,6 +1371,20 @@ for (const cat of CATEGORIES) {
       localizedWebPage.description = item.descriptionAr || item.descAr || item.titleAr || item.title;
       localizedWebPage.inLanguage = 'ar';
       localizedWebPage.isPartOf = { '@type': 'CollectionPage', url: `${BASE_URL}/${cat.slug}-ar` };
+      localizedWebPage.mainEntity = { '@id': `${arabicProductUrl}#item` };
+      localizedItem['@id'] = `${arabicProductUrl}#item`;
+      localizedItem.url = arabicCanonicalTargetUrl;
+      localizedItem.mainEntityOfPage = { '@id': `${arabicProductUrl}#webpage` };
+      if (item.titleAr) {
+        localizedItem.name = item.titleAr;
+        localizedItem.alternateName = item.title;
+      }
+      if (item.descriptionAr || item.descAr) {
+        localizedItem.description = (item.descriptionAr || item.descAr).trim();
+      }
+      if (cat.titleAr) {
+        localizedItem.about = { '@type': 'Thing', name: cat.titleAr };
+      }
       const localizedJsonLd = `<!-- WebPage & Product JSON-LD Schema for portfolio work -->\n  <script type="application/ld+json">\n  ${JSON.stringify(localizedGraph, null, 2)}\n  </script>`;
       arabicPageHtml = arabicPageHtml.replace(schemaMatch[0], localizedJsonLd);
     }
