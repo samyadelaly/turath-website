@@ -738,8 +738,16 @@ function rebuildCategoryCollectionSchema(html, cat, catItems, isArabic = false) 
     name: (isArabic ? cat.titleAr : cat.title) + ' Collection',
     numberOfItems: catItems.length,
     itemListElement: catItems.map((item, index) => {
-      const productUrl = item.isShowcaseOf
-        || (item.canonicalUrl ? BASE_URL + item.canonicalUrl : BASE_URL + '/products/' + item.id + '/');
+      let productUrl;
+      if (cat.slug === 'action' || item.categorySlug === 'action' || /^action-item-\d+$/i.test(item.id)) {
+        productUrl = BASE_URL + '/products/' + item.id + '/' + (isArabic ? '?lang=ar' : '');
+      } else {
+        const canonicalEnUrl = item.isShowcaseOf
+          || (item.canonicalUrl ? BASE_URL + item.canonicalUrl : BASE_URL + '/products/' + item.id + '/');
+        productUrl = isArabic
+          ? canonicalEnUrl.replace(BASE_URL + '/products/', BASE_URL + '/ar/products/')
+          : canonicalEnUrl;
+      }
       return {
         '@type': 'ListItem',
         position: index + 1,
@@ -1008,9 +1016,12 @@ for (const cat of CATEGORIES) {
     const organizationSchema = {
       "@type": "Organization",
       "@id": `${BASE_URL}/#organization`,
-      "name": "TURATH Egypt",
+      "name": "تراث | TURATH",
+      "alternateName": ["TURATH", "TURATH Egypt", "ورشة تراث"],
+      "description": "ورشة تراث مصرية متخصصة في المشغولات اليدوية النحاسية والأعمال الفنية.",
       "url": `${BASE_URL}/`,
-      "logo": `${BASE_URL}/turath-brand-logo.jpg`
+      "logo": `${BASE_URL}/turath-brand-logo.jpg`,
+      "areaServed": "Worldwide"
     };
     const breadcrumbSchema = {
       "@type": "BreadcrumbList",

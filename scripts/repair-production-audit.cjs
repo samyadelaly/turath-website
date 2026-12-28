@@ -8,7 +8,27 @@ const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/products.json'), '
 const cats = data.categories || {};
 const action = (cats.action && cats.action.items) || [];
 const actionMap = new Map(action.map(x => [x.id, x]));
-const allItems = Object.values(cats).flatMap(c => c.items || []);
+const allItems = Object.values(cats).flatMap(c => (c.items || []).map(x => Object.assign({}, x, { _catSlug: c.slug })));
+const itemById = new Map(allItems.map(x => [x.id, x]));
+function resolveArabicProductHref(rawUrl) {
+  const m = rawUrl.match(/^\/(?:ar\/)?products\/([a-z0-9-]+)\/?$/i);
+  if (!m) return rawUrl;
+  const id = m[1];
+  const item = itemById.get(id);
+  if (actionMap.has(id) || /^action-item-\d+$/i.test(id)) {
+    return '/products/' + id + '/?lang=ar';
+  }
+  if (item) {
+    if (item.canonicalId) return '/ar/products/' + item.canonicalId + '/';
+    if (typeof item.canonicalUrl === 'string' && item.canonicalUrl.startsWith('/products/')) {
+      return item.canonicalUrl.replace(/^\/products\//, '/ar/products/');
+    }
+    if (typeof item.isShowcaseOf === 'string' && item.isShowcaseOf.includes('/products/')) {
+      return item.isShowcaseOf.replace(/^https?:\/\/[^/]+/, '').replace(/^\/products\//, '/ar/products/');
+    }
+  }
+  return '/ar/products/' + id + '/';
+}
 const stats = { actionPages: 0, arabicActionPages: 0, catalogsFilled: 0, actionCards: 0, orgSchemasUnified: 0, commuteRefsRemoved: 0, llmsUpdated: 0 };
 
 function walk(dir, fn) {
@@ -134,11 +154,10 @@ function ensureArabicFont(s) {
   ].join('\n');
   return s.replace('</head>', assets + '\n</head>');
 }
-function preserveArabicProductLinks(s, file) {
+function preserveArabicProductLinks(s) {
   if (!/<html[^>]*lang=["']ar["']/i.test(s)) return s;
-  const isActionPage = /[\\/]action-ar\.html$/i.test(file);
-  return s.replace(/href=(["'])(\/products\/[a-z0-9-]+\/?)(\1)/gi, (m, q, url) => {
-    const localizedUrl = isActionPage ? url + '?lang=ar' : url.replace(/^\/products\//, '/ar/products/');
+  return s.replace(/href=(["'])(\/(?:ar\/)?products\/[a-z0-9-]+\/?)(\1)/gi, (m, q, url) => {
+    const localizedUrl = resolveArabicProductHref(url);
     return 'href=' + q + localizedUrl + q;
   });
 }

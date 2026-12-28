@@ -81,7 +81,16 @@ for (const [label, html] of [['English homepage', englishHtml], ['Arabic homepag
   const business = businesses[0];
   if (business) {
     assert(business.foundingDate === '2012', `${label} preserves TURATH founding year 2012`);
-    assert(business.slogan === 'Devoted to creativity.', `${label} has official slogan "Devoted to creativity."`);
+    assert(business.name === 'تراث | TURATH', `${label} uses official brand name "تراث | TURATH"`);
+    assert(Array.isArray(business['@type']) && business['@type'].includes('LocalBusiness') && business['@type'].includes('Manufacturer'), `${label} declares unified LocalBusiness + Manufacturer types`);
+    assert(business.slogan === 'Devoted to creativity.', `${label} preserves official slogan`);
+    assert(business.email === 'Turath@turath-egypt.com', `${label} uses official contact email`);
+    assert(business.telephone === '+201016771010', `${label} uses official phone number`);
+    assert(Array.isArray(business.sameAs) && business.sameAs.includes('https://wa.me/201016771010'), `${label} includes WhatsApp in sameAs`);
+    assert(business.areaServed === 'Worldwide', `${label} states Worldwide service area`);
+    for (const term of ['نحاس أصفر', 'نحاس أحمر', 'نحاس معتق', 'نحاس مطروق']) {
+      assert(Array.isArray(business.knowsAbout) && business.knowsAbout.includes(term), `${label} knowsAbout includes "${term}"`);
+    }
     const expectedStreetAddress = label === 'Arabic homepage'
       ? 'وكالة كحلا، باب النصر، حي الجمالية'
       : 'Wekalet Kahla, Bab El-Nasr';
@@ -92,6 +101,10 @@ for (const [label, html] of [['English homepage', englishHtml], ['Arabic homepag
     assert(!JSON.stringify(business.sameAs || []).includes('wikidata.org'), `${label} has no unrelated Wikidata links`);
     assert(!(business.contactPoint || []).some(point => point.contactOption === 'TollFree'), `${label} does not label a mobile number toll-free`);
   }
+  assert(!html.includes('Turath Egypt - ورشة تراث'), `${label} contains no stale "Turath Egypt - ورشة تراث" Organization node`);
+  const jsonLdBlocks = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  const rawSloganCount = jsonLdBlocks.reduce((acc, m) => acc + (m[1].match(/"slogan"\s*:/g) || []).length, 0);
+  assert(rawSloganCount === 1, `${label} has exactly 1 "slogan" property in JSON-LD (found ${rawSloganCount})`);
 }
 
 // 2. Category pages cleanUrls + mirrors wording
@@ -177,7 +190,10 @@ for (const file of categoryFiles) {
     for (let index = 0; index < expectedItems.length; index++) {
       const item = expectedItems[index];
       const entry = itemList?.itemListElement?.[index];
-      const expectedUrl = item.isShowcaseOf || (item.canonicalUrl ? `${baseUrl}${item.canonicalUrl}` : `${baseUrl}/products/${item.id}/`);
+      const canonicalEnUrl = item.isShowcaseOf || (item.canonicalUrl ? `${baseUrl}${item.canonicalUrl}` : `${baseUrl}/products/${item.id}/`);
+      const expectedUrl = isArabic
+        ? (item._catSlug === 'action' ? `${baseUrl}/products/${item.id}/?lang=ar` : canonicalEnUrl.replace(`${baseUrl}/products/`, `${baseUrl}/ar/products/`))
+        : canonicalEnUrl;
       assert(entry?.['@type'] === 'ListItem', `Category ${file} entry ${index + 1} is a ListItem`);
       assert(entry?.name === (isArabic ? (item.titleAr || item.title) : item.title), `Category ${file} entry ${index + 1} name matches the catalog`);
       assert(entry?.item === expectedUrl, `Category ${file} entry ${index + 1} URL matches the canonical product target`);
@@ -400,6 +416,34 @@ for (const item of canonicalPhysicalProducts) {
 }
 assert(robotsTxt.includes(`Sitemap: ${baseUrl}/sitemap.xml`), 'robots.txt references the official www sitemap URL');
 assert(!robotsTxt.includes('https://turath-egypt.com') && !robotsTxt.includes('turath-egypt.vercel.app'), 'robots.txt contains no non-canonical host references');
+
+// Regression tests: prevent broken Arabic product/action/alias links and enforce Arabic CollectionPage URLs & official brand name
+const brokenArLinkRe = /href=["']\/ar\/products\/(?:action-item-\d+|masterpieces-item-(?:3|4|6))\/?["']/i;
+for (const arCheckFile of ['ar.html', 'action-ar.html', 'masterpieces-ar.html']) {
+  const arCheckPath = path.join(distDir, arCheckFile);
+  if (fs.existsSync(arCheckPath)) {
+    const arContent = fs.readFileSync(arCheckPath, 'utf8');
+    assert(!brokenArLinkRe.test(arContent), `${arCheckFile} contains no broken /ar/products/ action or masterpiece alias links`);
+  }
+}
+for (const catFile of categoryFiles) {
+  if (!catFile.endsWith('-ar.html') || catFile === 'action-ar.html') continue;
+  const catHtml = readDist(catFile);
+  const catSchemas = getSchemas(catHtml, catFile).flatMap(s => s['@graph'] || [s]);
+  const coll = catSchemas.find(n => n && n['@type'] === 'CollectionPage');
+  const entries = coll?.mainEntity?.itemListElement || [];
+  for (const el of entries) {
+    const u = String(el?.item || '');
+    if (u.includes('/products/action-item-')) {
+      assert(u.includes('?lang=ar'), `Arabic CollectionPage ${catFile} action link preserves ?lang=ar: ${u}`);
+    } else if (u.includes('/products/')) {
+      assert(u.includes('/ar/products/'), `Arabic CollectionPage ${catFile} uses Arabic canonical URL: ${u}`);
+    }
+  }
+}
+const sampleProductSchemas = getSchemas(readDist('products/lighting-item-8/index.html'), 'products/lighting-item-8/index.html').flatMap(s => s['@graph'] || [s]);
+const sampleOrg = sampleProductSchemas.find(n => n && n['@type'] === 'Organization' && n['@id'] === `${baseUrl}/#organization`);
+assert(sampleOrg?.name === 'تراث | TURATH', 'Product-page inline Organization uses official Arabic/English name "تراث | TURATH"');
 
 assert(!fs.existsSync(path.join(distDir, 'feed.xml')), 'No misleading Merchant feed is generated for quotation-based products');
 assert(!englishHtml.includes('/video/commute.webm'), 'Homepage does not reference the missing commute.webm asset');
