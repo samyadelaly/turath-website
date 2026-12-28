@@ -1043,7 +1043,6 @@ for (const cat of CATEGORIES) {
       "description": (item.description || item.desc || '').trim(),
       "about": { "@type": "Thing", "name": cat.title },
       "creator": { "@id": `${BASE_URL}/#organization` },
-      "publisher": { "@id": `${BASE_URL}/#organization` },
       "image": schemaImages,
       "url": canonicalTargetUrl,
       "mainEntityOfPage": { "@id": `${fullProductUrl}#webpage` }

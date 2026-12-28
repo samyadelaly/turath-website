@@ -287,7 +287,9 @@ for (const item of allItems) {
     assert(arabicWebPage?.mainEntity?.['@id'] === baseUrl + '/ar/products/' + item.id + '/#item', 'Arabic WebPage ' + item.id + ' points to its localized CreativeWork entity');
     assert(Boolean(arabicItem) && arabicItem?.['@id'] === baseUrl + '/ar/products/' + item.id + '/#item', 'Arabic page ' + item.id + ' publishes its localized CreativeWork entity');
     assert(arabicItem?.url === expectedArabicCanonical && arabicItem?.mainEntityOfPage?.['@id'] === baseUrl + '/ar/products/' + item.id + '/#webpage', 'Arabic CreativeWork ' + item.id + ' uses its actual Arabic URL and mainEntityOfPage');
-    assert(!arabicItem?.offers && !arabicItem?.price && !arabicItem?.availability && !arabicItem?.aggregateRating && !arabicItem?.review && !arabicItem?.brand && !arabicItem?.category, 'Arabic CreativeWork ' + item.id + ' contains no Product-only or invented commercial properties');
+    assert(!arabicItem?.offers && !arabicItem?.price && !arabicItem?.availability && !arabicItem?.aggregateRating && !arabicItem?.review && !arabicItem?.brand && !arabicItem?.category && !arabicItem?.publisher, 'Arabic CreativeWork ' + item.id + ' contains no Product-only, publisher, or invented commercial properties');
+    assert(arabicItem?.creator?.['@id'] === `${baseUrl}/#organization`, 'Arabic CreativeWork ' + item.id + ' keeps creator linked to TURATH Organization');
+    assert(arabicWebPage?.publisher?.['@id'] === `${baseUrl}/#organization`, 'Arabic WebPage ' + item.id + ' keeps publisher linked to TURATH Organization');
   }
   assert(pageCanonical === expectedPageCanonical, `Page ${item.id} canonical matches its primary portfolio URL`);
   assert(pageOgUrl === expectedPageCanonical, `Page ${item.id} Open Graph URL matches canonical`);
@@ -356,7 +358,8 @@ for (const item of allItems) {
       assert(itemEntity.url === expectedUrl, `Portfolio page ${item.id} CreativeWork URL matches canonical portfolio target`);
       assert(Boolean(itemEntity.description), `Portfolio page ${item.id} CreativeWork has a description`);
       assert(Array.isArray(itemEntity.image) ? itemEntity.image.length > 0 : Boolean(itemEntity.image), `Portfolio page ${item.id} CreativeWork has an image`);
-      assert(itemEntity.creator?.['@id'] === `${baseUrl}/#organization` && itemEntity.publisher?.['@id'] === `${baseUrl}/#organization`, `Portfolio page ${item.id} CreativeWork attributes TURATH Organization`);
+      assert(itemEntity.creator?.['@id'] === `${baseUrl}/#organization`, `Portfolio page ${item.id} CreativeWork keeps creator linked to TURATH Organization`);
+      assert(!('publisher' in itemEntity), `Portfolio page ${item.id} CreativeWork omits publisher`);
       assert(Boolean(itemEntity.about?.name), `Portfolio page ${item.id} CreativeWork includes its catalog topic via about`);
       if (item.material) assert(itemEntity.material === item.material, `Portfolio page ${item.id} CreativeWork preserves its verified catalog material`);
       assert(itemEntity.mainEntityOfPage?.['@id'] === `${baseUrl}/products/${item.id}/#webpage`, `Portfolio CreativeWork ${item.id} points to its WebPage`);
