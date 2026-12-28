@@ -81,7 +81,16 @@ for (const [label, html] of [['English homepage', englishHtml], ['Arabic homepag
   const business = businesses[0];
   if (business) {
     assert(business.foundingDate === '2012', `${label} preserves TURATH founding year 2012`);
-    assert(business.slogan === 'Devoted to creativity.', `${label} has official slogan "Devoted to creativity."`);
+    assert(business.name === 'تراث | TURATH', `${label} uses official brand name "تراث | TURATH"`);
+    assert(Array.isArray(business['@type']) && business['@type'].includes('LocalBusiness') && business['@type'].includes('Manufacturer'), `${label} declares unified LocalBusiness + Manufacturer types`);
+    assert(business.slogan === 'Devoted to creativity.', `${label} preserves official slogan`);
+    assert(business.email === 'Turath@turath-egypt.com', `${label} uses official contact email`);
+    assert(business.telephone === '+201016771010', `${label} uses official phone number`);
+    assert(Array.isArray(business.sameAs) && business.sameAs.includes('https://wa.me/201016771010'), `${label} includes WhatsApp in sameAs`);
+    assert(business.areaServed === 'Worldwide', `${label} states Worldwide service area`);
+    for (const term of ['نحاس أصفر', 'نحاس أحمر', 'نحاس معتق', 'نحاس مطروق']) {
+      assert(Array.isArray(business.knowsAbout) && business.knowsAbout.includes(term), `${label} knowsAbout includes "${term}"`);
+    }
     const expectedStreetAddress = label === 'Arabic homepage'
       ? 'وكالة كحلا، باب النصر، حي الجمالية'
       : 'Wekalet Kahla, Bab El-Nasr';
@@ -92,6 +101,10 @@ for (const [label, html] of [['English homepage', englishHtml], ['Arabic homepag
     assert(!JSON.stringify(business.sameAs || []).includes('wikidata.org'), `${label} has no unrelated Wikidata links`);
     assert(!(business.contactPoint || []).some(point => point.contactOption === 'TollFree'), `${label} does not label a mobile number toll-free`);
   }
+  assert(!html.includes('Turath Egypt - ورشة تراث'), `${label} contains no stale "Turath Egypt - ورشة تراث" Organization node`);
+  const jsonLdBlocks = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  const rawSloganCount = jsonLdBlocks.reduce((acc, m) => acc + (m[1].match(/"slogan"\s*:/g) || []).length, 0);
+  assert(rawSloganCount === 1, `${label} has exactly 1 "slogan" property in JSON-LD (found ${rawSloganCount})`);
 }
 
 // 2. Category pages cleanUrls + mirrors wording
